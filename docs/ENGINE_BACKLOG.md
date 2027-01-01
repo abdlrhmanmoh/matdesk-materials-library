@@ -1,6 +1,6 @@
 # Matdesk — Material Library Stress-Test Backlog
 **Engine:** public Matdesk v0.7.0, Linux x86-64.  
-**Updated:** 2027-01-01 19:29 Cairo; 9 independently art-approved materials.  
+**Updated:** 2027-01-01 19:34 Cairo; 10 independently art-approved materials.  
 **Scope:** real authoring and rendering friction, not general art-direction critique. A poor graph result is not automatically an engine bug.
 
 ## Confirmed engine bugs
@@ -86,6 +86,23 @@ The independent reviewer flagged normal-map x-edge/global-interior average ratio
 - **Proposal:** A first-class Voronoi region output or documented exact lattice cell ID, center/local coordinates, domain orientation, support for stable `region_map` and wrapped cell identity without threshold gaps. Under same seed and density, verify no background, unchanged cell IDs/local frames across 256/512/2K, edge continuity, consistent per-cell random values. This would also help rocks, ceramic glaze crystals, aggregate, cells and natural pattern generation.
 
 
+
+### MDL-11 — Fast polygon mask evaluation and reusable stamp templates (P1 performance investigation, 2027-01-01)
+- **Observed v0.7.0:** During cream marble terrazzo authoring, five simple polygon stamp masks dominated the 512 preview cook in V4. In two sequential runs using `--threads 4 --timings --view flat 512`, with other local material renders stopped, V4 total 3.82 and 4.26 s; `Shape x5` alone 2.189 and 2.680 s. The alternative original V5 half-space masks (different silhouettes, not output-equivalent) took 1.19 and 2.26 s total. Another observed V4 pathtrace had 53.2 s map preparation at 1536 versus 18.0 s for V5, but those individual runs overlapped other work; do not treat them as a controlled speedup benchmark.
+- **Minimal repro:** 
+  ```
+  matdesk 1
+  graph ShapeProbe()
+  out a=shape(polygon,.99,width=1.1,height=.73,sides=5,soft=.003,output=mask)
+  out b=shape(polygon,.99,width=1.1,height=.73,sides=5,soft=0,output=mask)
+  out c=shape(disc,.99,width=1.1,height=.73,soft=.003,output=mask)
+  ```
+  Run each output separately: `matdesk --threads 4 --timings repro.matdesk a 512 512 a.png` (repeat for b/c). In three sequential runs, Shape node times: soft polygon 0.968/0.750/0.676 s (median 0.750), hard polygon 1.345/0.600/0.646 s (median 0.646), disc 0.333/0.225/0.258 s (median 0.258). Shared cloud CPU measurements, not hardware-independent guarantees; masks are different geometry.
+- **Workaround:** Build convex angular masks with `u()`, `v()`, half-space `min`/ `abs` inequalities and a narrow smoothstep, then reuse `packed_layout`, `stamp_regions`, `splatter`. No claim of exact polygon-node output parity.
+- **Proposal:** Profile polygon-mask paths (especially hard mask/flat shape), look for per-pixel repeated trigonometric setup or distance calculations that are unnecessary for simple coverage; benchmark optimized analytic paths against existing reference pixel results. Investigate reusable lower-resolution stamp templates when appropriate, with opt-in semantics and explicit filtering to preserve current graph output. Do not trade numerical parity for speed without deliberate versioned behavior. Use the frozen library regression gate.
+- **Related MDL-07 evidence:** A controlled same-seed `@Aggregate(size=.0533,sand=0,angular=.96)` mask at 512 had about 17.1%/30.9%/44.5% coverage for count 1400/2800/4500; `@Chippings(count=780,size=.0533,uneven=.30)` about 45.0%. These are actual expected packing outcomes, not defects; an explicit exposed aggregate coverage/size-distribution control or diagnostic would simplify reference matching.
+- **Related MDL-08 evidence:** Honed terrazzo AO was nearly uniform. The 512 global seam ratio was 14.60 despite no visible repeat seam; 2048 measured mean AO edge differences only 0.01465/0.01416 on an 8-bit scale, interior mean ~0.00667/~0.00673. Report absolute differences beside ratios to avoid alarming on tiny denominators.
+
 ## Material-by-material stress-test log
 
 Update this log as every new material is reviewed and approved; record a new issue only if evidence supports it. Older issues can be re-tested and closed against newer engine releases. Failed art directions are not engine defects.
@@ -101,7 +118,10 @@ Update this log as every new material is reviewed and approved; record a new iss
 | Light Recycled Kraft Cardstock | 8.3 | MDL-09 sub-percent micro-flecks |
 | Large-Spangle Galvanized Zinc Steel | 8.1 | MDL-10 stable crystal regions; nearest-source workaround |
 | Reclaimed Red Clay Brick & Lime Pointing | 8.2 | MDL-08 reaffirmed (joint-edge comparison); no new confirmed defect |
+| Honed Cream Marble Terrazzo | 8.1 | MDL-11 measured polygon-mask cost; MDL-07/08 packing and near-uniform AO evidence; 12/12 new regression hashes verified |
 
 ## Compatibility regression gate — 2027-01-01
 
 Pixel SHA-256 baselines for every approved graph at 512 and 2048 are recorded in [regression-baseline.json](../qa/regression-baseline.json). Native v0.7.0 re-export: **110/110 maps matched, 18/18 graph/resolution cases passed**. A deliberately modified single 16-bit height pixel (one sample increment) correctly failed, identifying the map and pixel delta with exit 1; baseline unchanged. See [regression contract](REGRESSION.md) and [verification proof](../qa/regression-proof.json). Record new approved materials alongside their graph and review; never silently refresh old hashes. The library workflow checks official public binaries; the engine maintainer can invoke the same suite from the existing pre-release check script on a freshly built candidate.
+
+Current baseline: **122 pixel fingerprints** across 10 approved graphs (512 + 2048). Original 110/110 matched on local and hosted GitHub Actions; all 12 newly recorded terrazzo hashes independently re-exported and matched locally without changing previous hashes.
