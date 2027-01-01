@@ -1798,5 +1798,43 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/wood/birch-plywood-edge"
+  },
+  {
+    "id": "natural-cane-webbing",
+    "name": "Cane Webbing",
+    "category": "organic",
+    "description": "Natural unbleached octagonal machine-woven rattan cane webbing, 12.7mm opening pitch with paired orthogonal and bias interlacing 2.1\u20132.4mm flat strips. Measured 30.636% open area, shallow 1.652mm encoded height relief. Opacity-enabled front surface for furniture and cabinet panels, not actual interwoven mesh or reverse-side geometry.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.127,
+      0.127
+    ],
+    "depth_m": 0.002,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "opacity_preview": "opacity-proof.webp",
+    "additional_maps": [
+      "opacity"
+    ],
+    "tags": [
+      "organic",
+      "rattan",
+      "cane",
+      "woven",
+      "furniture",
+      "opacity",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/organic/natural-cane-webbing"
   }
 ]

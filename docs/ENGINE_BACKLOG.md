@@ -1,6 +1,6 @@
 # Matdesk — Material Library Stress-Test Backlog
 **Engine:** public Matdesk v0.7.0, Linux x86-64.  
-**Updated:** 2027-01-02 00:43 Cairo; 50 independently art-approved materials.  
+**Updated:** 2027-01-02 00:49 Cairo; 51 independently art-approved materials.  
 **Scope:** real authoring and rendering friction, not general art-direction critique. A poor graph result is not automatically an engine bug.
 
 ## Confirmed engine bugs
@@ -318,11 +318,13 @@ Update this log as every new material is reviewed and approved; record a new iss
 
 | Birch Plywood Edge | 8.2 | Positive: 13 alternating ~1.38mm veneers per 18mm edge, distinct side/end grain, native single-edge proof, 63.43µm relief. 12/12 exact new fingerprints; no defect. |
 
+| Cane Webbing | 8.2 | Positive: six-way octagonal cane lattice with 12.7mm pitch, 2.1–2.4mm ribbons, 30.636% alpha-weighted open area and 1.652mm encoded height. Seven maps at 512 and 2048, 14/14 exact new fingerprints on reference and candidate. No new defect; no mesh or reverse-side claim. |
+
 ## Compatibility regression gate — 2027-01-01
 
 Pixel SHA-256 baselines for every approved graph at 512 and 2048 are recorded in [regression-baseline.json](../qa/regression-baseline.json). Native v0.7.0 re-export: **110/110 maps matched, 18/18 graph/resolution cases passed**. A deliberately modified single 16-bit height pixel (one sample increment) correctly failed, identifying the map and pixel delta with exit 1; baseline unchanged. See [regression contract](REGRESSION.md) and [verification proof](../qa/regression-proof.json). Record new approved materials alongside their graph and review; never silently refresh old hashes. The library workflow checks official public binaries; the engine maintainer can invoke the same suite from the existing pre-release check script on a freshly built candidate.
 
-Current baseline: **614 pixel fingerprints** across 50 approved graphs (512 + 2048), including opacity and transmission. All 614/614 matched on [hosted GitHub Actions](https://github.com/abdlrhmanmoh/matdesk-materials-library/actions/runs/53210011052) using v0.7.0. Separately built development candidate 9eda84f matched **614/614 exact samples across 100/100 material/resolution cases**, with zero new candidate baselines; [452-map proof](../qa/candidate-9eda84f-452-proof.json) plus [incremental proof](../qa/candidate-9eda84f-incremental.json). The reference remains public v0.7.0.
+Current baseline: **628 pixel fingerprints** across 51 approved graphs (512 + 2048), including opacity and transmission. Previous 614/614 matched on [hosted GitHub Actions](https://github.com/abdlrhmanmoh/matdesk-materials-library/actions/runs/53210011052) using v0.7.0; 14 new locally verified. Separately built development candidate 9eda84f matched **628/628 exact samples across 102/102 material/resolution cases**, with zero new candidate baselines; [452-map proof](../qa/candidate-9eda84f-452-proof.json) plus [incremental proof](../qa/candidate-9eda84f-incremental.json). The reference remains public v0.7.0.
 
 ~~**Deferred study:** Quartersawn white oak~~ V5 (7.8/10) was not published; the ray anatomy remained too graphic. MDL-12 records the verified continuous-surface limitation and a proposed timber anatomy extension, not an art failure labeled as a bug.
 > **Tool gap closed:** see MDL-12, `@QuarterSawn`. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
