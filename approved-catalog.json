@@ -733,5 +733,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/plaster/weathered-whitewashed-earthen-plaster"
+  },
+  {
+    "id": "sage-marbled-linoleum",
+    "name": "Sage Marbled Natural Linoleum",
+    "category": "flooring",
+    "description": "Muted sage-green natural linoleum with softly intermixed warm buff and cool gray-green pigment granules, subtle marbling and smooth satin face. 600 mm continuous sheet repeat, measured 60µm microrelief. Original procedural palette, not reproduction of a commercial design.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.6,
+      0.6
+    ],
+    "depth_m": 0.00018,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "linoleum",
+      "flooring",
+      "sage",
+      "marbled",
+      "calendered",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/flooring/sage-marbled-linoleum"
   }
 ]
