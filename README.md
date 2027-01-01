@@ -2,7 +2,7 @@
 
 A growing, free and open library of **original procedural PBR recipes** for [Matdesk](https://github.com/abdlrhmanmoh/matdesk). Designed for humans and AI agents.
 
-**3 independently art-approved materials · 9 experimental candidates · CC0-1.0 · Matdesk v0.7.0**
+**4 independently art-approved materials · 8 experimental candidates · CC0-1.0 · Matdesk v0.7.0**
 
 > This branch is a workbench for the curated library. Only entries marked approved have passed an independent reference-based visual review. The remaining experimental candidates will be reworked or rejected. Visual quality takes priority over quantity.
 
@@ -24,17 +24,18 @@ The graphs specify an intended physical tile size and relief depth. Use Matdesk 
 
 | Material | Material | Material |
 |---|---|---|
-|[Cream Vein-Cut Honed Travertine](materials/stone/honed-travertine/material.matdesk)<br><img src="materials/stone/honed-travertine/sphere.webp" width="200" alt="Cream Vein-Cut Honed Travertine">|[Sawn Grey Basalt Hex Paving](materials/masonry/basalt-hex-setts/material.matdesk)<br><img src="materials/masonry/basalt-hex-setts/sphere.webp" width="200" alt="Sawn Grey Basalt Hex Paving">|[Low-Profile Coin Stud Rubber](materials/plastic/coin-grip-rubber/material.matdesk)<br><img src="materials/plastic/coin-grip-rubber/sphere.webp" width="200" alt="Low-Profile Coin Stud Rubber">|
+|[Cream Vein-Cut Honed Travertine](materials/stone/honed-travertine/material.matdesk)<br><img src="materials/stone/honed-travertine/sphere.webp" width="200" alt="Cream Vein-Cut Honed Travertine">|[Sawn Grey Basalt Hex Paving](materials/masonry/basalt-hex-setts/material.matdesk)<br><img src="materials/masonry/basalt-hex-setts/sphere.webp" width="200" alt="Sawn Grey Basalt Hex Paving">|[Pressed Agglomerated Cork](materials/organic/cork-composite/material.matdesk)<br><img src="materials/organic/cork-composite/sphere.webp" width="200" alt="Pressed Agglomerated Cork">|
+|[Low-Profile Coin Stud Rubber](materials/plastic/coin-grip-rubber/material.matdesk)<br><img src="materials/plastic/coin-grip-rubber/sphere.webp" width="200" alt="Low-Profile Coin Stud Rubber">|||
 
-Independent reference and visual review: [Cream Vein-Cut Honed Travertine](materials/stone/honed-travertine/review.md) · [Sawn Grey Basalt Hex Paving](materials/masonry/basalt-hex-setts/review.md) · [Low-Profile Coin Stud Rubber](materials/plastic/coin-grip-rubber/review.md). Native sphere thumbnails in the gallery; each material also includes pathtraced surface detail, flat and oblique renders.
+Independent reference and visual review: [Cream Vein-Cut Honed Travertine](materials/stone/honed-travertine/review.md) · [Sawn Grey Basalt Hex Paving](materials/masonry/basalt-hex-setts/review.md) · [Pressed Agglomerated Cork](materials/organic/cork-composite/review.md) · [Low-Profile Coin Stud Rubber](materials/plastic/coin-grip-rubber/review.md). Native sphere thumbnails in the gallery; each material also includes pathtraced surface detail, flat and oblique renders.
 
 ## Experimental preview gallery (not approved)
 
 | Material | Material | Material |
 |---|---|---|
 |[Hammered Bronze](materials/metal/hammered-bronze/material.matdesk)<br><img src="materials/metal/hammered-bronze/preview.webp" width="200" alt="Hammered Bronze">|[Verdigris Copper](materials/metal/verdigris-copper/material.matdesk)<br><img src="materials/metal/verdigris-copper/preview.webp" width="200" alt="Verdigris Copper">|[Salt-Eroded Sandstone](materials/stone/salt-eroded-sandstone/material.matdesk)<br><img src="materials/stone/salt-eroded-sandstone/preview.webp" width="200" alt="Salt-Eroded Sandstone">|
-|[Fish Scale Ceramic](materials/ceramic/fish-scale-ceramic/material.matdesk)<br><img src="materials/ceramic/fish-scale-ceramic/preview.webp" width="200" alt="Fish Scale Ceramic">|[Cork Composite](materials/organic/cork-composite/material.matdesk)<br><img src="materials/organic/cork-composite/preview.webp" width="200" alt="Cork Composite">|[Coarse Jute Sacking](materials/fabric/coarse-jute-sacking/material.matdesk)<br><img src="materials/fabric/coarse-jute-sacking/preview.webp" width="200" alt="Coarse Jute Sacking">|
-|[Recycled Paper Pulp](materials/paper/recycled-paper-pulp/material.matdesk)<br><img src="materials/paper/recycled-paper-pulp/preview.webp" width="200" alt="Recycled Paper Pulp">|[Galvanized Spangle](materials/metal/galvanized-spangle/material.matdesk)<br><img src="materials/metal/galvanized-spangle/preview.webp" width="200" alt="Galvanized Spangle">|[Coquina Limestone](materials/stone/coquina-limestone/material.matdesk)<br><img src="materials/stone/coquina-limestone/preview.webp" width="200" alt="Coquina Limestone">|
+|[Fish Scale Ceramic](materials/ceramic/fish-scale-ceramic/material.matdesk)<br><img src="materials/ceramic/fish-scale-ceramic/preview.webp" width="200" alt="Fish Scale Ceramic">|[Coarse Jute Sacking](materials/fabric/coarse-jute-sacking/material.matdesk)<br><img src="materials/fabric/coarse-jute-sacking/preview.webp" width="200" alt="Coarse Jute Sacking">|[Recycled Paper Pulp](materials/paper/recycled-paper-pulp/material.matdesk)<br><img src="materials/paper/recycled-paper-pulp/preview.webp" width="200" alt="Recycled Paper Pulp">|
+|[Galvanized Spangle](materials/metal/galvanized-spangle/material.matdesk)<br><img src="materials/metal/galvanized-spangle/preview.webp" width="200" alt="Galvanized Spangle">|[Coquina Limestone](materials/stone/coquina-limestone/material.matdesk)<br><img src="materials/stone/coquina-limestone/preview.webp" width="200" alt="Coquina Limestone">||
 
 ## Agent access
 

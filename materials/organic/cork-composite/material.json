@@ -1,21 +1,30 @@
 {
   "id": "cork-composite",
-  "name": "Cork Composite",
+  "name": "Pressed Agglomerated Cork",
   "category": "organic",
-  "description": "Pressed tan cork granules with irregular dark boundaries and medium-sized pores.",
+  "description": "Unsealed medium/coarse pressed cork board with angular interlocking bark granules of roughly 1\u20134mm, smaller filler and sparse recessed voids. Natural matte diffuse surface. 128mm square repeat; surface only, not loose granules or varnished flooring.",
   "license": "CC0-1.0",
   "engine": "matdesk 0.7.0",
   "physical_size_m": [
-    0.5,
-    0.5
+    0.128,
+    0.128
   ],
-  "depth_m": 0.004,
+  "depth_m": 0.0013,
   "graph": "material.matdesk",
-  "preview": "preview.webp",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
   "tags": [
     "organic",
+    "cork",
+    "pressed-board",
     "procedural",
     "tileable",
     "pbr"
-  ]
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
 }
