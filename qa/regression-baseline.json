@@ -262,6 +262,124 @@
         }
       }
     },
+    "asphalt-roof-shingles": {
+      "graph_sha256": "a0a6daa6709f337d905750f686a20e651d6427fe9001b392e00bec3f404749d8",
+      "maps": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "path": "materials/roofing/asphalt-roof-shingles/material.matdesk",
+      "recorded_engine": {
+        "binary_sha256": "ac20468585090965201b0c980a0d0bd82df003e214241b100d8ceac107da8c13",
+        "version": "matdesk 0.7.0"
+      },
+      "resolutions": {
+        "2048": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "da44ceaf278f38cdbe4aadff0135da573cde2cd473499f5c8775826b38d521ea",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "c628d783b6f1c9ab0e23840dd7d527a18f39dca766db42034c8fb76717aae1a1",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "bb586f2fb73f51c95c9cb1f269c3c346e86a67d118a5fa50bb0fa754e9fc3716",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "c8fa2e193926228f5708647f240b15992ab1de2bebd884dabc6fd0e06fbce9b7",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "c8532a4ef4fc201858e4adf61f2cd431b16ef81b073db0f13b88d061bee7d48e",
+            "png_color_type": 0,
+            "width": 2048
+          }
+        },
+        "512": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "57060359cf5ff88d50a6ffff6cacabd9edb12db48dfba4c31b59a10df315bf12",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "d014dc6fd9c69227b0b7584beb5ecf8da4c59df9a2932767b4405a110f9f5bd4",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "f2c9f76581bd64f11fbe60fd9ee5dd10c1badc9f174208884671b66e64845a53",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "c53b66716759bb88bc5ae0b7bfc738cda3552a870f00797d1083bb9830e4239b",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "d23cc6a146632502a4fb722021bf23da2b60b427033e2a2c33f662e4ee01c8e4",
+            "png_color_type": 0,
+            "width": 512
+          }
+        }
+      }
+    },
     "bamboo-slat-mat": {
       "graph_sha256": "0ecf378d98bf2c70f1ebce82262a940063a5207aab125a9e44cc0f65e4d6907d",
       "maps": [

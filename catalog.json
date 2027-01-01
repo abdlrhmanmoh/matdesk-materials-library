@@ -1548,5 +1548,38 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/paper/old-laid-paper"
+  },
+  {
+    "id": "asphalt-roof-shingles",
+    "name": "Asphalt Roof Shingles",
+    "category": "roofing",
+    "description": "Gray three-tab bitumen/fiberglass roof covering with densely bonded ceramic-colored mineral granules, staggered 305mm exposed tabs, 127mm course exposure and shallow lapped edges. Approx. 3.98mm actual relief; surface material only, not individual roof-sheet geometry.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.9144,
+      0.762
+    ],
+    "depth_m": 0.006,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "roofing",
+      "asphalt",
+      "shingles",
+      "granules",
+      "bitumen",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/roofing/asphalt-roof-shingles"
   }
 ]
