@@ -1562,5 +1562,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/glass/clear-reeded-glass"
+  },
+  {
+    "id": "white-penny-round-tiles",
+    "name": "White Penny Tiles",
+    "category": "ceramic",
+    "description": "Glossy white porcelain penny-round mosaic with 19.05mm circular discs on a close-packed staggered 22mm pitch, subtle pressed glaze variation and fine gray cement grout. Shallow approximately 0.69mm surface displacement, ideal for small-format interior tile visuals.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.264,
+      0.228631
+    ],
+    "depth_m": 0.002,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "ceramic",
+      "porcelain",
+      "penny-round",
+      "mosaic",
+      "glazed",
+      "grout",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/ceramic/white-penny-round-tiles"
   }
 ]
