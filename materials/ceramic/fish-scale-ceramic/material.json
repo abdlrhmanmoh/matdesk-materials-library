@@ -1,0 +1,21 @@
+{
+  "id": "fish-scale-ceramic",
+  "name": "Fish Scale Ceramic",
+  "category": "ceramic",
+  "description": "Overlapping scalloped ceramic relief with a porcelain glaze that pools at the edge.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.75,
+    0.75
+  ],
+  "depth_m": 0.009,
+  "graph": "material.matdesk",
+  "preview": "preview.webp",
+  "tags": [
+    "ceramic",
+    "procedural",
+    "tileable",
+    "pbr"
+  ]
+}

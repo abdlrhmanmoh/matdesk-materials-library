@@ -1,0 +1,20 @@
+# Recycled Paper Pulp: Unglazed recycled paper with subtle crosslaid fiber and small dark inclusions.
+matdesk 1
+graph RecycledPaperPulp(
+  seed: int = 17 "Variation",
+  inclusions: number 0..1 = .5 "Recycled fragments",
+  fiber_strength: number 0..1 = .7 "Surface fiber",
+  paper: color = srgb(202,193,174) "Pulp"
+)
+surface(width=0.31,height=0.31,depth=0.0006)
+a = fractal($seed,7,octaves=5)
+fiber = fractal($seed+1,112,19,octaves=5)
+cross = fractal($seed+2,21,111,octaves=5)
+fleck = smoothstep(voronoi($seed+3,115,output=shade)*.55+fractal($seed+4,130,octaves=3)*.45,.77,.86)*$inclusions
+grain = fractal($seed+5,184,octaves=4)
+out height = clamp(.55+(fiber+cross-1)*.09*$fiber_strength+(grain-.5)*.03+fleck*.03,0,1)
+out base_color = blend(blend(paper,srgb(233,225,209),a*.44),srgb(86,76,58),fleck*.84+(fiber+cross-1)*.09)
+out roughness = clamp(.86+(grain-.5)*.13+fleck*.1,.72,1)
+out metallic = 0
+out normal = normal(height,$surface.scale,filter=sobel)
+out ao = occlusion(height,.018,$surface.scale)

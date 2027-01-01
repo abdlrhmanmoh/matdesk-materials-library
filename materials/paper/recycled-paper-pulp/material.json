@@ -1,0 +1,21 @@
+{
+  "id": "recycled-paper-pulp",
+  "name": "Recycled Paper Pulp",
+  "category": "paper",
+  "description": "Unglazed recycled paper with subtle crosslaid fiber and small dark inclusions.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.31,
+    0.31
+  ],
+  "depth_m": 0.0006,
+  "graph": "material.matdesk",
+  "preview": "preview.webp",
+  "tags": [
+    "paper",
+    "procedural",
+    "tileable",
+    "pbr"
+  ]
+}

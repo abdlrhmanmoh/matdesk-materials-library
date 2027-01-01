@@ -1,0 +1,21 @@
+{
+  "id": "coin-grip-rubber",
+  "name": "Coin Grip Rubber",
+  "category": "plastic",
+  "description": "Molded industrial flooring with circular raised grips and scuffed rubber peaks.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.6,
+    0.6
+  ],
+  "depth_m": 0.004,
+  "graph": "material.matdesk",
+  "preview": "preview.webp",
+  "tags": [
+    "plastic",
+    "procedural",
+    "tileable",
+    "pbr"
+  ]
+}

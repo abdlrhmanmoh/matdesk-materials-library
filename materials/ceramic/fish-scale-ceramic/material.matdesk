@@ -1,0 +1,28 @@
+# Fish Scale Ceramic: Overlapping scalloped ceramic relief with a porcelain glaze that pools at the edge.
+matdesk 1
+graph FishScaleCeramic(
+  seed: int = 17 "Variation",
+  glaze: color = srgb(44,120,108) "Glaze",
+  pooling: number 0..1 = .7 "Glaze pooling",
+  irregular: number 0..1 = .35 "Kiln irregularity"
+)
+surface(width=0.75,height=0.75,depth=0.009)
+vv = fract(v()+.037)
+row = floor(vv*8)
+x = fract(u()*6+modulo(row,2)*.5)-.5
+y = fract(vv*8)
+d = sqrt(x*x+(y-.13)*(y-.13)*.55)
+rim = abs(d-.49)
+n = fractal($seed,16,octaves=5)
+micro = fractal($seed+3,160,octaves=3)
+joint = 1-smoothstep(rim+(n-.5)*.014*$irregular,.007,.025)
+q = clamp(d/.5,0,1)
+bulge = 4*q*(1-q)
+shade = random(modulo(floor(u()*6+modulo(row,2)*.5),6),row,$seed)
+out height = clamp(.62+bulge*.19-joint*.54+(n-.5)*.05*$irregular+(micro-.5)*.016,0,1)
+coat = blend(glaze,srgb(10,38,43),joint*.75*$pooling+shade*.17)
+out base_color = blend(coat,srgb(145,128,103),joint*joint*.74)
+out roughness = blend(.14+(1-bulge)*.09+micro*.07,.82,joint*.72)
+out metallic = 0
+out normal = normal(height,$surface.scale,filter=sobel)
+out ao = occlusion(height,.018,$surface.scale)

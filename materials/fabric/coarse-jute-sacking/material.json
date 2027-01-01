@@ -1,0 +1,21 @@
+{
+  "id": "coarse-jute-sacking",
+  "name": "Coarse Jute Sacking",
+  "category": "fabric",
+  "description": "Loose uneven plant-fiber warp and weft with dark holes and frayed microfibers.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.23,
+    0.23
+  ],
+  "depth_m": 0.0025,
+  "graph": "material.matdesk",
+  "preview": "preview.webp",
+  "tags": [
+    "fabric",
+    "procedural",
+    "tileable",
+    "pbr"
+  ]
+}

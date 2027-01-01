@@ -1,0 +1,21 @@
+{
+  "id": "basalt-hex-setts",
+  "name": "Basalt Hex Setts",
+  "category": "masonry",
+  "description": "Dark hexagonal volcanic pavers with porous faces and sand-filled joints.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    1.8,
+    1.8
+  ],
+  "depth_m": 0.022,
+  "graph": "material.matdesk",
+  "preview": "preview.webp",
+  "tags": [
+    "masonry",
+    "procedural",
+    "tileable",
+    "pbr"
+  ]
+}

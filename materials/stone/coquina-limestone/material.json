@@ -1,0 +1,21 @@
+{
+  "id": "coquina-limestone",
+  "name": "Coquina Limestone",
+  "category": "stone",
+  "description": "Fossil-rich beach limestone with pale shell inclusions embedded in porous sandy matrix.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.65,
+    0.65
+  ],
+  "depth_m": 0.006,
+  "graph": "material.matdesk",
+  "preview": "preview.webp",
+  "tags": [
+    "stone",
+    "procedural",
+    "tileable",
+    "pbr"
+  ]
+}

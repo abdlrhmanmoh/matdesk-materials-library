@@ -1,0 +1,374 @@
+[
+  {
+    "id": "hammered-bronze",
+    "deterministic": true,
+    "maps_changed_seed": 6,
+    "seam_to_mean_adjacent_ratio_xy": {
+      "base_color": [
+        0.99,
+        1.18
+      ],
+      "roughness": [
+        1.08,
+        1.2
+      ],
+      "height": [
+        1.01,
+        1.09
+      ],
+      "normal": [
+        1.18,
+        1.19
+      ],
+      "ao": [
+        1.02,
+        1.01
+      ],
+      "metallic": [
+        0.95,
+        1.29
+      ]
+    }
+  },
+  {
+    "id": "verdigris-copper",
+    "deterministic": true,
+    "maps_changed_seed": 6,
+    "seam_to_mean_adjacent_ratio_xy": {
+      "base_color": [
+        1.1,
+        1.02
+      ],
+      "roughness": [
+        1.09,
+        0.91
+      ],
+      "height": [
+        1.11,
+        0.97
+      ],
+      "normal": [
+        1.09,
+        0.95
+      ],
+      "ao": [
+        0.95,
+        0.9
+      ],
+      "metallic": [
+        1.06,
+        0.82
+      ]
+    }
+  },
+  {
+    "id": "honed-travertine",
+    "deterministic": true,
+    "maps_changed_seed": 5,
+    "seam_to_mean_adjacent_ratio_xy": {
+      "base_color": [
+        1.11,
+        0.47
+      ],
+      "roughness": [
+        1.07,
+        0.46
+      ],
+      "height": [
+        1.14,
+        0.2
+      ],
+      "normal": [
+        1.27,
+        0.14
+      ],
+      "ao": [
+        1.0,
+        0.0
+      ],
+      "metallic": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "id": "salt-eroded-sandstone",
+    "deterministic": true,
+    "maps_changed_seed": 5,
+    "seam_to_mean_adjacent_ratio_xy": {
+      "base_color": [
+        0.73,
+        0.74
+      ],
+      "roughness": [
+        1.0,
+        0.96
+      ],
+      "height": [
+        0.8,
+        0.88
+      ],
+      "normal": [
+        0.92,
+        0.91
+      ],
+      "ao": [
+        0.78,
+        0.88
+      ],
+      "metallic": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "id": "fish-scale-ceramic",
+    "deterministic": true,
+    "maps_changed_seed": 5,
+    "seam_to_mean_adjacent_ratio_xy": {
+      "base_color": [
+        0.93,
+        0.39
+      ],
+      "roughness": [
+        0.3,
+        0.55
+      ],
+      "height": [
+        0.08,
+        0.44
+      ],
+      "normal": [
+        0.92,
+        0.34
+      ],
+      "ao": [
+        0.04,
+        0.27
+      ],
+      "metallic": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "id": "basalt-hex-setts",
+    "deterministic": true,
+    "maps_changed_seed": 5,
+    "seam_to_mean_adjacent_ratio_xy": {
+      "base_color": [
+        0.72,
+        0.46
+      ],
+      "roughness": [
+        0.51,
+        0.85
+      ],
+      "height": [
+        0.27,
+        0.31
+      ],
+      "normal": [
+        0.72,
+        0.42
+      ],
+      "ao": [
+        0.41,
+        0.5
+      ],
+      "metallic": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "id": "cork-composite",
+    "deterministic": true,
+    "maps_changed_seed": 5,
+    "seam_to_mean_adjacent_ratio_xy": {
+      "base_color": [
+        1.27,
+        1.18
+      ],
+      "roughness": [
+        1.16,
+        1.06
+      ],
+      "height": [
+        1.19,
+        1.11
+      ],
+      "normal": [
+        1.22,
+        1.09
+      ],
+      "ao": [
+        1.26,
+        1.14
+      ],
+      "metallic": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "id": "coarse-jute-sacking",
+    "deterministic": true,
+    "maps_changed_seed": 5,
+    "seam_to_mean_adjacent_ratio_xy": {
+      "base_color": [
+        0.58,
+        0.56
+      ],
+      "roughness": [
+        0.96,
+        1.0
+      ],
+      "height": [
+        0.78,
+        0.87
+      ],
+      "normal": [
+        1.25,
+        1.15
+      ],
+      "ao": [
+        0.95,
+        1.01
+      ],
+      "metallic": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "id": "recycled-paper-pulp",
+    "deterministic": true,
+    "maps_changed_seed": 4,
+    "seam_to_mean_adjacent_ratio_xy": {
+      "base_color": [
+        0.69,
+        0.81
+      ],
+      "roughness": [
+        0.91,
+        1.04
+      ],
+      "height": [
+        0.85,
+        0.97
+      ],
+      "normal": [
+        1.05,
+        1.08
+      ],
+      "ao": [
+        0.0,
+        0.0
+      ],
+      "metallic": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "id": "coin-grip-rubber",
+    "deterministic": true,
+    "maps_changed_seed": 5,
+    "seam_to_mean_adjacent_ratio_xy": {
+      "base_color": [
+        0.8,
+        0.28
+      ],
+      "roughness": [
+        0.88,
+        0.92
+      ],
+      "height": [
+        0.11,
+        0.11
+      ],
+      "normal": [
+        0.12,
+        0.13
+      ],
+      "ao": [
+        0.0,
+        0.0
+      ],
+      "metallic": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "id": "galvanized-spangle",
+    "deterministic": true,
+    "maps_changed_seed": 4,
+    "seam_to_mean_adjacent_ratio_xy": {
+      "base_color": [
+        1.28,
+        0.88
+      ],
+      "roughness": [
+        1.29,
+        0.78
+      ],
+      "height": [
+        1.23,
+        0.93
+      ],
+      "normal": [
+        0.89,
+        1.02
+      ],
+      "ao": [
+        0.0,
+        0.0
+      ],
+      "metallic": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "id": "coquina-limestone",
+    "deterministic": true,
+    "maps_changed_seed": 5,
+    "seam_to_mean_adjacent_ratio_xy": {
+      "base_color": [
+        1.02,
+        0.98
+      ],
+      "roughness": [
+        0.93,
+        1.19
+      ],
+      "height": [
+        1.04,
+        0.95
+      ],
+      "normal": [
+        1.01,
+        0.97
+      ],
+      "ao": [
+        1.09,
+        0.87
+      ],
+      "metallic": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+]

@@ -1,0 +1,22 @@
+# Cork Composite: Pressed tan cork granules with irregular dark boundaries and medium-sized pores.
+matdesk 1
+graph CorkComposite(
+  seed: int = 17 "Variation",
+  compression: number 0..1 = .6 "Packing pressure",
+  bark: color = srgb(178,125,65) "Cork",
+  dark: color = srgb(79,52,29) "Cork boundary"
+)
+surface(width=0.5,height=0.5,depth=0.004)
+a = fractal($seed,42,octaves=5)
+b = fractal($seed+1,37,octaves=5)
+edge = voronoi($seed+2,54,output=border) | warp(a-.5,b-.5,.011)
+id = voronoi($seed+2,54,output=shade) | warp(a-.5,b-.5,.011)
+pore = fractal($seed+4,180,octaves=4,style=billow)
+seam = 1-smoothstep(edge,.01,.06+$compression*.05)
+grain = fractal($seed+5,98,octaves=4)
+out height = clamp(.52+id*.16+(grain-.5)*.17-seam*.25*(1-$compression*.65)-pore*.08,0,1)
+out base_color = blend(blend(bark,srgb(224,180,106),id*.46+grain*.12),dark,clamp(seam*.75+smoothstep(pore,.6,.83)*.35,0,1))
+out roughness = clamp(.81+grain*.15+seam*.07,0,1)
+out metallic = 0
+out normal = normal(height,$surface.scale,filter=sobel)
+out ao = occlusion(height,.018,$surface.scale)

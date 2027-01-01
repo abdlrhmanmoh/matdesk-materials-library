@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+exports/
+maps/
+qa/run.log
+qa/quality.log

@@ -1,0 +1,21 @@
+{
+  "id": "galvanized-spangle",
+  "name": "Galvanized Spangle",
+  "category": "metal",
+  "description": "Metallic zinc coating with crystalline spangle facets and lightly rolled sheet texture.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.42,
+    0.42
+  ],
+  "depth_m": 0.0004,
+  "graph": "material.matdesk",
+  "preview": "preview.webp",
+  "tags": [
+    "metal",
+    "procedural",
+    "tileable",
+    "pbr"
+  ]
+}

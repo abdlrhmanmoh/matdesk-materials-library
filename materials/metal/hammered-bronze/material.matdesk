@@ -1,0 +1,22 @@
+# Hammered Bronze: Overlapping hand-planished dents, fine abrasion and darker recesses in warm bronze.
+matdesk 1
+graph HammeredBronze(
+  seed: int = 17 "Variation",
+  hammer: number 0..1 = .66 "Hammer depth",
+  tarnish: number 0..1 = .34 "Oxide on the surface",
+  metal: color = srgb(181,132,72) "Bronze"
+)
+surface(width=0.35,height=0.35,depth=0.002)
+a = fractal($seed,12,octaves=4)
+b = fractal($seed+1,19,octaves=4)
+d = voronoi($seed+2,20,jitter=.85,output=near) | warp(a-.5,b-.5,.019)
+dimples = 1-smoothstep(d,.06,.71)
+tool = fractal($seed+5,120,octaves=4)
+abrasion = @Scratches(seed=$seed+6,count=170,length=.1,spread=360,deep=.3)
+oxide = smoothstep(fractal($seed+9,5,octaves=5)*.72+dimples*.28,.43,.64)*$tarnish
+out height = clamp(.72-dimples*.46*$hammer+(tool-.5)*.023-abrasion*.02,0,1)
+out base_color = blend(blend(metal,srgb(224,193,132),clamp((1-dimples)*.28+abrasion*.13,0,1)),srgb(70,49,27),oxide)
+out roughness = clamp(.31+oxide*.5+(tool-.5)*.12+abrasion*.11,.08,.95)
+out metallic = 1-oxide*.75
+out normal = normal(height,$surface.scale,filter=sobel)
+out ao = occlusion(height,.018,$surface.scale)

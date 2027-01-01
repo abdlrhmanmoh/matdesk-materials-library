@@ -1,0 +1,21 @@
+{
+  "id": "cork-composite",
+  "name": "Cork Composite",
+  "category": "organic",
+  "description": "Pressed tan cork granules with irregular dark boundaries and medium-sized pores.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.5,
+    0.5
+  ],
+  "depth_m": 0.004,
+  "graph": "material.matdesk",
+  "preview": "preview.webp",
+  "tags": [
+    "organic",
+    "procedural",
+    "tileable",
+    "pbr"
+  ]
+}

@@ -1,0 +1,22 @@
+# Galvanized Spangle: Metallic zinc coating with crystalline spangle facets and lightly rolled sheet texture.
+matdesk 1
+graph GalvanizedSpangle(
+  seed: int = 17 "Variation",
+  spangle: int 4..48 = 17 "Crystallite density",
+  sheen: number 0..1 = .7 "Surface sheen",
+  zinc: color = srgb(163,174,176) "Zinc"
+)
+surface(width=0.42,height=0.42,depth=0.0004)
+a = fractal($seed,22,octaves=4)
+d = voronoi($seed+2,$spangle,output=border) | warp(a-.5,0,.014)
+id = voronoi($seed+2,$spangle,output=shade) | warp(a-.5,0,.014)
+facet = voronoi($seed+2,$spangle,output=facet) | warp(a-.5,0,.014)
+seam = 1-smoothstep(d,.008,.07)
+roll = fractal($seed+3,8,182,octaves=5)
+grain = fractal($seed+4,145,octaves=3)
+out height = clamp(.55+(facet-.5)*.04-seam*.03+(roll-.5)*.012+(grain-.5)*.014,0,1)
+out base_color = blend(blend(zinc,srgb(215,222,223),id*.5+facet*.13),srgb(105,114,119),seam*.31)
+out roughness = clamp(.52-$sheen*.26+id*.16+roll*.12+seam*.14,.1,.85)
+out metallic = 1
+out normal = normal(height,$surface.scale,filter=sobel)
+out ao = occlusion(height,.018,$surface.scale)

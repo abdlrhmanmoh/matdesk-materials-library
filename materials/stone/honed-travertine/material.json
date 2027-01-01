@@ -1,0 +1,21 @@
+{
+  "id": "honed-travertine",
+  "name": "Honed Travertine",
+  "category": "stone",
+  "description": "Cut cream limestone with irregular horizontal sediment and elongated open pores.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    1.15,
+    1.15
+  ],
+  "depth_m": 0.004,
+  "graph": "material.matdesk",
+  "preview": "preview.webp",
+  "tags": [
+    "stone",
+    "procedural",
+    "tileable",
+    "pbr"
+  ]
+}

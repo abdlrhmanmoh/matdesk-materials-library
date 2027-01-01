@@ -1,0 +1,21 @@
+# Verdigris Copper: Layered blue-green carbonate patina with surviving warm sheet copper and powdery crust.
+matdesk 1
+graph VerdigrisCopper(
+  seed: int = 17 "Variation",
+  oxidation: number 0..1 = .68 "Coverage of verdigris",
+  crystal: number 0..1 = .6 "Mineral granularity",
+  copper: color = srgb(198,117,72) "Exposed copper"
+)
+surface(width=0.8,height=0.8,depth=0.0018)
+cloud = fractal($seed,4,octaves=7,roughness=.65)
+speck = fractal($seed+2,58,octaves=5,style=billow)
+mask = smoothstep(cloud*.72+speck*.28+( $oxidation-.5 )*.7,.39,.57)
+powder = voronoi($seed+3,125,output=shade)*.35+fractal($seed+4,99,octaves=5)*.65
+dark = gradient_stops(cloud*.6+powder*.4,.18,srgb(33,59,43),.43,srgb(51,114,99),.66,srgb(88,161,141),.87,srgb(166,200,174))
+fleck = smoothstep(powder,.56,.78)*mask
+out height = clamp(.34+mask*.26+mask*(powder-.5)*$crystal*.38+(speck-.5)*.03,0,1)
+out base_color = blend(blend(copper,srgb(82,56,35),cloud*.42),blend(dark,srgb(182,211,180),fleck*.5),mask)
+out roughness = blend(.31+speck*.13,.71+powder*.23,mask)
+out metallic = 1-mask
+out normal = normal(height,$surface.scale,filter=sobel)
+out ao = occlusion(height,.018,$surface.scale)

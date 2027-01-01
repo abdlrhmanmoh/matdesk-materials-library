@@ -1,0 +1,24 @@
+# Basalt Hex Setts: Dark hexagonal volcanic pavers with porous faces and sand-filled joints.
+matdesk 1
+graph BasaltHexSetts(
+  seed: int = 17 "Variation",
+  joints: number .01...2 = .065 "Joint width",
+  chips: number 0..1 = .48 "Edge fragmentation",
+  basalt: color = srgb(69,77,78) "Basalt"
+)
+surface(width=1.8,height=1.8,depth=0.022)
+p = @Hexagons(columns=9,pairs=5,joint=$joints)
+cloud = fractal($seed,18,octaves=5)
+grain = fractal($seed+2,176,octaves=4,roughness=.75)
+edge = p.edge+(cloud-.5)*.055*$chips
+face = smoothstep(edge,-.006,.022)
+bevel = smoothstep(edge,-.006,.095)
+vesicle = (1-smoothstep(voronoi($seed+4,97,output=near),.04,.19))*smoothstep(voronoi($seed+4,97,output=shade),.63,.92)
+tone = random(p.id,0,$seed)
+out height = blend(.14+grain*.1,.55+tone*.19+cloud*.08-vesicle*.22+grain*.04,bevel)
+stone = blend(basalt,srgb(114,118,112),tone*.35+cloud*.24)
+out base_color = blend(blend(srgb(106,94,75),srgb(144,133,107),grain),blend(stone,srgb(33,38,39),vesicle*.7),face)
+out roughness = blend(.96,.74+grain*.17+vesicle*.08,face)
+out metallic = 0
+out normal = normal(height,$surface.scale,filter=sobel)
+out ao = occlusion(height,.018,$surface.scale)

@@ -1,0 +1,23 @@
+# Coin Grip Rubber: Molded industrial flooring with circular raised grips and scuffed rubber peaks.
+matdesk 1
+graph CoinGripRubber(
+  seed: int = 17 "Variation",
+  coins: int 3..20 = 8 "Discs per side",
+  wear: number 0..1 = .45 "Footfall wear",
+  rubber: color = srgb(47,49,47) "Rubber"
+)
+surface(width=0.6,height=0.6,depth=0.004)
+x = fract(u()*$coins)-.5
+y = fract(v()*$coins)-.5
+d = sqrt(x*x+y*y)
+disc = 1-smoothstep(d,.35,.41)
+crown = 1-smoothstep(d,.04,.37)
+noise_ = fractal($seed,87,octaves=5)
+scuffs = @Scratches(seed=$seed+1,count=540,length=.11,spread=70,deep=.55)
+path = smoothstep(fractal($seed+2,4,octaves=5),.3,.69)*$wear
+out height = clamp(.18+disc*(.57+crown*.09-path*.10)+(noise_-.5)*.027-scuffs*disc*.03,0,1)
+out base_color = blend(blend(rubber,srgb(89,91,83),path*.27+scuffs*.16),srgb(23,24,23),(1-disc)*.18)
+out roughness = clamp(.72-path*.32*disc+noise_*.15+scuffs*.07,.22,.96)
+out metallic = 0
+out normal = normal(height,$surface.scale,filter=sobel)
+out ao = occlusion(height,.018,$surface.scale)

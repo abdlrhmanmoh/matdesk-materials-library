@@ -1,5 +1,47 @@
 # Matdesk Materials Library
 
-A growing CC0 procedural PBR material library for [Matdesk](https://github.com/abdlrhmanmoh/matdesk).
+A growing, free and open library of **original procedural PBR recipes** for [Matdesk](https://github.com/abdlrhmanmoh/matdesk). Designed for humans and AI agents.
 
-Work in progress. Original editable graphs and native previews will be added in curated batches.
+**12 initial materials · CC0-1.0 · Matdesk v0.7.0**
+
+Each material includes a standalone editable `.matdesk` graph, machine-readable metadata, a native sphere preview, and a native flat preview. No external textures or bitmap inputs are needed. No 4K image archives are stored in Git.
+
+## Use
+
+Download Matdesk from its [releases](https://github.com/abdlrhmanmoh/matdesk/releases), clone or download this library, then run:
+
+```sh
+matdesk materials/metal/hammered-bronze/material.matdesk --interface
+matdesk materials/metal/hammered-bronze/material.matdesk --pbr 2048 2048 bronze
+matdesk --set hammer=.5 --set seed=28 materials/metal/hammered-bronze/material.matdesk --pbr 4096 4096 bronze-custom
+```
+
+The graphs specify an intended physical tile size and relief depth. Use Matdesk to change colors, wear, scale, or seed and generate maps at the resolution you require.
+
+## Gallery
+
+| Material | Material | Material |
+|---|---|---|
+|[Hammered Bronze](materials/metal/hammered-bronze/material.matdesk)<br><img src="materials/metal/hammered-bronze/preview.webp" width="200" alt="Hammered Bronze sphere">|[Verdigris Copper](materials/metal/verdigris-copper/material.matdesk)<br><img src="materials/metal/verdigris-copper/preview.webp" width="200" alt="Verdigris Copper sphere">|[Honed Travertine](materials/stone/honed-travertine/material.matdesk)<br><img src="materials/stone/honed-travertine/preview.webp" width="200" alt="Honed Travertine sphere">|
+|[Salt-Eroded Sandstone](materials/stone/salt-eroded-sandstone/material.matdesk)<br><img src="materials/stone/salt-eroded-sandstone/preview.webp" width="200" alt="Salt-Eroded Sandstone sphere">|[Fish Scale Ceramic](materials/ceramic/fish-scale-ceramic/material.matdesk)<br><img src="materials/ceramic/fish-scale-ceramic/preview.webp" width="200" alt="Fish Scale Ceramic sphere">|[Basalt Hex Setts](materials/masonry/basalt-hex-setts/material.matdesk)<br><img src="materials/masonry/basalt-hex-setts/preview.webp" width="200" alt="Basalt Hex Setts sphere">|
+|[Cork Composite](materials/organic/cork-composite/material.matdesk)<br><img src="materials/organic/cork-composite/preview.webp" width="200" alt="Cork Composite sphere">|[Coarse Jute Sacking](materials/fabric/coarse-jute-sacking/material.matdesk)<br><img src="materials/fabric/coarse-jute-sacking/preview.webp" width="200" alt="Coarse Jute Sacking sphere">|[Recycled Paper Pulp](materials/paper/recycled-paper-pulp/material.matdesk)<br><img src="materials/paper/recycled-paper-pulp/preview.webp" width="200" alt="Recycled Paper Pulp sphere">|
+|[Coin Grip Rubber](materials/plastic/coin-grip-rubber/material.matdesk)<br><img src="materials/plastic/coin-grip-rubber/preview.webp" width="200" alt="Coin Grip Rubber sphere">|[Galvanized Spangle](materials/metal/galvanized-spangle/material.matdesk)<br><img src="materials/metal/galvanized-spangle/preview.webp" width="200" alt="Galvanized Spangle sphere">|[Coquina Limestone](materials/stone/coquina-limestone/material.matdesk)<br><img src="materials/stone/coquina-limestone/preview.webp" width="200" alt="Coquina Limestone sphere">|
+
+## Agent access
+
+Use [catalog.json](catalog.json) for discovery. Each material directory contains its graph, metadata and previews. Run `matdesk <graph> --interface --json` to inspect available parameter names and types. All recipes are standalone; the only dependency is the Matdesk engine.
+
+## Quality
+
+The initial 12 recipes were authored from scratch using Matdesk's documented built-in operations. All passed native PBR export at 1024 × 1024 and native sphere/flat render. The full library is a work in progress, not a claim of scanned-material accuracy. All 12 also produced byte-identical 512px exports on repeat, and changed at least four maps when the seed was changed. The measured edge jumps were at most 1.3× mean adjacent-pixel differences for this seed and resolution; this is a numerical seam screen, not a guarantee for every parameter combination. See [QA export results](qa/batch01.json) and [repeat/tiling checks](qa/quality01.json). Generated maps are not stored here.
+
+To reproduce:
+```sh
+python -m pip install Pillow numpy
+python tools/validate.py --engine /path/to/matdesk --size 1024
+python tools/quality_checks.py --engine /path/to/matdesk
+```
+
+## License
+
+The original library recipes, metadata and generated previews are dedicated to the public domain under [CC0 1.0 Universal](LICENSE). The Matdesk engine itself is separately licensed by its author. These are procedural, AI-assisted materials, not photographs or physical scans.

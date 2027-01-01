@@ -1,0 +1,22 @@
+# Coarse Jute Sacking: Loose uneven plant-fiber warp and weft with dark holes and frayed microfibers.
+matdesk 1
+graph CoarseJuteSacking(
+  seed: int = 17 "Variation",
+  density: int 15..90 = 38 "Threads across",
+  fuzz: number 0..1 = .7 "Hairiness",
+  yarn: color = srgb(161,129,78) "Jute"
+)
+surface(width=0.23,height=0.23,depth=0.0025)
+cloth = @Cloth(seed=$seed,repeats=$density,over=1,under=1,step=1,slub=.85,fuzz=$fuzz)
+wx = abs(fract(u()*$density)-.5)
+wy = abs(fract(v()*$density)-.5)
+b = fractal($seed+2,32,octaves=5)
+hole = smoothstep(min(wx,wy)+(b-.5)*.07,.31,.43)
+fine = fractal($seed+3,175,octaves=4)
+out height = clamp(cloth.height*.92-hole*.47+(fine-.5)*.025,0,1)
+thread = blend(yarn,srgb(209,179,115),cloth.tone*.55+cloth.fiber*.12)
+out base_color = blend(thread,srgb(45,35,20),hole*.87)
+out roughness = clamp(.86+(cloth.fiber-.5)*.13+hole*.09,.65,1)
+out metallic = 0
+out normal = normal(height,$surface.scale,filter=sobel)
+out ao = occlusion(height,.018,$surface.scale)

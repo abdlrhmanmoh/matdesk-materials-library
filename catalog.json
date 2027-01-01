@@ -1,0 +1,266 @@
+[
+  {
+    "id": "hammered-bronze",
+    "name": "Hammered Bronze",
+    "category": "metal",
+    "description": "Overlapping hand-planished dents, fine abrasion and darker recesses in warm bronze.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.35,
+      0.35
+    ],
+    "depth_m": 0.002,
+    "graph": "material.matdesk",
+    "preview": "preview.webp",
+    "tags": [
+      "metal",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "path": "materials/metal/hammered-bronze"
+  },
+  {
+    "id": "verdigris-copper",
+    "name": "Verdigris Copper",
+    "category": "metal",
+    "description": "Layered blue-green carbonate patina with surviving warm sheet copper and powdery crust.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.8,
+      0.8
+    ],
+    "depth_m": 0.0018,
+    "graph": "material.matdesk",
+    "preview": "preview.webp",
+    "tags": [
+      "metal",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "path": "materials/metal/verdigris-copper"
+  },
+  {
+    "id": "honed-travertine",
+    "name": "Honed Travertine",
+    "category": "stone",
+    "description": "Cut cream limestone with irregular horizontal sediment and elongated open pores.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      1.15,
+      1.15
+    ],
+    "depth_m": 0.004,
+    "graph": "material.matdesk",
+    "preview": "preview.webp",
+    "tags": [
+      "stone",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "path": "materials/stone/honed-travertine"
+  },
+  {
+    "id": "salt-eroded-sandstone",
+    "name": "Salt-Eroded Sandstone",
+    "category": "stone",
+    "description": "Honeycomb tafoni cavities, dry quartz grains and pale salt deposits on ochre sandstone.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.9,
+      0.9
+    ],
+    "depth_m": 0.027,
+    "graph": "material.matdesk",
+    "preview": "preview.webp",
+    "tags": [
+      "stone",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "path": "materials/stone/salt-eroded-sandstone"
+  },
+  {
+    "id": "fish-scale-ceramic",
+    "name": "Fish Scale Ceramic",
+    "category": "ceramic",
+    "description": "Overlapping scalloped ceramic relief with a porcelain glaze that pools at the edge.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.75,
+      0.75
+    ],
+    "depth_m": 0.009,
+    "graph": "material.matdesk",
+    "preview": "preview.webp",
+    "tags": [
+      "ceramic",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "path": "materials/ceramic/fish-scale-ceramic"
+  },
+  {
+    "id": "basalt-hex-setts",
+    "name": "Basalt Hex Setts",
+    "category": "masonry",
+    "description": "Dark hexagonal volcanic pavers with porous faces and sand-filled joints.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      1.8,
+      1.8
+    ],
+    "depth_m": 0.022,
+    "graph": "material.matdesk",
+    "preview": "preview.webp",
+    "tags": [
+      "masonry",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "path": "materials/masonry/basalt-hex-setts"
+  },
+  {
+    "id": "cork-composite",
+    "name": "Cork Composite",
+    "category": "organic",
+    "description": "Pressed tan cork granules with irregular dark boundaries and medium-sized pores.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.5,
+      0.5
+    ],
+    "depth_m": 0.004,
+    "graph": "material.matdesk",
+    "preview": "preview.webp",
+    "tags": [
+      "organic",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "path": "materials/organic/cork-composite"
+  },
+  {
+    "id": "coarse-jute-sacking",
+    "name": "Coarse Jute Sacking",
+    "category": "fabric",
+    "description": "Loose uneven plant-fiber warp and weft with dark holes and frayed microfibers.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.23,
+      0.23
+    ],
+    "depth_m": 0.0025,
+    "graph": "material.matdesk",
+    "preview": "preview.webp",
+    "tags": [
+      "fabric",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "path": "materials/fabric/coarse-jute-sacking"
+  },
+  {
+    "id": "recycled-paper-pulp",
+    "name": "Recycled Paper Pulp",
+    "category": "paper",
+    "description": "Unglazed recycled paper with subtle crosslaid fiber and small dark inclusions.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.31,
+      0.31
+    ],
+    "depth_m": 0.0006,
+    "graph": "material.matdesk",
+    "preview": "preview.webp",
+    "tags": [
+      "paper",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "path": "materials/paper/recycled-paper-pulp"
+  },
+  {
+    "id": "coin-grip-rubber",
+    "name": "Coin Grip Rubber",
+    "category": "plastic",
+    "description": "Molded industrial flooring with circular raised grips and scuffed rubber peaks.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.6,
+      0.6
+    ],
+    "depth_m": 0.004,
+    "graph": "material.matdesk",
+    "preview": "preview.webp",
+    "tags": [
+      "plastic",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "path": "materials/plastic/coin-grip-rubber"
+  },
+  {
+    "id": "galvanized-spangle",
+    "name": "Galvanized Spangle",
+    "category": "metal",
+    "description": "Metallic zinc coating with crystalline spangle facets and lightly rolled sheet texture.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.42,
+      0.42
+    ],
+    "depth_m": 0.0004,
+    "graph": "material.matdesk",
+    "preview": "preview.webp",
+    "tags": [
+      "metal",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "path": "materials/metal/galvanized-spangle"
+  },
+  {
+    "id": "coquina-limestone",
+    "name": "Coquina Limestone",
+    "category": "stone",
+    "description": "Fossil-rich beach limestone with pale shell inclusions embedded in porous sandy matrix.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.65,
+      0.65
+    ],
+    "depth_m": 0.006,
+    "graph": "material.matdesk",
+    "preview": "preview.webp",
+    "tags": [
+      "stone",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "path": "materials/stone/coquina-limestone"
+  }
+]
