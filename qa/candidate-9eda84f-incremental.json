@@ -1420,9 +1420,123 @@
       },
       "size": 2048,
       "status": "pass"
+    },
+    {
+      "elapsed_seconds": 0.964,
+      "failures": [],
+      "id": "birch-plywood-edge",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "d4e90c813ae85c71f0c2243260480bdbf864bf946b2a4023d2342465df560d8c",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "bbf56ac64f12d331d7aa6d0258651b82a850d57958c54e339115727cdf155eaa",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "576f664536937cd34907ca71240604278cf2aa1fc99b29376d25b0df02ae4b88",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "8bd392b6d038046b097a657472cb8f5ba5196a09daf5932cffc22f7af153981d",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "5c88576366d059c5397971f5b3e72d6ca8402fdeb9936a61eeead982147f7841",
+          "png_color_type": 0,
+          "width": 512
+        }
+      },
+      "size": 512,
+      "status": "pass"
+    },
+    {
+      "elapsed_seconds": 4.717,
+      "failures": [],
+      "id": "birch-plywood-edge",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "b0835c34c6530114ce8c357b21d83a827f6406d021d5e9cb7fdd059a707dc1fd",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "4446ddc35eeba0e1d706298e38c20acea048826ae9d2085863620bc0428979dc",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "7f5fb903a1cdb71945df49356f336140f38b2aa36f92f2a89bf507839d80479c",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "7c7ae08f791349a929d8fc1a7b5a8b230d964286e6a8892154fe0bae8152e165",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "7e05d7642fff92a99aaac0be2fbe6cd0947a5be11e2ab257235e946e573b4e0a",
+          "png_color_type": 0,
+          "width": 2048
+        }
+      },
+      "size": 2048,
+      "status": "pass"
     }
   ],
-  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 602 exact fingerprints, 98/98 cases.",
+  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 614 exact fingerprints, 100/100 cases.",
   "engine": {
     "binary_sha256": "5a11f61235e0f546c9343c3fc759f47b41b5b3aedd667ac3450350a8ec2c1062",
     "version": "matdesk 0.7.0"
@@ -1431,6 +1545,7 @@
   "material_ids": [
     "acoustic-ceiling-panels",
     "asphalt-roof-shingles",
+    "birch-plywood-edge",
     "brown-hardboard-pegboard",
     "clear-reeded-glass",
     "concrete-block-wall",
@@ -1449,10 +1564,10 @@
   ],
   "status": "pass",
   "summary": {
-    "cases": 24,
+    "cases": 26,
     "failed": 0,
-    "maps_compared": 150,
+    "maps_compared": 162,
     "new_baselines": 0,
-    "passed": 24
+    "passed": 26
   }
 }

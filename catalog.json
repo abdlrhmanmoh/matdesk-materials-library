@@ -1763,5 +1763,40 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/wood/brown-hardboard-pegboard"
+  },
+  {
+    "id": "birch-plywood-edge",
+    "name": "Birch Plywood Edge",
+    "category": "wood",
+    "description": "Clean sanded birch plywood exposed cut-edge cross-section: thirteen alternating longitudinal and end-grain veneers per 18mm panel, thin resin bonds and fine pores. The 180\u00d754mm repeat includes three 18mm edge sections; map one-third of vertical UV to one actual board edge. Not a broad plywood face texture.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.18,
+      0.054
+    ],
+    "depth_m": 0.00028,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "single_edge_preview": "single-edge.webp",
+    "tags": [
+      "wood",
+      "birch",
+      "plywood",
+      "cross-section",
+      "edge",
+      "veneer",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/wood/birch-plywood-edge"
   }
 ]
