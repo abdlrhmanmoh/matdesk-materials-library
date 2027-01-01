@@ -1,6 +1,6 @@
 # Matdesk — Material Library Stress-Test Backlog
 **Engine:** public Matdesk v0.7.0, Linux x86-64.  
-**Updated:** 2027-01-01 22:36 Cairo; 36 independently art-approved materials.  
+**Updated:** 2027-01-01 22:40 Cairo; 36 independently art-approved materials.  
 **Scope:** real authoring and rendering friction, not general art-direction critique. A poor graph result is not automatically an engine bug.
 
 ## Confirmed engine bugs
@@ -199,8 +199,8 @@ The independent reviewer flagged normal-map x-edge/global-interior average ratio
 - **Evidence:** [Fast sphere (left) vs path-traced sphere (right)](../materials/paper/single-face-b-flute-kraft/preview-repro-comparison.webp), and [actual material fast sphere](../materials/paper/single-face-b-flute-kraft/fast-sphere-diagnostic.webp). Fast preview artifacts survive increased detail; exported height visibly tiles continuously. This is a preview-specific observed defect, not a demonstrated export regression.
 - **Proposal:** Isolate fast renderer sphere normal/UV interpolation or self-shadow discontinuities with the minimal graph. Add an image regression fixture for periodic high-frequency relief across triangle boundaries. Workaround: native `--final shape=sphere`, slower but clean.
 
-### MDL-18 — Geometry-aware deep pile preview and optional instance export (P2 feature request, not an engine bug)
-> **Open, left for later.** Not started. A height map has one height per place, so it cannot hold undersides or true sides, and the maps are right as they are. A mesh export of piles would be a new kind of output, and matdesk's roadmap leaves modelling out, so the owner decided on 2027-01-01 to leave it for now.
+### MDL-18 — Documented heightfield limitation for deep piled surfaces (out of scope, not an engine bug)
+ > **Documented limitation, not a feature request.** Owner confirmed 2027-01-01 that Matdesk produces materials, not meshes. Heightfields cannot represent undersides, true sides or overhangs. Mesh generation is outside the scope of this project.
 - **Observed:** Detailed mixed river gravel V2 7.7/10 and V4 7.8/10 failed independent realism against actual photographs of 8–16mm rounded river stones. V4 used native `@RiverPebbles` with `flat=.83`, mixed mineral colors, per-pebble protrusion and 10.5mm height encoding. Native final ground at actual displacement still shows vertically stretched color on near-vertical pebble fronts, and adjacent masked boundaries lack true rounded side surfaces and occluded undersides. Top view and scale are closer, but the actual heightfield does not represent overhangs. This is not a broken PBR export or the same issue as MDL-17.
 - **Reproduction:** [Original V4 workbench graph, diagnostic only, NOT approved](../qa/diagnostics/river-gravel-relief.matdesk).
   ```sh
@@ -209,7 +209,7 @@ The independent reviewer flagged normal-map x-edge/global-interior average ratio
   matdesk river-gravel-relief.matdesk --final 640 640 low.png shape=ground maps=maps samples=24 yaw=30 pitch=26 sky=studio backdrop=off displace=.35
   ```
 - **Evidence:** [Actual native 1.0 vs 0.35 relief comparison](../qa/diagnostics/river-gravel-relief-comparison.webp) (left genuine height, right reduced). Lowering displacement reduces visible side stretch but starts reading as embedded, unnaturally flattened gravel. Existing native `@RiverPebbles` outputs mask/height/tone/kind/vein/grain; no actual per-pebble mesh output documented by `--nodes RiverPebbles`. `pile` and solid primitives already exist.
-- **Proposal:** Optional geometry-aware preview and export of deterministic Pile instances or mesh primitives with physical dimensions, material IDs and per-object/triplanar surface coordinates, preserving side/overlap detail. Keep this distinct from ordinary PBR texture export and default existing graph behavior. Consider a repeatable preview fixture for high-profile piles: river gravel, chips, roof overlaps, and deep woven objects. Native documentation should distinguish limitations of heightfield displacement vs true geometry. Preserve all existing pixel baselines; no silent heightfield output change.
+- **Usage guidance:** Use the existing material maps for suitable viewing distances, avoid representing deep individual objects as perfect geometry in close grazing views, and use separately modeled/scattered geometry in the destination DCC when required. Keep the native exports and frozen hashes unchanged; no engine feature or bug fix required.
 
 ## Material-by-material stress-test log
 
@@ -303,4 +303,4 @@ Current baseline: **440 pixel fingerprints** across 36 approved graphs (512 + 20
 **Deferred study — mixed river gravel:** V2 7.7, V4 7.8. See MDL-18 for actual heightfield vs reduced relief proof. No approved material or regression hash added; real rounded stone reference and side-profile quality not yet met.
 > **Open.** Depends on MDL-18.
 
-**Deferred study — green/star moss:** V2 7.0/10. Actual photographed and botanical Syntrichia star moss leaves are individual narrow pointed radial leaves 4–6mm on 1–2cm turf (https://www.bibsbryology.org/wp-content/uploads/2020/12/Syntrichia-ruralis-subsp.-ruralis.pdf). Native @MossClumps V2 with larger radial shoots and golden-green pigment looked curled broad coral-like stars and smooth green mounds instead. A different botanical tapered leaf construction, layered rosette silhouettes, center, older basal leaves and actual geometry cards for overlap/hairpoints would improve it; reinforces MDL-18 optional geometry-based workflow. No confirmed engine defect, not approved.
+**Deferred study — green/star moss:** V2 7.0/10. Actual photographed and botanical Syntrichia star moss leaves are individual narrow pointed radial leaves 4–6mm on 1–2cm turf (https://www.bibsbryology.org/wp-content/uploads/2020/12/Syntrichia-ruralis-subsp.-ruralis.pdf). Native @MossClumps V2 with larger radial shoots and golden-green pigment looked curled broad coral-like stars and smooth green mounds instead. A different botanical tapered leaf construction, layered rosette silhouettes, center, older basal leaves and actual geometry cards for overlap/hairpoints would improve it; reinforces MDL-18 documented heightfield limitation; actual plant geometry belongs outside Matdesk. No confirmed engine defect, not approved.
