@@ -586,5 +586,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/stone/map-lichen-granite"
+  },
+  {
+    "id": "wind-rippled-dune-sand",
+    "name": "Fine Wind-Rippled Dune Sand",
+    "category": "ground",
+    "description": "Dry fine aeolian dune sand with shallow asymmetric, locally bifurcating wind ripples. Nominal 100 mm wavelength, measured height range 4.235 mm in a 1 m tile. Original procedural surface, not a scan.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      1,
+      1
+    ],
+    "depth_m": 0.012,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "sand",
+      "desert",
+      "aeolian",
+      "ripples",
+      "terrain",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/ground/wind-rippled-dune-sand"
   }
 ]
