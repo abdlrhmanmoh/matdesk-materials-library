@@ -1,0 +1,37 @@
+{
+  "id": "flattened-expanded-metal",
+  "name": "Expanded Metal",
+  "category": "metal",
+  "description": "Clean flattened diamond expanded galvanized steel, 20\u00d710mm pitch and 2mm nominal solid ligaments, integral non-woven bonds and 60.108% measured open area. Alpha-enabled front surface with shallow 0.995mm encoded relief, not a solid mesh or accurate cut edge.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.16,
+    0.16
+  ],
+  "depth_m": 0.0018,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "opacity_preview": "opacity-proof.webp",
+  "additional_maps": [
+    "opacity"
+  ],
+  "tags": [
+    "metal",
+    "steel",
+    "expanded-metal",
+    "diamond",
+    "galvanized",
+    "opacity",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

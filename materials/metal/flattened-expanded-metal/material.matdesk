@@ -1,0 +1,48 @@
+# Original flattened diamond expanded steel, slit/stretched continuous sheet (not woven).
+# 20mm LWD x 10mm SWD pitch, 2mm nominal ligament width and ~60% open area.
+matdesk 1
+graph ExpandedMetal(
+ seed:int=66 "Steel finish details",
+ strand:number 0..1=.50 "Ligament width",
+ polish:number 0..1=.36 "Rolled steel polish",
+ steel:color=srgb(153,158,158) "Galvanized steel"
+)
+surface(width=.16,height=.16,depth=.0018)
+# Two periodic diagonal ligament families have a common continuous intersection.
+# Perpendicular distance is scaled by 1/sqrt(50^2+100^2)=.00894427m.
+wx=(fractal($seed+1,19,12,octaves=3,roughness=.50)-.5)*.0011
+wy=(fractal($seed+2,12,21,octaves=3,roughness=.50)-.5)*.0011
+x=fract(u()+wx)*8
+y=fract(v()+wy)*16
+a=abs(fract(x+y+.5)-.5)*.008944272
+b=abs(fract(x-y+.5)-.5)*.008944272
+d=min(a,b)
+half=.00080+$strand*.00040
+# Single flattened sheet bond, smoothened internal corners where the slit ends open.
+bond=(1-smoothstep(a,(.0008+$strand*.0004)*.6,(.0008+$strand*.0004)*1.6))*(1-smoothstep(b,(.0008+$strand*.0004)*.6,(.0008+$strand*.0004)*1.6))
+# Short integral horizontal bonds are where the former slit ends join; they
+# flatten to a single node, not crossing independent strips.
+ax=abs(fract(x+.5)-.5)*.020
+ay=abs(fract(y+.5)-.5)*.010
+bx=abs(fract(x)-.5)*.020
+by=abs(fract(y)-.5)*.010
+bridgeA=min(.0026-ax,.00096-ay)
+bridgeB=min(.0026-bx,.00096-by)
+bridge=max(bridgeA,bridgeB)
+edge=max(half-d+bond*.00009,bridge)
+mask=smoothstep(edge,-.000060,.000060)
+round=smoothstep(edge,0,.00023)
+# Slight flat strand bevel and bond crown, not alternating over/under wires.
+fine=fractal($seed+3,350,octaves=3,roughness=.61)
+flowA=sample(fractal($seed+4,13,320,octaves=3,roughness=.57),fract(x*.125+y*.0625),fract(x*.0625-y*.125))
+flowB=sample(fractal($seed+5,13,320,octaves=3,roughness=.57),fract(x*.125-y*.0625),fract(x*.0625+y*.125))
+choose=smoothstep(b-a,-.00010,.00010)
+grain=blend(flowB,flowA,choose)
+roll=fractal($seed+6,32,25,octaves=4,roughness=.62)
+out height=clamp(mask*(.37+round*.15+bond*.026+(grain-.5)*.011+(fine-.5)*.005),0,1)
+out base_color=blend(steel,srgb(105,111,112),clamp((grain-.5)*.25+(roll-.5)*.12+(1-round)*.12+.09,0,.42))
+out roughness=clamp(.48-$polish*.19+(grain-.5)*.08+(fine-.5)*.042+bond*.018,.20,.52)
+out metallic=1
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=1
+out opacity=mask
