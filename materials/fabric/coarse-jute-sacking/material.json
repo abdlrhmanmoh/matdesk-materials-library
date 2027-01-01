@@ -1,21 +1,35 @@
 {
   "id": "coarse-jute-sacking",
-  "name": "Coarse Jute Sacking",
+  "name": "Clean Open-Weave Jute Hessian",
   "category": "fabric",
-  "description": "Loose uneven plant-fiber warp and weft with dark holes and frayed microfibers.",
+  "description": "Clean natural medium-weight commercial jute hessian, plain over-under weave, 11\u00d712 threads/inch nominal, variably twisted bundles and subtle flyaway fibers. True opacity and open holes. Not distressed sack-grade burlap.",
   "license": "CC0-1.0",
   "engine": "matdesk 0.7.0",
   "physical_size_m": [
-    0.23,
-    0.23
+    0.1016,
+    0.1016
   ],
-  "depth_m": 0.0025,
+  "depth_m": 0.00135,
   "graph": "material.matdesk",
-  "preview": "preview.webp",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
   "tags": [
     "fabric",
+    "jute",
+    "hessian",
+    "open-weave",
+    "opacity",
     "procedural",
     "tileable",
     "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json",
+  "additional_maps": [
+    "opacity"
   ]
 }

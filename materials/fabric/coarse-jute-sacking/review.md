@@ -1,0 +1,13 @@
+# Open plain-woven natural jute hessian — reviewed and approved (clean commercial grade)
+2027-01-01.
+Real product photographs inspected:
+- https://www.eufabrics.com/hessian-fabrics/29-hessian-fabric-10oz-medium-weight.html — actual folds and open natural weave.
+- https://www.armarinhosaojose.com.br/juta-circulo-tradicional-trama-aberta-ref245631--1m-x1m.58095.html — macro open weave with twisted fibers, thick and irregular strands, hairs crossing openings.
+- https://www.twowests.co.uk/products/hessian-sacking-fabric — actual coarse macro, open square pores and fuzzy natural fiber.
+- https://www.rajasthanjute.com/jute-hessian-and-burlap-10732868.html — actual textile, slub-like warp/weft irregularities.
+- https://www.jutewereld.nl/producten/jute-op-rol/-2586-jute-op-rol-0-20-x-50-m-225-gr-m2/ — natural loose weave macro.
+Measured US 10oz 11×12 ends/picks **per square inch**: https://grogreen.us/PDS/Site-Supplies/GS_Burlap_10oz.pdf#page=1 ; verify exact grade rather than ambiguous mill terminology. 4-inch / 101.6mm square, 44×48 warp/weft. Different fabric weights have different counts.
+V1 author rejected as too straight/pristine, parallel yarn fibers. V2 introduced irregular slub and twist, broader stray fibers and physical opacity. Actual PBR exports opacity PNG. Independent v2 REWORK 7.8/10: correct weave and physical scale, but overly molded ribbed bundles and regular crimp, insufficient gauge/tone variance and irregular flyaways. V3 softened crossover crimp, lowered strand ridge relief, increased natural slub and spacing, added sparse finer longer flyaways and brown/tan tone variation.
+Independent V3 **PASS 8.2/10 (2027-01-01)** as clean new medium-weight commercial hessian, NOT distressed/weathered sack. Actual flat/detail and oblique native render convincing at measured scale: proper plain interlace, actual cut-through holes, subtle uneven hairs and soft yarns. Comparisons also include https://zoannafabrics.co.uk/products/hessian-fabric-10oz-jute-burlap-54-140cm and https://www.bauldeayun.cl/products/5-metros-de-arpillera-de-yute-nacional-densidad-10-oz. Nonblocking: extreme macro remains somewhat smooth and pale; strong warm lighting softens contrast; avoid claiming distressed rough sack grade. Sphere primary gallery as requested, flat/detail and pathtraced oblique supplementary.
+Seven 2048 maps including opacity verified, repeat deterministic 512 and seed/fuzziness parameter test. Explicit opacity in 2K default: 9.31% pixels completely open, 80.63% opaque, ~10.06% partial. Use opacity map in shader; do not paint holes black.
+Reference photos consulted only; not copied or sampled in the graph.
