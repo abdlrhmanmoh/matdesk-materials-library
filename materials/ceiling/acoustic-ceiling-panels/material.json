@@ -1,0 +1,33 @@
+{
+  "id": "acoustic-ceiling-panels",
+  "name": "Acoustic Ceiling Tiles",
+  "category": "ceiling",
+  "description": "White painted fissured mineral-fiber ceiling panels with varied small irregular openings, fine porous surface and 24mm white painted grid. 600mm panel pitch, 3.31mm actual displacement span. Front surface appearance only, not a physical suspended assembly or acoustic-performance model.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    1.2,
+    1.2
+  ],
+  "depth_m": 0.006,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "ceiling",
+    "acoustic",
+    "mineral-fiber",
+    "fissured",
+    "painted",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json",
+  "grazing_preview": "grazing.webp"
+}

@@ -1,0 +1,52 @@
+# Original fissured mineral-fiber acoustic ceiling face, white latex-painted lay-in
+# panels with white painted 24mm visible grid, four 600mm panels per tile.
+matdesk 1
+graph AcousticCeiling(
+ seed:int=21 "Fissure and fibre distribution",
+ fissures:number 0..1=.68 "Visible open fissures",
+ whiteness:color=srgb(222,222,216) "Latex-coated panel",
+ frame:color=srgb(228,228,226) "Painted grid"
+)
+surface(width=1.20,height=1.20,depth=.006)
+xx=u()*2
+yy=v()*2
+col=floor(xx)
+row=floor(yy)
+id=row*2+col
+px=fract(xx)-.5
+py=fract(yy)-.5
+d=min((.5-abs(px))*.60,(.5-abs(py))*.60)
+panel=smoothstep(d,.0115,.0126)
+seam=(1-smoothstep(abs(d-.012),.00035,.0015))
+# Fissures: non-directional asymmetrical and varied pin holes, larger rough openings
+# and occasional paired cracks caused by the manufactured porous mineral-fibre face.
+w1=fractal($seed+1,310,octaves=3,roughness=.66)-.5
+w2=fractal($seed+2,290,octaves=3,roughness=.66)-.5
+d1=voronoi($seed+3,170,jitter=1,output=near) | warp(w1,w2,.0022)
+r1=voronoi($seed+3,170,jitter=1,output=shade) | warp(w1,w2,.0022)
+d2=voronoi($seed+4,118,201,jitter=1,output=near) | warp(w2,w1,.0036)
+r2=voronoi($seed+4,118,201,jitter=1,output=shade) | warp(w2,w1,.0036)
+d3=voronoi($seed+5,350,jitter=1,output=near) | warp(w1,w2,.00075)
+r3=voronoi($seed+5,350,jitter=1,output=shade) | warp(w1,w2,.00075)
+fine=fractal($seed+6,600,octaves=4,roughness=.68)
+grain=fractal($seed+7,290,octaves=4,roughness=.65)
+mottle=fractal($seed+8,41,octaves=5,roughness=.61)
+p1=(1-smoothstep(d1/(.20+r1*.80),.045,.26))*smoothstep(r1,.49,.82)
+p2=(1-smoothstep(d2/(.20+r2*.85),.035,.22))*smoothstep(r2,.76,.96)
+p3=(1-smoothstep(d3/(.35+r3*.65),.05,.17))*smoothstep(r3,.76,.96)
+void=clamp(max(p1,max(p2,p3*.67))*$fissures*1.48,0,1)
+open=smoothstep(void,.20,.72)
+inner=smoothstep(void,.57,.94)
+# Coated mineral fibre remains pale and soft. Deep holes expose a darker
+# interior, rather than uniformly painted black dots; shading follows geometry.
+base=blend(whiteness,srgb(193,193,187),clamp(.04+(grain-.5)*.20+(fine-.5)*.10+(random(id,6,$seed)-.5)*.09,0,.27))
+face=blend(blend(base,srgb(118,117,110),open*.60),srgb(46,46,42),inner*.86)
+rail=blend(frame,srgb(208,208,204),clamp(.035+(fine-.5)*.03,0,.09))
+out base_color=blend(blend(rail,face,panel),srgb(116,115,109),seam*.49)
+panelH=.48+(grain-.5)*.055+(fine-.5)*.043+(mottle-.5)*.018-void*.38
+railH=.56+(fine-.5)*.005
+out height=clamp(blend(railH,panelH,panel)-seam*.075,0,1)
+out roughness=blend(.53+(fine-.5)*.035,clamp(.88+(fine-.5)*.08+(grain-.5)*.08+void*.06,.72,.98),panel)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.007,$surface.scale)
