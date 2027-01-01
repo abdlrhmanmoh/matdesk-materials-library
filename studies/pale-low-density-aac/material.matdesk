@@ -1,0 +1,41 @@
+# Original wire-cut autoclaved aerated concrete, pale unpainted cellular block face.
+# 180mm repeat. 0.5–3mm air pores dominate, smaller interstitial capillary pores.
+matdesk 1
+graph PaleAeratedConcrete(
+ seed: int=412 "Cell distribution",
+ porosity: number 0..1=.72 "Visible air pore proportion",
+ cement: color=srgb(205,205,201) "Pale cement matrix"
+)
+surface(width=.18,height=.18,depth=.0032)
+wx=fractal($seed+1,102,89,octaves=3,roughness=.65)-.5
+wy=fractal($seed+2,91,105,octaves=3,roughness=.65)-.5
+# Dense bubbles sectioned by block wire-cutting. Vary visible cross section of each sphere.
+d=voronoi($seed+3,115,jitter=.85,output=near) | warp(wx,wy,.0022)
+id=voronoi($seed+3,115,jitter=.85,output=shade) | warp(wx,wy,.0022)
+r=clamp(.09+id*.40+$porosity*.15,.10,.70)
+shape=clamp(d/r,0,1)
+bowl=sqrt(max(0,1-shape*shape))*(1-smoothstep(shape,.88,1.04))
+depth=.21+id*.52
+large=bowl*depth
+d2=voronoi($seed+4,67,jitter=.94,output=near) | warp(wx,wy,.0033)
+i2=voronoi($seed+4,67,jitter=.94,output=shade) | warp(wx,wy,.0033)
+r2=.12+i2*.42
+s2=clamp(d2/r2,0,1)
+big=sqrt(max(0,1-s2*s2))*(1-smoothstep(s2,.88,1.04))*smoothstep(i2,.44,.84)*$porosity*.75
+d3=voronoi($seed+5,300,jitter=.93,output=near)
+i3=voronoi($seed+5,300,jitter=.93,output=shade)
+small=(1-smoothstep(d3/(.10+i3*.28),.40,1))*i3*.19
+micro=fractal($seed+6,510,octaves=4,roughness=.75)
+fine=fractal($seed+7,170,octaves=4,roughness=.69)
+cloud=fractal($seed+8,18,octaves=4,roughness=.61)
+pore=max(max(large,big),small)
+h=.72-pore*.76+(micro-.5)*.057+(fine-.5)*.041+(cloud-.5)*.016
+out height=clamp(h,0,1)
+# Same mineral on cut pore walls; cavities darken primarily by geometry and AO, not black pigment.
+tone=clamp(.49+(micro-.5)*.23+(fine-.5)*.18+(cloud-.5)*.085,0,1)
+matrix=gradient_stops(tone,.02,srgb(161,161,152),.50,cement,.98,srgb(224,224,215))
+out base_color=blend(matrix,srgb(164,165,157),pore*.34)
+out roughness=clamp(.89+(micro-.5)*.10+pore*.073,.76,.99)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0025,$surface.scale)
+out metallic=0

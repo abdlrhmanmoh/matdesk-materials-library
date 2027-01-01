@@ -1,0 +1,34 @@
+# Original natural warm off-white fine sand lime plaster, hand-trowelled finish.
+# Broad subtle trowel compression, compact mineral grains and occasional micro pits.
+matdesk 1
+graph FineSandLimePlaster(
+ seed: int=64 "Trowel and mineral grain",
+ trowel: number 0..1=.63 "Hand-worked variation",
+ sand: number 0..1=.62 "Visible mineral texture",
+ lime: color=srgb(222,213,194) "Warm natural lime"
+)
+surface(width=.60,height=.60,depth=.0022)
+# Subtle broad compaction bands, not raised brush paint or cracked mud.
+broad=fractal($seed,6,octaves=5,roughness=.58)
+cloud=fractal($seed+1,18,12,octaves=4,roughness=.61)
+trowels=@BrushStrokes(seed=$seed+2,count=80,size=.21,thin=.42,degrees=28,spread=95,fade=.85,dry=.24)
+trowel2=@BrushStrokes(seed=$seed+3,count=60,size=.26,thin=.51,degrees=-28,spread=80,fade=.85,dry=.19)
+press=clamp(.52+(broad-.5)*.27+(trowels.tone-.5)*$trowel*.47+(trowel2.tone-.5)*$trowel*.31,0,1)
+# 0.5–1.3mm mineral sand in a lime matrix, compacted differently by the trowel.
+mineral=voronoi($seed+4,430,output=shade)
+distance=voronoi($seed+4,430,output=near)
+fine=fractal($seed+5,276,octaves=5,roughness=.68)
+micro=fractal($seed+6,550,octaves=4,roughness=.70)
+patch=fractal($seed+7,67,octaves=5,roughness=.67)
+grain_mask=(1-smoothstep(distance,.12,.44))*smoothstep(mineral*.61+fine*.39,.32,.66)
+pores=(1-smoothstep(distance/(.08+mineral*.18),.32,.95))*smoothstep(mineral*.68+patch*.32,.66,.86)
+compression=clamp(.57+(press-.5)*.83+(patch-.5)*.11,0,1)
+tone=clamp(.5+(broad-.5)*.16+(cloud-.5)*.11+(press-.5)*.39+(fine-.5)*.09+(micro-.5)*.06,0,1)
+body=gradient_stops(tone,.06,srgb(191,178,159),.46,lime,.85,srgb(237,229,211),1,srgb(242,234,218))
+mottled=blend(body,srgb(184,173,152),grain_mask*$sand*(.26-compression*.22))
+out base_color=blend(mottled,srgb(177,167,148),pores*.16)
+out height=clamp(.53+(broad-.5)*.12+(press-.5)*.17+(cloud-.5)*.047+(fine-.5)*(.12+$sand*.17)*(1-compression*.73)+(micro-.5)*.043+grain_mask*$sand*(.17-compression*.13)-pores*.16,0,1)
+out roughness=clamp(.86+(fine-.5)*.10+(micro-.5)*.055+(1-compression)*.12-compression*.065+pores*.07,.74,.98)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.005,$surface.scale)

@@ -1,0 +1,67 @@
+# Vein-cut unfilled honed travertine, original procedural study.
+# References: photographed Italian vein-cut unfilled honed slab specimens (links in review note).
+matdesk 1
+graph VeinCutHonedTravertine(
+  seed: int = 33 "Geological variation",
+  porosity: number 0..1 = .59 "Fraction of open voids",
+  layers: number 0..1 = .62 "Visibility of deposited sediment",
+  honing: number 0..1 = .47 "Honed finish, higher means smoother",
+  cream: color = srgb(202,191,174) "Calcium carbonate matrix",
+  pale: color = srgb(215,205,183) "Dense light calcite",
+  ochre: color = srgb(168,149,126) "Fine sediment inclusions",
+  interior: color = srgb(95,79,63) "Weathered interior of open pores"
+)
+surface(width=.90,height=.90,depth=.005)
+# Bedding planes are not sine waves: different deposits change thickness and wander,
+# while local trapped gas follows bedding and pockets of poorly cemented grains.
+broad_bend = fractal($seed+1,3,3,octaves=4,roughness=.58)-.5
+small_bend = fractal($seed+2,9,13,octaves=4,roughness=.63)-.5
+fine_bend = fractal($seed+3,27,43,octaves=4)-.5
+broad = fractal($seed+4,2,10,octaves=4,roughness=.64) | warp(0,broad_bend,.045)
+sediment = fractal($seed+5,3,37,octaves=5,roughness=.58) | warp(0,broad_bend,.055) | warp(0,small_bend,.018)
+lamina = fractal($seed+6,5,97,octaves=5,roughness=.6) | warp(0,broad_bend,.042) | warp(0,small_bend,.02) | warp(0,fine_bend,.007)
+calcite = fractal($seed+7,48,75,octaves=5,roughness=.7)
+crystals = fractal($seed+8,173,189,octaves=3,roughness=.74)
+# Pore mouths have irregular broken outlines, unequal sizes and clustered fine voids.
+bed = broad*.32+sediment*.48+lamina*.20
+porous_beds = smoothstep(bed,.46,.69)*smoothstep(fractal($seed+10,5,9,octaves=6),.29,.65)
+cluster = fractal($seed+11,35,42,octaves=5,roughness=.68)
+rag = fractal($seed+12,95,141,octaves=5,roughness=.67)-.5
+wx = fractal($seed+13,36,43,octaves=4)-.5
+wy = fractal($seed+14,44,63,octaves=4)-.5
+# Large elongated vugs (~4-18 mm horizontally, ~1-5 mm across bedding).
+vug_dist = voronoi($seed+15,29,110,output=near) | warp(wx,wy,.007)
+vug_id = voronoi($seed+15,29,110,output=shade) | warp(wx,wy,.007)
+vug_radius = .10+vug_id*.20+rag*.17+porous_beds*.15
+vug_enabled = smoothstep(vug_id*.52+porous_beds*.52+cluster*.14+$porosity*.12,.71,.84)
+large = (1-smoothstep(vug_dist,vug_radius*(.26+cluster*.29),max(.01,vug_radius)))*vug_enabled
+# Intermediate vugs and occasional coalescence close to the larger beds.
+mid_dist = voronoi($seed+16,77,169,output=near) | warp(wx,wy,.0035)
+mid_id = voronoi($seed+16,77,169,output=shade) | warp(wx,wy,.0035)
+mid_gate = smoothstep(mid_id*.50+porous_beds*.44+cluster*.16+$porosity*.11,.64,.77)
+mid_radius = .10+mid_id*.21+rag*.07
+medium = (1-smoothstep(mid_dist/max(mid_radius,.01),.43,1))*mid_gate
+# Pinholes, fine inclusions and micro-relief survive the honing process.
+micro_dist = voronoi($seed+17,190,233,output=near)
+micro_id = voronoi($seed+17,190,233,output=shade)
+micro_gate = smoothstep(micro_id*.36+cluster*.27+porous_beds*.28+$porosity*.12,.59,.72)
+tiny = (1-smoothstep(micro_dist,.07,.22))*micro_gate
+# A minority of porous laminae contain long split-like openings from coalesced vugs.
+slit_field = fractal($seed+22,19,148,octaves=4,roughness=.58) | warp(0,broad_bend,.042) | warp(0,small_bend,.012)
+slit_window = smoothstep(porous_beds,.21,.62)*smoothstep(cluster,.42,.67)
+slit = smoothstep(slit_field+rag*.12,.63,.77)*slit_window
+cavity = clamp(max(max(max(large,medium*.75),tiny*.34),slit*.81),0,1)
+# Honed stone is planar outside the voids.
+out height = clamp(.81+(calcite-.5)*.023+(crystals-.5)*.009+(lamina-.5)*.025*$layers-cavity*.39,0,1)
+# Color belongs to deposited bands and calcite grains, never a large baked shadow.
+# Fine mineral ribbons with variable intensity interrupt broad deposits.
+ribbon = fractal($seed+25,2,136,octaves=5,roughness=.5) | warp(0,broad_bend,.044) | warp(0,small_bend,.017)
+tonal = .5+(broad-.5)*.42*$layers+(sediment-.5)*.76*$layers+(lamina-.5)*.65*$layers+(ribbon-.5)*.58*$layers+(calcite-.5)*.30+(crystals-.5)*.13
+stone = gradient_stops(tonal,.14,ochre,.40,blend(ochre,cream,.8),.55,cream,.78,pale,.95,blend(pale,srgb(239,231,212),.33))
+halo = smoothstep(cavity,.02,.18)*(1-smoothstep(cavity,.25,.65))
+walls = blend(stone,blend(interior,ochre,calcite*.55),clamp(cavity*.76+halo*.07,0,1))
+out base_color = walls
+out roughness = clamp(.69-$honing*.38+(calcite-.5)*.065+(crystals-.5)*.045+cavity*.33+halo*.06,.24,.95)
+out metallic = 0
+out normal = normal(height,$surface.scale,filter=sobel)
+out ao = occlusion(height,.009,$surface.scale)

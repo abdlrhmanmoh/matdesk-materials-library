@@ -1,0 +1,56 @@
+# Handmade interlocking scallop ceramic, 120mm wide x ~107mm maximum tile height.
+# Original mathematical tessellation, independent glaze palette and procedural crackle.
+matdesk 1
+graph GlazedScallopCeramic(
+  seed: int = 44 "Tile and kiln variation",
+  grout_mm: number 1..4 = 2.35 "Approximate joint width",
+  glaze: color = srgb(0,165,187) "Sea-green glaze",
+  cobalt: color = srgb(2,51,139) "Blue glaze",
+  deep: color = srgb(9,55,38) "Dark green glaze",
+  color_mix: number 0..1 = .98 "Variance between fired pieces",
+  crackle: number 0..1 = .74 "Fine glaze crazing",
+  wear: number 0..1 = .42 "Minor irregularity at handmade edges"
+)
+surface(width=.96,height=.96,depth=.008)
+# Native interlocking arcs. Sample each ID without blending adjacent tiles.
+scales = @Scales(columns=8,rows=18,joint=0,point=0)
+uu = u()+(fractal($seed+20,29,37,octaves=4)-.5)*.0035*$wear
+vv = v()+(fractal($seed+21,31,27,octaves=4)-.5)*.0035*$wear
+id = sample(scales.id,uu,vv,resample=nearest)
+tile_y = sample(scales.py,uu,vv,resample=nearest)*2
+d0 = sample(scales.edge,uu,vv)*2
+rag = fractal($seed+1,66,octaves=5,roughness=.62)-.5
+local = fractal($seed+2,145,octaves=4)
+d = d0+rag*.055*$wear+(random(id,11,$seed)-.5)*.025*$wear
+face = smoothstep(d,$grout_mm/120,$grout_mm/120+.015)
+lip = smoothstep(d,$grout_mm/120-.005,$grout_mm/120+.055)
+thin_glaze = (1-smoothstep(d,$grout_mm/120+.004,$grout_mm/120+.049))*face
+# Each handmade piece has slightly different kiln color and glaze pooling.
+tone = random(id,2,$seed)
+own = random(id,3,$seed)
+lean = random(id,4,$seed)-.5
+ox = u()+random(id,5,$seed)
+oy = v()+random(id,6,$seed)
+glaze_waves = sample(fractal($seed+7,19,octaves=5,roughness=.57),ox,oy)
+fluid = sample(fractal($seed+8,6,octaves=5,roughness=.6),ox,oy)
+fine = fractal($seed+9,191,octaves=4,roughness=.68)
+kiln_color = gradient_stops(tone,.02,srgb(8,41,30),.18,deep,.37,glaze,.61,cobalt,.80,srgb(9,29,68),.98,srgb(27,179,202))
+color = blend(glaze,kiln_color,$color_mix)
+pool = clamp(smoothstep(fluid*.62+glaze_waves*.38,.35,.76)*.68+smoothstep(d,.08,.55)*.32,0,1)
+fired_speck = smoothstep(fine*.67+fractal($seed+11,247,octaves=4)*.33,.72,.88)
+color_pool = blend(blend(blend(color,srgb(7,28,39),pool*.77),srgb(42,175,177),(1-pool)*(1-own)*.12),srgb(17,70,72),fired_speck*.22)
+# Crackle is a thin glaze phenomenon: delicate dark microfissures, not broken tiles.
+cr = @Crazing(id=id,seed=$seed+10,cells=115,amount=$crackle,uneven=.76,width=.00068,curved=.67)
+clay = blend(srgb(189,163,124),srgb(219,197,155),local*.45)
+rim_color = blend(color_pool,srgb(244,215,143),thin_glaze*(.57+local*.31))
+edge_wear = thin_glaze*smoothstep(local+rag*.8,.42,.76)*(.24+$wear*.63)
+enamel = blend(blend(rim_color,clay,edge_wear),srgb(15,37,38),cr.mask*(.44+own*.19)*face)
+grout = blend(srgb(211,207,189),srgb(248,237,203),fine*.4+local*.25)
+out base_color = blend(grout,enamel,face)
+# Narrow recessed grout, softly rounded handmade arris, smooth ceramic face.
+body = .68+(own-.5)*.125+(glaze_waves-.5)*.043+lean*tile_y*.055+(fine-.5)*.006-cr.mask*.008
+out height = clamp(blend(.18+(fine-.5)*.035,body,lip),0,1)
+out roughness = clamp(blend(.91+fine*.045,.16+pool*.12+thin_glaze*.15+cr.mask*.075+(fine-.5)*.025,face),.09,.98)
+out metallic = 0
+out normal = normal(height,$surface.scale,filter=sobel)
+out ao = occlusion(height,.009,$surface.scale)

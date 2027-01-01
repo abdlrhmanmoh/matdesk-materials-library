@@ -235,6 +235,19 @@ The independent reviewer flagged normal-map x-edge/global-interior average ratio
   `matdesk CoatProbe.matdesk --pbr 64 64 maps` exports the eight supported maps, no coat weight/roughness. `--view sphere 256` for coat=0 and 1 generated identical PNG SHA-256 `2d0d15322c3c0be54a046be532ace1395a24e3f49da03ad2875eace07f897caf`. Native `--final 256 256 ... shape=sphere maps=128 samples=16` produced identical PNG SHA-256 `74125fb9239db5511ae39fd728a16a8fff716d293036e12915ea197fa5ce84f3`.
 - **Proposal:** Optional independent coat weight and roughness (and IOR/normal where appropriate) in the material semantic contract, PBR export/metadata and fast/final preview. A dielectric isotropic top-lobe with energy-consistent layered attenuation over directional base is the needed distinction; do not encode baked highlight brightness in base_color or force arbitrary height. Test coat=0 bit-identical to legacy and 512+2048 frozen fingerprints; positive coat changes only proper channels/appearance. Destination DCC can use a layered Principled BSDF if maps do not encode coat. User scope is surface materials only; no mesh feature is proposed.
 
+### MDL-20 — Identify a development binary in batch reports (P2, tooling)
+- **Observed** on `agents/library-backlog` at `9eda84f` built with Rust 1.100.0. Both `matdesk --version` and the `program` field in `batch.json` say `matdesk 0.7.0`. This makes a gallery built with development-only operations such as `@Scales` look compatible with the released executable.
+- **Reproduce** from the library checkout with the candidate binary on PATH.
+
+  ```sh
+  matdesk --version
+  matdesk studies/fish-scale-ceramic/material.matdesk --batch demo flat=128
+  cat demo/batch.json
+  ```
+
+- **Workaround** Record the checkout revision and SHA-256 of the binary beside the previews, as in [the study manifest](../studies/checks.json).
+- **Proposal** Allow the build to supply an optional immutable revision for a verbose version query and batch provenance. Preserve the existing version string and default output when absent. Test builds with and without a revision, including a source archive without Git, and verify identical maps. This is a provenance gap, not a rendering defect.
+
 ## Material-by-material stress-test log
 
 Update this log as every new material is reviewed and approved; record a new issue only if evidence supports it. Older issues can be re-tested and closed against newer engine releases. Failed art directions are not engine defects.

@@ -1,0 +1,25 @@
+# Dry aeolian dune sand: ~100 mm ripple wavelength, a few mm relief.
+# 1 m repeat; original procedural graph, no photograph sampling.
+matdesk 1
+graph WindRippledDuneSand(
+ seed: int=82 "Wind pattern",
+ rows: int 6..16=10 "Ripples per meter",
+ relief: number 0..1=.78 "Ripple development",
+ ochre: color=srgb(196,143,92) "Quartz and mineral grain tone"
+)
+surface(width=1,height=1,depth=.012)
+form=@WindRipples(seed=$seed,rows=$rows,strength=$relief,steep=.62,wander=.61,dunes=.12,grain=.0)
+fine=fractal($seed+1,470,octaves=3,roughness=.72)
+grain=voronoi($seed+2,1024,output=shade)
+grainshape=voronoi($seed+2,1024,output=near)
+mid=fractal($seed+3,145,octaves=3,roughness=.60)
+cloud=fractal($seed+4,9,octaves=3,roughness=.55)
+# Subtle variation in constituent minerals; lighting, not pigment, defines ripples.
+sorted=form.crest*(.43+.57*cloud)
+tone=clamp(.54+(grain-.57)*sorted*.23+(grain-.5)*.32+(fine-.5)*.26+(mid-.5)*.18+(cloud-.5)*.055,0,1)
+out base_color=gradient_stops(tone,.04,srgb(130,101,66),.50,ochre,.96,srgb(226,205,167))
+out height=clamp(.50+(blur(form.height,.0014)-.5)*(.73+.24*cloud)+(grain-.5)*.009+(1-grainshape)*.014+(fine-.5)*.018+(mid-.5)*.008,0,1)
+out roughness=clamp(.86+(grain-.5)*.13+(fine-.5)*.09+sorted*.04,.70,.97)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0025,$surface.scale)
+out metallic=0

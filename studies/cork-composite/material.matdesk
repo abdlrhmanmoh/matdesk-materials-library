@@ -1,0 +1,40 @@
+# Unsealed medium/coarse agglomerated cork board, compressed 1-4mm granules.
+# Original procedural recipe inspired by photographed pressed cork and measured loose granulate.
+matdesk 1
+graph PressedCork(
+  seed: int = 53 "Cork granule arrangement",
+  compression: number 0..1 = .75 "Pressing density and apparent void depth",
+  color_variation: number 0..1 = .76 "Natural bark tone variation",
+  dark_bark: color = srgb(126,83,48) "Dark bark inclusions",
+  tan: color = srgb(188,139,95) "Typical cork grain",
+  pale: color = srgb(220,174,127) "Paler freshly exposed cork"
+)
+surface(width=.128,height=.128,depth=.0013)
+# A planar section of compressed bark granules: irregular angular particles,
+# smaller material squeezed into most (not all) gaps. No repeating polygon outlines.
+coarse = @Chippings(seed=$seed,count=6000,size=.030,uneven=.24)
+filler = @Aggregate(seed=$seed+2,count=5000,size=.016,sand=.78,angular=.93)
+small = fractal($seed+3,80,octaves=5,roughness=.70)
+micro = fractal($seed+4,251,octaves=5,roughness=.74)
+fibers = fractal($seed+5,145,257,octaves=4,roughness=.7)
+# Cellular cork interior: microscopic irregular pits and walls on each cut fragment.
+cell = voronoi($seed+6,365,output=near)
+cell_id = voronoi($seed+6,365,output=shade)
+pinhole = (1-smoothstep(cell,.04,.25))*smoothstep(cell_id,.49,.84)
+face = max(coarse.mask,filler.mask*.90)
+# Some grains are dark periderm, while others are tan, pale or warm ochre.
+ct = clamp(.5+(coarse.tone-.5)*$color_variation*.95+(small-.5)*.18+(fibers-.5)*.09,0,1)
+ft = clamp(.5+(filler.tone-.5)*$color_variation*.82+(small-.5)*.20,0,1)
+color_a = gradient_stops(ct,.04,dark_bark,.27,srgb(153,103,64),.52,tan,.83,pale,1,srgb(229,187,137))
+color_b = gradient_stops(ft,.06,srgb(124,79,46),.34,srgb(147,98,60),.65,tan,.98,pale)
+granule = blend(color_b,color_a,coarse.mask)
+binder = blend(srgb(112,74,45),srgb(170,113,69),small*.65+micro*.15)
+out base_color = blend(binder,blend(granule,srgb(107,74,48),pinhole*(.16+.37*coarse.tone)),face)
+# Recessed voids between fragments are a small fraction of the surface, and the pressed
+# upper section remains nearly planar; detail comes from bark cell structure.
+pressed = blend(filler.height,coarse.height,coarse.mask)
+out height = clamp(.53+(pressed-.5)*(.22-$compression*.17)-(1-face)*(.29-$compression*.19)+(micro-.5)*.057+(fibers-.5)*.038-pinhole*(.025+.061*coarse.tone),0,1)
+out roughness = clamp(.82+(micro-.5)*.11+(fibers-.5)*.095+(coarse.tone-.5)*.084+(1-face)*.12,.65,1)
+out metallic = 0
+out normal = normal(height,$surface.scale,filter=sobel)
+out ao = occlusion(height,.008,$surface.scale)

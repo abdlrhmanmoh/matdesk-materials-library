@@ -1,0 +1,30 @@
+# Original smooth undyed vegetable-tanned full-grain cowhide, clean new surface.
+# 160mm repeat, fine natural hair-follicle pores, shallow irregular compact grain.
+matdesk 1
+graph NaturalVegTanCowhide(
+ seed: int=25 "Hide variation",
+ grain: number 0..1=.50 "Fine grain visibility",
+ finish: number 0..1=.32 "Surface polishing",
+ leather: color=srgb(185,135,88) "Natural vegetable-tanned tan"
+)
+surface(width=.16,height=.16,depth=.00030)
+# Fine irregular hide texture, with occasional subtle compression zones.
+finehide=@Leather(seed=$seed,columns=285,rows=257,folds=.065,grain=.58)
+wide=@Leather(seed=$seed+1,columns=32,rows=23,folds=.18,grain=.17)
+cloud=fractal($seed+2,7,octaves=4,roughness=.55)
+patch=fractal($seed+3,28,octaves=4,roughness=.58)
+micro=fractal($seed+4,380,octaves=5,roughness=.64)
+# Follicles are small sparse dimples, not deep pits or embossed polygon borders.
+pore_d=voronoi($seed+5,257,305,output=near)
+pore_id=voronoi($seed+5,257,305,output=shade)
+follicles=(1-smoothstep(pore_d/(.07+pore_id*.17),.3,1))*smoothstep(pore_id*.61+patch*.39+finehide.crease*.05,.44,.73)
+creases=clamp(finehide.crease*.42+wide.crease*.09,0,1)
+pores=clamp(follicles*.88,0,1)
+tone=clamp(.5+(cloud-.5)*.20+(patch-.5)*.15+(micro-.5)*.10-creases*.045-pores*.09,0,1)
+body=gradient_stops(tone,.06,srgb(148,98,60),.5,leather,.85,srgb(207,155,105),1,srgb(224,177,132))
+out base_color=blend(body,srgb(140,94,54),pores*.36*$grain)
+out height=clamp(.53+(finehide.height-.5)*(.10+$grain*.19)*(1-$finish*.40)+(wide.height-.5)*.032+(micro-.5)*.028-pores*.17*$grain,0,1)
+out roughness=clamp(.61-$finish*.22+(patch-.5)*.068+(micro-.5)*.058+creases*.105-(wide.height-.5)*$finish*.17+pores*.07,.35,.79)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.004,$surface.scale)

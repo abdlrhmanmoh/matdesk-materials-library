@@ -1,0 +1,32 @@
+# Coquina Limestone: Fossil-rich beach limestone with pale shell inclusions embedded in porous sandy matrix.
+matdesk 1
+graph CoquinaLimestone(
+  seed: int = 17 "Variation",
+  shell_amount: number 0..1 = .6 "Abundance of shell fragments",
+  matrix: color = srgb(174,145,109) "Cemented sand",
+  shell: color = srgb(229,214,187) "Calcareous fragments"
+)
+surface(width=0.24,height=0.24,depth=0.006)
+# Irregular cut arcs with ribbed exteriors, interrupted by later shell breaks.
+x = u()-.5
+y = v()-.5
+grain = fractal($seed+1,186,octaves=4,roughness=.72)
+chip = @Chippings(seed=$seed+2,count=4700,size=.046,uneven=.54)
+r = sqrt(x*x*.88+(y-.24)*(y-.24))
+arc = (1-smoothstep(abs(r-.43),.039,.067))*(1-smoothstep(abs(x),.32,.47))
+fan = (1-smoothstep(r,.39,.45))*smoothstep(y,-.18,.04)*(1-smoothstep(abs(x+y*.33),.17,.28))
+ribs = .73+.13*cos(atan2(x,.24-y)*35)
+bed = scatter_layout($seed,2450,.011,.052,360)
+valves = splatter(bed,0,.91,arc,ribs,fan,filter=area,blend=max,vary=.36)
+tone = fractal($seed+4,15,octaves=4)
+broken = chip.mask*smoothstep(chip.tone+.59*$shell_amount,.38,.68)
+shells = max(broken,smoothstep(valves,.08,.51)*smoothstep($shell_amount,.0,.46))
+cement = blend(matrix,srgb(222,193,132),tone*.61+grain*.32)
+ivory = blend(srgb(169,124,61),shell,clamp(.27+chip.tone*.69+valves*.55+(grain-.5)*.17,0,1))
+pore = (1-shells)*smoothstep(.74*(1-chip.height)+.26*grain,.51,.79)
+out base_color = blend(blend(cement,srgb(101,76,51),pore*.64),ivory,shells)
+out height = clamp(.44+(grain-.5)*.054+shells*.09+chip.height*.22+valves*.10-pore*.28,0,1)
+out roughness = blend(.82+grain*.12,.54+grain*.17,shells)
+out metallic = 0
+out normal = normal(height,$surface.scale,filter=sobel)
+out ao = occlusion(height,.019,$surface.scale)

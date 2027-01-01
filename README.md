@@ -8,6 +8,8 @@ A growing, free and open library of **original procedural PBR recipes** for [Mat
 
 Each material includes a standalone editable `.matdesk` graph, machine-readable metadata, a native sphere preview, and a native flat preview. No external textures or bitmap inputs are needed. No 4K image archives are stored in Git.
 
+[Compare the development studies](studies/README.md) · Original and revised renders, graphs and reference notes. These variants await independent review.
+
 ## Use
 
 Download Matdesk from its [releases](https://github.com/abdlrhmanmoh/matdesk/releases), clone or download this library, then run:

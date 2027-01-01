@@ -1,0 +1,96 @@
+# Original honed warm-cream cement terrazzo with natural marble aggregate.
+# 300mm tile, nominal max 16mm chips; finer fragments and sand in compact matrix.
+matdesk 1
+graph CreamMarbleTerrazzo(
+ seed: int=79 "Chip layout and stone tones",
+ size: number .035..0.065=.0533 "Largest chips in tile width",
+ polish: number 0..1=.62 "Honing / gloss",
+ color_variation: number 0..1=.52 "Natural marble color variation",
+ cement: color=srgb(213,205,190) "Light warm cement matrix"
+)
+surface(width=.3,height=.3,depth=.00020)
+# Non-overlapping packed angular stamp shapes: original irregular broken stone sections.
+# Thin but visible cement surrounds nearly every large fragment.
+layout=packed_layout($seed,3000,.008,$size,degrees=360,gap=-.10,small=.61,tight=.89)
+# Analytic convex halfspace chip masks; a few small irregularities on each edge.
+# This avoids generating expensive generic polygon distance fields at full output size.
+wx=fractal($seed+15,4,5,octaves=3,roughness=.55)-.5
+wy=fractal($seed+16,5,4,octaves=3,roughness=.55)-.5
+x=u()-.5+wx*.050
+y=v()-.5+wy*.050
+a1=min(.39-abs(x),.33-abs(y))
+a2=min(.43-abs(x*.56+y),.50-abs(x-y*.58))
+p1=smoothstep(min(a1,a2),-.002,.004)
+b1=min(.43-abs(x),.36-abs(y))
+b2=min(.31-x*.84-y*.73,.41+x*.68+y*.92)
+b3=min(.37+x*.72-y*.69,.39-x*.43+y*.86)
+p2=smoothstep(min(b1,min(b2,b3)),-.002,.004)
+c1=min(.36-abs(x),.42-abs(y))
+c2=min(.38-x*.61-y*.81,.44+x*.79+y*.59)
+c3=.32+x*.84-y*.48
+p3=smoothstep(min(c1,min(c2,c3)),-.002,.004)
+d1=min(.39-abs(x),.36-abs(y))
+d2=min(.31-x*.94+y*.55,.43+x*.56-y*.80)
+d3=min(.40+x*.47+y*.76,.35-x*.62-y*.88)
+p4=smoothstep(min(d1,min(d2,d3)),-.002,.004)
+e1=min(.42-abs(x),.40-abs(y))
+e2=min(.38-abs(x*.75+y*.58),.43-abs(x*.58-y*.88))
+p5=smoothstep(min(e1,e2),-.002,.004)
+# True high-aspect shards, triangles and trapezoids, mixed with broader chips.
+f1=min(.46-abs(x),.17-abs(y))
+f2=min(.34-x*.52-y*.82,.37+x*.74+y*.52)
+p6=smoothstep(min(f1,f2),-.002,.004)
+g1=min(.45-abs(x),.18-abs(y+x*.14))
+g2=min(.33-x*.78+y*.52,.37+x*.58-y*.83)
+p7=smoothstep(min(g1,g2),-.002,.004)
+h1=min(y+.32,.47-y)
+h2=min(.36-x*.89-y*.55,.27+x*.90-y*.51)
+p8=smoothstep(min(h1,h2),-.002,.004)
+i1=min(y+.38,.35-y)
+i2=min(.32-x*.93+y*.35,.33+x*.87+y*.63)
+p9=smoothstep(min(i1,i2),-.002,.004)
+j1=min(.43-abs(x),.14-abs(y))
+j2=min(.40-x*.71-y*.55,.32+x*.72+y*.70)
+notch=smoothstep(.14-abs(x+.23)-abs(y-.12),-.003,.003)
+p10=smoothstep(min(j1,j2),-.002,.004)*(1-notch*.92)
+pieces=stamp_regions(layout,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,resample=bilinear)
+large=splatter(layout,0,1,p1,1,p2,1,p3,1,p4,1,p5,1,p6,1,p7,1,p8,1,p9,1,p10,resample=area)
+big_tone=region_random(pieces,$seed+17)
+mid=@Aggregate(seed=$seed+1,count=1600,size=.018,sand=0,angular=.96)
+fine=@Aggregate(seed=$seed+2,count=3500,size=.0065,sand=.0,angular=.92)
+chip_mask=max(large,max(mid.mask,fine.mask))
+big_t=clamp(.5+(big_tone-.5)*$color_variation*1.52,0,1)
+mid_t=clamp(.5+(mid.tone-.5)*$color_variation*1.37,0,1)
+fine_t=clamp(.5+(fine.tone-.5)*$color_variation*.94,0,1)
+stone_grain=fractal($seed+3,85,octaves=5,roughness=.57)
+fine_grain=fractal($seed+4,350,octaves=5,roughness=.70)
+mineral=fractal($seed+5,30,52,octaves=5,roughness=.55)
+vein1=fractal($seed+6,20,88,octaves=5,roughness=.56)
+vein=(1-smoothstep(abs(vein1-.5),.005,.025))*smoothstep(mineral,.44,.71)
+# Cream marble, light beige, honey calcite and occasional gray/pink fragments.
+ca=gradient_stops(big_t,.04,srgb(126,108,93),.18,srgb(185,159,128),.36,srgb(199,176,147),.53,srgb(223,213,194),.73,srgb(201,193,178),.90,srgb(230,223,208),1,srgb(239,236,225))
+cb=gradient_stops(mid_t,.05,srgb(159,135,108),.23,srgb(188,157,127),.46,srgb(208,193,169),.69,srgb(224,214,194),.86,srgb(199,190,176),1,srgb(237,232,222))
+cc=gradient_stops(fine_t,.05,srgb(148,128,105),.36,srgb(187,168,141),.61,srgb(222,211,192),1,srgb(234,231,218))
+c=blend(blend(cc,cb,mid.mask),ca,large)
+marble0=blend(c,srgb(168,151,130),vein*chip_mask*.62)
+marble1=blend(marble0,srgb(236,229,215),smoothstep(stone_grain*.63+mineral*.37,.52,.81)*chip_mask*.36)
+chip=blend(marble1,srgb(166,152,131),smoothstep(fine_grain*.55+mineral*.45,.69,.90)*chip_mask*.18)
+# Sparse pinholes in honed cement, not big open grout gaps.
+pore_dist=voronoi($seed+7,290,output=near)
+pore_id=voronoi($seed+7,290,output=shade)
+pin=(1-smoothstep(pore_dist,.045,.18))*smoothstep(pore_id,.91,.99)*(1-chip_mask)
+matrix0=blend(cement,srgb(174,162,138),smoothstep(fine_grain*.67+stone_grain*.33,.57,.81)*.48)
+micro_d = voronoi($seed+18,570,output=near)
+micro_id = voronoi($seed+18,570,output=shade)
+micro_r=.095+micro_id*.25
+micro_frag=(1-smoothstep(micro_d/micro_r,.65,1))*smoothstep(micro_id,.19,.48)
+micro_col=blend(srgb(176,162,139),srgb(232,226,210),smoothstep(micro_id,.40,.83))
+matrix1=blend(matrix0,srgb(229,220,202),smoothstep(stone_grain,.59,.81)*.19)
+matrix=blend(matrix1,micro_col,micro_frag*.52)
+out base_color=blend(blend(matrix,chip,chip_mask),srgb(119,109,91),pin*.43)
+# Faces and matrix are coplanar, with slight differential polishing only.
+out height=clamp(.54+(fine_grain-.5)*.037+(stone_grain-.5)*.026+chip_mask*.008-pin*.18,0,1)
+out roughness=clamp(blend(.51-$polish*.18+(fine_grain-.5)*.055,.43-$polish*.20+(stone_grain-.5)*.066+(big_tone-.5)*.079+vein*.037,chip_mask)+pin*.12,.17,.69)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.005,$surface.scale)

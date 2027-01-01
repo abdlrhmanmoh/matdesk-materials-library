@@ -1,0 +1,62 @@
+# Natural plain-woven 10oz jute hessian, 11x12 threads per inch reference construction.
+# 4-inch square repeat, 44 warp x 48 weft threads; open physical gaps and soft fiber fuzz.
+matdesk 1
+graph OpenJuteHessian(
+  seed: int = 43 "Yarn variation",
+  yarn_width: number .45...85 = .70 "Yarn width as share of pitch",
+  slub: number 0..1 = .82 "Yarn gauge variation",
+  fuzziness: number 0..1 = .72 "Loose surface fibers",
+  yarn: color = srgb(170,142,103) "Natural jute fiber"
+)
+surface(width=.1016,height=.1016,depth=.00135)
+# Small, periodic departures from perfectly straight loom yarns.
+jv = fractal($seed+1,44,16,octaves=3)-.5
+jh = fractal($seed+2,16,48,octaves=3)-.5
+x = fract(u()+jv*.0061*$slub)*44
+y = fract(v()+jh*.0061*$slub)*48
+i = floor(x)
+j = floor(y)
+px = fract(x)-.5
+py = fract(y)-.5
+vslub = fractal($seed+3,40,19,octaves=4)
+hslub = fractal($seed+4,20,45,octaves=4)
+rv = clamp($yarn_width*.5+(vslub-.5)*.34*$slub,.15,.46)
+rh = clamp($yarn_width*.5+(hslub-.5)*.34*$slub,.15,.46)
+dv = abs(px)/max(rv,.01)
+dh = abs(py)/max(rh,.01)
+mv = 1-smoothstep(dv,.93,1.04)
+mh = 1-smoothstep(dh,.93,1.04)
+cv = sqrt(max(0,1-dv*dv))
+ch = sqrt(max(0,1-dh*dh))
+# Plain over-under structure. Crimp is continuous between crossing points.
+par = modulo(i+j,2)
+crossv = (1-smoothstep(abs(py),.015,.49))
+crossh = (1-smoothstep(abs(px),.015,.49))
+liftv = .17+(.25*par-.06)*crossv
+lifth = .17+(.25*(1-par)-.06)*crossh
+hv = mv*(.10+cv*.29+liftv)
+hh = mh*(.10+ch*.29+lifth)
+topv = smoothstep(hv-hh,-.02,.02)
+mask = max(mv,mh)
+# Bundled yarns twist along their length: narrow irregular diagonal strands.
+vstrand = 1-smoothstep(abs(fract(x*6+y*(91/48)+(vslub-.5)*1.7)-.5),.08,.38)
+hstrand = 1-smoothstep(abs(fract(y*6-x*(75/44)+(hslub-.5)*1.7)-.5),.08,.38)
+strand = blend(hstrand,vstrand,topv)
+fiber = fractal($seed+5,250,280,octaves=4,roughness=.74)
+ownv = random(i,0,$seed)
+ownh = random(j,1,$seed)
+tone = blend(ownh,ownv,topv)
+base_h = clamp(max(hv,hh)+(strand-.5)*.026*mask*(.55+fiber*.45)+(fiber-.5)*.020*mask,0,1)
+# Small stray fibers thread across real openings; opacity is NOT a black-filled hole.
+loose = @Fuzz(ground=base_h,where=mask,scale=.021,seed=$seed+7,count=22000,length=.038,width=.00085,lift=.28,curl=.64,kink=.48,degrees=45,loose=$fuzziness)
+fly_density = smoothstep(fractal($seed+9,12,16,octaves=4),.35,.72)*mask
+fly = @Fuzz(ground=base_h,where=fly_density,scale=.018,seed=$seed+8,count=2800,length=.065,width=.00038,lift=.22,curl=.73,kink=.54,degrees=65,loose=$fuzziness)
+out opacity = clamp(max(max(mask,loose.mask*$fuzziness),fly.mask*$fuzziness),0,1)
+out height = clamp(max(base_h,max(loose.height*loose.mask,fly.height*fly.mask)*$fuzziness),0,1)
+t = clamp(.28+tone*.36+strand*.16+(fiber-.5)*.22,0,1)
+bundle = gradient_stops(t,.05,srgb(93,72,45),.40,yarn,.75,srgb(211,183,131),.98,srgb(226,203,153))
+out base_color = blend(blend(bundle,blend(srgb(136,106,70),srgb(206,179,133),loose.tone),loose.mask*$fuzziness),srgb(210,183,139),fly.mask*$fuzziness)
+out roughness = clamp(.89+(fiber-.5)*.09+(strand-.5)*.05,.71,1)
+out metallic = 0
+out normal = normal(height,$surface.scale,filter=sobel)
+out ao = occlusion(height,.007,$surface.scale)

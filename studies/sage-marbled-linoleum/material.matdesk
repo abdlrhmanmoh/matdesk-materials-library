@@ -1,0 +1,46 @@
+# Original marbled natural linoleum, muted sage/ochre colors calendered into a smooth sheet.
+# 600mm repeat. Body color is mixed pigment in sheet, not carved stone veins or an image.
+matdesk 1
+graph SageMarbledLinoleum(
+ seed: int=36 "Calendered batch",
+ marbling: number 0..1=.61 "Pigment mixing contrast",
+ sheen: number 0..1=.42 "Satin surface polish",
+ sage: color=srgb(154,165,112) "Sage pigment",
+ cream: color=srgb(206,191,122) "Pale ochre pigment"
+)
+surface(width=.6,height=.6,depth=.00018)
+# Rolling and kneading compress intermingled small colored granular batches.
+wx=fractal($seed+1,9,12,octaves=4,roughness=.64)-.5
+wy=fractal($seed+2,14,8,octaves=4,roughness=.63)-.5
+marble=fractal($seed+3,21,27,octaves=5,roughness=.66) | warp(wx,wy,.052)
+layer=fractal($seed+4,48,56,octaves=4,roughness=.61) | warp(wx,wy,.027)
+fleck=fractal($seed+5,173,180,octaves=4,roughness=.66) | warp(wx,wy,.008)
+grain=fractal($seed+6,420,390,octaves=4,roughness=.71)
+cloud=fractal($seed+7,7,8,octaves=4,roughness=.54)
+field=clamp(.50+(marble-.5)*.55+(layer-.5)*.36+(fleck-.5)*.23,0,1)
+ribbon=smoothstep(field,.38,.60)
+smoothColor=blend(sage,cream,ribbon*$marbling)
+# Fine differently pigmented batches pressed together: discrete grains merge into irregular short ribbons.
+sx=fractal($seed+8,23,27,octaves=4,roughness=.59)-.5
+sy=fractal($seed+9,33,21,octaves=4,roughness=.62)-.5
+cd=voronoi($seed+10,248,193,jitter=.92,output=near) | warp(sx,sy,.006)
+ci=voronoi($seed+10,248,193,jitter=.92,output=shade) | warp(sx,sy,.006)
+cm=1-smoothstep(cd/(.14+ci*.34),.60,1.05)
+cd2=voronoi($seed+11,138,112,jitter=.91,output=near) | warp(sx,sy,.009)
+ci2=voronoi($seed+11,138,112,jitter=.91,output=shade) | warp(sx,sy,.009)
+cm2=(1-smoothstep(cd2/(.11+ci2*.34),.65,1))*smoothstep(fleck,.27,.66)
+bluechip=smoothstep(marble*.38+layer*.27+fleck*.35,.54,.7)*smoothstep(cloud,.32,.73)
+creamgrain=smoothstep(fleck*.59+grain*.41,.52,.72)*(.48+ribbon*.44)
+darkgrain=smoothstep((1-fleck)*.56+(1-grain)*.44,.55,.74)*(.65+(1-ribbon)*.34)
+pigment=blend(blend(smoothColor,srgb(121,149,141),bluechip*.54*$marbling),srgb(202,197,151),creamgrain*.38*$marbling)
+microPigment=gradient_stops(ci,.03,srgb(103,139,111),.27,srgb(134,155,125),.51,srgb(181,180,139),.72,srgb(207,190,135),.98,srgb(141,161,149))
+mix1=blend(blend(pigment,srgb(116,143,104),darkgrain*.36*$marbling),microPigment,cm*.69)
+pigment2=gradient_stops(ci2,.05,srgb(111,139,119),.39,srgb(163,173,139),.72,srgb(200,188,135),.98,srgb(130,159,150))
+out base_color=blend(mix1,pigment2,cm2*.66)
+
+# Pressed flat polymerized oil/wood flour; material color has negligible displacement.
+out height=clamp(.5+(grain-.5)*.15+(fleck-.5)*.075+(layer-.5)*.035,0,1)
+out roughness=clamp(.69-$sheen*.23+(grain-.5)*.047+(layer-.5)*.033,.37,.81)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=1

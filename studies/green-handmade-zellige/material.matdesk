@@ -1,0 +1,45 @@
+# Original handmade-style deep green glazed square zellige; 100mm nominal pieces.
+# 400mm repeat / 4x4 close joints. Thin warm clay exposed at occasional hand-broken lips.
+matdesk 1
+graph DarkGreenHandmadeZellige(
+ seed: int=63 "Firing and installation variation",
+ variation: number 0..1=.80 "Glaze color variation",
+ joint_mm: number 1..4=1.6 "Nominal grout width",
+ imperfection: number 0..1=.63 "Handmade irregularity",
+ glaze: color=srgb(27,60,32) "Deep green glaze"
+)
+surface(width=.4,height=.4,depth=.007)
+p=@Bricks(columns=4,alternate=4,rows=4,seed=$seed,stagger=0,slip=.014,joint=$joint_mm/100,bow=.009)
+body=@PieceFace(edge=p.edge,id=p.id,px=p.px,py=p.py,seed=$seed+1,weathered=.15,bevel=.012,chips=.055,level=.18,tilt=.15,joint=.25,detail=12)
+tile_tone=random(p.id,5,$seed)
+kiln=random(p.id,7,$seed)
+ox=u()+random(p.id,2,$seed)
+oy=v()+random(p.id,3,$seed)
+fluid=sample(fractal($seed+4,7,8,octaves=3,roughness=.51),ox,oy)
+surfacewave=sample(fractal($seed+5,13,11,octaves=3,roughness=.46),ox,oy)
+mid=sample(fractal($seed+6,53,57,octaves=4,roughness=.61),ox,oy)
+fine=fractal($seed+7,190,octaves=4,roughness=.69)
+# Thin vitreous glaze shifts in thickness, local pinholes and sparse dark mineral specks.
+pool=clamp(fluid*.53+surfacewave*.35+mid*.12,0,1)
+tone=clamp(.5+(tile_tone-.5)*.74*$variation+(pool-.5)*.46+(mid-.5)*.16,0,1)
+pigment=gradient_stops(tone,.02,srgb(13,34,24),.27,srgb(19,52,33),.49,glaze,.72,srgb(46,82,43),.98,srgb(67,97,52))
+pinnear=voronoi($seed+8,133,output=near)
+pinid=voronoi($seed+8,133,output=shade)
+pin=(1-smoothstep(pinnear,.037,.12))*smoothstep(pinid*.66+fine*.34,.71,.89)*$imperfection
+thin=(1-smoothstep(p.edge,.010,.031))*body.mask
+thin_patch=thin*smoothstep(mid+fine*.22,.51,.82)*$imperfection
+clay=blend(srgb(156,112,69),srgb(211,179,126),fine*.6)
+glass_color=blend(blend(pigment,srgb(104,129,75),thin*.22),clay,clamp(thin_patch*.78+pin*.54,0,1))
+cement=blend(srgb(132,122,104),srgb(166,153,128),fine*.69)
+face=blur(body.mask,.00046)
+out base_color=blend(cement,glass_color,face)
+# Wavy fired tile faces (not perfectly planar mirrors) and small recessed holes.
+form=.66+(surfacewave-.5)*.075*$imperfection+(fluid-.5)*.23*$imperfection+(mid-.5)*.009
+plate=form+(kiln-.5)*.075+(random(p.id,14,$seed)-.5)*p.px*.072+(random(p.id,15,$seed)-.5)*p.py*.065
+rounded=blur(body.mask,.00095)
+# Preserve hand-trimmed edges but avoid coarse bumps within the fluid glaze.
+out height=clamp(blend(.30+(fine-.5)*.018,plate-(pin*.048)+(fine-.5)*.0012,rounded),0,1)
+out roughness=clamp(blend(.86+(fine-.5)*.09,.14+(1-pool)*.12+(mid-.5)*.042+thin_patch*.27+pin*.18,face),.09,.96)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0024,$surface.scale)

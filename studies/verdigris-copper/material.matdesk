@@ -1,0 +1,32 @@
+# Verdigris Copper: Layered blue-green carbonate patina with surviving warm sheet copper and powdery crust.
+matdesk 1
+graph VerdigrisCopper(
+  seed: int = 17 "Variation",
+  oxidation: number 0..1 = .68 "Coverage of verdigris",
+  crystal: number 0..1 = .6 "Mineral granularity",
+  copper: color = srgb(205,106,49) "Exposed copper"
+)
+surface(width=0.8,height=0.8,depth=0.0018)
+# A broad wetting front meanders across the sheet. Dry gaps interrupt later deposits.
+wet = fractal($seed,3,octaves=5,roughness=.52)
+wash = fractal($seed+1,8,13,octaves=5,roughness=.58)
+grain = fractal($seed+2,93,octaves=4,roughness=.74)
+growth = fractal($seed+3,23,octaves=5,roughness=.65)
+mottle = fractal($seed+4,68,octaves=4,style=billow)
+front = wet*.64+wash*.24+growth*.12+(grain-.5)*.067+($oxidation-.65)*.82
+oxide = smoothstep(front,.402,.445)
+verdant = smoothstep(front,.49,.52)
+core = smoothstep(front,.53,.61)
+# Local recrystallization opens pinpoints of dark oxide in the carbonate.
+crust = smoothstep(growth*.36+mottle*.22+grain*.42,.45,.66)*verdant
+bloom = smoothstep(grain*.48+mottle*.52,.54,.74)*verdant
+sheet = blend(copper,srgb(125,54,21),smoothstep(front,.32,.44)*.75)
+rust = gradient_stops(wash*.62+grain*.38,.23,srgb(90,36,19),.50,srgb(161,73,23),.76,srgb(197,103,30))
+green = blend(srgb(39,79,49),srgb(12,45,35),core)
+salts = blend(blend(green,srgb(35,130,107),crust),srgb(125,192,165),bloom*.82)
+out base_color = blend(blend(sheet,rust,oxide),salts,verdant)
+out height = clamp(.29+(wash-.5)*.045+oxide*.042+verdant*.066+($crystal*.24+.04)*(crust+.36*bloom)+(grain-.5)*.018,0,1)
+out roughness = clamp(.32+oxide*.25+verdant*.18+crust*.12+(grain-.5)*.1,.2,.96)
+out metallic = 1-oxide
+out normal = normal(height,$surface.scale,filter=sobel)
+out ao = occlusion(height,.009,$surface.scale)

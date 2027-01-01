@@ -1,0 +1,43 @@
+# Original moderately weathered dense-graded asphalt concrete wearing course.
+# 320mm repeat, mixed crushed stone up to nominal 10mm, compacted bitumen matrix.
+matdesk 1
+graph WeatheredDenseAsphalt(
+ seed: int=119 "Mix distribution",
+ age: number 0..1=.54 "Exposure and oxidation of binder",
+ compactness: number 0..1=.81 "Roller compaction",
+ aggregate: color=srgb(100,99,94) "Exposed gray crushed stone",
+ binder: color=srgb(35,36,35) "Oxidized bitumen and fines"
+)
+surface(width=.32,height=.32,depth=.0058)
+# Crushed coarse aggregate sections embedded in a continuous fine asphalt matrix.
+# Actual angular gravel, not beads or isolated spherical pebbles.
+coarse=@Chippings(seed=$seed,count=4300,size=.03125,uneven=.44)
+finer=@Aggregate(seed=$seed+1,count=5800,size=.0095,sand=.42,angular=.93)
+small=fractal($seed+2,113,octaves=5,roughness=.70)
+micro=fractal($seed+3,410,octaves=5,roughness=.72)
+grain=voronoi($seed+4,385,output=shade)
+patch=fractal($seed+5,11,octaves=5,roughness=.64)
+# Exposed broken surfaces are worn to different levels and retain variable thin bitumen film.
+exposure=clamp(.38+$age*.61+(patch-.5)*.28+(coarse.tone-.5)*.52,0,1)
+large_face=coarse.mask
+fine_face=finer.mask*(1-large_face)
+face=max(large_face,fine_face)
+tone=clamp(.5+(coarse.tone-.5)*.66+(coarse.face-.5)*.21+(small-.5)*.20+(grain-.5)*.23,0,1)
+stone=gradient_stops(tone,.04,srgb(38,39,38),.28,srgb(62,63,61),.50,aggregate,.74,srgb(141,140,128),.97,srgb(192,185,168))
+smallstone=gradient_stops(finer.tone,.04,srgb(39,40,39),.48,srgb(73,74,71),1,srgb(120,117,109))
+bare=blend(smallstone,stone,large_face)
+film=blend(binder,srgb(53,54,51),small*.22+grain*.16+patch*.12)
+exposed=blend(film,bare,face*exposure)
+# A minority of light mineral edges exposed by traffic, not baked white cavity highlights.
+mineral_edge=smoothstep(small*.36+grain*.49+coarse.tone*.15,.63,.87)*large_face*$age
+out base_color=blend(exposed,srgb(181,174,156),mineral_edge*.62)
+# Rollers compress the surface; small aggregate remains embedded, with narrow interstices.
+hshape=blend(finer.height,coarse.height,large_face)
+matrix_h=.435+(micro-.5)*.064+(small-.5)*.052
+stones_h=.57+(hshape-.5)*(.30-$compactness*.20)+(coarse.face-.5)*.020+(micro-.5)*.060
+mass=blur(blend(.435,.57+(hshape-.5)*(.30-$compactness*.20),face*.92),.00025)
+out height=clamp(mass+blend(matrix_h-.435,stones_h-(.57+(hshape-.5)*(.30-$compactness*.20)),face)+(patch-.5)*.047,0,1)
+out roughness=clamp(blend(.82+(micro-.5)*.11,.74+(small-.5)*.12+(grain-.5)*.06,face*exposure)-smoothstep(hshape,.61,.88)*face*exposure*.085+$age*.05,.53,.98)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.005,$surface.scale)

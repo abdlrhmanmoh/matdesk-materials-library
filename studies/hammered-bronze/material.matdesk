@@ -1,0 +1,30 @@
+# Hammered Bronze: Overlapping hand-planished dents, fine abrasion and darker recesses in warm bronze.
+matdesk 1
+graph HammeredBronze(
+  seed: int = 17 "Variation",
+  hammer: number 0..1 = .66 "Hammer depth",
+  tarnish: number 0..1 = .76 "Oxide on the surface",
+  metal: color = srgb(191,133,82) "Bronze"
+)
+surface(width=0.35,height=0.35,depth=0.002)
+# Overlapping shallow strikes with unequal radii and softened cusps.
+x = u()+(fractal($seed+1,9,octaves=3)-.5)*.029
+y = v()+(fractal($seed+2,7,octaves=3)-.5)*.026
+gap = sample(voronoi($seed,22,16,output=border),x,y)
+d = sample(voronoi($seed,22,16,output=near),x,y)
+bowl = blur(d*d,.0023)
+drift = fractal($seed+6,5,octaves=5)
+lip = 1-smoothstep(gap,.003,.038+drift*.071)
+tool = fractal($seed+5,120,octaves=4)
+abrasion = @Scratches(seed=$seed+6,count=530,length=.043,spread=360,deep=.3)
+# The polishing wheel reaches the crests first.
+crest = lip*(.41+.39*drift+.31*tool)
+wear = clamp(crest*.90+abrasion*.25,0,1)
+oxide = clamp($tarnish*1.33*(1-wear)*(.85+.36*drift),0,1)
+out height = clamp(.25+(bowl*.87+lip*.17)*$hammer+(tool-.5)*.012-abrasion*.009,0,1)
+patina = blend(srgb(22,15,13),srgb(68,38,21),clamp(tool*.39+drift*.46,0,1))
+out base_color = blend(blend(metal,srgb(235,183,120),wear*.38),patina,oxide)
+out roughness = clamp(.35+oxide*.23-wear*.14+(tool-.5)*.14+abrasion*.11,.18,.82)
+out metallic = 1-oxide*.77
+out normal = normal(height,$surface.scale,filter=sobel)
+out ao = occlusion(height,.018,$surface.scale)
