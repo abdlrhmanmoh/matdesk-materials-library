@@ -6,6 +6,120 @@
   "candidate_source_commit": "9eda84fc003be878a30a290c5eba6c4354d92714",
   "cases": [
     {
+      "elapsed_seconds": 0.513,
+      "failures": [],
+      "id": "concrete-block-wall",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "efee949b696bf834b872338ecc48aac610be8b395b721f19328eee2f5eb73c8b",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "25e37163c02ef01bccce6181bb658cba70cbc7ae5b364ab11c9ff2ba67d0abee",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "5bb82e5e79882172116e08ca1a495147c3e9c8e2c78900f4cf8bad6dbfcd8e5b",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "7afeeb7f69d244978925bdcc77ddb241966661ad2f59479f2ac8f4c28b1740fe",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "d3789c52dbd7015638c096f3f589397dd6829572c4e6c0513dfef153fec1e51e",
+          "png_color_type": 0,
+          "width": 512
+        }
+      },
+      "size": 512,
+      "status": "pass"
+    },
+    {
+      "elapsed_seconds": 7.159,
+      "failures": [],
+      "id": "concrete-block-wall",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "bbd605a8b3a05d2eaa5cd1cd5c6aaa7d50fb6d1d7e2c5f595d417edd868ad000",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "b6c68d29d384b33e997c01db0ec790c017f9d1c963c91c18318c380d701954ad",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "9e7da950438e3a6714445d2809133b1273e3e095ab9af8e50970099c45175a30",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "78b1dd80c5239d621101621de32b95f8715ba898485d0f1488c28a76725239ca",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "f7c1ca1ce007eb7692b9a7f523884d7d94e73565d6975439b3c73aa59ce87c48",
+          "png_color_type": 0,
+          "width": 2048
+        }
+      },
+      "size": 2048,
+      "status": "pass"
+    },
+    {
       "elapsed_seconds": 0.579,
       "failures": [],
       "id": "gray-wool-felt",
@@ -120,13 +234,14 @@
       "status": "pass"
     }
   ],
-  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 464 exact fingerprints, 76/76 cases.",
+  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 476 exact fingerprints, 78/78 cases.",
   "engine": {
     "binary_sha256": "5a11f61235e0f546c9343c3fc759f47b41b5b3aedd667ac3450350a8ec2c1062",
     "version": "matdesk 0.7.0"
   },
   "errors": [],
   "material_ids": [
+    "concrete-block-wall",
     "gray-wool-felt"
   ],
   "record_new": false,
@@ -136,10 +251,10 @@
   ],
   "status": "pass",
   "summary": {
-    "cases": 2,
+    "cases": 4,
     "failed": 0,
-    "maps_compared": 12,
+    "maps_compared": 24,
     "new_baselines": 0,
-    "passed": 2
+    "passed": 4
   }
 }
