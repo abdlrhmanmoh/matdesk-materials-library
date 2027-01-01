@@ -1,0 +1,34 @@
+# Original brown oil-tempered perforated hardboard (pressed exploded wood fibres).
+# Standard 1 inch centres and 9/32 inch drilled/punched holes, 8×8 grid per repeat.
+matdesk 1
+graph HardboardPegboard(
+ seed:int=29 "Compressed wood-fiber distribution",
+ hole:number 0..1=.50 "Hole diameter",
+ temper:number 0..1=.74 "Smooth tempered surface",
+ board:color=srgb(121,83,51) "Natural brown hardboard"
+)
+surface(width=.2032,height=.2032,depth=.00072)
+x=(fract(u()*8)-.5)*.0254
+y=(fract(v()*8)-.5)*.0254
+d=sqrt(x*x+y*y)
+fine=fractal($seed+1,320,octaves=4,roughness=.69)
+patch=fractal($seed+2,24,octaves=4,roughness=.61)
+wood=@Felt(density=1,seed=$seed,count=105000,length=.008,width=.00023,curl=.44,kink=.64,along=.14,degrees=7,loose=.008,tall=.001)
+short=@Felt(density=1,seed=$seed+3,count=26000,length=.012,width=.00023,curl=.58,kink=.53,along=.11,degrees=9,loose=.014,tall=.001)
+grain=fractal($seed+4,185,octaves=4,roughness=.65)
+micro=fractal($seed+5,470,octaves=3,roughness=.70)
+r=.003271875+$hole*.00060
+edge=d-r-(fine-.5)*.00011
+mask=smoothstep(edge,-.00006,.00006)
+rim=smoothstep(edge,.00001,.00023)
+tone=clamp(.48+(patch-.5)*.14+(grain-.5)*.18+(fine-.5)*.14+(wood.tone-.5)*wood.mask*.15+(short.tone-.5)*short.mask*.12,0,1)
+body=gradient_stops(tone,0,srgb(90,59,36),.27,srgb(112,74,45),.5,board,.79,srgb(157,113,76),1,srgb(178,132,91))
+fibre=blend(srgb(101,65,41),srgb(172,122,80),short.tone)
+face=blend(body,fibre,short.mask*.11)
+out base_color=blend(face,srgb(148,107,67),(1-rim)*.09)
+out height=clamp(mask*(.41+rim*.19+(fine-.5)*(.046-.022*$temper)+(wood.height-.5)*.038+(short.height-.5)*.022+(micro-.5)*.021),0,1)
+out roughness=clamp(.82-$temper*.24+(fine-.5)*.10+(wood.tone-.5)*wood.mask*.056+(1-rim)*.045,.49,.87)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=1
+out opacity=mask

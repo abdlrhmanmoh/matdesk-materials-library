@@ -1,0 +1,36 @@
+{
+  "id": "brown-hardboard-pegboard",
+  "name": "Hardboard Pegboard",
+  "category": "wood",
+  "description": "Tempered natural brown pressed wood-fibre pegboard, 7.14mm nominal holes on regular 25.4mm centers. Fine compacted fiber structure and subdued sheen, 6.214% actual open area via opacity. Front surface only; board thickness and bore sidewalls belong to target geometry.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.2032,
+    0.2032
+  ],
+  "depth_m": 0.00072,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "opacity_preview": "opacity-proof.webp",
+  "additional_maps": [
+    "opacity"
+  ],
+  "tags": [
+    "wood",
+    "hardboard",
+    "pegboard",
+    "perforated",
+    "opacity",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}
