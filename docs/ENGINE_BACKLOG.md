@@ -1,10 +1,10 @@
 # Matdesk — Material Library Stress-Test Backlog
 **Engine:** public Matdesk v0.7.0, Linux x86-64.  
-**Updated:** 2027-01-01 22:30 Cairo; 35 independently art-approved materials.  
+**Updated:** 2027-01-01 22:36 Cairo; 36 independently art-approved materials.  
 **Scope:** real authoring and rendering friction, not general art-direction critique. A poor graph result is not automatically an engine bug.
 
 ## Confirmed engine bugs
-MDL-17 is a newly confirmed fast-sphere preview artifact; the exported PBR maps and native path-traced sphere remain correct. The DSL failures below are reproducible feature gaps, not crashes. Existing v0.6-era findings need re-testing against the current engine before being called current bugs.
+MDL-17 was confirmed on public v0.7.0: its fix and MDL-01–16 are marked done by the engine maintainer on development branch agents/library-backlog; not yet in a public release. The exported PBR maps and native path-traced sphere remain correct. The DSL failures below are reproducible feature gaps, not crashes. Existing v0.6-era findings need re-testing against the current engine before being called current bugs.
 
 ## P0/P1 — high-value feature requests
 
@@ -259,11 +259,13 @@ Update this log as every new material is reviewed and approved; record a new iss
 
 | White Marble | 8.0 | Positive: varied asymmetrical fine vein clusters and 8.55µm polished relief; 12/12 new exact hashes, no new confirmed engine defect |
 
+| Black Powder Coat | 8.4 | Positive: measured 56.39µm fine cured dielectric coating; six 2K maps and 12/12 new hashes; no new confirmed defect |
+
 ## Compatibility regression gate — 2027-01-01
 
 Pixel SHA-256 baselines for every approved graph at 512 and 2048 are recorded in [regression-baseline.json](../qa/regression-baseline.json). Native v0.7.0 re-export: **110/110 maps matched, 18/18 graph/resolution cases passed**. A deliberately modified single 16-bit height pixel (one sample increment) correctly failed, identifying the map and pixel delta with exit 1; baseline unchanged. See [regression contract](REGRESSION.md) and [verification proof](../qa/regression-proof.json). Record new approved materials alongside their graph and review; never silently refresh old hashes. The library workflow checks official public binaries; the engine maintainer can invoke the same suite from the existing pre-release check script on a freshly built candidate.
 
-Current baseline: **428 pixel fingerprints** across 35 approved graphs (512 + 2048), including opacity and transmission; all 428/428 passed [hosted GitHub Actions](https://github.com/abdlrhmanmoh/matdesk-materials-library/actions/runs/53193981104).
+Current baseline: **440 pixel fingerprints** across 36 approved graphs (512 + 2048), including opacity and transmission. Previous 428/428 matched on [hosted GitHub Actions](https://github.com/abdlrhmanmoh/matdesk-materials-library/actions/runs/53194706499). All 12 newly recorded hashes independently re-exported and matched locally; all previous hashes unchanged. Public v0.7.0 remains the reference. The newly fixed development branch should run this exact gate before public release.
 
 ~~**Deferred study:** Quartersawn white oak~~ V5 (7.8/10) was not published; the ray anatomy remained too graphic. MDL-12 records the verified continuous-surface limitation and a proposed timber anatomy extension, not an art failure labeled as a bug.
 > **Tool gap closed:** see MDL-12, `@QuarterSawn`. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
@@ -300,3 +302,5 @@ Current baseline: **428 pixel fingerprints** across 35 approved graphs (512 + 20
 
 **Deferred study — mixed river gravel:** V2 7.7, V4 7.8. See MDL-18 for actual heightfield vs reduced relief proof. No approved material or regression hash added; real rounded stone reference and side-profile quality not yet met.
 > **Open.** Depends on MDL-18.
+
+**Deferred study — green/star moss:** V2 7.0/10. Actual photographed and botanical Syntrichia star moss leaves are individual narrow pointed radial leaves 4–6mm on 1–2cm turf (https://www.bibsbryology.org/wp-content/uploads/2020/12/Syntrichia-ruralis-subsp.-ruralis.pdf). Native @MossClumps V2 with larger radial shoots and golden-green pigment looked curled broad coral-like stars and smooth green mounds instead. A different botanical tapered leaf construction, layered rosette silhouettes, center, older basal leaves and actual geometry cards for overlap/hairpoints would improve it; reinforces MDL-18 optional geometry-based workflow. No confirmed engine defect, not approved.

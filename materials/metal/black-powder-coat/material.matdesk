@@ -1,0 +1,29 @@
+# Original fine-textured black polyester powder coating on metal.
+# Matte dielectric cured coating, not exposed metallic substrate.
+matdesk 1
+graph BlackPowderCoat(
+ seed:int=60 "Microtexture",
+ texture:number 0..1=.68 "Fine texture strength",
+ gloss:number 0..1=.36 "Surface sheen",
+ paint:color=srgb(31,32,32) "Coating color"
+)
+surface(width=.060,height=.060,depth=.00010)
+# Closely connected smooth microknolls, irregular shallow saddles, no exposed individual powder grains.
+wx=fractal($seed+1,110,octaves=4,roughness=.62)-.5
+wy=fractal($seed+2,117,octaves=4,roughness=.64)-.5
+near=voronoi($seed+3,148,160,jitter=1,output=near) | warp(wx,wy,.0030)
+cell=voronoi($seed+3,148,160,jitter=1,output=shade) | warp(wx,wy,.0030)
+fine=fractal($seed+4,360,octaves=4,roughness=.66)
+smaller=voronoi($seed+5,260,242,jitter=1,output=near)
+flow=fractal($seed+6,68,octaves=4,roughness=.57)
+bulge=1-smoothstep(near,.21,.69)
+grain=1-smoothstep(smaller,.12,.68)
+skin=blur(clamp(.46*bulge+.22*grain+.15*fine+.10*flow+.07*cell,0,1),.00060)
+# Fine wrinkle finish retains a solid opaque pigment, reflectance comes from normals.
+out height=clamp(.45+(skin-.5)*(.35+$texture*.43)+(fine-.5)*.025,0,1)
+tone=clamp(.50+(flow-.5)*.20+(fine-.5)*.12,0,1)
+out base_color=gradient_stops(tone,0,srgb(26,27,27),.5,paint,1,srgb(37,38,38))
+out roughness=clamp(.72-$gloss*.30+(skin-.5)*.075+(fine-.5)*.035,.28,.82)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=1

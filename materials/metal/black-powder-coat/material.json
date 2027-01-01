@@ -1,0 +1,33 @@
+{
+  "id": "black-powder-coat",
+  "name": "Black Powder Coat",
+  "category": "metal",
+  "description": "Clean factory-applied fine textured matte black polyester powder coating on metal. Fused shallow micro-knolls with softly broken reflection; actual 56.39\u00b5m height span. Dielectric cured paint, not exposed metal.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.06,
+    0.06
+  ],
+  "depth_m": 0.0001,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "paint",
+    "powder coat",
+    "black",
+    "matte",
+    "metal substrate",
+    "dielectric",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}
