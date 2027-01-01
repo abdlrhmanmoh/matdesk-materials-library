@@ -1,0 +1,145 @@
+{
+  "baseline_reference_engine": {
+    "binary_sha256": "ac20468585090965201b0c980a0d0bd82df003e214241b100d8ceac107da8c13",
+    "version": "matdesk 0.7.0"
+  },
+  "candidate_source_commit": "9eda84fc003be878a30a290c5eba6c4354d92714",
+  "cases": [
+    {
+      "elapsed_seconds": 0.579,
+      "failures": [],
+      "id": "gray-wool-felt",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "3b874d3ba46c638fc3094f8e92fb744ca974893873f8885f54e23760f9b6311b",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "d584c47bd223de621b7679de9dd56ae2dd9e0128a2aafc8a78cc0a18b7a79525",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "8e06b750d832d49ebd5087059091c890e6143bd68ea28c9db59fea0037c34962",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "d6e33e808642f582624715f98d22177238e43e6c9d92a2f5904b90aae8d5d1ee",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "05c1c36e2f5926952b7c0b935134f1fd2d4f86645e62c7a571e8c7ba388715b0",
+          "png_color_type": 0,
+          "width": 512
+        }
+      },
+      "size": 512,
+      "status": "pass"
+    },
+    {
+      "elapsed_seconds": 6.769,
+      "failures": [],
+      "id": "gray-wool-felt",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "013d623a42d7644be206ad1bf70ccd1352017e0ac5846ff70f15445c16df05c6",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "997d20e88d69eb89be6031a90eef3f2035a06eaa3198e9e9e6e2696e2ef150a7",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "af00916295d05efdd7328db196cf4d5100a7027e92db53e3e331038f67e368f4",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "2decefc483e551350ebaf4c3a43c158ba6a0b0827c43ae312a449c58bc8a1637",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "ea4fbf27290e87ce9c84009e44307867e0734118b8825915509d3ee45387dece",
+          "png_color_type": 0,
+          "width": 2048
+        }
+      },
+      "size": 2048,
+      "status": "pass"
+    }
+  ],
+  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 464 exact fingerprints, 76/76 cases.",
+  "engine": {
+    "binary_sha256": "5a11f61235e0f546c9343c3fc759f47b41b5b3aedd667ac3450350a8ec2c1062",
+    "version": "matdesk 0.7.0"
+  },
+  "errors": [],
+  "material_ids": [
+    "gray-wool-felt"
+  ],
+  "record_new": false,
+  "sizes": [
+    512,
+    2048
+  ],
+  "status": "pass",
+  "summary": {
+    "cases": 2,
+    "failed": 0,
+    "maps_compared": 12,
+    "new_baselines": 0,
+    "passed": 2
+  }
+}
