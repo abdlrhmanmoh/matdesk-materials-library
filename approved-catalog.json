@@ -1114,5 +1114,42 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/organic/bamboo-slat-mat"
+  },
+  {
+    "id": "woven-wire-mesh",
+    "name": "Woven Wire Mesh",
+    "category": "metal",
+    "description": "Plain-woven stainless steel screen with alternating over-under crimp, 6.35mm pitch and 1.2mm wire diameter. 65.89% mean open area exported as opacity; front-surface heightfield, not actual round wire geometry.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.1016,
+      0.1016
+    ],
+    "depth_m": 0.0036,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "additional_maps": [
+      "opacity"
+    ],
+    "tags": [
+      "stainless steel",
+      "wire",
+      "mesh",
+      "screen",
+      "woven",
+      "opacity",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/metal/woven-wire-mesh"
   }
 ]
