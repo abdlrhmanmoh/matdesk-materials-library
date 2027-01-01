@@ -246,7 +246,28 @@ The independent reviewer flagged normal-map x-edge/global-interior average ratio
   ```
 
 - **Workaround** Record the checkout revision and SHA-256 of the binary beside the previews, as in [the study manifest](../studies/checks.json).
-- **Proposal** Allow the build to supply an optional immutable revision for a verbose version query and batch provenance. Preserve the existing version string and default output when absent. Test builds with and without a revision, including a source archive without Git, and verify identical maps. This is a provenance gap, not a rendering defect.
+- **Proposal** Allow the build to supply an optional immutable revision for a verbose version query and batch provenance. Preserve the existing version string and default output when absent. Test builds with and without a revision, including a source archive without Git, and verify identical maps. This would help reviewers reproduce a render.
+
+### MDL-21 — Detect lost mask coverage in low-resolution previews (P2, authoring)
+- **Observed** with Matdesk `9eda84f`. The bamboo study has 48 rods on a 144 mm repeat. At the recommended 192 px step size there are exactly four samples per pitch. Sample centers miss every opening. The final opacity is solid even though a 512 px export contains gaps. This illustrates undersampling. The seam check passes. Similar losses affect joints and shingle edges.
+- **Reproduce** from the library root with default parameters. Run both sizes for each graph.
+
+  ```sh
+  for id in bamboo-slat-mat sandstone-pavers asphalt-roof-shingles; do
+    for size in 192 512; do
+      matdesk "studies/$id/material.matdesk" --steps "$size"
+    done
+  done
+  ```
+
+| Binding | 192 px | 512 px |
+|---|---|---|
+| Bamboo `opacity` | constant 1 | 0–1, mean 0.88 |
+| Paver `mask` | 0.27–1, under 0.1% differs from 1 | 0–1, mean 0.98 |
+| Shingle `top` | constant 1 | 0–1, mean 0.99 |
+
+- **Workaround** Inspect again at another size before changing physical dimensions. For bamboo, 256, 512, 768 and 1024 all gave 0–1 opacity with mean 0.88 at this seed.
+- **Proposal** Offer an opt-in second sampling size for flat or sparse warnings. Report the final binding range alongside the inner operator. Here the warning says `rodMask (smoothstep): 0 everywhere` while `rodMask = 1 - smoothstep(...)` is 1 everywhere. Test a true constant, a narrow periodic gap, and an inverted mask. Leave default PBR sampling unchanged.
 
 ## Material-by-material stress-test log
 

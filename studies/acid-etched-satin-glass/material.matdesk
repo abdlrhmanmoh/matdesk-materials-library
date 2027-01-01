@@ -1,0 +1,21 @@
+# Original clear one-sided satin-frosted glass surface, not opaque milk glass.
+# 200mm surface repeat; true microscopic texture mostly represented by BSDF roughness.
+# The pane is 5 mm thick. Height represents only unresolved microrelief.
+matdesk 1
+graph AcidEtchedSatinGlass(
+ seed: int=57 "Fine surface variation",
+ frosting: number 0..1=.67 "Diffuse transmission amount",
+ tint: color=srgb(244,248,245) "Nearly neutral glass tint"
+)
+surface(width=.20,height=.20,depth=.000015,ior=1.5,thickness=.005)
+fine=fractal($seed+1,820,octaves=3,roughness=.71)
+micro=voronoi($seed+2,1024,output=shade)
+even=fractal($seed+3,50,octaves=4,roughness=.52)
+# Individual etched microfeatures are below practical map resolution. Represent spatially averaged roughness, no faux macro bumps.
+out height=clamp(.50+(fine-.5)*.10+(micro-.5)*.06,0,1)
+out base_color=tint
+out metallic=0
+out roughness=clamp(.15+$frosting*.51+(fine-.5)*.019+(even-.5)*.009,.16,.75)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=1
+out transmission=1

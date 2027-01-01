@@ -1,0 +1,27 @@
+# Original pressed natural grey melange wool felt top surface.
+# Nonwoven entangled wool fibers, not a knitted or woven structure.
+matdesk 1
+graph GrayWoolFelt(
+ seed:int=68 "Fiber arrangement",
+ loft:number 0..1=.58 "Surface fiber loft",
+ wool:color=srgb(139,135,127) "Natural grey wool blend"
+)
+surface(width=.060,height=.060,depth=.00055)
+patch=fractal($seed+1,53,octaves=5,roughness=.68)
+broad=fractal($seed+2,16,octaves=4,roughness=.66)
+micro=fractal($seed+3,570,octaves=4,roughness=.72)
+# Dense compressed wool mat, with finer curls and intermingled darker and lighter fibers.
+baseH=.39+(patch-.5)*.085+(broad-.5)*.040+(micro-.5)*.030
+fib=@Fuzz(ground=baseH,where=1,scale=.06,seed=$seed+4,count=140000,length=.014,width=.00064,lift=.115,curl=.83,kink=.56,degrees=100,loose=$loft)
+long=@Fuzz(ground=baseH,where=smoothstep(patch,.28,.74),scale=.06,seed=$seed+5,count=16000,length=.037,width=.00048,lift=.135,curl=.92,kink=.62,degrees=120,loose=$loft)
+baseFib=baseH+max(0,fib.height-baseH)*fib.mask*(.42+$loft*.42)
+out height=clamp(baseFib+max(0,long.height-baseH)*long.mask*$loft*.68,0,1)
+baseT=clamp(.50+(patch-.5)*.24+(broad-.5)*.19+(micro-.5)*.15,0,1)
+base=gradient_stops(baseT,0,srgb(109,103,96),.5,wool,1,srgb(168,163,154))
+shortTone=gradient_stops(fib.tone,.0,srgb(81,79,77),.25,srgb(122,117,110),.52,srgb(148,144,136),.78,srgb(171,167,158),1,srgb(210,204,193))
+longTone=gradient_stops(long.tone,0,srgb(111,105,99),.45,srgb(148,144,136),1,srgb(187,181,169))
+out base_color=blend(blend(base,shortTone,fib.mask*.80),longTone,long.mask*.61)
+out roughness=clamp(.90+(micro-.5)*.055+(fib.tone-.5)*.086+long.mask*.028,.79,.98)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.00068,$surface.scale)

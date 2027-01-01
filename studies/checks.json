@@ -22,6 +22,12 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "hammer=0",
+      "changed_512": [
+        "ao",
+        "height",
+        "normal"
+      ],
       "original_sha256": "981578f54c4d7effa6189a45f573f91c0b8f14cc2e825f0d4cd99ecaa3dd2a65"
     },
     "verdigris-copper": {
@@ -44,6 +50,15 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "oxidation=0",
+      "changed_512": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
       "original_sha256": "c7f501ae941893f76489353bc053df44357454188bd4bb9824f9ca8277f267fd"
     },
     "honed-travertine": {
@@ -65,6 +80,14 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "porosity=0",
+      "changed_512": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
       "original_sha256": "38a4f6688fc77796dc848add9a5aa1aef9acd9e447656a162593a084d0c399d8"
     },
     "salt-eroded-sandstone": {
@@ -86,6 +109,12 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "erosion=0",
+      "changed_512": [
+        "ao",
+        "height",
+        "normal"
+      ],
       "original_sha256": "10146a7ebfd3b6cd6e5ed579a3eb520cbd8af4922b8effe6186f0ef3bcd2cab9"
     },
     "fish-scale-ceramic": {
@@ -107,6 +136,14 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "grout_mm=4",
+      "changed_512": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
       "original_sha256": "46cd0f0515c5f27ecd61e91d8e1fef7f5a20828e7a12518c21147dadb2459d69"
     },
     "basalt-hex-setts": {
@@ -128,6 +165,14 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "joint_mm=7",
+      "changed_512": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
       "original_sha256": "ca05f20cd2b3e3d510a094f79b8dd35d72bcd4c546c5297da7fabc81d17601fb"
     },
     "cork-composite": {
@@ -149,6 +194,12 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "compression=0",
+      "changed_512": [
+        "ao",
+        "height",
+        "normal"
+      ],
       "original_sha256": "47f6e4b5f19b5a9fd8cb7cdafdc89dae93e4e429e35be94a4390c2461d336e50"
     },
     "coarse-jute-sacking": {
@@ -172,6 +223,15 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "yarn_width=.45",
+      "changed_512": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "opacity",
+        "roughness"
+      ],
       "original_sha256": "d59fd7ee2d0d246397aba2471c2d79c18b25f04b7b1bf79661d700c5ba32715a"
     },
     "recycled-paper-pulp": {
@@ -192,6 +252,13 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "flecks=0",
+      "changed_512": [
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
       "original_sha256": "97ea3c152d34156557a1ba68aafd73680000a18dd9f50d1bfb7e706e201bdbb5"
     },
     "coin-grip-rubber": {
@@ -213,6 +280,14 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "diameter_mm=21",
+      "changed_512": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
       "original_sha256": "861ee69ddd8312927fc6ad56b7e25ad1b46d260287214647fe78e79757fa1413"
     },
     "galvanized-spangle": {
@@ -233,6 +308,10 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "sheen=0",
+      "changed_512": [
+        "roughness"
+      ],
       "original_sha256": "31f85d1e2e33c5440f91078e095273186b2d1b632e81584eccdb6331bff222aa"
     },
     "coquina-limestone": {
@@ -254,6 +333,14 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "shell_amount=0",
+      "changed_512": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
       "original_sha256": "b009ca99a5424893993fb1702bea9e3df14bea9949d11af03df8ed06d5a113b4"
     },
     "reclaimed-red-clay-brick": {
@@ -275,6 +362,14 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "weathering=1",
+      "changed_512": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
       "original_sha256": "d265f6c3c225079450ee583b6f989978fe9c717e431688c571c49b585b4f8fc3"
     },
     "cream-marble-terrazzo": {
@@ -295,6 +390,14 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "size=.035",
+      "changed_512": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
       "original_sha256": "ce95726772770ce8a73dca92c05c92f89075e1db26f6de1e3ead152928e66728"
     },
     "fine-sand-lime-plaster": {
@@ -316,6 +419,14 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "trowel=0",
+      "changed_512": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
       "original_sha256": "6cfe970811358e313643eed5a236bbb8a12564e70b6f0b6bef60d41d89b58a06"
     },
     "satin-brushed-stainless-steel": {
@@ -339,6 +450,14 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "brush=0",
+      "changed_512": [
+        "anisotropy",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
       "original_sha256": "9e29ced6adc288a83d5f56f96718aa8f11f8fdf4a140e891927f1ad9cacf425e"
     },
     "weathered-dense-asphalt": {
@@ -360,6 +479,11 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "age=0",
+      "changed_512": [
+        "base_color",
+        "roughness"
+      ],
       "original_sha256": "ea60a353cfed8210a036934dfd8c9ecc46eb8741d114034db424415bef55eb80"
     },
     "natural-veg-tan-cowhide": {
@@ -380,6 +504,13 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "grain=0",
+      "changed_512": [
+        "ao",
+        "base_color",
+        "height",
+        "normal"
+      ],
       "original_sha256": "8940b1b65e1e3b719a28a5ce620ba9c0cb756b3eedb17bb660e25487985ffadb"
     },
     "map-lichen-granite": {
@@ -401,6 +532,14 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "coverage=0",
+      "changed_512": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
       "original_sha256": "b07bc2c838253d82a4995bd4843af45eed9cd3a878e009a3801adff443f961c8"
     },
     "wind-rippled-dune-sand": {
@@ -422,6 +561,14 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "relief=0",
+      "changed_512": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
       "original_sha256": "b6d67d29fae7c0f0ffbcf428b4b3c61f539773c583dad3ff05630d8e51753141"
     },
     "natural-riven-black-slate": {
@@ -443,6 +590,12 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "cleft=0",
+      "changed_512": [
+        "ao",
+        "height",
+        "normal"
+      ],
       "original_sha256": "d802cca0ef555ee90df93079e07633c70d5115c304f6ce853114d82aa1f7d1be"
     },
     "clean-sand-cast-gray-iron": {
@@ -464,6 +617,12 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "mold_grain=0",
+      "changed_512": [
+        "ao",
+        "height",
+        "normal"
+      ],
       "original_sha256": "8fb027d5a98e8aa28b4db8d46d6b15ee772fe68fc62c16bd05f711d5c069a43a"
     },
     "green-handmade-zellige": {
@@ -485,6 +644,10 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "variation=0",
+      "changed_512": [
+        "base_color"
+      ],
       "original_sha256": "f915c85029a54c21a72d9e48209ef900c18cfb1b6c19e85c91c8be335def9a3e"
     },
     "pale-low-density-aac": {
@@ -506,6 +669,14 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "porosity=0",
+      "changed_512": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
       "original_sha256": "a530db8233ef84977196ea6f4e0c2077451e554524e30decb56eb25caee50fe5"
     },
     "adherent-weathering-steel": {
@@ -526,6 +697,11 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "maturity=0",
+      "changed_512": [
+        "base_color",
+        "roughness"
+      ],
       "original_sha256": "2085d9698dda16e84e05bc6c803417ecd1ec8bcc6590b298f464a248f8d78f9e"
     },
     "weathered-whitewashed-earthen-plaster": {
@@ -547,6 +723,14 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "damage=1",
+      "changed_512": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
       "original_sha256": "ac2fd7a64cbcf649b95a193e5ea1b4f36ae8110f35bb9f6dcbc2444aa66383da"
     },
     "sage-marbled-linoleum": {
@@ -567,6 +751,10 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "marbling=0",
+      "changed_512": [
+        "base_color"
+      ],
       "original_sha256": "cfbd5e1567de6b23aae69fc957e86f189cb87356d517062ed62b7747e7ffb4b7"
     },
     "ochre-star-encaustic-cement": {
@@ -588,6 +776,14 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "wear=0",
+      "changed_512": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
       "original_sha256": "b2e7ef797d29f2ab8834eee55404c063bdf51ad624dfc3d73ad62fd8dc23f9db"
     },
     "blue-fleck-sbr-rubber-floor": {
@@ -609,7 +805,565 @@
         "roughness"
       ],
       "seam_cuts_512": 0,
+      "control": "compression=0",
+      "changed_512": [
+        "ao",
+        "height",
+        "normal"
+      ],
       "original_sha256": "74cb0fc954b61f5cb2ed03b5bde16d300d5a92fbfd57cbd00776884a0ade73c8"
+    },
+    "fair-faced-concrete": {
+      "graph_sha256": "c2b9a167cad37d60b605b66bc807a5afd9a358b152bacefe1e1898e0f0a2e5a3",
+      "maps_1024": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "repeat_256": true,
+      "seed_changes_256": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
+      "seam_cuts_512": 0,
+      "control": "air_voids=0",
+      "changed_512": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
+      "original_sha256": "c14a5dd42cb3bca4e491cb94b204b48e7ad7fe2e8419a27e1e88771e85db446f"
+    },
+    "acid-etched-satin-glass": {
+      "graph_sha256": "571d97c6cabfb277f5b197aa381c07d7caf453e8cd38487e8848f11fbd6f9948",
+      "maps_1024": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness",
+        "transmission"
+      ],
+      "repeat_256": true,
+      "seed_changes_256": [
+        "height",
+        "normal",
+        "roughness"
+      ],
+      "seam_cuts_512": 0,
+      "control": "frosting=0",
+      "changed_512": [
+        "roughness"
+      ],
+      "original_sha256": "7017bbda0ea51b15bcf19d57a2868f10bb75bc0a9516e50da9a5926faca98236"
+    },
+    "mediterranean-barrel-clay-roof": {
+      "graph_sha256": "a2c2f0a9dd29324eeeb209c178460f43177f3f9ee2acf6e54f725304f01dc903",
+      "maps_1024": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "repeat_256": true,
+      "seed_changes_256": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
+      "seam_cuts_512": 0,
+      "control": "age=0",
+      "changed_512": [
+        "base_color",
+        "roughness"
+      ],
+      "original_sha256": "8902382e8cb6e822d0c3e2ae62700d37fe6354ad2160c36ef1573ecc5abc05bc"
+    },
+    "single-face-b-flute-kraft": {
+      "graph_sha256": "2a225d413b5ca75ed20436f6e22f402a881c7aacebd2b96aa2209a151ffefda2",
+      "maps_1024": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "repeat_256": true,
+      "seed_changes_256": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
+      "seam_cuts_512": 0,
+      "control": "crush=1",
+      "changed_512": [
+        "ao",
+        "height",
+        "normal"
+      ],
+      "original_sha256": "f26fff3914d7fe07ad9290c81df6bde111b7c9d9bb5acbb881abe19a995907f2"
+    },
+    "white-subway-tiles": {
+      "graph_sha256": "9b83453283a3db2739575572bf6600089b459f74a73f03f6d63e3fa81e8084e4",
+      "maps_1024": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "repeat_256": true,
+      "seed_changes_256": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
+      "seam_cuts_512": 0,
+      "control": "grout=1",
+      "changed_512": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
+      "original_sha256": "0d0273bd4e60ae4d7b968d6bbda2f4be55ea1948c3f772dcbeb670887ce6ffcb"
+    },
+    "polished-gray-granite": {
+      "graph_sha256": "7ca752a716a8386c386238ee65404866c758da43fc7eee084180e6f335db8ad6",
+      "maps_1024": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "repeat_256": true,
+      "seed_changes_256": [
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
+      "seam_cuts_512": 0,
+      "control": "darkness=1",
+      "changed_512": [
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
+      "original_sha256": "ed11ec7995e4a2255bfc1b32523ca4cfd29f0f92e1635f34e8eeed72ce3e2f35"
+    },
+    "steel-diamond-plate": {
+      "graph_sha256": "c58e447d2f5218a7999a4a47abb79813a0553c6a1853ecbf317cb7c2781ebeb0",
+      "maps_1024": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "repeat_256": true,
+      "seed_changes_256": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "seam_cuts_512": 0,
+      "control": "wear=0",
+      "changed_512": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
+      "original_sha256": "ffce271c055bada9b76240ddbf5b9f9fb383d4ee6dea90374bff53255ef6318b"
+    },
+    "bamboo-slat-mat": {
+      "graph_sha256": "01f1443bdfe33155b0cdbe956c3063deef46f8e913fff65b5b5f04e19cb50816",
+      "maps_1024": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "opacity",
+        "roughness"
+      ],
+      "repeat_256": true,
+      "seed_changes_256": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "opacity",
+        "roughness"
+      ],
+      "seam_cuts_512": 0,
+      "control": "spacing=1",
+      "changed_512": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "opacity",
+        "roughness"
+      ],
+      "original_sha256": "0ecf378d98bf2c70f1ebce82262a940063a5207aab125a9e44cc0f65e4d6907d"
+    },
+    "woven-wire-mesh": {
+      "graph_sha256": "00f8fcb70f9555ea7f9ae2824060c1b251939c5437a1d00c93e54f625364fa65",
+      "maps_1024": [
+        "anisotropy",
+        "anisotropy_rotation",
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "opacity",
+        "roughness"
+      ],
+      "repeat_256": true,
+      "seed_changes_256": [
+        "anisotropy",
+        "anisotropy_rotation",
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "opacity",
+        "roughness"
+      ],
+      "seam_cuts_512": 0,
+      "control": "diameter=0",
+      "changed_512": [
+        "anisotropy",
+        "anisotropy_rotation",
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "opacity",
+        "roughness"
+      ],
+      "original_sha256": "b8da9e274f369f7d0078814dd85bab12cf95d451cc92f5554b6b413317894d4c"
+    },
+    "polished-white-marble": {
+      "graph_sha256": "d60440ca8e67f44f2047750c7b85ee1f0704d14c58baf45c7e620d4a1ccba803",
+      "maps_1024": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "repeat_256": true,
+      "seed_changes_256": [
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
+      "seam_cuts_512": 0,
+      "control": "veining=1",
+      "changed_512": [
+        "base_color"
+      ],
+      "original_sha256": "a28f8326b5608b256820077ab5dfe8e048c026c01f54bb7f714b099342272fc4"
+    },
+    "black-powder-coat": {
+      "graph_sha256": "b2b63f5a69deb9b00381390612488ab2d5d3051472773faf7bafb15662ce6844",
+      "maps_1024": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "repeat_256": true,
+      "seed_changes_256": [
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
+      "seam_cuts_512": 0,
+      "control": "texture=0",
+      "changed_512": [
+        "height",
+        "normal"
+      ],
+      "original_sha256": "b8ba3c03612a91ef62bf22f1e84d77fea05b04988e6685252bf7ad86565bbf36"
+    },
+    "terracotta-floor-tiles": {
+      "graph_sha256": "ecf235b2ca8be3021f4f10c9b28e8c14168920bc50837da634d0e470986db116",
+      "maps_1024": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "repeat_256": true,
+      "seed_changes_256": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
+      "seam_cuts_512": 0,
+      "control": "age=0",
+      "changed_512": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
+      "original_sha256": "a1e6cebdc2bf88e1f6f5f014b307f3a169301bb3de275b36236de1707e8f6ff5"
+    },
+    "gray-wool-felt": {
+      "graph_sha256": "f2e3e64065da4ac5f4ad6775485d975bc8a6bbcad23f1342eebfc3b4984e0959",
+      "maps_1024": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "repeat_256": true,
+      "seed_changes_256": [
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
+      "seam_cuts_512": 0,
+      "control": "loft=0",
+      "changed_512": [
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
+      "original_sha256": "37a3aaac4f34cf57190b3a10d83338c748e144ce27fde33ba464167f7b575ef2"
+    },
+    "concrete-block-wall": {
+      "graph_sha256": "7b28ee3d958476aa72ccb0296b47df9734ebe1262f96c9f371dc69a57fa27c4c",
+      "maps_1024": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "repeat_256": true,
+      "seed_changes_256": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
+      "seam_cuts_512": 0,
+      "control": "age=1",
+      "changed_512": [
+        "base_color"
+      ],
+      "original_sha256": "d4b2e6bdec5fcf4af69bf520530ab981dbf3e5fb1ab6f743486401f8711a5fe9"
+    },
+    "corrugated-metal": {
+      "graph_sha256": "61af2b05faa19aa28a66dc6def57bae322c4152e8c0df06fed074394c0b04ee1",
+      "maps_1024": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "repeat_256": true,
+      "seed_changes_256": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
+      "seam_cuts_512": 0,
+      "control": "sheen=0",
+      "changed_512": [
+        "roughness"
+      ],
+      "original_sha256": "6545cae91038c5dc95f4a872cd8d0cbad18b74d1c567c9544adfebb51e07f481"
+    },
+    "sandstone-pavers": {
+      "graph_sha256": "6e7b3963731bea518271b3835183db428b71e1d2b52745eb49e9101b86fb2bf2",
+      "maps_1024": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "repeat_256": true,
+      "seed_changes_256": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
+      "seam_cuts_512": 0,
+      "control": "banding=0",
+      "changed_512": [
+        "base_color",
+        "roughness"
+      ],
+      "original_sha256": "a115b00f8fd8b385753a642c31c10d95779753e194c9ec37b6f2e36989686914"
+    },
+    "orange-peel-painted-wall": {
+      "graph_sha256": "a1d0246b85d87297d7563996f82405027d47c0ba2e9265f6c2446f96d862a400",
+      "maps_1024": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "repeat_256": true,
+      "seed_changes_256": [
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
+      "seam_cuts_512": 0,
+      "control": "texture=0",
+      "changed_512": [
+        "ao",
+        "height",
+        "normal"
+      ],
+      "original_sha256": "f599556f6fc11c613b2fcfcf4a496f745695640a565f2551590cdc9e555e9c77"
+    },
+    "old-laid-paper": {
+      "graph_sha256": "51ac9bf2a7d39ffb6e857ad4278bf632052061e69483da8b27cdfd084f97c989",
+      "maps_1024": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "repeat_256": true,
+      "seed_changes_256": [
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
+      "seam_cuts_512": 0,
+      "control": "age=0",
+      "changed_512": [
+        "base_color",
+        "roughness"
+      ],
+      "original_sha256": "1d73a66cbb29bd52952567fdfbbbc5aa2cec6c8aa48594f7de78000ec2859709"
+    },
+    "asphalt-roof-shingles": {
+      "graph_sha256": "57fdb85063890dc6cb1ba04625bb78342a7f8f7aa5086fa3f156fe136ddeb175",
+      "maps_1024": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "repeat_256": true,
+      "seed_changes_256": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
+      "seam_cuts_512": 0,
+      "control": "weather=1",
+      "changed_512": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
+      "original_sha256": "a0a6daa6709f337d905750f686a20e651d6427fe9001b392e00bec3f404749d8"
+    },
+    "acoustic-ceiling-panels": {
+      "graph_sha256": "d5ae8d0c5aeff4f20ab70a0ac016936a73262086aece10490c918f3bf9910244",
+      "maps_1024": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "repeat_256": true,
+      "seed_changes_256": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
+      "seam_cuts_512": 0,
+      "control": "fissures=0",
+      "changed_512": [
+        "ao",
+        "base_color",
+        "height",
+        "normal",
+        "roughness"
+      ],
+      "original_sha256": "f482811805eea5f9cca047ba64320d34c8c6bfe8f485895addb5cfa27bbe2fae"
     }
   }
 }

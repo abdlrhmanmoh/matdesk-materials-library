@@ -46,6 +46,18 @@ def check(engine, graph):
         a = bake('a', 256)
         b = bake('b', 256)
         other = bake('other', 256, '--set', f'seed={seed+1}')
+        # Exercise one exposed numeric control at the farther end of its range.
+        match = re.search(r'^\s*(\w+)\s*:\s*number\s+([0-9.]+?)\.\.([0-9.]+)\s*=\s*([0-9.]+)',
+                          source, re.MULTILINE)
+        if not match:
+            raise ValueError(f'No numeric control found for {graph}')
+        key, low, high, default = match.groups()
+        value = high if float(default) < (float(low) + float(high)) / 2 else low
+        control = f'{key}={value}'
+        normal = bake('normal', 512)
+        edited = bake('edited', 512, '--set', control)
+        if normal.keys() != full.keys() or edited.keys() != normal.keys() or edited == normal:
+            raise ValueError(f'Check {control} for {graph}')
         seams = json.loads(run(graph, '--seams', '512', '--json'))['seams']
         if not seams or any(row['cut'] for row in seams):
             raise ValueError(f'Check seams for {graph}')
@@ -53,7 +65,8 @@ def check(engine, graph):
             raise ValueError(f'Check repeatability and seed for {graph}')
         return dict(graph_sha256=digest(graph), maps_1024=sorted(full),
                     repeat_256=True, seed_changes_256=[k for k in a if a[k] != other[k]],
-                    seam_cuts_512=0)
+                    seam_cuts_512=0, control=control,
+                    changed_512=[k for k in normal if normal[k] != edited[k]])
 
 
 if __name__ == '__main__':

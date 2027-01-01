@@ -1,0 +1,51 @@
+# Original simple light bamboo sudare placemat with dark cord bindings.
+# 144mm repeat, 48 bamboo rods (3mm pitch), four stitch lines (36mm pitch).
+matdesk 1
+graph BambooSlatMat(
+ seed:int=63 "Bamboo and thread variation",
+ spacing:number 0..1=.45 "Gap between bamboo rods",
+ bamboo:color=srgb(203,167,114) "Natural bamboo",
+ cord_color:color=srgb(45,35,25) "Binding cord"
+)
+surface(width=.144,height=.144,depth=.0036)
+bow=fractal($seed+1,48,5,octaves=3,roughness=.58)-.5
+xx=fract(u()+bow*.00055)*48
+col=floor(xx)
+x=fract(xx)-.5
+rod_id=random(col,1,$seed)
+rodHalf=.47-$spacing*.048+(rod_id-.5)*.025
+t=abs(x)/rodHalf
+rodMask=1-smoothstep(t,.95,1.008)
+rodCurve=power(max(0,1-t*t),.36)
+rodH=.33+rodCurve*.40+(rod_id-.5)*.035
+# Grain extends along each cane, with long fine fibers, not generic wood knots.
+grain=fractal($seed+2,555,31,octaves=4,roughness=.64)
+fiber=fractal($seed+3,800,11,octaves=3,roughness=.72)
+fiberBroad=fractal($seed+4,280,13,octaves=5,roughness=.62)
+longTone=fractal($seed+5,90,5,octaves=4,roughness=.62)
+micro=fractal($seed+6,400,400,octaves=3,roughness=.65)
+tone=clamp(.50+(rod_id-.5)*.40+(grain-.5)*.23+(fiber-.5)*.20+(fiberBroad-.5)*.25+(longTone-.5)*.18,0,1)
+rodColor=gradient_stops(tone,0,srgb(146,107,67),.5,bamboo,1,srgb(228,199,152))
+fineLines=smoothstep(fiber*.62+grain*.38,.67,.90)
+rodColor2=blend(rodColor,srgb(137,104,59),fineLines*.36)
+# Continuous cord, slightly draped over each rod and entering the gap between rods.
+# Dark thread row pitch 36mm, near 0.95mm diameter.
+yy=fract(v()+.00045*(rodCurve-.5)+.00055*(fractal($seed+7,37,9,octaves=3,roughness=.54)-.5))*4
+cy=abs(fract(yy)-.5)*.036
+cordHalf=.00047+(micro-.5)*.000045
+c=cy/cordHalf
+cordMask=1-smoothstep(c,.91,1.07)
+cordRound=sqrt(max(0,1-c*c))
+# Two tight hemp-like strands; diagonal micro ridge across the continuous cord.
+twist=wave(326,174)
+threadFine=fractal($seed+8,710,510,octaves=3,roughness=.68)
+cordH=blend(.36,rodH,rodCurve)*.95+.19*cordRound+(twist-.5)*.016+(threadFine-.5)*.009
+rodRelief=rodH+(grain-.5)*.011+(fiber-.5)*.014+(micro-.5)*.004
+out height=clamp(max(rodRelief*rodMask,cordH*cordMask),0,1)
+cordTone=gradient_stops(clamp(.5+(twist-.5)*.48+(threadFine-.5)*.30,0,1),0,srgb(34,26,23),.5,cord_color,1,srgb(100,79,57))
+out base_color=blend(rodColor2,cordTone,cordMask)
+out roughness=blend(.48+(grain-.5)*.08+(rod_id-.5)*.11+fineLines*.086-(rodCurve-.5)*.074,.86+(threadFine-.5)*.08,cordMask)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0013,$surface.scale)
+out opacity=max(rodMask,cordMask)

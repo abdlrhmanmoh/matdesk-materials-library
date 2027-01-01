@@ -1,0 +1,44 @@
+# Original polished fine-grained grey granite: interlocked feldspar, quartz and dark mica.
+# Physical 300mm repeat; restrained micron-scale polished relief, not rough aggregate.
+matdesk 1
+graph PolishedGrayGranite(
+ seed: int=39 "Mineral arrangement",
+ darkness: number 0..1=.48 "Dark mineral fraction",
+ polish: number 0..1=.82 "Gloss finish",
+ feldspar: color=srgb(164,163,161) "Light feldspar color"
+)
+surface(width=.30,height=.30,depth=.00012)
+# Warped grain partitions: irregular angular grains of different sizes.
+wx=fractal($seed+2,95,octaves=3,roughness=.68)-.5
+wy=fractal($seed+3,107,octaves=3,roughness=.67)-.5
+grain=voronoi($seed+1,181,174,jitter=1,output=shade) | warp(wx,wy,.0038)
+edge=voronoi($seed+1,181,174,jitter=1,output=border) | warp(wx,wy,.0038)
+facet=voronoi($seed+1,181,174,jitter=1,output=facet) | warp(wx,wy,.0038)
+fine=fractal($seed+4,370,octaves=4,roughness=.68)
+inclusion=fractal($seed+5,211,octaves=5,roughness=.69)
+clusters=fractal($seed+6,31,octaves=4,roughness=.6)
+# Major light feldspar and translucent gray quartz; slight within-grain optical structure.
+feld=gradient_stops(clamp(.50+(grain-.5)*.51+(fine-.5)*.34+(facet-.5)*.22+(inclusion-.5)*.31,0,1),.0,srgb(133,137,135),.50,feldspar,1,srgb(224,223,215))
+qz=gradient_stops(clamp(.50+(fine-.5)*.52+(facet-.5)*.30+(inclusion-.5)*.40,0,1),.0,srgb(106,112,109),.51,srgb(150,154,151),1,srgb(182,187,183))
+quartz=(1-smoothstep(grain,.29,.33))*(.72+inclusion*.28)
+# Dark biotite occupies angular islands, often broken smaller crystals in aggregates.
+biotite=1-smoothstep(grain+.09*(clusters-.5),.032+$darkness*.060,.065+$darkness*.067)
+micro_id=voronoi($seed+7,319,296,jitter=1,output=shade) | warp(wy,wx,.0013)
+micro_near=voronoi($seed+7,319,296,jitter=1,output=border) | warp(wy,wx,.0013)
+micro_tail=smoothstep(micro_near,.025,.079)*smoothstep(micro_id,.78,.92)*smoothstep(inclusion+.27*(clusters-.5),.20,.56)
+split=voronoi($seed+10,351,297,jitter=1,output=shade) | warp(wx,wy,.0014)
+mica_mask=clamp(biotite*(.48+.51*smoothstep(split,.20,.59))+micro_tail*.89,0,1)
+mica=gradient_stops(clamp(.5+(fine-.5)*.52+(inclusion-.5)*.39,0,1),.0,srgb(27,31,29),.5,srgb(39,44,42),1,srgb(94,101,98))
+minor=voronoi($seed+8,378,341,jitter=1,output=shade) | warp(wx,wy,.0012)
+subgrain=voronoi($seed+11,292,365,jitter=1,output=facet) | warp(wy,wx,.0011)
+cleavage=fractal($seed+12,490,272,octaves=3,roughness=.66)
+base0=blend(feld,qz,quartz)
+base=blend(blend(base0,srgb(113,118,115),smoothstep(minor*.49+subgrain*.30+cleavage*.21,.60,.85)*.60),srgb(217,215,209),smoothstep(subgrain*.57+cleavage*.43,.59,.83)*.31)
+# No raised grain lattice; polished quartz/feldspar share a nearly flat plane.
+trace=(1-smoothstep(edge,.010,.055))*smoothstep(inclusion,.58,.81)*.16
+out base_color=blend(blend(base,mica,mica_mask),srgb(106,112,109),trace)
+out height=clamp(.50+(fine-.5)*.075+(facet-.5)*.025-mica_mask*.038-trace*.032,0,1)
+out roughness=clamp(.38-$polish*.29+(fine-.5)*.035+mica_mask*.051+quartz*.028,.055,.55)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=1

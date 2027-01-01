@@ -1,0 +1,58 @@
+# Original 3-tab asphalt roof covering, staggered exposed courses, pressed ceramic-coated
+# mineral grit bonded into asphalt/fiberglass sheet. 305mm tabs and 127mm course exposure.
+matdesk 1
+graph AsphaltShingles(
+ seed:int=95 "Granule distribution and colour",
+ weather:number 0..1=.34 "Minor mineral loss and ageing",
+ variation:number 0..1=.48 "Blend contrast",
+ tint:color=srgb(86,84,79) "Shingle granule blend"
+)
+surface(width=.9144,height=.762,depth=.006)
+# Six half-offset exposed courses. Slots fall over the roofing course below; depth
+# only represents the shallow surface overlap, not a freestanding sheet or eaves.
+rw=fractal($seed+1,34,60,octaves=3,roughness=.58)-.5
+cx=fractal($seed+2,80,30,octaves=3,roughness=.58)-.5
+yy=fract(v()+rw*.00065)*6
+row=floor(yy)
+xx=fract(u()+fract(row*.5)/3+cx*.0005)*3
+col=floor(xx)
+id=row*3+col
+py=fract(yy)
+px=fract(xx)-.5
+d=(.5-abs(px))*.3048
+fine=fractal($seed+3,480,410,octaves=3,roughness=.65)
+patch=fractal($seed+4,29,26,octaves=4,roughness=.64)
+# Narrow 5mm cut slot, softly weathered lower edge; no mortar.
+slot=smoothstep(d-.0025-(fine-.5)*.0007,-.00025,.00055)
+lower=smoothstep(py,0,.009)
+top=smoothstep(1-py,.002,.010)
+mask=slot
+# Tight distribution of irregular ~0.4–2mm ceramic-coated volcanic/mineral granules.
+gwarpX=fractal($seed+5,193,160,octaves=3)-.5
+gwarpY=fractal($seed+6,170,186,octaves=3)-.5
+border=voronoi($seed+7,620,516,jitter=1,output=border) | warp(gwarpX,gwarpY,.00055)
+gtone=voronoi($seed+7,620,516,jitter=1,output=shade) | warp(gwarpX,gwarpY,.00055)
+facet=voronoi($seed+7,620,516,jitter=1,output=facet) | warp(gwarpX,gwarpY,.00055)
+gmask=smoothstep(border,.014,.045)
+finegrain=voronoi($seed+8,800,666,jitter=1,output=shade)
+micro=fractal($seed+9,710,591,octaves=3,roughness=.65)
+loss=smoothstep(patch*.55+gtone*.45,.78,.96)*$weather*.5
+coated=clamp(gmask*(1-loss),0,1)
+shade=clamp(.49+(gtone-.5)*(.64+$variation*.40)+(finegrain-.5)*.14+(facet-.5)*.09+(random(id,22,$seed)-.5)*.26+(patch-.5)*.14,0,1)
+grain=gradient_stops(shade,0,srgb(40,43,42),.26,srgb(57,61,59),.49,tint,.78,srgb(123,120,111),1,srgb(146,151,142))
+asphalt=blend(srgb(31,33,30),srgb(51,50,46),clamp(.5+(micro-.5)*.56,0,1))
+face=blend(asphalt,grain,coated)
+# Granular surface of underlying course is darker in the very narrow slot.
+slotface=blend(face,srgb(31,34,31),.69)
+cut=1-smoothstep(py,.004+.004*micro,.021+.021*finegrain)
+butt=blend(face,asphalt,cut*.91)
+out base_color=blend(slotface,blend(butt,srgb(45,47,44),(1-top)*.16),mask)
+# Thin tab lip high at downslope edge and taper toward next covered edge.
+profile=.30+.43*(1-py)*smoothstep(py,.001,.023)
+lip=(.028+.012*patch)*lower
+grainH=(facet*.08+(gtone-.5)*.013+(micro-.5)*.027)*coated
+out height=clamp(blend(.19+grainH*.6,profile+lip+grainH+(patch-.5)*.021,mask),0,1)
+out roughness=blend(.83+(micro-.5)*.06,clamp(.86+(gtone-.5)*.13+(micro-.5)*.065-loss*.08-cut*.043,.70,.98),mask)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.008,$surface.scale)

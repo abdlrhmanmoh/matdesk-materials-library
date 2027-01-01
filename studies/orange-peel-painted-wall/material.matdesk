@@ -1,0 +1,37 @@
+# Original painted gypsum drywall with fine-to-medium orange-peel spray texture.
+# Overlapping partially coalesced rounded compound droplets under continuous latex paint.
+matdesk 1
+graph OrangePeelPaint(
+ seed: int=64 "Spray distribution",
+ texture: number 0..1=.68 "Surface texture strength",
+ density: int 80..180=108 "Nominal primary droplets across tile",
+ sheen: number 0..1=.27 "Paint sheen",
+ paint: color=srgb(220,219,214) "Wall paint color"
+)
+surface(width=.48,height=.48,depth=.0013)
+fieldX=fractal($seed+1,90,octaves=4,roughness=.60)-.5
+fieldY=fractal($seed+2,85,octaves=4,roughness=.64)-.5
+d1=voronoi($seed+3,$density,jitter=1,output=near) | warp(fieldX,fieldY,.0035)
+r1=voronoi($seed+3,$density,jitter=1,output=shade) | warp(fieldX,fieldY,.0035)
+d2=voronoi($seed+4,210,jitter=1,output=near) | warp(fieldY,fieldX,.0025)
+r2=voronoi($seed+4,210,jitter=1,output=shade) | warp(fieldY,fieldX,.0025)
+d3=voronoi($seed+5,77,jitter=1,output=near) | warp(fieldX,fieldY,.0044)
+r3=voronoi($seed+5,77,jitter=1,output=shade) | warp(fieldX,fieldY,.0044)
+# Variably sized, softly rounded deposits. Their partially coalesced margins are not
+# a network of cracks; primary compound droplets are broader than tiny satellite beads.
+p1=1-smoothstep(d1/(.29+r1*.79),.12,.77)
+p2=1-smoothstep(d2/(.31+r2*.72),.08,.63)
+p3=1-smoothstep(d3/(.23+r3*.66),.12,.69)
+patch=fractal($seed+6,17,octaves=4,roughness=.65)
+spray=clamp(max(p1*(.15+r1*.36),p3*(.11+r3*.43))+p2*(.08+r2*.17),0,1)
+fused=blur(spray,.00078)
+fine=fractal($seed+7,420,octaves=3,roughness=.66)
+micro=fractal($seed+8,250,octaves=4,roughness=.62)
+bed=fractal($seed+9,37,octaves=5,roughness=.62)
+# Paint covers both substrate and droplets with no obvious exposed grit or baked shadows.
+out height=clamp(.27+$texture*(fused*(.71+.25*patch)+(bed-.5)*.092+(micro-.5)*.039+(fine-.5)*.024+(patch-.5)*.04),0,1)
+out base_color=blend(paint,srgb(204,201,192),clamp(.08+(patch-.5)*.07+(fine-.5)*.045,0,.18))
+out roughness=clamp(.77-$sheen*.37+(fine-.5)*.045+(micro-.5)*.028+(fused-.3)*.086,.36,.83)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.003,$surface.scale)
