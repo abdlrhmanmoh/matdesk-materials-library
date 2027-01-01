@@ -1,6 +1,6 @@
 # Matdesk — Material Library Stress-Test Backlog
 **Engine:** public Matdesk v0.7.0, Linux x86-64.  
-**Updated:** 2027-01-01 22:18 Cairo; 35 independently art-approved materials.  
+**Updated:** 2027-01-01 22:24 Cairo; 35 independently art-approved materials.  
 **Scope:** real authoring and rendering friction, not general art-direction critique. A poor graph result is not automatically an engine bug.
 
 ## Confirmed engine bugs
@@ -234,7 +234,7 @@ Update this log as every new material is reviewed and approved; record a new iss
 
 Pixel SHA-256 baselines for every approved graph at 512 and 2048 are recorded in [regression-baseline.json](../qa/regression-baseline.json). Native v0.7.0 re-export: **110/110 maps matched, 18/18 graph/resolution cases passed**. A deliberately modified single 16-bit height pixel (one sample increment) correctly failed, identifying the map and pixel delta with exit 1; baseline unchanged. See [regression contract](REGRESSION.md) and [verification proof](../qa/regression-proof.json). Record new approved materials alongside their graph and review; never silently refresh old hashes. The library workflow checks official public binaries; the engine maintainer can invoke the same suite from the existing pre-release check script on a freshly built candidate.
 
-Current baseline: **428 pixel fingerprints** across 35 approved graphs (512 + 2048), including opacity and transmission. Previous 416/416 matched on [hosted GitHub Actions](https://github.com/abdlrhmanmoh/matdesk-materials-library/actions/runs/53193234408). All 12 newly recorded hashes independently re-exported and matched locally; all previous hashes unchanged.
+Current baseline: **428 pixel fingerprints** across 35 approved graphs (512 + 2048), including opacity and transmission; all 428/428 passed [hosted GitHub Actions](https://github.com/abdlrhmanmoh/matdesk-materials-library/actions/runs/53193981104).
 
 **Deferred study:** Quartersawn white oak V5 (7.8/10) was not published; the ray anatomy remained too graphic. MDL-12 records the verified continuous-surface limitation and a proposed timber anatomy extension, not an art failure labeled as a bug.
 
@@ -256,3 +256,6 @@ Current baseline: **428 pixel fingerprints** across 35 approved graphs (512 + 20
 **Deferred study — weathered blue-painted timber:** V3 7.7, V4 7.8. Actual marine exterior door references show fine irregular latewood/growth-band ridges, intermittent split fibers and selectively lifted paint edges. `@SplitWood` and additional multi-frequency analytic grain gave attractive longitudinal wear, but exposed wood still reads uniformly smeared/ribbed at actual 150mm crop. Reinforces MDL-12 grain anatomy and continuity, particularly independent coherent early/latewood bands, axial fiber-level texture, and direction-dependent weathering rather than larger noise amplitude. The engine exported correctly; no new confirmed defect.
 
 **Deferred study — raw indigo denim:** V2 7.4, V3 7.6. Actual 3/1, 152×152 yarn repeat at 63.5×96.5mm (≈61 ends/in and 40 picks/in per https://cottonworks.com/learning-hub/denim/denim-basics/). Native `@DenimWeave` V1 overly graphic white flecks; `@Cloth(over=3,under=1,step=1)` V2/V3 had correct twill but synthetic-looking isolated warp floats and over-regular pale weft. Adding narrow warp mask and short fuzz did not meet photographed raw denim in https://benzakdenimdevelopers.com/pages/fabric-guide and https://nakedandfamousdenim.com/pages/raw-denim. Reinforces MDL-15: crowding/overlap and asymmetric warp/weft diameter/pitch, physically coherent fibril/twist, and natural slub variation, not another superficial color tweak. These are qualitative authoring lessons, not a broken supported export.
+
+
+**Deferred study — natural cotton canvas:** V2 7.6/10, V3 7.8/10. Real #12 raw cotton duck reference 44×32 yarn count and 10s/2 warp/fill from https://www.trivantage.com/itemfiles/pdfs/tds/Midwest_Cotton_Duck_No_12_120_Specifications.pdf . Native @Cloth plain weave V2 too rectangular and stippled. V3 explicit 88×64 yarns on 2-inch tile, rounded crowns, directional two-ply twist and 84k short fuzz improved visible interlacing but still read as smooth repeated rope pillows rather than irregular tightly compressed cotton fiber bundles under macro. Reinforces MDL-15 coherent spun-yarn/fibril loft, subtle irregular twist and reduced relief. This is an art-specific challenge, not a confirmed engine defect; no recipe or baseline promoted.
