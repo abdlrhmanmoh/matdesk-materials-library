@@ -1,7 +1,7 @@
 [
   {
     "id": "honed-travertine",
-    "name": "Cream Vein-Cut Honed Travertine",
+    "name": "Cream Travertine",
     "category": "stone",
     "description": "Cream, beige vein-cut unfilled honed travertine, with independently varied sediment layers and clustered nonuniform pore shapes. 900 mm tile; vary seed for long uninterrupted slabs. Original procedural interpretation, not a scan.",
     "license": "CC0-1.0",
@@ -32,7 +32,7 @@
   },
   {
     "id": "fish-scale-ceramic",
-    "name": "Handmade-Style Crackle Glazed Scallop Ceramic",
+    "name": "Crackled Fish Scale Tiles",
     "category": "ceramic",
     "description": "Precision-laid interlocking scallop tiles with subtly irregular handmade-style arrises, rich deep navy and sea-green glaze pooling, micro-crazing and fine exposed clay at the rims. Approx. 120mm wide ×107mm high per scallop, original procedural interpretation.",
     "license": "CC0-1.0",
@@ -64,7 +64,7 @@
   },
   {
     "id": "basalt-hex-setts",
-    "name": "Sawn Grey Basalt Hex Paving",
+    "name": "Hexagon Stone Pavers",
     "category": "masonry",
     "description": "Sawn/light-honed natural volcanic grey basalt hexagon pavers with narrow grit joints, sparse variable vesicles, subtle mineral tone differences, and small arris wear. Nominal paver width 250mm and default joint 3.6mm.",
     "license": "CC0-1.0",
@@ -95,7 +95,7 @@
   },
   {
     "id": "cork-composite",
-    "name": "Pressed Agglomerated Cork",
+    "name": "Cork Board",
     "category": "organic",
     "description": "Unsealed medium/coarse pressed cork board with angular interlocking bark granules of roughly 1–4mm, smaller filler and sparse recessed voids. Natural matte diffuse surface. 128mm square repeat; surface only, not loose granules or varnished flooring.",
     "license": "CC0-1.0",
@@ -126,7 +126,7 @@
   },
   {
     "id": "coarse-jute-sacking",
-    "name": "Clean Open-Weave Jute Hessian",
+    "name": "Burlap Fabric",
     "category": "fabric",
     "description": "Clean natural medium-weight commercial jute hessian, plain over-under weave, 11×12 threads/inch nominal, variably twisted bundles and subtle flyaway fibers. True opacity and open holes. Not distressed sack-grade burlap.",
     "license": "CC0-1.0",
@@ -162,7 +162,7 @@
   },
   {
     "id": "recycled-paper-pulp",
-    "name": "Light Recycled Kraft Cardstock",
+    "name": "Recycled Kraft Paper",
     "category": "paper",
     "description": "Semi-smooth uncoated light kraft cardstock with fine compressed cellulose fibers and rare embedded recycling flecks. Subtle micron-scale relief, matte finish; not coarse pulp.",
     "license": "CC0-1.0",
@@ -195,7 +195,7 @@
   },
   {
     "id": "coin-grip-rubber",
-    "name": "Low-Profile Coin Stud Rubber",
+    "name": "Rubber Coin Flooring",
     "category": "plastic",
     "description": "Black molded industrial rubber flooring with 25mm circular studs on 32mm centers, approximately 0.5mm rise, satin lips and microtextured faces. Represents the surface relief, not the full backing thickness.",
     "license": "CC0-1.0",
@@ -226,7 +226,7 @@
   },
   {
     "id": "galvanized-spangle",
-    "name": "Large-Spangle Galvanized Zinc Steel",
+    "name": "Galvanized Steel",
     "category": "metal",
     "description": "Clean regular-spangle zinc-coated steel with nominal 16.7mm crystal domains, restrained directional dendritic fern growth, varied reflectance and very shallow continuous coating relief.",
     "license": "CC0-1.0",
@@ -260,7 +260,7 @@
   },
   {
     "id": "reclaimed-red-clay-brick",
-    "name": "Reclaimed Red Clay Brick & Lime Pointing",
+    "name": "Old Red Brick",
     "category": "masonry",
     "description": "Moderately reclaimed 230 × 70mm fired red clay bricks in running bond, with nominal 10mm sand-lime mortar joints, worn chips, firing variation, sparse residual lime. For heritage walls with relatively fresh pointing.",
     "license": "CC0-1.0",
@@ -294,7 +294,7 @@
   },
   {
     "id": "cream-marble-terrazzo",
-    "name": "Honed Cream Marble Terrazzo",
+    "name": "Cream Terrazzo",
     "category": "stone",
     "description": "Clean warm cream cement terrazzo with honed coplanar marble fragments, fine-to-medium mixed angular and sliver chips up to nominal 16mm, fine exposed mineral matrix and sparse pinholes.",
     "license": "CC0-1.0",
@@ -328,7 +328,7 @@
   },
   {
     "id": "fine-sand-lime-plaster",
-    "name": "Warm Fine-Sand Lime Plaster",
+    "name": "Lime Plaster",
     "category": "plaster",
     "description": "Restrained hand-finished warm off-white lime plaster, fine irregular exposed mineral sand, subtle trowel compaction, sparse pinholes and matte response; clean finish, not coarse stucco or damaged plaster.",
     "license": "CC0-1.0",
@@ -362,7 +362,7 @@
   },
   {
     "id": "satin-brushed-stainless-steel",
-    "name": "Clean Satin Brushed Stainless Steel",
+    "name": "Brushed Stainless Steel",
     "category": "metal",
     "description": "Clean cool-neutral No.4-inspired satin stainless steel with fine horizontal directional microgroove normal and roughness, subtle interrupted machining tracks. Scalar BSDF approximation; true anisotropy is not yet supported by Matdesk exports/renderers.",
     "license": "CC0-1.0",
@@ -395,7 +395,7 @@
   },
   {
     "id": "weathered-dense-asphalt",
-    "name": "Moderately Weathered Dense Asphalt",
+    "name": "Weathered Asphalt",
     "category": "masonry",
     "description": "Compacted 0/10 dense-graded asphalt concrete wearing course with nominal 10mm angular aggregate, dark oxidized bitumen/fines and traffic-exposed gray chips. Moderately weathered; not fresh, wet or severely ravelled pavement.",
     "license": "CC0-1.0",
@@ -429,7 +429,7 @@
   },
   {
     "id": "natural-veg-tan-cowhide",
-    "name": "Smooth Natural Vegetable-Tanned Cowhide",
+    "name": "Natural Tan Leather",
     "category": "leather",
     "description": "Clean warm undyed vegetable-tanned full-grain cowhide, smooth fine sub-mm irregular grain, sparse hair follicle pores, restrained satin response. Not coarse embossed upholstery or distressed leather.",
     "license": "CC0-1.0",
@@ -463,7 +463,7 @@
   },
   {
     "id": "map-lichen-granite",
-    "name": "Yellow Map Lichen on Weathered Granite",
+    "name": "Lichen-Covered Granite",
     "category": "stone",
     "description": "Yellow-green crustose map lichen, Rhizocarpon-like thin polygonal ~1mm areoles with dark prothallus and sparse apothecia on weathered granite. Approximate natural morphology, not botanical species certification.",
     "license": "CC0-1.0",
@@ -497,7 +497,7 @@
   },
   {
     "id": "wind-rippled-dune-sand",
-    "name": "Fine Wind-Rippled Dune Sand",
+    "name": "Rippled Sand",
     "category": "ground",
     "description": "Dry fine aeolian dune sand with shallow asymmetric, locally bifurcating wind ripples. Nominal 100 mm wavelength, measured height range 4.235 mm in a 1 m tile. Original procedural surface, not a scan.",
     "license": "CC0-1.0",
@@ -531,7 +531,7 @@
   },
   {
     "id": "natural-riven-black-slate",
-    "name": "Natural Riven Charcoal Slate",
+    "name": "Black Slate",
     "category": "stone",
     "description": "Unsealed, fine-to-moderately riven charcoal slate, broad coherent stepped cleavage terraces, irregular fractured edges and restrained fine mineral grain. 600 mm repeat; measured 2.578 mm total physical relief.",
     "license": "CC0-1.0",
@@ -564,7 +564,7 @@
   },
   {
     "id": "clean-sand-cast-gray-iron",
-    "name": "Clean Sand-Cast Gray Iron",
+    "name": "Cast Iron",
     "category": "metal",
     "description": "Clean unpainted gray iron sand-casting skin with fine irregular mold-grain impressions and sparse pinhole porosity, not stone or coating. 80 mm repeat; measured 117 µm total relief and 8.91 µm global mean absolute height deviation.",
     "license": "CC0-1.0",
@@ -597,7 +597,7 @@
   },
   {
     "id": "green-handmade-zellige",
-    "name": "Green Handmade-Style Glazed Zellige",
+    "name": "Green Zellige Tiles",
     "category": "ceramic",
     "description": "Neatly installed 100mm handmade-style glazed square zellige, varied medium-to-dark emerald greens, broad subtle glaze waviness, narrow joints, sparse firing pinholes and occasional warm clay lip exposure. 400mm repeat. Original procedural surface, not a scan.",
     "license": "CC0-1.0",
@@ -632,7 +632,7 @@
   },
   {
     "id": "pale-low-density-aac",
-    "name": "Pale Low-Density Aerated Concrete (AAC)",
+    "name": "Aerated Concrete",
     "category": "masonry",
     "description": "Unpainted pale low-density wire-cut autoclaved aerated concrete, irregular overlapping rounded millimeter-scale cellular voids and chalky mineral matrix. 180mm repeat; actual 2.200mm total relief. Original procedural texture, not microscopy or a scan.",
     "license": "CC0-1.0",
@@ -666,7 +666,7 @@
   },
   {
     "id": "adherent-weathering-steel",
-    "name": "Orange-Brown Weathering Steel Patina",
+    "name": "Rusty Steel",
     "category": "metal",
     "description": "Intermediate adherent weathering-steel (Corten-like) orange-brown oxide patina, softly mottled rust-colored spots and fine dense granular oxide. Fully oxidized nonmetallic surface, no thick exfoliating flakes. 300mm repeat and 171µm measured relief.",
     "license": "CC0-1.0",
@@ -701,7 +701,7 @@
   },
   {
     "id": "weathered-whitewashed-earthen-plaster",
-    "name": "Weathered Whitewashed Earthen Plaster",
+    "name": "Old Whitewashed Plaster",
     "category": "plaster",
     "description": "Moderately weathered warm whitewashed earthen plaster, thin fragmented chalky coating with exposed ochre substrate, subtle residual whitening and old moisture stains, hairline cracking. 800mm repeat, actual 2.270mm total relief. Original procedural visual interpretation.",
     "license": "CC0-1.0",
@@ -736,7 +736,7 @@
   },
   {
     "id": "sage-marbled-linoleum",
-    "name": "Sage Marbled Natural Linoleum",
+    "name": "Green Linoleum",
     "category": "flooring",
     "description": "Muted sage-green natural linoleum with softly intermixed warm buff and cool gray-green pigment granules, subtle marbling and smooth satin face. 600 mm continuous sheet repeat, measured 60µm microrelief. Original procedural palette, not reproduction of a commercial design.",
     "license": "CC0-1.0",
@@ -770,7 +770,7 @@
   },
   {
     "id": "ochre-star-encaustic-cement",
-    "name": "Ochre Star Encaustic-Style Cement Tile",
+    "name": "Ochre Star Tiles",
     "category": "ceramic",
     "description": "Original concentric geometric star design in lightly aged warm ivory, ochre and charcoal embedded cement pigments. 200mm square pieces in 800mm repeat, actual 2.343mm joint relief. No commercial motif reproduction.",
     "license": "CC0-1.0",
@@ -804,7 +804,7 @@
   },
   {
     "id": "blue-fleck-sbr-rubber-floor",
-    "name": "Blue-Fleck Compressed SBR Rubber Floor",
+    "name": "Blue-Fleck Rubber Flooring",
     "category": "flooring",
     "description": "Pressed black recycled SBR crumb floor with whole embedded blue EPDM chips, nominal 1–3mm granules, matte smooth cut face and shallow interstices. 120mm repeat; measured total relief 0.151mm.",
     "license": "CC0-1.0",
@@ -838,7 +838,7 @@
   },
   {
     "id": "fair-faced-concrete",
-    "name": "Fair-Faced Concrete with Bugholes",
+    "name": "Poured Concrete",
     "category": "masonry",
     "description": "Neat unpainted smooth formed architectural concrete with subtle pale-gray cement-paste mottling and sparse varied small air-void bugholes. Continuous 600mm surface, no tie-holes or formwork seams. Actual 3.271mm relief range. Original procedural recipe.",
     "license": "CC0-1.0",
@@ -873,7 +873,7 @@
   },
   {
     "id": "acid-etched-satin-glass",
-    "name": "Acid-Etched Satin Privacy Glass",
+    "name": "Frosted Glass",
     "category": "glass",
     "description": "Nearly neutral clear glass with one-sided microscopically satin-etched surface. Fully transmissive material with diffuse rough reflection/transmission, not opaque paint or embossed glass. 200mm repeat, 2.36µm actual height range and mean roughness 0.542. Finite 4–6mm pane thickness belongs to destination geometry.",
     "license": "CC0-1.0",
@@ -911,7 +911,7 @@
   },
   {
     "id": "mediterranean-barrel-clay-roof",
-    "name": "Weathered Mediterranean Barrel Clay Roof",
+    "name": "Old Clay Roof",
     "category": "ceramic",
     "description": "Moderately weathered overlapping convex terracotta caps over concave pans. Physical 230mm cap pitch, 300mm courses, 82.66mm measured relief. Mid-distance heightfield only; hollow profiles and eaves require actual geometry.",
     "physical_size_m": [
@@ -944,7 +944,7 @@
   },
   {
     "id": "single-face-b-flute-kraft",
-    "name": "Single-Face B-Flute Corrugated Kraft",
+    "name": "Corrugated Cardboard",
     "category": "paper",
     "description": "Exposed single-face kraft corrugation with 6.4mm flute pitch and 2.54mm measured relief. Uncoated matte fiber surface; hollow edges and backing liner require geometry.",
     "physical_size_m": [

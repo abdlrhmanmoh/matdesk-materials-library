@@ -1,8 +1,8 @@
 {
   "id": "adherent-weathering-steel",
-  "name": "Orange-Brown Weathering Steel Patina",
+  "name": "Rusty Steel",
   "category": "metal",
-  "description": "Intermediate adherent weathering-steel (Corten-like) orange-brown oxide patina, softly mottled rust-colored spots and fine dense granular oxide. Fully oxidized nonmetallic surface, no thick exfoliating flakes. 300mm repeat and 171\u00b5m measured relief.",
+  "description": "Intermediate adherent weathering-steel (Corten-like) orange-brown oxide patina, softly mottled rust-colored spots and fine dense granular oxide. Fully oxidized nonmetallic surface, no thick exfoliating flakes. 300mm repeat and 171µm measured relief.",
   "license": "CC0-1.0",
   "engine": "matdesk 0.7.0",
   "physical_size_m": [

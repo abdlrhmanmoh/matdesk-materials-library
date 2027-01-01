@@ -1,6 +1,6 @@
 {
   "id": "satin-brushed-stainless-steel",
-  "name": "Clean Satin Brushed Stainless Steel",
+  "name": "Brushed Stainless Steel",
   "category": "metal",
   "description": "Clean cool-neutral No.4-inspired satin stainless steel with fine horizontal directional microgroove normal and roughness, subtle interrupted machining tracks. Scalar BSDF approximation; true anisotropy is not yet supported by Matdesk exports/renderers.",
   "license": "CC0-1.0",
@@ -9,7 +9,7 @@
     0.12,
     0.12
   ],
-  "depth_m": 9e-05,
+  "depth_m": 0.00009,
   "graph": "material.matdesk",
   "preview": "sphere.webp",
   "sphere_preview": "sphere.webp",

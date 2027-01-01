@@ -1,8 +1,8 @@
 {
   "id": "clean-sand-cast-gray-iron",
-  "name": "Clean Sand-Cast Gray Iron",
+  "name": "Cast Iron",
   "category": "metal",
-  "description": "Clean unpainted gray iron sand-casting skin with fine irregular mold-grain impressions and sparse pinhole porosity, not stone or coating. 80 mm repeat; measured 117 \u00b5m total relief and 8.91 \u00b5m global mean absolute height deviation.",
+  "description": "Clean unpainted gray iron sand-casting skin with fine irregular mold-grain impressions and sparse pinhole porosity, not stone or coating. 80 mm repeat; measured 117 µm total relief and 8.91 µm global mean absolute height deviation.",
   "license": "CC0-1.0",
   "engine": "matdesk 0.7.0",
   "physical_size_m": [

@@ -1,8 +1,8 @@
 {
   "id": "reclaimed-red-clay-brick",
-  "name": "Reclaimed Red Clay Brick & Lime Pointing",
+  "name": "Old Red Brick",
   "category": "masonry",
-  "description": "Moderately reclaimed 230 \u00d7 70mm fired red clay bricks in running bond, with nominal 10mm sand-lime mortar joints, worn chips, firing variation, sparse residual lime. For heritage walls with relatively fresh pointing.",
+  "description": "Moderately reclaimed 230 × 70mm fired red clay bricks in running bond, with nominal 10mm sand-lime mortar joints, worn chips, firing variation, sparse residual lime. For heritage walls with relatively fresh pointing.",
   "license": "CC0-1.0",
   "engine": "matdesk 0.7.0",
   "physical_size_m": [

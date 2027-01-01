@@ -1,8 +1,8 @@
 {
   "id": "blue-fleck-sbr-rubber-floor",
-  "name": "Blue-Fleck Compressed SBR Rubber Floor",
+  "name": "Blue-Fleck Rubber Flooring",
   "category": "flooring",
-  "description": "Pressed black recycled SBR crumb floor with whole embedded blue EPDM chips, nominal 1\u20133mm granules, matte smooth cut face and shallow interstices. 120mm repeat; measured total relief 0.151mm.",
+  "description": "Pressed black recycled SBR crumb floor with whole embedded blue EPDM chips, nominal 1–3mm granules, matte smooth cut face and shallow interstices. 120mm repeat; measured total relief 0.151mm.",
   "license": "CC0-1.0",
   "engine": "matdesk 0.7.0",
   "physical_size_m": [

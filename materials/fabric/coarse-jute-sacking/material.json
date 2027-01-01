@@ -1,8 +1,8 @@
 {
   "id": "coarse-jute-sacking",
-  "name": "Clean Open-Weave Jute Hessian",
+  "name": "Burlap Fabric",
   "category": "fabric",
-  "description": "Clean natural medium-weight commercial jute hessian, plain over-under weave, 11\u00d712 threads/inch nominal, variably twisted bundles and subtle flyaway fibers. True opacity and open holes. Not distressed sack-grade burlap.",
+  "description": "Clean natural medium-weight commercial jute hessian, plain over-under weave, 11×12 threads/inch nominal, variably twisted bundles and subtle flyaway fibers. True opacity and open holes. Not distressed sack-grade burlap.",
   "license": "CC0-1.0",
   "engine": "matdesk 0.7.0",
   "physical_size_m": [

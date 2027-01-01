@@ -1,6 +1,6 @@
 {
   "id": "galvanized-spangle",
-  "name": "Large-Spangle Galvanized Zinc Steel",
+  "name": "Galvanized Steel",
   "category": "metal",
   "description": "Clean regular-spangle zinc-coated steel with nominal 16.7mm crystal domains, restrained directional dendritic fern growth, varied reflectance and very shallow continuous coating relief.",
   "license": "CC0-1.0",
@@ -9,7 +9,7 @@
     0.3,
     0.3
   ],
-  "depth_m": 6.5e-05,
+  "depth_m": 0.000065,
   "graph": "material.matdesk",
   "preview": "sphere.webp",
   "sphere_preview": "sphere.webp",

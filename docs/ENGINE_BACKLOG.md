@@ -188,36 +188,36 @@ Update this log as every new material is reviewed and approved; record a new iss
 
 | Approved material | Review | Engine feedback / outcome |
 |---|---:|---|
-| Cream Vein-Cut Honed Travertine | 8.5 | MDL-01 field-driven thresholds; procedural stratification verified |
-| Low-Profile Coin Stud Rubber | 8.5 | MDL-04 physical placement; MDL-06 lighting |
-| Sawn Grey Basalt Hex Paving | 8.3 | MDL-04, MDL-08 seam-metric comparison |
-| Pressed Agglomerated Cork | 8.5 | MDL-07 compression/packing control |
-| Handmade-Style Crackle Glazed Scallop Ceramic | 8.5 | MDL-02/03 scallop construction, MDL-05 preview workflow |
-| Clean Open-Weave Jute Hessian | 8.2 | Positive: actual 2K opacity and deterministic export |
-| Light Recycled Kraft Cardstock | 8.3 | MDL-09 sub-percent micro-flecks |
-| Large-Spangle Galvanized Zinc Steel | 8.1 | MDL-10 stable crystal regions; nearest-source workaround |
-| Reclaimed Red Clay Brick & Lime Pointing | 8.2 | MDL-08 reaffirmed (joint-edge comparison); no new confirmed defect |
-| Honed Cream Marble Terrazzo | 8.1 | MDL-11 measured polygon-mask cost; MDL-07/08 packing and near-uniform AO evidence; 12/12 new regression hashes verified |
-| Warm Fine-Sand Lime Plaster | 8.2 | No new engine defect; six 2K maps, clean repeat, 12/12 new regression hashes matched |
-| Clean Satin Brushed Stainless Steel | 8.0 | MDL-13 anisotropy export/render gap; physically restrained scalar-BSDF approximation, 12/12 hashes verified |
-| Moderately Weathered Dense Asphalt | 8.3 | Positive: compacted mixed aggregate with clean visual repeat, all six 2K maps and 12/12 new fingerprints; no new confirmed issue |
-| Smooth Natural Vegetable-Tanned Cowhide | 8.2 | Positive: fine hide grain, 2K clean repeat and 12/12 regression; stretched Hide unsuitable for this target, not a node bug |
-| Yellow Map Lichen on Weathered Granite | 8.2 | Positive: thin crustose areoles, nested permanent masks, clean periodic join, six 2K maps and 12/12 new fingerprints; no confirmed defect |
-| Fine Wind-Rippled Dune Sand | 8.2 | Positive: native @WindRipples at actual shallow relief (4.235mm), 12-degree grazing light reveals realistic morphology (MDL-06); six 2K maps and 12/12 new fingerprints matched, no new confirmed defect |
-| Natural Riven Charcoal Slate | 8.1 | Positive: physically stepped slate terraces, clean 2K repeat; MDL-08 ratio vs absolute edge differences, 12/12 new fingerprints verified |
-| Clean Sand-Cast Gray Iron | 8.2 | Positive: actual sub-mm cast texture and 117µm height range; MDL-08 ratio vs tiny AO edge differences, 12/12 new fingerprints verified; no new confirmed bug |
-| Green Handmade-Style Glazed Zellige | 8.1 | Positive: smooth hand-glazed face separated from irregular edges, native tile repeat; MDL-08 actual boundary matches joints; six 2K maps, 12/12 new hashes verified |
-| Pale Low-Density Aerated Concrete (AAC) | 8.1 | Positive: variable millimeter-scale cellular cavities, coherent physical 2K repeat, normalized field radius workaround (MDL-01); 12/12 new hashes verified |
-| Orange-Brown Weathering Steel Patina | 8.2 | Positive: restrained 171µm oxide relief; fully oxidized surface nonmetallic with near-uniform AO; six 2K maps and 12/12 new fingerprints verified |
-| Weathered Whitewashed Earthen Plaster | 8.1 | Positive: actual thin coating loss and differentiated substrate relief, continuous 2K repeats; 12/12 new hashes verified, no new confirmed defect |
-| Sage Marbled Natural Linoleum | 8.0 | Positive: fine pigment mixing on physically flat satin sheet, 60µm relief; six 2K maps and 12/12 new hashes verified, no new confirmed defect |
-| Ochre Star Encaustic-Style Cement Tile | 8.1 | Positive: original flat geometric cement pigment and periodic joints; MDL-08 true boundary effect, 12/12 new fingerprints verified |
-| Blue-Fleck Compressed SBR Rubber Floor | 8.0 | Positive: compressed granulate with true embedded color chips and 0.151mm relief, MDL-07 authoring; 12/12 new fingerprints verified; no new confirmed bug |
-| Fair-Faced Concrete with Bugholes | 8.2 | Positive: varied sparse air cavity openings with smooth cement paste; six 2K maps and 12/12 new hashes, no new confirmed defect |
-| Acid-Etched Satin Privacy Glass | 8.3 | Positive: genuine 2K transmission; physical 5mm glass proof shows correct diffuse privacy blur; MDL-16 native preview fixture, 14/14 new exact fingerprints |
+| Cream Travertine | 8.5 | MDL-01 field-driven thresholds; procedural stratification verified |
+| Rubber Coin Flooring | 8.5 | MDL-04 physical placement; MDL-06 lighting |
+| Hexagon Stone Pavers | 8.3 | MDL-04, MDL-08 seam-metric comparison |
+| Cork Board | 8.5 | MDL-07 compression/packing control |
+| Crackled Fish Scale Tiles | 8.5 | MDL-02/03 scallop construction, MDL-05 preview workflow |
+| Burlap Fabric | 8.2 | Positive: actual 2K opacity and deterministic export |
+| Recycled Kraft Paper | 8.3 | MDL-09 sub-percent micro-flecks |
+| Galvanized Steel | 8.1 | MDL-10 stable crystal regions; nearest-source workaround |
+| Old Red Brick | 8.2 | MDL-08 reaffirmed (joint-edge comparison); no new confirmed defect |
+| Cream Terrazzo | 8.1 | MDL-11 measured polygon-mask cost; MDL-07/08 packing and near-uniform AO evidence; 12/12 new regression hashes verified |
+| Lime Plaster | 8.2 | No new engine defect; six 2K maps, clean repeat, 12/12 new regression hashes matched |
+| Brushed Stainless Steel | 8.0 | MDL-13 anisotropy export/render gap; physically restrained scalar-BSDF approximation, 12/12 hashes verified |
+| Weathered Asphalt | 8.3 | Positive: compacted mixed aggregate with clean visual repeat, all six 2K maps and 12/12 new fingerprints; no new confirmed issue |
+| Natural Tan Leather | 8.2 | Positive: fine hide grain, 2K clean repeat and 12/12 regression; stretched Hide unsuitable for this target, not a node bug |
+| Lichen-Covered Granite | 8.2 | Positive: thin crustose areoles, nested permanent masks, clean periodic join, six 2K maps and 12/12 new fingerprints; no confirmed defect |
+| Rippled Sand | 8.2 | Positive: native @WindRipples at actual shallow relief (4.235mm), 12-degree grazing light reveals realistic morphology (MDL-06); six 2K maps and 12/12 new fingerprints matched, no new confirmed defect |
+| Black Slate | 8.1 | Positive: physically stepped slate terraces, clean 2K repeat; MDL-08 ratio vs absolute edge differences, 12/12 new fingerprints verified |
+| Cast Iron | 8.2 | Positive: actual sub-mm cast texture and 117µm height range; MDL-08 ratio vs tiny AO edge differences, 12/12 new fingerprints verified; no new confirmed bug |
+| Green Zellige Tiles | 8.1 | Positive: smooth hand-glazed face separated from irregular edges, native tile repeat; MDL-08 actual boundary matches joints; six 2K maps, 12/12 new hashes verified |
+| Aerated Concrete | 8.1 | Positive: variable millimeter-scale cellular cavities, coherent physical 2K repeat, normalized field radius workaround (MDL-01); 12/12 new hashes verified |
+| Rusty Steel | 8.2 | Positive: restrained 171µm oxide relief; fully oxidized surface nonmetallic with near-uniform AO; six 2K maps and 12/12 new fingerprints verified |
+| Old Whitewashed Plaster | 8.1 | Positive: actual thin coating loss and differentiated substrate relief, continuous 2K repeats; 12/12 new hashes verified, no new confirmed defect |
+| Green Linoleum | 8.0 | Positive: fine pigment mixing on physically flat satin sheet, 60µm relief; six 2K maps and 12/12 new hashes verified, no new confirmed defect |
+| Ochre Star Tiles | 8.1 | Positive: original flat geometric cement pigment and periodic joints; MDL-08 true boundary effect, 12/12 new fingerprints verified |
+| Blue-Fleck Rubber Flooring | 8.0 | Positive: compressed granulate with true embedded color chips and 0.151mm relief, MDL-07 authoring; 12/12 new fingerprints verified; no new confirmed bug |
+| Poured Concrete | 8.2 | Positive: varied sparse air cavity openings with smooth cement paste; six 2K maps and 12/12 new hashes, no new confirmed defect |
+| Frosted Glass | 8.3 | Positive: genuine 2K transmission; physical 5mm glass proof shows correct diffuse privacy blur; MDL-16 native preview fixture, 14/14 new exact fingerprints |
 
-| Weathered Mediterranean Barrel Clay Roof | 8.0 | MDL-08 actual boundary agrees with course joints; V4 smoothed overlap lips; mid-distance heightfield only; 12/12 new exact hashes |
-| Single-Face B-Flute Corrugated Kraft | 8.1 | MDL-17 isolated fast sphere discontinuity; native final sphere clean; true 6.4mm flute pitch, 2.543mm relief, 12/12 new exact hashes |
+| Old Clay Roof | 8.0 | MDL-08 actual boundary agrees with course joints; V4 smoothed overlap lips; mid-distance heightfield only; 12/12 new exact hashes |
+| Corrugated Cardboard | 8.1 | MDL-17 isolated fast sphere discontinuity; native final sphere clean; true 6.4mm flute pitch, 2.543mm relief, 12/12 new exact hashes |
 
 ## Compatibility regression gate — 2027-01-01
 
