@@ -1,6 +1,6 @@
 # Matdesk — Material Library Stress-Test Backlog
 **Engine:** public Matdesk v0.7.0, Linux x86-64.  
-**Updated:** 2027-01-01 23:25 Cairo; 42 independently art-approved materials.  
+**Updated:** 2027-01-01 23:30 Cairo; 42 independently art-approved materials.  
 **Scope:** real authoring and rendering friction, not general art-direction critique. A poor graph result is not automatically an engine bug.
 
 ## Confirmed engine bugs
@@ -215,6 +215,26 @@ The independent reviewer flagged normal-map x-edge/global-interior average ratio
 
 **Independent candidate verification:** built commit `9eda84f` with Rust 1.100.0 and `cargo build --release --locked`, reran all 452 maps and reproduced the MDL-01 dynamic threshold acceptance and [MDL-17 fast sphere before/after](../qa/diagnostics/mdl17-candidate-before-after.webp) (public v0.7.0 left, candidate right). Candidate compatibility is verified for this exact commit/binary; no claim about a later build or release.
 
+### MDL-19 — Independent dielectric clear coat over a directional base (P2 feature request, 2027-01-01)
+- **Observed:** Cured 3K 2/2 twill carbon-fiber epoxy laminate has a smooth continuous clear resin reflection over the directional carbon filament reflection. Manufacturer photos and finish description: https://www.easycomposites.co.uk/high-strength-carbon-fibre-sheet and https://acpcomposites.com/shop/brands/acp-composites/carbon-fiber-high-gloss-woven-sheets. Four original 80mm repeats with 2mm nominal tow pitch were examined (balanced 200gsm fabric and nominal 200tex tow give approximately 500 tows/m per direction). Public v0.7.0 V3 7.0 and V4 7.2, while independently tested candidate 9eda84f V4 7.6/10. Candidate exports eight maps including actual anisotropy and rotation; directional response now visibly changes, closing MDL-13. The remaining picture looks like printed glossy plastic or a single diffuse anisotropic woven lobe, not the separate smooth clear epoxy reflection of real laminate. Not approved, and no new frozen baseline. Also relevant to coated wood, clear-lacquered metal, glazed composites and automotive paint, where a clear top layer is distinct from the base.
+- **Minimal reproducible feature check on 9eda84f**, not a defect in a documented supported channel:
+  ```
+  matdesk 1
+  graph CoatProbe(coat: number 0..1=1 "Coat weight")
+  out base_color=srgb(43,43,43)
+  out roughness=.47
+  out metallic=0
+  out height=.5
+  out normal=normal(height,.0001)
+  out ao=1
+  out anisotropy=.8
+  out anisotropy_rotation=.25
+  out coat_weight=$coat
+  out coat_roughness=.10
+  ```
+  `matdesk CoatProbe.matdesk --pbr 64 64 maps` exports the eight supported maps, no coat weight/roughness. `--view sphere 256` for coat=0 and 1 generated identical PNG SHA-256 `2d0d15322c3c0be54a046be532ace1395a24e3f49da03ad2875eace07f897caf`. Native `--final 256 256 ... shape=sphere maps=128 samples=16` produced identical PNG SHA-256 `74125fb9239db5511ae39fd728a16a8fff716d293036e12915ea197fa5ce84f3`.
+- **Proposal:** Optional independent coat weight and roughness (and IOR/normal where appropriate) in the material semantic contract, PBR export/metadata and fast/final preview. A dielectric isotropic top-lobe with energy-consistent layered attenuation over directional base is the needed distinction; do not encode baked highlight brightness in base_color or force arbitrary height. Test coat=0 bit-identical to legacy and 512+2048 frozen fingerprints; positive coat changes only proper channels/appearance. Destination DCC can use a layered Principled BSDF if maps do not encode coat. User scope is surface materials only; no mesh feature is proposed.
+
 ## Material-by-material stress-test log
 
 Update this log as every new material is reviewed and approved; record a new issue only if evidence supports it. Older issues can be re-tested and closed against newer engine releases. Failed art directions are not engine defects.
@@ -281,7 +301,7 @@ Update this log as every new material is reviewed and approved; record a new iss
 
 Pixel SHA-256 baselines for every approved graph at 512 and 2048 are recorded in [regression-baseline.json](../qa/regression-baseline.json). Native v0.7.0 re-export: **110/110 maps matched, 18/18 graph/resolution cases passed**. A deliberately modified single 16-bit height pixel (one sample increment) correctly failed, identifying the map and pixel delta with exit 1; baseline unchanged. See [regression contract](REGRESSION.md) and [verification proof](../qa/regression-proof.json). Record new approved materials alongside their graph and review; never silently refresh old hashes. The library workflow checks official public binaries; the engine maintainer can invoke the same suite from the existing pre-release check script on a freshly built candidate.
 
-Current baseline: **512 pixel fingerprints** across 42 approved graphs (512 + 2048), including opacity and transmission. Previous 500/500 matched on [hosted GitHub Actions](https://github.com/abdlrhmanmoh/matdesk-materials-library/actions/runs/53201352349). New 12 matched under public v0.7.0. Separately built development candidate 9eda84f matched **512/512 exact samples across 84/84 material/resolution cases**, with zero new candidate baselines; [452-map proof](../qa/candidate-9eda84f-452-proof.json) plus [incremental proof](../qa/candidate-9eda84f-incremental.json). The reference remains public v0.7.0.
+Current baseline: **512 pixel fingerprints** across 42 approved graphs (512 + 2048), including opacity and transmission. All 512/512 matched on [hosted GitHub Actions](https://github.com/abdlrhmanmoh/matdesk-materials-library/actions/runs/53201991537) under public v0.7.0. Separately built development candidate 9eda84f matched **512/512 exact samples across 84/84 material/resolution cases**, with zero new candidate baselines; [452-map proof](../qa/candidate-9eda84f-452-proof.json) plus [incremental proof](../qa/candidate-9eda84f-incremental.json). The reference remains public v0.7.0.
 
 ~~**Deferred study:** Quartersawn white oak~~ V5 (7.8/10) was not published; the ray anatomy remained too graphic. MDL-12 records the verified continuous-surface limitation and a proposed timber anatomy extension, not an art failure labeled as a bug.
 > **Tool gap closed:** see MDL-12, `@QuarterSawn`. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
