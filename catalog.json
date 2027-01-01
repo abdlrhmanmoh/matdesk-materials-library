@@ -349,5 +349,39 @@
     ],
     "path": "materials/stone/coquina-limestone",
     "status": "experimental"
+  },
+  {
+    "id": "reclaimed-red-clay-brick",
+    "name": "Reclaimed Red Clay Brick & Lime Pointing",
+    "category": "masonry",
+    "description": "Moderately reclaimed 230 × 70mm fired red clay bricks in running bond, with nominal 10mm sand-lime mortar joints, worn chips, firing variation, sparse residual lime. For heritage walls with relatively fresh pointing.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.96,
+      0.96
+    ],
+    "depth_m": 0.012,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "brick",
+      "masonry",
+      "red-clay",
+      "lime-mortar",
+      "heritage",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/masonry/reclaimed-red-clay-brick"
   }
 ]
