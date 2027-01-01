@@ -1,6 +1,6 @@
 # Matdesk — Material Library Stress-Test Backlog
 **Engine:** public Matdesk v0.7.0, Linux x86-64.  
-**Updated:** 2027-01-01 20:41 Cairo; 18 independently art-approved materials.  
+**Updated:** 2027-01-01 20:49 Cairo; 18 independently art-approved materials.  
 **Scope:** real authoring and rendering friction, not general art-direction critique. A poor graph result is not automatically an engine bug.
 
 ## Confirmed engine bugs
@@ -160,6 +160,12 @@ The independent reviewer flagged normal-map x-edge/global-interior average ratio
   `matdesk --threads 4 --timings repro.matdesk height 512 512 out.png`. Two sequential isolated runs: 4.58s / 2.80s total, around 151 MiB peak; Pile x3 cost 3.799s / 2.255s. Timings also list some 2048×2048 internal PackedLayout/Fractal nodes even at 512 output. Higher timings during overlapping jobs are not asserted as regressions. Fixed internal sampling may be intentional for stable cross-resolution pile geometry.
 - **Proposal:** Add an oriented/pressed wood strand mode or dedicated primitive with length/width/thickness distributions, face-layer alignment/angular dispersion, local split fiber masks, compacted edge relief and resin filler/darkening. Investigate caching or reusing expensive pile/layout/geometry across preview/export and color-only parameter changes; preserve seed, wrap and output parity under the frozen regression suite. Do not simply lower internal sampling, since this could change existing materials. This complements MDL-05 and MDL-07.
 
+### MDL-15 — First-class broken-twill textile and heathered spun-yarn loft (P2 feature request, 2027-01-01)
+- **Observed:** Native `@Cloth(repeats=24,over=2,under=2,step=1,slub=.72,fuzz=.85)` provides a regular 2/2 twill with uniform positive phase step (1..8 per documented signature); it does not expose a periodic reversal interval or separate warp/weft yarn loft controls. The existing `@Herringbone` is piece placement for planar strips, not a textile broken twill.
+- **Minimal test:** `graph ReversedTwillProbe(); cloth=@Cloth(seed=86,repeats=24,over=2,under=2,step=-1,slub=.72,fuzz=.85); out height=cloth.height` (place these statements on separate lines in a `matdesk 1` graph). Native export at 64² rejects `step=-1` with exit 1, `invalid_parameter: expected integer 1..=8`. `step=3` successfully exports (opposite cyclic 2/2 phase is possible with positive step). This is expected signature behavior, not an engine bug or a request to allow invalid values.
+- **Authoring experiment:** Reference-backed 100% wool herringbone (nominal 10mm chevron width, 60mm tile, 96 threads). Analytic continuous 2/2 floats plus `@Fuzz` 42k then 54k hairs: V2 7.4/10, V3 7.7/10. Native `@Cloth` plus sampled alternating 8-end mirrored bands and 75k short hairs: V4 7.5/10, straight band transition seams, insufficient fiber loft and coherent heathered yarn coloring. Independent reviewer deferred all as wool; generic coarse cloth was closer, not published. Fuzz exists and works, so this is an art-specific limitation/authoring proposal, not a reported crash. Actual reference https://www.yorkshirefabric.com/products/grey-and-black-herringbone-harris-tweed and physical 1cm repeat https://fabworks.co.uk/products/hebe-dream-herringbone-yorkshire-tweed.
+- **Proposal:** Add optional reversal period/phase to Cloth for continuous broken twill, preserving existing default output; provide a spun-yarn mode with soft continuous fiber halo at yarn edges, locally coherent short-fiber direction/loft and heathered warp/weft tone channels. Avoid forcing a resampled visible seam at the reversal band. Test periodic output, deterministic seed, channel semantics, and existing frozen baseline.
+
 ## Material-by-material stress-test log
 
 Update this log as every new material is reviewed and approved; record a new issue only if evidence supports it. Older issues can be re-tested and closed against newer engine releases. Failed art directions are not engine defects.
@@ -197,3 +203,6 @@ Current baseline: **218 pixel fingerprints** across 18 approved graphs (512 + 20
 
 
 **Deferred study:** clear hammered glass V5 (7.8/10) improved V3 isolated dimples and V4 prismatic corners, but showed overly broad interstitial high skeleton and pressed-ice/petal lens distortion. Authentic 2K transmission exported, seed/height/roughness/normal checks passed in V4, and actual exported height/roughness drove a 5mm closed Blender pane with true optical distortion. This validates useful transmission support; artistic morphology insufficient for hammered glass. No confirmed engine defect. Future authoring: broad blended variable-radius lens profiles with narrow continuous saddles.
+
+
+**Deferred study:** Wool herringbone V4 (7.5/10; V3 better at 7.7). Qualitatively too coarse/synthetic versus real fuzzy Harris-type tweed. MDL-15 documents proposed textile broken-twill and spun-yarn loft extension; not a defect.
