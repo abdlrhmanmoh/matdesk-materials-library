@@ -8,7 +8,8 @@ MDL-17 is a newly confirmed fast-sphere preview artifact; the exported PBR maps 
 
 ## P0/P1 — high-value feature requests
 
-### MDL-01 — Field-driven smoothstep thresholds (P1)
+### ~~MDL-01 — Field-driven smoothstep thresholds (P1)~~
+> **Done.** Either edge of `smoothstep` may now be a gray field: `smoothstep(d, r, r+.01)`. Number edges give the same result as before. Where the edges meet or cross it is a step at `low`. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
 - **Observed:** While constructing per-granule/per-pore varying radii, a field argument in `smoothstep` is rejected. Signature is `smoothstep(input:gray, low:number, high:number)`.
 - **Minimal repro (`matdesk 1`):**
   ```
@@ -21,31 +22,38 @@ MDL-17 is a newly confirmed fast-sphere preview artifact; the exported PBR maps 
 - **Workaround:** Normalize by `max(threshold,epsilon)`, then fixed-threshold smoothstep. This is sufficient for many radius masks but less general.
 - **Proposal:** Accept number or gray field for low/high; define behavior for equal, reversed, and invalid per-pixel bounds. Preserve existing scalar behavior, SIMD paths and determinism. Add map-vs-scalar parity tests. Useful for material growth, wear and variable-size pores.
 
-### MDL-02 — Elementary periodic functions (P1)
+### ~~MDL-02 — Elementary periodic functions (P1)~~
+> **Done.** Added `sin(x)` and `cos(x)` in radians and `atan2(y,x)`, the same on every machine. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
 - **Observed:** `sin` is not an operation in v0.7.0. Repro: `out result = sin(u()*6.283185307)` inside a graph; `--interface` exits 1: invalid operation sin. The initial ceramic attempt required a polynomial alternative. 
 - **Proposal:** `sin`, `cos`, `atan2` and documented radians/deg, with periodic-coordinate and scalar/field parity. Especially valuable for arc, wave, spiral, radial/organic pattern construction by agents. Audit existing analogous operators first; no blanket request to recreate features.
 
-### MDL-03 — First-class scallop/fish-scale placement (P1)
+### ~~MDL-03 — First-class scallop/fish-scale placement (P1)~~
+> **Done.** Added `@Scales(columns,rows,joint,point)`: interlocking fish-scale tiles without a straight row seam, with `id`, `px`, `py`, `edge`, `row`, `column`; `point` turns them in four directions. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
 - **Observed:** The early fish-scale graph had false straight horizontal row seams. A correct independently authored 120×107mm interlocking scallop uses odd/even elliptical arc regions plus modulo-stable IDs and endpoint distance formulas. Current ceramic graph has 425 evaluated steps in 512 previews (including nested Crazing and normal/AO), and ~25 lines are just placement logic.
 - **Proposal:** A documented `@Scales` / `@Scallops` generator with `id, px, py, edge, row, column`; controls for count, arc aspect, interlocking staggering, physical joint and orientation; periodic IDs and actual edge distance. Test known tessellation, no artificial row seams, changing physical aspect and 2×2 continuity. Review candidate graph before incorporating its original mathematical construction.
 
-### MDL-04 — Physical-unit helper for placement operators (P1)
+### ~~MDL-04 — Physical-unit helper for placement operators (P1)~~
+> **Done.** Added `let across = round($surface.width/$pitch)`, a named fixed number (`round floor ceil even min max sqrt`), so a graph can take millimeters. `--steps` now lists how many pieces a region step has and their real width and height in mm. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
 - **Observed:** `@Hexagons(columns,pairs,joint)` expresses joint in tile widths; docs suggest pairs≈.58×columns, but no aspect param. Translating physical 250mm pavers and 3.6mm joints requires arithmetic and near-regular ratio selection. Rubber needed explicit 32mm pitch / 25mm diameter formulas.
 - **Proposal:** Optional geometry helpers for nominal physical pitch/width, shape aspect and joint millimeters, or tool/metadata output of actual resulting per-piece dimensions. Preserve existing compact normalized parameters. Test against geometry anchors at multiple material surface aspects.
 
-### MDL-05 — Batch preview/export without reevaluating the same graph (P1)
+### ~~MDL-05 — Batch preview/export without reevaluating the same graph (P1)~~
+> **Done.** Added `--batch DIR sphere=512 flat=512 pbr=1024 'low:final=1024 pitch=5'`, with `batch.json`. Every file is byte for byte what its own command makes. Same machine, 4 threads, four views plus 1K maps: scallop 1.80 s to 1.37 s, map lichen 1.88 s to 1.30 s. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
 - **Observed:** Separate CLI `--view sphere 512` and `--view flat 512` on current 425-step scallop graph each cook the graph. One measured 4-thread run: sphere 1.07s total / 0.53s node work / 37 MiB; flat 0.57s / 0.35s node work / 37 MiB. These are individual noncontrolled timings, not claims of benchmark regression. Native `--view quad` and `--final maps=FOLDER` already help and should be reused where appropriate.
 - **Proposal:** One multi-output invocation with separate sphere/flat/oblique/tiled image files, optional 1K/2K PBR export and exact reusable cache. Material library QA currently needs distinct files and images. Support predictable export manifest. Avoid rebuilding existing MCP caching logic; leverage existing cache. Measure paired before/after and output parity.
 
 ## P2 — authoring and QA
 
-### MDL-06 — Renderer-aware preview defaults/controls
+### ~~MDL-06 — Renderer-aware preview defaults/controls~~
+> **Done.** Added `--light even` (neutral gray dome, no window that burns out) and `--exposure STOPS` for the quick views and `look`. Defaults and maps are unchanged. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
 The same physically black rubber can look washed-out silver at an overexposed near-specular light position or almost black at other angles. `--final` already has sky/lamp/exposure and displacement; fast `--view` has limited controls. Consider shareable neutral material preview lighting presets, standardized sphere thumbnail framing and optional exposure/roughness presentation controls in fast view. Do not force artistic previews or alter maps. The library uses sphere thumbnails, supplementary ground render remains valuable.
 
-### MDL-07 — Compressed particulate material primitive
+### ~~MDL-07 — Compressed particulate material primitive~~
+> **Done.** Added `@PressedGranules(scale,mixed,angular,gap,pressed,filler)`. Example: `examples/pressed_cork.matdesk`. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
 Initial `@Aggregate` behaves as intended for stones embedded in binder, but gives too much binder for pressed cork; successful cork rework combines dense `@Chippings` and filler, compressed relief and independent fine cellular grain. A future `@PressedGranules` or broader existing primitive extension could expose granule size distribution, angularity, packing, pressure/flatness and interstitial fine material. This is new feature, not existing node bug.
 
-### MDL-08 — Seam diagnostics should distinguish intrinsic periodic geometry
+### ~~MDL-08 — Seam diagnostics should distinguish intrinsic periodic geometry~~
+> **Done.** Added `--seams SIZE [--json]`: per map the change across the border in 8-bit steps beside the mean and strongest change inside, and `cut`, which compares with the neighbouring tile, so joints on the border are not reported as cuts. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
 The independent reviewer flagged normal-map x-edge/global-interior average ratio 4.585 at 512 for basalt hex tiles. At 1024 absolute edge jump 10.04 is lower than comparable legitimate interior vertical joints (10.7–12.27); at 2048 normal x seam ratio .522. Visual 2×2 clean. This is **not an engine seam bug**; it is a limitation of naive QA metrics. A robust seam test compares like-to-like local edges or reports absolute jump, resolution, expected periodic geometry and global ratio together. Preserve exact case for any future `look(check=...)`/QA metric changes.
 
 ## Related development discipline
@@ -56,13 +64,15 @@ The independent reviewer flagged normal-map x-edge/global-interior average ratio
 
 ## Follow-up from continued stress test — 2027-01-01 18:51 Cairo
 
-### MDL-09 — Sub-percent granular flecks / spatter (P2)
+### ~~MDL-09 — Sub-percent granular flecks / spatter (P2)~~
+> **Done.** Added `@Specks` for flecks and fibers down to .00005 of the tile, and `splatter(...,resample=fine)`, which keeps stamps smaller than a pixel. Covered area stays at 0.46 to 0.47% from 128 to 2048. `@Spatter` is unchanged. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
 - **Observed v0.7.0:** `@Spatter(seed=..., count=120, size=.0035, mist=.5)` rejects `size=.0035`: expected 0.01..=0.17. `--inspect Spatter` confirms largest drop minimum 1% of tile. On a 210mm recycled kraft sheet, a 1% largest drop is 2.1mm, larger than the intended tiny embedded flecks (sub-mm).
 - **Workaround:** A sparse high-density Voronoi distance mask gated by per-cell shade creates sub-mm spots; use existing scatter operations where suitable. Doesn't provide the same diameter/distribution control as Spatter.
 - **Proposal:** Allow smaller safe size on Spatter (if sub-pixel filtering is robust) or offer an explicitly scale-aware micro-inclusion/speckle scatter tool with physically meaningful size and density, robust min/max across resolutions. This is a reproducible range limitation, not a crash or defect.
 - **Positive validation:** The new open-weave hessian graph produces true `opacity.png` in addition to six PBR maps, all 2048², deterministic 512 output. Default open areas 9.31% fully transparent, 80.63% fully opaque, remainder soft fiber edges. This is functioning capability, not a missing feature.
 
-### MDL-10 — Stable full-coverage Voronoi crystal regions (P1/P2; 2027-01-01 19:03 Cairo)
+### ~~MDL-10 — Stable full-coverage Voronoi crystal regions (P1/P2; 2027-01-01 19:03 Cairo)~~
+> **Done.** Added `voronoi(...,output=id)`, `output=x`, `output=y` and `id_regions(id)`: gapless regions whose identities do not change with resolution. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
 - **Observed v0.7.0:** Voronoi exposes `near, second, gap, smooth, shade, facet, border`, but does not directly return a region map or stable cell-local coordinates. Galvanized zinc crystal/dendrite authoring required `flood_fill(smoothstep(border,.035,.060))` then `region_map` per crystal. Raster fill necessarily introduces a large background gap and can merge/split tiny labels as the resolution changes.
 - **Minimal reproducible case:** 
   ```
@@ -87,7 +97,8 @@ The independent reviewer flagged normal-map x-edge/global-interior average ratio
 
 
 
-### MDL-11 — Fast polygon mask evaluation and reusable stamp templates (P1 performance investigation, 2027-01-01)
+### ~~MDL-11 — Fast polygon mask evaluation and reusable stamp templates (P1 performance investigation, 2027-01-01)~~
+> **Done.** Plain shapes are drawn about 6 to 11 times faster with identical bits. 512, 4 threads: soft polygon 0.318 s to 0.029 s, hard polygon 0.313 s to 0.029 s, disc 0.080 s to 0.013 s. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
 - **Observed v0.7.0:** During cream marble terrazzo authoring, five simple polygon stamp masks dominated the 512 preview cook in V4. In two sequential runs using `--threads 4 --timings --view flat 512`, with other local material renders stopped, V4 total 3.82 and 4.26 s; `Shape x5` alone 2.189 and 2.680 s. The alternative original V5 half-space masks (different silhouettes, not output-equivalent) took 1.19 and 2.26 s total. Another observed V4 pathtrace had 53.2 s map preparation at 1536 versus 18.0 s for V5, but those individual runs overlapped other work; do not treat them as a controlled speedup benchmark.
 - **Minimal repro:** 
   ```
@@ -104,7 +115,8 @@ The independent reviewer flagged normal-map x-edge/global-interior average ratio
 - **Related MDL-08 evidence:** Honed terrazzo AO was nearly uniform. The 512 global seam ratio was 14.60 despite no visible repeat seam; 2048 measured mean AO edge differences only 0.01465/0.01416 on an 8-bit scale, interior mean ~0.00667/~0.00673. Report absolute differences beside ratios to avoid alarming on tiny denominators.
 
 
-### MDL-12 — Continuous quartersawn timber surface and medullary-ray anatomy (P2 feature/documentation request, 2027-01-01)
+### ~~MDL-12 — Continuous quartersawn timber surface and medullary-ray anatomy (P2 feature/documentation request, 2027-01-01)~~
+> **Done.** Added `@QuarterSawn`: one seamless board with rings, open vessels and ray flecks; `porous`, `rays`, `vessels` and `weathered` cover oak, maple, pine and grey boards. Examples: `quartersawn_oak`, `weathered_board`. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
 - **Observed v0.7.0:** `@WoodGrain` is documented for placement coordinates from Planks/Herringbone, with `arch=0` for straight quarter-sawn grain. A continuous uninterrupted one-board material (no plank boundaries) must use a different periodic construction: feeding raw `u()/v()` ramps directly caused the engine's useful tile warning.
 - **Minimal repro:**
   ```
@@ -124,7 +136,8 @@ The independent reviewer flagged normal-map x-edge/global-interior average ratio
 - **Proposal:** Document a supported seamless continuous radial/tangential timber workflow or provide a periodic single-board mode with coherent cell orientation. Consider a ring-porous oak/ash anatomy extension with localized earlywood vessels, medium/short cluster scale, ray-fleck direction and width/density, and differentiated optical/roughness response. Validate realistic anatomy with real reference photos, repeat across edges and fixed-engine determinism; do not classify imperfect art as an engine defect.
 
 
-### MDL-13 — Anisotropic material channels, export and preview (P1 feature request, 2027-01-01)
+### ~~MDL-13 — Anisotropic material channels, export and preview (P1 feature request, 2027-01-01)~~
+> **Done.** `out anisotropy` (0..1) and `out anisotropy_rotation` (share of a turn from u towards the top, the direction in which the highlight is stretched) are exported and shown by `--view` and `--final`. Strength 0 gives the same picture as before. Blender takes both as they are, with a UV tangent. Example: `brushed_steel`. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
 - **Observed v0.7.0:** For No.4 satin brushed stainless steel, directional microgrooves and scalar roughness approximate the appearance, but true anisotropic specular lobes need a tangent direction and anisotropy strength (also useful for hair/fiber and brushed metals). Named generic graph outputs `anisotropy` and `anisotropy_rotation` are accepted by the DSL and exposed by `--interface --json`, but are not standard PBR export channels and do not affect the tested preview renderers.
 - **Minimal repro:**
   ```
@@ -147,7 +160,8 @@ The independent reviewer flagged normal-map x-edge/global-interior average ratio
 - **Workaround:** Directional fine normal and roughness fields, or separately configured anisotropic BSDF in destination renderer; document approximation rather than exaggerating physical height or baking highlights into albedo.
 
 
-### MDL-14 — Oriented compressed wood strands and reusable pile evaluation (P1/P2 feature/performance investigation, 2027-01-01)
+### ~~MDL-14 — Oriented compressed wood strands and reusable pile evaluation (P1/P2 feature/performance investigation, 2027-01-01)~~
+> **Done.** Added `@WoodStrands(count,length,width,degrees,spread,splits,pressed)`, about 1 s at 1K because it builds no pile. Example: `strand_board`. Piles also take less time with identical bits: this probe 1.23 s to 0.93 s at 512 and 16.4 s to 10.9 s at 2048. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
 - **Observed v0.7.0:** `@WoodChips` is designed for randomly oriented split wood/bark piles; its documented parameters expose count, size, splinters, thick, soft, rough, fill, tall but not strand alignment, aspect distribution or pressed overlap compression. OSB is specifically a pressure-bonded stack of oriented elongated flakes (industry nominal strands 114–152mm long, ~12.7mm wide, ~0.6–0.7mm thick from https://awc.org/wp-content/uploads/2021/11/AWC_EPD_NorthAmericanOrientedStrandBoard_20200605.pdf#page=4). Actual EGGER/Kronospan sample photos show splintered fiber transitions, fine debris, varied pressed lips and occasional resin-darkened gaps.
 - **Authoring experiment:** Custom oriented `scatter_layout` + `stamp_size` + strand-local grain splatter, plus a `@WoodChips` lower layer, gave the arrangement but remained visibly graphic (independent V2 7.5, V3 7.7, V5 7.7/10). Flattened physical WoodChips alone produced broad irregular chips more like decorative chip board (V4 6.9/10 for OSB). Deferred from approved library. These are artistic review diagnoses, NOT evidence of a defect in the existing pile generator.
 - **Measured performance:** The physical chip variations were heavy: actual V4 and V5 `--final ... maps=1536` map preparation 108.1s and 104.0s respectively, with multiple renders running in the shared cloud; not a controlled hardware benchmark. Single-node reproducible probe:
@@ -160,18 +174,21 @@ The independent reviewer flagged normal-map x-edge/global-interior average ratio
   `matdesk --threads 4 --timings repro.matdesk height 512 512 out.png`. Two sequential isolated runs: 4.58s / 2.80s total, around 151 MiB peak; Pile x3 cost 3.799s / 2.255s. Timings also list some 2048×2048 internal PackedLayout/Fractal nodes even at 512 output. Higher timings during overlapping jobs are not asserted as regressions. Fixed internal sampling may be intentional for stable cross-resolution pile geometry.
 - **Proposal:** Add an oriented/pressed wood strand mode or dedicated primitive with length/width/thickness distributions, face-layer alignment/angular dispersion, local split fiber masks, compacted edge relief and resin filler/darkening. Investigate caching or reusing expensive pile/layout/geometry across preview/export and color-only parameter changes; preserve seed, wrap and output parity under the frozen regression suite. Do not simply lower internal sampling, since this could change existing materials. This complements MDL-05 and MDL-07.
 
-### MDL-15 — First-class broken-twill textile and heathered spun-yarn loft (P2 feature request, 2027-01-01)
+### ~~MDL-15 — First-class broken-twill textile and heathered spun-yarn loft (P2 feature request, 2027-01-01)~~
+> **Done.** `@Cloth(turn=8)` reverses a twill for herringbone and `crowd` packs the warp; defaults are bit-identical. Added `@SpunCloth` with lofted yarn, heathered fibers, neps and nap. Examples: `herringbone_tweed`, `raw_denim`. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
 - **Observed:** Native `@Cloth(repeats=24,over=2,under=2,step=1,slub=.72,fuzz=.85)` provides a regular 2/2 twill with uniform positive phase step (1..8 per documented signature); it does not expose a periodic reversal interval or separate warp/weft yarn loft controls. The existing `@Herringbone` is piece placement for planar strips, not a textile broken twill.
 - **Minimal test:** `graph ReversedTwillProbe(); cloth=@Cloth(seed=86,repeats=24,over=2,under=2,step=-1,slub=.72,fuzz=.85); out height=cloth.height` (place these statements on separate lines in a `matdesk 1` graph). Native export at 64² rejects `step=-1` with exit 1, `invalid_parameter: expected integer 1..=8`. `step=3` successfully exports (opposite cyclic 2/2 phase is possible with positive step). This is expected signature behavior, not an engine bug or a request to allow invalid values.
 - **Authoring experiment:** Reference-backed 100% wool herringbone (nominal 10mm chevron width, 60mm tile, 96 threads). Analytic continuous 2/2 floats plus `@Fuzz` 42k then 54k hairs: V2 7.4/10, V3 7.7/10. Native `@Cloth` plus sampled alternating 8-end mirrored bands and 75k short hairs: V4 7.5/10, straight band transition seams, insufficient fiber loft and coherent heathered yarn coloring. Independent reviewer deferred all as wool; generic coarse cloth was closer, not published. Fuzz exists and works, so this is an art-specific limitation/authoring proposal, not a reported crash. Actual reference https://www.yorkshirefabric.com/products/grey-and-black-herringbone-harris-tweed and physical 1cm repeat https://fabworks.co.uk/products/hebe-dream-herringbone-yorkshire-tweed.
 - **Proposal:** Add optional reversal period/phase to Cloth for continuous broken twill, preserving existing default output; provide a spun-yarn mode with soft continuous fiber halo at yarn edges, locally coherent short-fiber direction/loft and heathered warp/weft tone channels. Avoid forcing a resampled visible seam at the reversal band. Test periodic output, deterministic seed, channel semantics, and existing frozen baseline.
 
-### MDL-16 — Standardized transmissive material preview with background objects (P2 feature request, 2027-01-01)
+### ~~MDL-16 — Standardized transmissive material preview with background objects (P2 feature request, 2027-01-01)~~
+> **Done.** Added `--light chart` for every quick view and `look`: a red ball and bars that nearly touch the glass and a blue ball and bars far behind it, uncovered around the object. Roughness blurs by distance, so your satin glass shows the near ones softly and loses the far bars, while an opaque surface shows neither. Thickness and IOR come from `surface(...)`; separate front and back roughness is not covered. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
 - **Observed:** `--view sphere` provides a checker and `--view plane --light behind` or native pathtrace wall with sky help against a bright background. With actual uniform satin glass transmission=1 and roughness ~0.542, all three native previews are mostly uniform gray; the valid highly diffuse transmission is hard to distinguish visually from an opaque diffuse surface. Native export is correct, no confirmed engine defect. Hammered-glass studies had the same need for structured optical testing.
 - **Proof:** [Acid-etched satin glass](../materials/glass/acid-etched-satin-glass/) exports an actual 2048² transmission map constant 255. [Independent physical pane proof](../materials/glass/acid-etched-satin-glass/optical.webp) uses these native exported height, tint and roughness maps in a 5mm closed pane, one frosted face and clear rear, IOR 1.5, transmission=1. Colored spheres/checker at 0.11–0.16m behind pane retain diffuse silhouettes; uncovered objects remain distinct. [Reproduction script](../materials/glass/acid-etched-satin-glass/optical-proof.py) is supplemental Blender Cycles, not Matdesk native rendering.
 - **Proposal:** Add a native glass preview fixture with contrast checker/text, colored simple targets at near-contact and farther distances, explicit closed-pane thickness/IOR and front/back roughness settings. Use a standardized setup to distinguish opacity from rough transmission, while retaining current native sphere and defaults. This augments MDL-05/06; preserve export/legacy render parity.
 
-### MDL-17 — Fast sphere preview diagonal shading discontinuity on shallow parallel ribs (confirmed preview defect, P1)
+### ~~MDL-17 — Fast sphere preview diagonal shading discontinuity on shallow parallel ribs (confirmed preview defect, P1)~~
+> **Done.** Cause: the shade that relief throws was switched off abruptly along the line where the sphere turns from the window; maps and mesh were fine. It now runs on without a jump, on the cube too. Covered by a test with your repro graph. Quick 3D views change slightly along that line; exports do not. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
 - **Observed:** Single-face B-flute kraft's native fast sphere displays hard diagonal staircase discontinuities crossing multiple continuous flutes. Reproduced with `--detail 4` and with the isolated constant-color analytic wave graph, so not paper texture, UV tile seams or noisy PBR maps. Native path-traced sphere from exported maps has clean continuous flutes. Exact mechanism is not yet diagnosed.
 - **Minimal repro:** [8-line wave graph](../materials/paper/single-face-b-flute-kraft/preview-repro.matdesk).
   ```sh
@@ -183,6 +200,7 @@ The independent reviewer flagged normal-map x-edge/global-interior average ratio
 - **Proposal:** Isolate fast renderer sphere normal/UV interpolation or self-shadow discontinuities with the minimal graph. Add an image regression fixture for periodic high-frequency relief across triangle boundaries. Workaround: native `--final shape=sphere`, slower but clean.
 
 ### MDL-18 — Geometry-aware deep pile preview and optional instance export (P2 feature request, not an engine bug)
+> **Open.** Not started. A height map has one height per place, so it cannot hold undersides or true sides, and the maps are right as they are. A mesh export of piles would be a new kind of output, and matdesk's roadmap leaves modelling out, so it waits for the owner's decision.
 - **Observed:** Detailed mixed river gravel V2 7.7/10 and V4 7.8/10 failed independent realism against actual photographs of 8–16mm rounded river stones. V4 used native `@RiverPebbles` with `flat=.83`, mixed mineral colors, per-pebble protrusion and 10.5mm height encoding. Native final ground at actual displacement still shows vertically stretched color on near-vertical pebble fronts, and adjacent masked boundaries lack true rounded side surfaces and occluded undersides. Top view and scale are closer, but the actual heightfield does not represent overhangs. This is not a broken PBR export or the same issue as MDL-17.
 - **Reproduction:** [Original V4 workbench graph, diagnostic only, NOT approved](../qa/diagnostics/river-gravel-relief.matdesk).
   ```sh
@@ -247,28 +265,38 @@ Pixel SHA-256 baselines for every approved graph at 512 and 2048 are recorded in
 
 Current baseline: **428 pixel fingerprints** across 35 approved graphs (512 + 2048), including opacity and transmission; all 428/428 passed [hosted GitHub Actions](https://github.com/abdlrhmanmoh/matdesk-materials-library/actions/runs/53193981104).
 
-**Deferred study:** Quartersawn white oak V5 (7.8/10) was not published; the ray anatomy remained too graphic. MDL-12 records the verified continuous-surface limitation and a proposed timber anatomy extension, not an art failure labeled as a bug.
+~~**Deferred study:** Quartersawn white oak~~ V5 (7.8/10) was not published; the ray anatomy remained too graphic. MDL-12 records the verified continuous-surface limitation and a proposed timber anatomy extension, not an art failure labeled as a bug.
+> **Tool gap closed:** see MDL-12, `@QuarterSawn`. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
 
-**Deferred study:** pressed OSB V5 (7.7/10) remains too graphic; no promotion. MDL-14 documents oriented/pressed wood anatomy request and measured pile-evaluation cost; not an engine defect.
-
-
-**Deferred study:** clear hammered glass V5 (7.8/10) improved V3 isolated dimples and V4 prismatic corners, but showed overly broad interstitial high skeleton and pressed-ice/petal lens distortion. Authentic 2K transmission exported, seed/height/roughness/normal checks passed in V4, and actual exported height/roughness drove a 5mm closed Blender pane with true optical distortion. This validates useful transmission support; artistic morphology insufficient for hammered glass. No confirmed engine defect. Future authoring: broad blended variable-radius lens profiles with narrow continuous saddles.
-
-
-**Deferred study:** Wool herringbone V4 (7.5/10; V3 better at 7.7). Qualitatively too coarse/synthetic versus real fuzzy Harris-type tweed. MDL-15 documents proposed textile broken-twill and spun-yarn loft extension; not a defect.
+~~**Deferred study:** pressed OSB~~ V5 (7.7/10) remains too graphic; no promotion. MDL-14 documents oriented/pressed wood anatomy request and measured pile-evaluation cost; not an engine defect.
+> **Tool gap closed:** see MDL-14, `@WoodStrands`. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
 
 
-**Deferred study:** dry silty clay desiccation V2 7.8/10 and V3 7.6/10. Coherent polygon hierarchy and physical scale, but regular doubled borders, overly uniform carved sidewall, and inadequate asymmetric curling. Actual artistic mismatch, not confirmed engine defect; do not promote as photoreal mud. Investigate side-specific curling and heterogeneous fine fracture cross-section in future.
+~~**Deferred study:** clear hammered glass~~ V5 (7.8/10) improved V3 isolated dimples and V4 prismatic corners, but showed overly broad interstitial high skeleton and pressed-ice/petal lens distortion. Authentic 2K transmission exported, seed/height/roughness/normal checks passed in V4, and actual exported height/roughness drove a 5mm closed Blender pane with true optical distortion. This validates useful transmission support; artistic morphology insufficient for hammered glass. No confirmed engine defect. Future authoring: broad blended variable-radius lens profiles with narrow continuous saddles.
+> **Tool gap closed:** added `@HammeredGlass`: broad hollows of mixed sizes that meet in thin soft ridges. Example: `hammered_window`. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
 
 
-**Deferred study:** Scots pine upper bark V4 7.6/10 (V3 also 7.6); recognizable palette but nested polygon layers still resembled cracked paint instead of naturally overlapping curled papery laminae. A different directional-flake placement approach with true overlap/occlusion would be useful; no confirmed engine defect.
+~~**Deferred study:** Wool herringbone~~ V4 (7.5/10; V3 better at 7.7). Qualitatively too coarse/synthetic versus real fuzzy Harris-type tweed. MDL-15 documents proposed textile broken-twill and spun-yarn loft extension; not a defect.
+> **Tool gap closed:** see MDL-15, `@SpunCloth`. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
 
 
-**Deferred study — weathered blue-painted timber:** V3 7.7, V4 7.8. Actual marine exterior door references show fine irregular latewood/growth-band ridges, intermittent split fibers and selectively lifted paint edges. `@SplitWood` and additional multi-frequency analytic grain gave attractive longitudinal wear, but exposed wood still reads uniformly smeared/ribbed at actual 150mm crop. Reinforces MDL-12 grain anatomy and continuity, particularly independent coherent early/latewood bands, axial fiber-level texture, and direction-dependent weathering rather than larger noise amplitude. The engine exported correctly; no new confirmed defect.
+~~**Deferred study:** dry silty clay~~ desiccation V2 7.8/10 and V3 7.6/10. Coherent polygon hierarchy and physical scale, but regular doubled borders, overly uniform carved sidewall, and inadequate asymmetric curling. Actual artistic mismatch, not confirmed engine defect; do not promote as photoreal mud. Investigate side-specific curling and heterogeneous fine fracture cross-section in future.
+> **Tool gap closed:** added `@CurledMud`: plates of very different size that lift on one side, with broken walls. Example: `sunbaked_mud`. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
 
-**Deferred study — raw indigo denim:** V2 7.4, V3 7.6. Actual 3/1, 152×152 yarn repeat at 63.5×96.5mm (≈61 ends/in and 40 picks/in per https://cottonworks.com/learning-hub/denim/denim-basics/). Native `@DenimWeave` V1 overly graphic white flecks; `@Cloth(over=3,under=1,step=1)` V2/V3 had correct twill but synthetic-looking isolated warp floats and over-regular pale weft. Adding narrow warp mask and short fuzz did not meet photographed raw denim in https://benzakdenimdevelopers.com/pages/fabric-guide and https://nakedandfamousdenim.com/pages/raw-denim. Reinforces MDL-15: crowding/overlap and asymmetric warp/weft diameter/pitch, physically coherent fibril/twist, and natural slub variation, not another superficial color tweak. These are qualitative authoring lessons, not a broken supported export.
+
+~~**Deferred study:** Scots pine upper bark~~ V4 7.6/10 (V3 also 7.6); recognizable palette but nested polygon layers still resembled cracked paint instead of naturally overlapping curled papery laminae. A different directional-flake placement approach with true overlap/occlusion would be useful; no confirmed engine defect.
+> **Tool gap closed:** added `@BarkFlakes`: thin flakes that overlap and come loose on one side. Example: `pine_bark`. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
+
+
+~~**Deferred study — weathered blue-painted timber:**~~ V3 7.7, V4 7.8. Actual marine exterior door references show fine irregular latewood/growth-band ridges, intermittent split fibers and selectively lifted paint edges. `@SplitWood` and additional multi-frequency analytic grain gave attractive longitudinal wear, but exposed wood still reads uniformly smeared/ribbed at actual 150mm crop. Reinforces MDL-12 grain anatomy and continuity, particularly independent coherent early/latewood bands, axial fiber-level texture, and direction-dependent weathering rather than larger noise amplitude. The engine exported correctly; no new confirmed defect.
+> **Tool gap closed:** `@QuarterSawn(weathered=1)` now gives the ridged, split wood below; the paint on it stays a matter of authoring. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
+
+~~**Deferred study — raw indigo denim:**~~ V2 7.4, V3 7.6. Actual 3/1, 152×152 yarn repeat at 63.5×96.5mm (≈61 ends/in and 40 picks/in per https://cottonworks.com/learning-hub/denim/denim-basics/). Native `@DenimWeave` V1 overly graphic white flecks; `@Cloth(over=3,under=1,step=1)` V2/V3 had correct twill but synthetic-looking isolated warp floats and over-regular pale weft. Adding narrow warp mask and short fuzz did not meet photographed raw denim in https://benzakdenimdevelopers.com/pages/fabric-guide and https://nakedandfamousdenim.com/pages/raw-denim. Reinforces MDL-15: crowding/overlap and asymmetric warp/weft diameter/pitch, physically coherent fibril/twist, and natural slub variation, not another superficial color tweak. These are qualitative authoring lessons, not a broken supported export.
+> **Tool gap closed:** see MDL-15, `@SpunCloth(over=3,under=1,turn=0,crowd=.8)`. Example: `raw_denim`. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
 
 
 **Deferred study — natural cotton canvas:** V2 7.6/10, V3 7.8/10. Real #12 raw cotton duck reference 44×32 yarn count and 10s/2 warp/fill from https://www.trivantage.com/itemfiles/pdfs/tds/Midwest_Cotton_Duck_No_12_120_Specifications.pdf . Native @Cloth plain weave V2 too rectangular and stippled. V3 explicit 88×64 yarns on 2-inch tile, rounded crowns, directional two-ply twist and 84k short fuzz improved visible interlacing but still read as smooth repeated rope pillows rather than irregular tightly compressed cotton fiber bundles under macro. Reinforces MDL-15 coherent spun-yarn/fibril loft, subtle irregular twist and reduced relief. This is an art-specific challenge, not a confirmed engine defect; no recipe or baseline promoted.
+> **Open, partly helped.** `@SpunCloth(repeats=44,over=1,under=1,turn=0,loft=.12,nap=.03,crowd=.3)` gives irregular slubby yarn that reads as canvas from a normal distance. In macro the weave still melts together, so this is not crossed out. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
 
 **Deferred study — mixed river gravel:** V2 7.7, V4 7.8. See MDL-18 for actual heightfield vs reduced relief proof. No approved material or regression hash added; real rounded stone reference and side-profile quality not yet met.
+> **Open.** Depends on MDL-18.
