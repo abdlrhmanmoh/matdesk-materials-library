@@ -1,6 +1,6 @@
 # Matdesk — Material Library Stress-Test Backlog
 **Engine:** public Matdesk v0.7.0, Linux x86-64.  
-**Updated:** 2027-01-01 20:10 Cairo; 15 independently art-approved materials.  
+**Updated:** 2027-01-01 20:24 Cairo; 15 independently art-approved materials.  
 **Scope:** real authoring and rendering friction, not general art-direction critique. A poor graph result is not automatically an engine bug.
 
 ## Confirmed engine bugs
@@ -146,6 +146,20 @@ The independent reviewer flagged normal-map x-edge/global-interior average ratio
 - **Proposal:** Define optional anisotropy strength and tangent rotation channels with documented conventions (including target-engine compatibility), export when explicitly present, implement anisotropic microfacet scattering in native fast and final renderers, and add reference scenes: identical roughness/color with different anisotropy strengths/rotations should visibly change highlight orientation/shape while zero reproduces legacy isotropic output exactly. Keep default/v0.7.0 graphs without anisotropy compatibility unchanged via the frozen regression suite. 
 - **Workaround:** Directional fine normal and roughness fields, or separately configured anisotropic BSDF in destination renderer; document approximation rather than exaggerating physical height or baking highlights into albedo.
 
+
+### MDL-14 — Oriented compressed wood strands and reusable pile evaluation (P1/P2 feature/performance investigation, 2027-01-01)
+- **Observed v0.7.0:** `@WoodChips` is designed for randomly oriented split wood/bark piles; its documented parameters expose count, size, splinters, thick, soft, rough, fill, tall but not strand alignment, aspect distribution or pressed overlap compression. OSB is specifically a pressure-bonded stack of oriented elongated flakes (industry nominal strands 114–152mm long, ~12.7mm wide, ~0.6–0.7mm thick from https://awc.org/wp-content/uploads/2021/11/AWC_EPD_NorthAmericanOrientedStrandBoard_20200605.pdf#page=4). Actual EGGER/Kronospan sample photos show splintered fiber transitions, fine debris, varied pressed lips and occasional resin-darkened gaps.
+- **Authoring experiment:** Custom oriented `scatter_layout` + `stamp_size` + strand-local grain splatter, plus a `@WoodChips` lower layer, gave the arrangement but remained visibly graphic (independent V2 7.5, V3 7.7, V5 7.7/10). Flattened physical WoodChips alone produced broad irregular chips more like decorative chip board (V4 6.9/10 for OSB). Deferred from approved library. These are artistic review diagnoses, NOT evidence of a defect in the existing pile generator.
+- **Measured performance:** The physical chip variations were heavy: actual V4 and V5 `--final ... maps=1536` map preparation 108.1s and 104.0s respectively, with multiple renders running in the shared cloud; not a controlled hardware benchmark. Single-node reproducible probe:
+  ```
+  matdesk 1
+  graph WoodChipsProbe()
+  chip=@WoodChips(seed=73,count=1050,size=.215,splinters=5400,thick=.05,soft=.12,rough=.51,fill=.02,tall=.02)
+  out height=chip.height
+  ```
+  `matdesk --threads 4 --timings repro.matdesk height 512 512 out.png`. Two sequential isolated runs: 4.58s / 2.80s total, around 151 MiB peak; Pile x3 cost 3.799s / 2.255s. Timings also list some 2048×2048 internal PackedLayout/Fractal nodes even at 512 output. Higher timings during overlapping jobs are not asserted as regressions. Fixed internal sampling may be intentional for stable cross-resolution pile geometry.
+- **Proposal:** Add an oriented/pressed wood strand mode or dedicated primitive with length/width/thickness distributions, face-layer alignment/angular dispersion, local split fiber masks, compacted edge relief and resin filler/darkening. Investigate caching or reusing expensive pile/layout/geometry across preview/export and color-only parameter changes; preserve seed, wrap and output parity under the frozen regression suite. Do not simply lower internal sampling, since this could change existing materials. This complements MDL-05 and MDL-07.
+
 ## Material-by-material stress-test log
 
 Update this log as every new material is reviewed and approved; record a new issue only if evidence supports it. Older issues can be re-tested and closed against newer engine releases. Failed art directions are not engine defects.
@@ -175,3 +189,5 @@ Pixel SHA-256 baselines for every approved graph at 512 and 2048 are recorded in
 Current baseline: **182 pixel fingerprints** across 15 approved graphs (512 + 2048). Previous 170/170 matched on hosted GitHub Actions. All 12 newly recorded map lichen hashes independently re-exported and matched locally; previous hashes unchanged.
 
 **Deferred study:** Quartersawn white oak V5 (7.8/10) was not published; the ray anatomy remained too graphic. MDL-12 records the verified continuous-surface limitation and a proposed timber anatomy extension, not an art failure labeled as a bug.
+
+**Deferred study:** pressed OSB V5 (7.7/10) remains too graphic; no promotion. MDL-14 documents oriented/pressed wood anatomy request and measured pile-evaluation cost; not an engine defect.
