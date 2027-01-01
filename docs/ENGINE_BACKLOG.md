@@ -1,6 +1,6 @@
 # Matdesk — Material Library Stress-Test Backlog
 **Engine:** public Matdesk v0.7.0, Linux x86-64.  
-**Updated:** 2027-01-01 20:49 Cairo; 18 independently art-approved materials.  
+**Updated:** 2027-01-01 20:50 Cairo; 19 independently art-approved materials.  
 **Scope:** real authoring and rendering friction, not general art-direction critique. A poor graph result is not automatically an engine bug.
 
 ## Confirmed engine bugs
@@ -190,12 +190,13 @@ Update this log as every new material is reviewed and approved; record a new iss
 | Fine Wind-Rippled Dune Sand | 8.2 | Positive: native @WindRipples at actual shallow relief (4.235mm), 12-degree grazing light reveals realistic morphology (MDL-06); six 2K maps and 12/12 new fingerprints matched, no new confirmed defect |
 | Natural Riven Charcoal Slate | 8.1 | Positive: physically stepped slate terraces, clean 2K repeat; MDL-08 ratio vs absolute edge differences, 12/12 new fingerprints verified |
 | Clean Sand-Cast Gray Iron | 8.2 | Positive: actual sub-mm cast texture and 117µm height range; MDL-08 ratio vs tiny AO edge differences, 12/12 new fingerprints verified; no new confirmed bug |
+| Green Handmade-Style Glazed Zellige | 8.1 | Positive: smooth hand-glazed face separated from irregular edges, native tile repeat; MDL-08 actual boundary matches joints; six 2K maps, 12/12 new hashes verified |
 
 ## Compatibility regression gate — 2027-01-01
 
 Pixel SHA-256 baselines for every approved graph at 512 and 2048 are recorded in [regression-baseline.json](../qa/regression-baseline.json). Native v0.7.0 re-export: **110/110 maps matched, 18/18 graph/resolution cases passed**. A deliberately modified single 16-bit height pixel (one sample increment) correctly failed, identifying the map and pixel delta with exit 1; baseline unchanged. See [regression contract](REGRESSION.md) and [verification proof](../qa/regression-proof.json). Record new approved materials alongside their graph and review; never silently refresh old hashes. The library workflow checks official public binaries; the engine maintainer can invoke the same suite from the existing pre-release check script on a freshly built candidate.
 
-Current baseline: **218 pixel fingerprints** across 18 approved graphs (512 + 2048). Previous 194/194 matched on [hosted GitHub Actions](https://github.com/abdlrhmanmoh/matdesk-materials-library/actions/runs/53181485327). All 24 newly recorded slate and cast-iron hashes independently re-exported and matched locally; previous hashes unchanged.
+Current baseline: **230 pixel fingerprints** across 19 approved graphs (512 + 2048). Previous 218/218 matched on [hosted GitHub Actions](https://github.com/abdlrhmanmoh/matdesk-materials-library/actions/runs/53182272015). All 12 newly recorded green zellige hashes independently re-exported and matched locally; previous hashes unchanged.
 
 **Deferred study:** Quartersawn white oak V5 (7.8/10) was not published; the ray anatomy remained too graphic. MDL-12 records the verified continuous-surface limitation and a proposed timber anatomy extension, not an art failure labeled as a bug.
 

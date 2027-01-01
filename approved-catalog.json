@@ -594,5 +594,40 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/metal/clean-sand-cast-gray-iron"
+  },
+  {
+    "id": "green-handmade-zellige",
+    "name": "Green Handmade-Style Glazed Zellige",
+    "category": "ceramic",
+    "description": "Neatly installed 100mm handmade-style glazed square zellige, varied medium-to-dark emerald greens, broad subtle glaze waviness, narrow joints, sparse firing pinholes and occasional warm clay lip exposure. 400mm repeat. Original procedural surface, not a scan.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.4,
+      0.4
+    ],
+    "depth_m": 0.007,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "ceramic",
+      "zellige",
+      "glazed",
+      "green",
+      "tile",
+      "handmade-style",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/ceramic/green-handmade-zellige"
   }
 ]
