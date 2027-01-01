@@ -8,7 +8,7 @@ name: Matdesk material regression
         required: false
         type: string
   push:
-    branches: [main, 'library/**']
+    branches: [main]
     paths:
       - 'approved-catalog.json'
       - 'materials/**/material.matdesk'

@@ -39,7 +39,7 @@ This appends missing approved IDs only, requires both resolutions, refuses chang
 
 ## Continuous integration
 
-The library's GitHub Actions workflow checks both resolutions on relevant branch/PR changes and supports selecting an official Matdesk release tag manually. Its scheduled check downloads the latest published release and verifies the vendor checksum before running the regression suite; the schedule only becomes active when merged to the repository default branch. The two reports are uploaded even when a comparison fails. This monitors published release binaries; it does **not** by itself block an engine source commit or every unpublished build.
+The library's GitHub Actions workflow checks both resolutions on relevant main-branch and PR changes (PR synchronization replaces duplicate feature-branch push runs) and supports selecting an official Matdesk release tag manually. Its scheduled check downloads the latest published release and verifies the vendor checksum before running the regression suite; the schedule only becomes active when merged to the repository default branch. The two reports are uploaded even when a comparison fails. This monitors published release binaries; it does **not** by itself block an engine source commit or every unpublished build.
 
 For a true pre-release gate in the engine's own CI, check out this library in that pipeline after building the candidate binary, install Pillow/numpy, and invoke the full command above. Make the command's exit code required before publication. The engine repository's CI is not modified by this library change. Any known-good intentional compatibility changes need explicit review.
 
