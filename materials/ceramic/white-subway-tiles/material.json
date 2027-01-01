@@ -1,0 +1,33 @@
+{
+  "id": "white-subway-tiles",
+  "name": "White Subway Tiles",
+  "category": "ceramic",
+  "description": "Clean factory-pressed glossy white glazed ceramic in running bond, 200\u00d7100mm pitch with 2.19mm grout, rounded broad 8.9mm bevel and measured 4.50mm relief.",
+  "physical_size_m": [
+    0.8,
+    0.6
+  ],
+  "depth_m": 0.006,
+  "tags": [
+    "ceramic",
+    "subway tile",
+    "metro tile",
+    "white",
+    "glossy",
+    "wall",
+    "tileable",
+    "pbr"
+  ],
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

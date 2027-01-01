@@ -975,5 +975,73 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/paper/single-face-b-flute-kraft"
+  },
+  {
+    "id": "white-subway-tiles",
+    "name": "White Subway Tiles",
+    "category": "ceramic",
+    "description": "Clean factory-pressed glossy white glazed ceramic in running bond, 200×100mm pitch with 2.19mm grout, rounded broad 8.9mm bevel and measured 4.50mm relief.",
+    "physical_size_m": [
+      0.8,
+      0.6
+    ],
+    "depth_m": 0.006,
+    "tags": [
+      "ceramic",
+      "subway tile",
+      "metro tile",
+      "white",
+      "glossy",
+      "wall",
+      "tileable",
+      "pbr"
+    ],
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/ceramic/white-subway-tiles"
+  },
+  {
+    "id": "polished-gray-granite",
+    "name": "Polished Gray Granite",
+    "category": "stone",
+    "description": "Fine-grained salt-and-pepper gray granite, G603-style polished finish with interlocking pale feldspar, gray quartz and fine angular dark mica. Physical 300mm repeat and 15.89µm actual relief; original, not an exact quarry replica.",
+    "physical_size_m": [
+      0.3,
+      0.3
+    ],
+    "depth_m": 0.00012,
+    "tags": [
+      "granite",
+      "stone",
+      "polished",
+      "gray",
+      "salt and pepper",
+      "countertop",
+      "tileable",
+      "pbr"
+    ],
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/stone/polished-gray-granite"
   }
 ]

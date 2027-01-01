@@ -1,0 +1,9 @@
+# White Subway Tiles — reviewed and approved
+2027-01-01. Original clean factory-made glossy white beveled ceramic tile in running bond. 200×100mm pitch including 2.19mm nominal grout, 8.9mm broad bevel, 0.8×0.6m repeat and 6mm height encoding (actual 4.498mm relief). Real photographed product references:
+- https://www.sttile.com.tw/portal_c1_cnt_page.php?button_num=c1&chbib_buy_look=&cnt_id=775317&folder_id=76775&owner_num=c1_23837 — actual 10×20cm glossy white bevels.
+- https://tilesinspired.com/products/subway-white-beveled-3-x-6 — actual pressed glossy sample; similar 2:1 proportions.
+- https://shop.sapphirusstone.ca/products/3-inch-x-6-inch-white-glossy-beveled-subway-tile — staggered backsplash.
+Independent **PASS 8.1/10** for modern mass-produced clean ceramic; narrow grout, broad symmetrical bevel and reflective glaze convincing. Real pressed tiles can have slightly softer bevel-to-face transitions and subtle ripple in reflected highlights, minor improvement opportunity for close-up. No generic wear added. Native fast sphere showed minor triangles; smoother native final sphere used for gallery (reinforces MDL-17; exported maps unaffected); wall demonstrates proper scale and bond. Real photos observed only, not copied.
+All six 2048² native PBR maps; 512 repeat deterministic, seed and grout parameter changes five nonmetallic maps. Actual 2×2 height join continuous, vertical boundary normalized delta 0.00204 vs 0.00215–0.00223 at internal course joints. High normal relative edge ratio reflects flat faces and steep joint transitions, not visible seam; native 2K absolute boundary mean 2.06/255, internal joint peaks 39.25–40.91/255.
+
+Independent fresh 512 and 2048 native exports: **12/12 decoded pixel fingerprints matched exactly**. All 352 prior frozen fingerprints unchanged.

@@ -1,0 +1,47 @@
+# Clean glossy beveled white subway tiles, 200x100mm including grout.
+# Original geometry and glaze based on real pressed ceramic.
+matdesk 1
+graph WhiteSubwayTiles(
+ seed:int=48 "Small manufacturing variations",
+ grout:number 0..1=.45 "Grout width",
+ bevel:number 0..1=.70 "Bevel width",
+ glaze:color=srgb(225,225,220) "White glaze",
+ gloss:number 0..1=.85 "Glaze polish"
+)
+surface(width=.8,height=.6,depth=.006)
+# 4 x 6 staggered rows. In physical units, bevel width is same on both axes.
+dx_noise=fractal($seed+1,17,octaves=3,roughness=.58)-.5
+dy_noise=fractal($seed+2,21,octaves=3,roughness=.58)-.5
+yy=fract(v()+dy_noise*.00022)*6
+row=floor(yy)
+xx=fract(u()+modulo(row,2)*.125+dx_noise*.00022)*4
+col=floor(xx)
+idx=row*4+col
+dx=min(fract(xx),1-fract(xx))*.20
+dy=min(fract(yy),1-fract(yy))*.10
+distance=min(dx,dy)
+halfJoint=.0006+$grout*.0011
+bevelWidth=.004+$bevel*.007
+edge=distance-halfJoint
+tileMask=smoothstep(edge,-.00015,.00050)
+ramp=clamp(edge/bevelWidth,0,1)
+# Nearly linear broad bevel, rounded very slightly at both endpoints.
+rolled=ramp*.84+smoothstep(ramp,0,1)*.16
+# A gentle glaze imperfection subtle enough for a clean pressed finish.
+small=fractal($seed+3,93,octaves=4,roughness=.63)
+fine=fractal($seed+4,418,octaves=4,roughness=.7)
+wavelet=fractal($seed+5,33,27,octaves=3,roughness=.52)
+tileRandom=random(idx,9,$seed)
+body=.27+rolled*.56+(tileRandom-.5)*.017
+tileHeight=body+(wavelet-.5)*.010+(small-.5)*.0026
+jointHeight=.115+(fine-.5)*.035+(small-.5)*.015
+out height=blend(jointHeight,tileHeight,tileMask)
+tileShade=clamp(.5+(tileRandom-.5)*.13+(small-.5)*.027,0,1)
+tileCol=gradient_stops(tileShade,0,srgb(208,207,202),.50,glaze,1,srgb(240,240,235))
+jointTone=clamp(.5+(fine-.5)*.25+(small-.5)*.17,0,1)
+jointCol=gradient_stops(jointTone,0,srgb(161,162,156),.5,srgb(190,189,183),1,srgb(216,215,209))
+out base_color=blend(jointCol,tileCol,tileMask)
+out roughness=blend(.81+(fine-.5)*.095,clamp(.25-$gloss*.16+(small-.5)*.035+(tileRandom-.5)*.013,.06,.35),tileMask)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.005,$surface.scale)
