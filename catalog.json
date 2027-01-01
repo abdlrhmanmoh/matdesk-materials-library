@@ -1480,5 +1480,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/stone/sandstone-pavers"
+  },
+  {
+    "id": "orange-peel-painted-wall",
+    "name": "Orange Peel Paint",
+    "category": "plaster",
+    "description": "Clean interior gypsum drywall with fine-to-medium coalesced spray texture and continuous soft ivory latex paint. 480mm repeat, sub-mm peak-to-trough relief (0.636mm), editable spray density, paint tint and sheen.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.48,
+      0.48
+    ],
+    "depth_m": 0.0013,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "drywall",
+      "paint",
+      "orange-peel",
+      "wall",
+      "latex",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "grazing_preview": "grazing.webp",
+    "path": "materials/plaster/orange-peel-painted-wall"
   }
 ]
