@@ -112,3 +112,5 @@ Rework candidates are pending separate independent review. The prior, approved r
 - **#15 Lichen-Covered Granite**: independent original ~7.6, first rework 7.9 (too much broad black), second rework 8.0 PASS. [Current revision 2](../materials/stone/map-lichen-granite/revisions/v2/review.md) and [original recipe](../materials/stone/map-lichen-granite/material.matdesk). 1/11 resolved; old and new separately frozen.
 
 - **#20 Aerated Concrete**: original 7.6, rework V3 7.9, rework V4 8.1 PASS. [Current revision 2](../materials/masonry/pale-low-density-aac/revisions/v2/review.md) and [original recipe](../materials/masonry/pale-low-density-aac/material.matdesk). 2/11 resolved; both versions independently frozen.
+
+- **#22 Old Whitewashed Plaster**: original ~7.6–7.7, rework V2 8.0 PASS. [Current revision 2](../materials/plaster/weathered-whitewashed-earthen-plaster/revisions/v2/review.md) and [original recipe](../materials/plaster/weathered-whitewashed-earthen-plaster/material.matdesk). 3/11 resolved; both versions independently frozen.

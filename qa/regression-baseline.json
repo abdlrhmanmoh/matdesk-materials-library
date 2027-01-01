@@ -6500,6 +6500,124 @@
         }
       }
     },
+    "weathered-whitewashed-earthen-plaster@v2": {
+      "graph_sha256": "e3f116204d17d8a5d65bdcbca14bd0a3b8dc472fca9b4d5ca4e57cef4dede9fb",
+      "maps": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "path": "materials/plaster/weathered-whitewashed-earthen-plaster/revisions/v2/material.matdesk",
+      "recorded_engine": {
+        "binary_sha256": "ac20468585090965201b0c980a0d0bd82df003e214241b100d8ceac107da8c13",
+        "version": "matdesk 0.7.0"
+      },
+      "resolutions": {
+        "2048": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "490994bc718da931d496d41e3c7b64bd0a80c62904a6a8df678d6e8109d9b102",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "8e6664dbaee0b3a9f00aef4d3422a834c796ec782050ed42a04c4182c7f88482",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "33b046a87d2218c9c5e3a0f5dc0faa8f4dff1e821a2b20c0352c0fd1d2cc3ed6",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "eec26ff1f67e98314476116da3185e4906ae5ec0b129bef6e4c52263db0ef8ac",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "30ac9583178c6b30f21fb684001ce5802d6aa01dbcce633c927612c1fb396e79",
+            "png_color_type": 0,
+            "width": 2048
+          }
+        },
+        "512": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "ca196d6e40813fcd4a5ccd3c3449e1ff609b579363815982a7a55f8fd35ad015",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "cac43c7e6280ffa860f885b999607c40871a8a96db991b6f88d5c5171fe26512",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "a5b9361588d98cd28f14cfb1b50d1f8b3b3a8d074c0e906c831467c9452ab1ae",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "22ab1f7abe0390da97579fe26d068b5207247df332743ecf336d2d63418ef852",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "90dcfff7ca2d84c70a0fbe2f62600a463c8b0856efd0ae75d511b35633a62d18",
+            "png_color_type": 0,
+            "width": 512
+          }
+        }
+      }
+    },
     "white-penny-round-tiles": {
       "graph_sha256": "2a665975b5b858562016dd052b4a3f1e8cf3bf61e4974443b99b11a5f1a7e769",
       "maps": [

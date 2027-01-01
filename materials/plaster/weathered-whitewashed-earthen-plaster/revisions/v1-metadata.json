@@ -1,0 +1,34 @@
+{
+  "id": "weathered-whitewashed-earthen-plaster",
+  "name": "Old Whitewashed Plaster",
+  "category": "plaster",
+  "description": "Moderately weathered warm whitewashed earthen plaster, thin fragmented chalky coating with exposed ochre substrate, subtle residual whitening and old moisture stains, hairline cracking. 800mm repeat, actual 2.270mm total relief. Original procedural visual interpretation.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.8,
+    0.8
+  ],
+  "depth_m": 0.007,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "limewash",
+    "whitewash",
+    "plaster",
+    "earthen",
+    "weathered",
+    "wall",
+    "procedural",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

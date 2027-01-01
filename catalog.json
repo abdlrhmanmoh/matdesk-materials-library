@@ -802,7 +802,7 @@
     "id": "weathered-whitewashed-earthen-plaster",
     "name": "Old Whitewashed Plaster",
     "category": "plaster",
-    "description": "Moderately weathered warm whitewashed earthen plaster, thin fragmented chalky coating with exposed ochre substrate, subtle residual whitening and old moisture stains, hairline cracking. 800mm repeat, actual 2.270mm total relief. Original procedural visual interpretation.",
+    "description": "Weathered warm whitewashed earthen plaster; improved feathered chalk residue, heterogeneous earthy mineral substrate, localized damp discoloration and hairline fissures. 800mm repeat, actual 2.666mm relief. Generalized old limewashed surface, not specific straw-rich adobe.",
     "license": "CC0-1.0",
     "engine": "matdesk 0.7.0",
     "physical_size_m": [
@@ -810,13 +810,13 @@
       0.8
     ],
     "depth_m": 0.007,
-    "graph": "material.matdesk",
-    "preview": "sphere.webp",
-    "sphere_preview": "sphere.webp",
-    "pathtraced_preview": "preview.webp",
-    "flat_preview": "flat.webp",
-    "oblique_preview": "oblique.webp",
-    "detail_preview": "detail.webp",
+    "graph": "revisions/v2/material.matdesk",
+    "preview": "revisions/v2/sphere.webp",
+    "sphere_preview": "revisions/v2/sphere.webp",
+    "pathtraced_preview": "revisions/v2/preview.webp",
+    "flat_preview": "revisions/v2/flat.webp",
+    "oblique_preview": "revisions/v2/oblique.webp",
+    "detail_preview": "revisions/v2/detail.webp",
     "tags": [
       "limewash",
       "whitewash",
@@ -829,8 +829,11 @@
       "pbr"
     ],
     "status": "approved",
-    "review_file": "review.md",
-    "qa": "qa.json",
+    "review_file": "revisions/v2/review.md",
+    "qa": "revisions/v2/qa.json",
+    "regression_id": "weathered-whitewashed-earthen-plaster@v2",
+    "revision": 2,
+    "quality_audit": "revised",
     "path": "materials/plaster/weathered-whitewashed-earthen-plaster"
   },
   {
