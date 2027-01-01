@@ -620,5 +620,71 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/ground/wind-rippled-dune-sand"
+  },
+  {
+    "id": "natural-riven-black-slate",
+    "name": "Natural Riven Charcoal Slate",
+    "category": "stone",
+    "description": "Unsealed, fine-to-moderately riven charcoal slate, broad coherent stepped cleavage terraces, irregular fractured edges and restrained fine mineral grain. 600 mm repeat; measured 2.578 mm total physical relief.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.6,
+      0.6
+    ],
+    "depth_m": 0.005,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "slate",
+      "riven",
+      "stone",
+      "cleavage",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/stone/natural-riven-black-slate"
+  },
+  {
+    "id": "clean-sand-cast-gray-iron",
+    "name": "Clean Sand-Cast Gray Iron",
+    "category": "metal",
+    "description": "Clean unpainted gray iron sand-casting skin with fine irregular mold-grain impressions and sparse pinhole porosity, not stone or coating. 80 mm repeat; measured 117 µm total relief and 8.91 µm global mean absolute height deviation.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.08,
+      0.08
+    ],
+    "depth_m": 0.00016,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "metal",
+      "iron",
+      "cast",
+      "foundry",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/metal/clean-sand-cast-gray-iron"
   }
 ]

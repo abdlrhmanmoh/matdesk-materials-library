@@ -1,6 +1,6 @@
 # Matdesk — Material Library Stress-Test Backlog
 **Engine:** public Matdesk v0.7.0, Linux x86-64.  
-**Updated:** 2027-01-01 20:34 Cairo; 16 independently art-approved materials.  
+**Updated:** 2027-01-01 20:41 Cairo; 18 independently art-approved materials.  
 **Scope:** real authoring and rendering friction, not general art-direction critique. A poor graph result is not automatically an engine bug.
 
 ## Confirmed engine bugs
@@ -182,13 +182,18 @@ Update this log as every new material is reviewed and approved; record a new iss
 | Smooth Natural Vegetable-Tanned Cowhide | 8.2 | Positive: fine hide grain, 2K clean repeat and 12/12 regression; stretched Hide unsuitable for this target, not a node bug |
 | Yellow Map Lichen on Weathered Granite | 8.2 | Positive: thin crustose areoles, nested permanent masks, clean periodic join, six 2K maps and 12/12 new fingerprints; no confirmed defect |
 | Fine Wind-Rippled Dune Sand | 8.2 | Positive: native @WindRipples at actual shallow relief (4.235mm), 12-degree grazing light reveals realistic morphology (MDL-06); six 2K maps and 12/12 new fingerprints matched, no new confirmed defect |
+| Natural Riven Charcoal Slate | 8.1 | Positive: physically stepped slate terraces, clean 2K repeat; MDL-08 ratio vs absolute edge differences, 12/12 new fingerprints verified |
+| Clean Sand-Cast Gray Iron | 8.2 | Positive: actual sub-mm cast texture and 117µm height range; MDL-08 ratio vs tiny AO edge differences, 12/12 new fingerprints verified; no new confirmed bug |
 
 ## Compatibility regression gate — 2027-01-01
 
 Pixel SHA-256 baselines for every approved graph at 512 and 2048 are recorded in [regression-baseline.json](../qa/regression-baseline.json). Native v0.7.0 re-export: **110/110 maps matched, 18/18 graph/resolution cases passed**. A deliberately modified single 16-bit height pixel (one sample increment) correctly failed, identifying the map and pixel delta with exit 1; baseline unchanged. See [regression contract](REGRESSION.md) and [verification proof](../qa/regression-proof.json). Record new approved materials alongside their graph and review; never silently refresh old hashes. The library workflow checks official public binaries; the engine maintainer can invoke the same suite from the existing pre-release check script on a freshly built candidate.
 
-Current baseline: **194 pixel fingerprints** across 16 approved graphs (512 + 2048). Previous 182/182 matched on [hosted GitHub Actions](https://github.com/abdlrhmanmoh/matdesk-materials-library/actions/runs/53178668636). All 12 newly recorded dune sand hashes independently re-exported and matched locally; previous hashes unchanged.
+Current baseline: **218 pixel fingerprints** across 18 approved graphs (512 + 2048). Previous 194/194 matched on [hosted GitHub Actions](https://github.com/abdlrhmanmoh/matdesk-materials-library/actions/runs/53181485327). All 24 newly recorded slate and cast-iron hashes independently re-exported and matched locally; previous hashes unchanged.
 
 **Deferred study:** Quartersawn white oak V5 (7.8/10) was not published; the ray anatomy remained too graphic. MDL-12 records the verified continuous-surface limitation and a proposed timber anatomy extension, not an art failure labeled as a bug.
 
 **Deferred study:** pressed OSB V5 (7.7/10) remains too graphic; no promotion. MDL-14 documents oriented/pressed wood anatomy request and measured pile-evaluation cost; not an engine defect.
+
+
+**Deferred study:** clear hammered glass V5 (7.8/10) improved V3 isolated dimples and V4 prismatic corners, but showed overly broad interstitial high skeleton and pressed-ice/petal lens distortion. Authentic 2K transmission exported, seed/height/roughness/normal checks passed in V4, and actual exported height/roughness drove a 5mm closed Blender pane with true optical distortion. This validates useful transmission support; artistic morphology insufficient for hammered glass. No confirmed engine defect. Future authoring: broad blended variable-radius lens profiles with narrow continuous saddles.

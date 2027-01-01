@@ -1,0 +1,35 @@
+# Fine-grained natural-cleft black slate, unsealed single continuous slab surface.
+# 600mm repeat. Thin cleavage planes step by fractions of a millimeter to 2mm.
+matdesk 1
+graph NaturalRivenBlackSlate(
+ seed: int=41 "Cleavage pattern",
+ cleft: number 0..1=.71 "Riven relief",
+ tone: color=srgb(63,66,68) "Slate gray",
+ grain: number 0..1=.66 "Fine mineral texture"
+)
+surface(width=.60,height=.60,depth=.005)
+# Broad, irregular cleavage sheets with sparse, sharply broken flake edges.
+warpX=fractal($seed+1,7,9,octaves=3,roughness=.56)-.5
+warpY=fractal($seed+2,6,8,octaves=3,roughness=.59)-.5
+basefield=fractal($seed+3,2,3,octaves=3,roughness=.49) | warp(warpX,warpY,.032)
+edgecut=fractal($seed+8,17,21,octaves=4,roughness=.62)
+field=clamp(basefield+(edgecut-.5)*.085,0,1)
+layer0=smoothstep(field,.245,.265)
+layer1=smoothstep(field,.423,.440)
+layer2=smoothstep(field,.578,.591)
+layer3=smoothstep(field,.775,.792)
+layer=layer0*.07+layer1*.48+layer2*.40+layer3*.05
+# Micro-rough surfaces have fine anisotropic cleavage grain rather than aggregate stones.
+undulations=fractal($seed+4,9,17,octaves=5,roughness=.55)
+stria=fractal($seed+5,32,114,octaves=4,roughness=.56) | warp(warpX,warpY,.013)
+minerals=fractal($seed+6,185,230,octaves=4,roughness=.74)
+fine=voronoi($seed+7,720,output=shade)
+flaked=blur(layer,.0008)
+out height=clamp(.22+flaked*.55*$cleft+(field-.5)*.06+(undulations-.5)*.065+(stria-.5)*.047*$grain+(minerals-.5)*.028*$grain+(fine-.5)*.018*$grain,0,1)
+# Subtle bluish charcoal mineral color, without baking in shadows.
+value=clamp(.47+(layer-.5)*.19+(undulations-.5)*.24+(minerals-.5)*.24+(fine-.5)*.16+(stria-.5)*.14,0,1)
+out base_color=gradient_stops(value,.04,srgb(36,38,40),.50,tone,.96,srgb(97,101,104))
+out normal=normal(height,$surface.scale,filter=sobel)
+out roughness=clamp(.72+(minerals-.5)*.19+(stria-.5)*.16+(layer-.5)*.08,.51,.91)
+out ao=occlusion(height,.006,$surface.scale)
+out metallic=0

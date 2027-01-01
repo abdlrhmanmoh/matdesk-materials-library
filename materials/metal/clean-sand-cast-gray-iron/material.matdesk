@@ -1,0 +1,29 @@
+# Original dry unpainted clean gray iron, as-cast green sand finish.
+# 80mm square: mold imprint grains are hundreds of micrometers, not millimeter bumps.
+# Height scale .16mm. Mild casting-skin microtexture; no implied machining grooves.
+matdesk 1
+graph RawSandCastGrayIron(
+ seed: int=29 "Casting skin",
+ mold_grain: number 0..1=.78 "Mold sand imprint",
+ pores: number 0..1=.35 "Small surface porosity",
+ iron: color=srgb(137,139,137) "Gray iron appearance"
+)
+surface(width=.08,height=.08,depth=.00016)
+grain=fractal($seed+1,260,octaves=3,roughness=.63)
+cells=voronoi($seed+2,300,jitter=.91,output=near)
+shade=voronoi($seed+2,300,jitter=.91,output=shade)
+coarse=fractal($seed+3,114,octaves=4,roughness=.66)
+micro=fractal($seed+4,610,octaves=3,roughness=.76)
+patch=fractal($seed+5,23,octaves=4,roughness=.58)
+# A shallow continuous irregular mold impression, plus sparse pinhole lows.
+f=clamp((grain-.5)*.44+(coarse-.5)*.29+(micro-.5)*.15+(cells-.5)*.10, -.5,.5)
+small_pore=1-smoothstep(cells,.025,.20)
+porefield=small_pore*smoothstep(shade,.80,.97)*$pores
+out height=clamp(.51+f*$mold_grain+(patch-.5)*.025-porefield*.42,0,1)
+# Clean gray metal, subtle oxide/graphitic mottling; no painted shadows.
+value=clamp(.52+(patch-.5)*.23+(coarse-.5)*.18+(shade-.5)*.09+(micro-.5)*.09-porefield*.14,0,1)
+out base_color=gradient_stops(value,.04,srgb(93,96,94),.50,iron,.96,srgb(162,164,161))
+out metallic=1
+out roughness=clamp(.68+(grain-.5)*.22+(micro-.5)*.13+(patch-.5)*.15+porefield*.10,.48,.86)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.00025,$surface.scale)
