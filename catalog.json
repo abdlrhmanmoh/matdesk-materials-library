@@ -295,26 +295,37 @@
   },
   {
     "id": "galvanized-spangle",
-    "name": "Galvanized Spangle",
+    "name": "Large-Spangle Galvanized Zinc Steel",
     "category": "metal",
-    "description": "Metallic zinc coating with crystalline spangle facets and lightly rolled sheet texture.",
+    "description": "Clean regular-spangle zinc-coated steel with nominal 16.7mm crystal domains, restrained directional dendritic fern growth, varied reflectance and very shallow continuous coating relief.",
     "license": "CC0-1.0",
     "engine": "matdesk 0.7.0",
     "physical_size_m": [
-      0.42,
-      0.42
+      0.3,
+      0.3
     ],
-    "depth_m": 0.0004,
+    "depth_m": 0.000065,
     "graph": "material.matdesk",
-    "preview": "preview.webp",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
     "tags": [
       "metal",
+      "zinc",
+      "galvanized",
+      "spangle",
+      "dendritic",
       "procedural",
       "tileable",
       "pbr"
     ],
-    "path": "materials/metal/galvanized-spangle",
-    "status": "experimental"
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/metal/galvanized-spangle"
   },
   {
     "id": "coquina-limestone",

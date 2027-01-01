@@ -1,22 +1,67 @@
-# Galvanized Spangle: Metallic zinc coating with crystalline spangle facets and lightly rolled sheet texture.
+# Original regular large-spangle galvanized steel sheet, metallic zinc coating.
+# Zinc solidification gives regional dendritic crystal fans and diverse optical reflectance.
 matdesk 1
-graph GalvanizedSpangle(
-  seed: int = 17 "Variation",
-  spangle: int 4..48 = 17 "Crystallite density",
-  sheen: number 0..1 = .7 "Surface sheen",
-  zinc: color = srgb(163,174,176) "Zinc"
+graph LargeSpangleGalvanizedSteel(
+ seed: int = 51 "Nucleation",
+ spangle: int 12..28 = 18 "Nominal crystallites along 300mm tile",
+ sheen: number 0..1 = .63 "Surface brightness / gloss",
+ zinc: color = srgb(158,161,159) "Natural zinc coloration"
 )
-surface(width=0.42,height=0.42,depth=0.0004)
-a = fractal($seed,22,octaves=4)
-d = voronoi($seed+2,$spangle,output=border) | warp(a-.5,0,.014)
-id = voronoi($seed+2,$spangle,output=shade) | warp(a-.5,0,.014)
-facet = voronoi($seed+2,$spangle,output=facet) | warp(a-.5,0,.014)
-seam = 1-smoothstep(d,.008,.07)
-roll = fractal($seed+3,8,182,octaves=5)
-grain = fractal($seed+4,145,octaves=3)
-out height = clamp(.55+(facet-.5)*.04-seam*.03+(roll-.5)*.012+(grain-.5)*.014,0,1)
-out base_color = blend(blend(zinc,srgb(215,222,223),id*.5+facet*.13),srgb(105,114,119),seam*.31)
-out roughness = clamp(.52-$sheen*.26+id*.16+roll*.12+seam*.14,.1,.85)
+surface(width=.30,height=.30,depth=.000065)
+# Polygonal zinc crystal domains, not physical tiles with recessed joints.
+warp1 = fractal($seed+1,30,octaves=3)-.5
+warp2 = fractal($seed+2,25,octaves=3)-.5
+edge = voronoi($seed+3,$spangle,jitter=1,output=border) | warp(warp1,warp2,.006)
+grain_id = voronoi($seed+3,$spangle,jitter=1,output=shade) | warp(warp1,warp2,.006)
+facet = voronoi($seed+3,$spangle,jitter=1,output=facet) | warp(warp1,warp2,.006)
+regions = flood_fill(smoothstep(edge,.035,.060))
+# Crystal growth: three radial primary trunks from an off-center nucleus, with angled
+# secondary branches constrained to tapered fern-like envelopes. Not universal striping.
+local1 = fractal($seed+11,4,4,octaves=3,roughness=.6)-.5
+local2 = fractal($seed+12,5,6,octaves=3,roughness=.6)-.5
+local3 = fractal($seed+13,29,25,octaves=3)-.5
+x = u()-.40+local1*.023
+y = v()-.43+local2*.023
+t1=x
+n1=y
+t2=-.5*x+.8660254*y
+n2=-.8660254*x-.5*y
+t3=-.5*x-.8660254*y
+n3=.8660254*x-.5*y
+w1=max(.014,.34-t1*.36)
+w2=max(.016,.29-t2*.31)
+w3=max(.010,.32-t3*.32)
+env1=smoothstep(t1,-.01,.045)*(1-smoothstep(abs(n1)/w1,.73,1))
+env2=smoothstep(t2,-.01,.047)*(1-smoothstep(abs(n2)/w2,.71,1))
+env3=smoothstep(t3,-.01,.052)*(1-smoothstep(abs(n3)/w3,.72,1))
+b1=(1-smoothstep(abs(fract((t1+abs(n1)*.50)*17+local1*.18)-.5),.025,.19))
+b2=(1-smoothstep(abs(fract((t2+abs(n2)*.65)*15+local2*.18)-.5),.025,.17))
+b3=(1-smoothstep(abs(fract((t3+abs(n3)*.55)*21+local1*.18)-.5),.027,.16))
+tr1=(1-smoothstep(abs(n1),.006,.027))*smoothstep(t1,-.012,.03)
+tr2=(1-smoothstep(abs(n2),.005,.023))*smoothstep(t2,-.012,.03)
+tr3=(1-smoothstep(abs(n3),.005,.021))*smoothstep(t3,-.012,.04)
+arm1=env1*(.12+.64*b1+.27*tr1)*smoothstep(.55+local3+local1*.2,.12,.63)
+arm2=env2*(.12+.62*b2+.27*tr2)*smoothstep(.58+local3+local2*.2,.13,.62)
+arm3=env3*(.10+.65*b3+.27*tr3)*smoothstep(.54+local3,.09,.63)
+# Broad crystallographic facets are subtle; not hard repetitive triangles.
+sector= smoothstep(t1-max(t2,t3),-.025,.025)
+sector2=smoothstep(t2-t3,-.023,.023)
+fan1=clamp(.35+sector*.31+sector2*.15+max(arm1,max(arm2,arm3))*.57,0,1)
+fan2=clamp(.42+(1-sector)*.26-sector2*.15+max(arm1*.95,arm2*.75)*.59,0,1)
+fan3=clamp(.39+sector2*.25+max(arm2*.69,arm3)*.62,0,1)
+fan4=clamp(.44+(local1+local2)*.12+sector*.13+arm1*.19,0,1)
+crystal=region_map(regions,fan1,fan2,fan3,fan4,random_turn=180,random_scale=.32,random_shift=.13,flip=both,resample=area,seed=$seed+4)
+random_crystal = region_random(regions,$seed+5)
+patch = fractal($seed+6,5,octaves=4)
+micro = fractal($seed+7,280,octaves=4,roughness=.61)
+rolled = fractal($seed+8,32,265,octaves=4,roughness=.60)
+inside = smoothstep(edge,.047,.09)
+# Near domain edge avoid an artificial black grout / gap; blend to continuous cell color.
+sub = nearest_source(smoothstep(edge,.035,.060),crystal)
+shade = clamp(.5+(grain_id-.5)*.31+(sub-.5)*.57+(facet-.5)*.06+(micro-.5)*.08+(patch-.5)*.09,0,1)
+out base_color = gradient_stops(shade,.02,srgb(101,107,107),.48,zinc,.82,srgb(208,213,210),1,srgb(234,236,235))
+out height = clamp(.5+(sub-.5)*.32+(facet-.5)*.14+(micro-.5)*.08+(rolled-.5)*.07,0,1)
+out roughness = clamp(.57-$sheen*.19+(grain_id-.5)*.32+(sub-.5)*.98+(micro-.5)*.15+(rolled-.5)*.065,.15,.68)
 out metallic = 1
 out normal = normal(height,$surface.scale,filter=sobel)
-out ao = occlusion(height,.018,$surface.scale)
+out ao = 1
