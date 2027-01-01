@@ -1,0 +1,46 @@
+# Original light antique brass finish: fine hand-burnished solid brass and
+# shallow chemically mottled brown tarnish, no lacquer layer or verdigris crust.
+matdesk 1
+graph AgedBrass(
+ seed:int=203 "Patina distribution",
+ age:number 0..1=.57 "Degree of tarnish",
+ burnish:number 0..1=.62 "Satin burnishing",
+ brass:color=srgb(215,174,97) "Bare alloy reflectance"
+)
+surface(width=.14,height=.14,depth=.000065)
+# Slow variation in chemical reaction, patchy islands and fine mottled fronts.
+cloud=fractal($seed+1,4,5,octaves=5,roughness=.61)
+broad=fractal($seed+2,12,10,octaves=5,roughness=.64)
+medium=fractal($seed+3,58,61,octaves=5,roughness=.69)
+small=fractal($seed+4,151,166,octaves=4,roughness=.73)
+micro=fractal($seed+5,435,octaves=4,roughness=.68)
+grain=voronoi($seed+6,400,output=shade)
+rx=fractal($seed+7,33,29,octaves=4,roughness=.71)-.5
+ry=fractal($seed+8,29,33,octaves=4,roughness=.71)-.5
+chemical=clamp(.50+(cloud-.5)*.40+(broad-.5)*.23+(medium-.5)*.29+(small-.5)*.26+($age-.5)*.48,0,1)
+# Diffuse shallow patina, with tiny reaction nuclei in the more developed portions.
+film=smoothstep(chemical,.23,.79)
+laceField=warp(fractal($seed+9,175,octaves=4,roughness=.69),rx,ry,.0035)
+front=1-smoothstep(abs(laceField-.50),.016,.095)
+patchfront=smoothstep(medium*.47+chemical*.53,.36,.60)
+minute=smoothstep(micro*.50+grain*.50,.67,.89)
+island=smoothstep(medium*.40+small*.60,.58,.80)
+nuclei=smoothstep(laceField,.55,.83)
+dark=clamp(.09+film*.48+front*patchfront*.31+island*.17+nuclei*.15+minute*.12+(micro-.5)*.11,0,1)
+# Fine multidirectional scuff/fiber tracks from burnishing the alloy.
+hair=@Scratches(seed=$seed+10,count=1024,length=.085,spread=360,deep=.20)
+short=@Scratches(seed=$seed+11,count=1024,length=.034,spread=360,deep=.13)
+long=@Scratches(seed=$seed+12,count=245,length=.21,spread=70,deep=.22)
+brush=fractal($seed+13,17,590,octaves=4,roughness=.62)
+abrasion=clamp(hair.mask*.74+short.mask*.57+long.mask*.39,0,1)
+# Reflective alloy visible under light thin tarnish, darkened brown islands.
+oxide=gradient_stops(clamp(chemical*.72+small*.18+micro*.1,0,1),0,srgb(163,126,78),.42,srgb(141,96,45),.73,srgb(106,73,35),1,srgb(69,45,23))
+metal=blend(brass,srgb(192,148,74),clamp(.2+(grain-.5)*.15+(brush-.5)*.16,0,1))
+antique=blend(metal,oxide,dark*.93)
+out base_color=blend(blend(antique,srgb(87,61,32),minute*.19*film),srgb(223,185,114),abrasion*.52*$burnish)
+out metallic=clamp(1-dark*.35-nuclei*film*.06+abrasion*.14*$burnish,.27,1)
+out roughness=clamp(.40+$age*.12-$burnish*.08+dark*.16+(micro-.5)*.095+(brush-.5)*.06+abrasion*.09,.23,.66)
+# Chemical film is only micrometers deep. No artificial embossed clouds.
+out height=clamp(.52+(dark-.5)*.026+(small-.5)*.03+(micro-.5)*.045+(brush-.5)*.064-abrasion*.25*$burnish,0,1)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=1
