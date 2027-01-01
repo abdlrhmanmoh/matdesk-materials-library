@@ -1,0 +1,12 @@
+# Warm fine-sand lime plaster — reviewed and approved
+2027-01-01. Original clean warm off-white hand-finished lime plaster with fine mineral-grain texture, subtle trowel compaction, occasional micro-pits and restrained matte clouding. 600mm square, 2.2mm modeled depth range. Intended fine finish, not coarse float finish or weathered/damaged wall.
+Real photographed references inspected:
+- https://www.naturalplastersandiego.com/finishes — actual sand-finish sample, matte and slightly directional hand-trowelling.
+- https://www.bretagne-materiaux.fr/p/platre-isolation/enduit-parement-de-restauration-parlumiere-fin-blanc-casse-g20-sac-de-25kg-A7812576 — Parlumière Fin off-white fine-grain restoration finish, somewhat rougher than target.
+- https://www.pozzonuovo.fr/dose-couleur-chaux/ — photographed fine mineral plaster swatches.
+- https://www.spab.org.uk/whats-on/traditional-lime-plastering-professionals — real traditional trowel application.
+- https://oekologische-baustoffe.de/products/kreidezeit-kalk-haftputz-fein — reviewer additional close 0.9mm lime-plaster reference.
+V1 overly uniform. V2 varied compression of fine sand and mineral grains across subtle hand-trowelled patches, refined pinholes and matte response.
+Independent V2 **PASS 8.2/10** as restrained fine-sand warm lime plaster. Actual native sphere, flat 2K, 138mm true detail crop, and native pathtrace inspected. Convincing small mineral grains and irregular pinholes rather than plastic orange peel or large stucco lumps. San Diego real sample shows somewhat stronger directional tool work and restoration sample rougher; restrained V2 plausible for clean fine finish. Do not exaggerate marks purely to make this quiet real material busier. Gallery sphere and actual close crop especially informative.
+Six maps at 2048²; deterministic 512 repeats; seed changes five applicable maps, sand parameter changes base color/height/normal/AO as intended, roughness unaffected by sand control and metallic zero. Variable map seam ratios .95–1.074, no new reproducible engine defect. Original references used only for visual study, not copied/sampled/distributed.
+Author visual 2×2 tile check shows no visible hard seam; broad faint compression pattern repeats subtly. Published pathtrace preview is the actual native wall rendering with a grazing lamp, using the same verified maps. New 12 exact pixel fingerprints recorded at 512/2048 and re-exported 12/12 without changes; prior 122 fingerprints unchanged.

@@ -417,5 +417,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/stone/cream-marble-terrazzo"
+  },
+  {
+    "id": "fine-sand-lime-plaster",
+    "name": "Warm Fine-Sand Lime Plaster",
+    "category": "plaster",
+    "description": "Restrained hand-finished warm off-white lime plaster, fine irregular exposed mineral sand, subtle trowel compaction, sparse pinholes and matte response; clean finish, not coarse stucco or damaged plaster.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.6,
+      0.6
+    ],
+    "depth_m": 0.0022,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "plaster",
+      "lime",
+      "mineral",
+      "wall",
+      "sand",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/plaster/fine-sand-lime-plaster"
   }
 ]
