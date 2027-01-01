@@ -1,6 +1,6 @@
 # Matdesk — Material Library Stress-Test Backlog
 **Engine:** public Matdesk v0.7.0, Linux x86-64.  
-**Updated:** 2027-01-01 21:10 Cairo; 22 independently art-approved materials.  
+**Updated:** 2027-01-01 21:18 Cairo; 22 independently art-approved materials.  
 **Scope:** real authoring and rendering friction, not general art-direction critique. A poor graph result is not automatically an engine bug.
 
 ## Confirmed engine bugs
@@ -216,3 +216,8 @@ Current baseline: **266 pixel fingerprints** across 22 approved graphs (512 + 20
 
 
 **Deferred study:** Scots pine upper bark V4 7.6/10 (V3 also 7.6); recognizable palette but nested polygon layers still resembled cracked paint instead of naturally overlapping curled papery laminae. A different directional-flake placement approach with true overlap/occlusion would be useful; no confirmed engine defect.
+
+
+**Deferred study — weathered blue-painted timber:** V3 7.7, V4 7.8. Actual marine exterior door references show fine irregular latewood/growth-band ridges, intermittent split fibers and selectively lifted paint edges. `@SplitWood` and additional multi-frequency analytic grain gave attractive longitudinal wear, but exposed wood still reads uniformly smeared/ribbed at actual 150mm crop. Reinforces MDL-12 grain anatomy and continuity, particularly independent coherent early/latewood bands, axial fiber-level texture, and direction-dependent weathering rather than larger noise amplitude. The engine exported correctly; no new confirmed defect.
+
+**Deferred study — raw indigo denim:** V2 7.4, V3 7.6. Actual 3/1, 152×152 yarn repeat at 63.5×96.5mm (≈61 ends/in and 40 picks/in per https://cottonworks.com/learning-hub/denim/denim-basics/). Native `@DenimWeave` V1 overly graphic white flecks; `@Cloth(over=3,under=1,step=1)` V2/V3 had correct twill but synthetic-looking isolated warp floats and over-regular pale weft. Adding narrow warp mask and short fuzz did not meet photographed raw denim in https://benzakdenimdevelopers.com/pages/fabric-guide and https://nakedandfamousdenim.com/pages/raw-denim. Reinforces MDL-15: crowding/overlap and asymmetric warp/weft diameter/pitch, physically coherent fibril/twist, and natural slub variation, not another superficial color tweak. These are qualitative authoring lessons, not a broken supported export.
