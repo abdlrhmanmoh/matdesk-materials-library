@@ -24,9 +24,9 @@ The graphs specify an intended physical tile size and relief depth. Use Matdesk 
 
 | Material | Material | Material |
 |---|---|---|
-|[Cream Vein-Cut Honed Travertine](materials/stone/honed-travertine/material.matdesk)<br><img src="materials/stone/honed-travertine/preview.webp" width="200" alt="Cream Vein-Cut Honed Travertine">|[Low-Profile Coin Stud Rubber](materials/plastic/coin-grip-rubber/material.matdesk)<br><img src="materials/plastic/coin-grip-rubber/preview.webp" width="200" alt="Low-Profile Coin Stud Rubber">||
+|[Cream Vein-Cut Honed Travertine](materials/stone/honed-travertine/material.matdesk)<br><img src="materials/stone/honed-travertine/sphere.webp" width="200" alt="Cream Vein-Cut Honed Travertine">|[Low-Profile Coin Stud Rubber](materials/plastic/coin-grip-rubber/material.matdesk)<br><img src="materials/plastic/coin-grip-rubber/sphere.webp" width="200" alt="Low-Profile Coin Stud Rubber">||
 
-Independent reference and visual review: [Cream Vein-Cut Honed Travertine](materials/stone/honed-travertine/review.md) · [Low-Profile Coin Stud Rubber](materials/plastic/coin-grip-rubber/review.md). Actual native pathtraced primary previews and supplementary sphere and flat renders.
+Independent reference and visual review: [Cream Vein-Cut Honed Travertine](materials/stone/honed-travertine/review.md) · [Low-Profile Coin Stud Rubber](materials/plastic/coin-grip-rubber/review.md). Native sphere thumbnails in the gallery; each material also includes a pathtraced surface detail, flat and oblique renders.
 
 ## Experimental preview gallery (not approved)
 

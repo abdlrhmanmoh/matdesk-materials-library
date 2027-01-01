@@ -11,7 +11,7 @@
   ],
   "depth_m": 0.005,
   "graph": "material.matdesk",
-  "preview": "preview.webp",
+  "preview": "sphere.webp",
   "sphere_preview": "sphere.webp",
   "flat_preview": "flat.webp",
   "oblique_preview": "oblique.webp",
@@ -25,5 +25,6 @@
   ],
   "status": "approved",
   "review_file": "review.md",
-  "qa": "qa.json"
+  "qa": "qa.json",
+  "pathtraced_preview": "preview.webp"
 }
