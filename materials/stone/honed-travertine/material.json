@@ -1,21 +1,29 @@
 {
   "id": "honed-travertine",
-  "name": "Honed Travertine",
+  "name": "Cream Vein-Cut Honed Travertine",
   "category": "stone",
-  "description": "Cut cream limestone with irregular horizontal sediment and elongated open pores.",
+  "description": "Cream, beige vein-cut unfilled honed travertine, with independently varied sediment layers and clustered nonuniform pore shapes. 900 mm tile; vary seed for long uninterrupted slabs. Original procedural interpretation, not a scan.",
   "license": "CC0-1.0",
   "engine": "matdesk 0.7.0",
   "physical_size_m": [
-    1.15,
-    1.15
+    0.9,
+    0.9
   ],
-  "depth_m": 0.004,
+  "depth_m": 0.005,
   "graph": "material.matdesk",
   "preview": "preview.webp",
+  "sphere_preview": "sphere.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
   "tags": [
     "stone",
+    "travertine",
+    "vein-cut",
     "procedural",
     "tileable",
     "pbr"
-  ]
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
 }
