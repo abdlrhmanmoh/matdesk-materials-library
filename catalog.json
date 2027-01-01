@@ -927,5 +927,40 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/flooring/blue-fleck-sbr-rubber-floor"
+  },
+  {
+    "id": "fair-faced-concrete",
+    "name": "Fair-Faced Concrete with Bugholes",
+    "category": "masonry",
+    "description": "Neat unpainted smooth formed architectural concrete with subtle pale-gray cement-paste mottling and sparse varied small air-void bugholes. Continuous 600mm surface, no tie-holes or formwork seams. Actual 3.271mm relief range. Original procedural recipe.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.6,
+      0.6
+    ],
+    "depth_m": 0.005,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "concrete",
+      "off-form",
+      "fair-faced",
+      "bugholes",
+      "architectural",
+      "masonry",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/masonry/fair-faced-concrete"
   }
 ]
