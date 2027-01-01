@@ -161,6 +161,39 @@
     "path": "materials/fabric/coarse-jute-sacking"
   },
   {
+    "id": "recycled-paper-pulp",
+    "name": "Light Recycled Kraft Cardstock",
+    "category": "paper",
+    "description": "Semi-smooth uncoated light kraft cardstock with fine compressed cellulose fibers and rare embedded recycling flecks. Subtle micron-scale relief, matte finish; not coarse pulp.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.21,
+      0.21
+    ],
+    "depth_m": 0.00015,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "paper",
+      "kraft",
+      "cardstock",
+      "recycled",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/paper/recycled-paper-pulp"
+  },
+  {
     "id": "coin-grip-rubber",
     "name": "Low-Profile Coin Stud Rubber",
     "category": "plastic",

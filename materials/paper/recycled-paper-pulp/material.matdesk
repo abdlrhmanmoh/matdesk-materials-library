@@ -1,20 +1,42 @@
-# Recycled Paper Pulp: Unglazed recycled paper with subtle crosslaid fiber and small dark inclusions.
+# Warm uncoated recycled kraft cardstock, subtle pressed cellulose and rare embedded flecks.
+# Original procedural recipe referencing photographed real manufactured kraft sheet surfaces.
 matdesk 1
-graph RecycledPaperPulp(
-  seed: int = 17 "Variation",
-  inclusions: number 0..1 = .5 "Recycled fragments",
-  fiber_strength: number 0..1 = .7 "Surface fiber",
-  paper: color = srgb(202,193,174) "Pulp"
+graph RecycledKraftCardstock(
+  seed: int = 77 "Pulp distribution",
+  flecks: number 0..1 = .68 "Visible residual shives and paper inclusions",
+  calender: number 0..1 = .55 "Sheet compression",
+  kraft: color = srgb(187,155,111) "Unbleached kraft pulp"
 )
-surface(width=0.31,height=0.31,depth=0.0006)
-a = fractal($seed,7,octaves=5)
-fiber = fractal($seed+1,112,19,octaves=5)
-cross = fractal($seed+2,21,111,octaves=5)
-fleck = smoothstep(voronoi($seed+3,115,output=shade)*.55+fractal($seed+4,130,octaves=3)*.45,.77,.86)*$inclusions
-grain = fractal($seed+5,184,octaves=4)
-out height = clamp(.55+(fiber+cross-1)*.09*$fiber_strength+(grain-.5)*.03+fleck*.03,0,1)
-out base_color = blend(blend(paper,srgb(233,225,209),a*.44),srgb(86,76,58),fleck*.84+(fiber+cross-1)*.09)
-out roughness = clamp(.86+(grain-.5)*.13+fleck*.1,.72,1)
+surface(width=.21,height=.21,depth=.00015)
+# Compact pulp: random short fine cellulose fibers pressed nearly completely into the sheet.
+# At 210mm tile, .012 longest fibre = ~2.5mm; fine widths tens of microns.
+pulp = @Felt(density=1,seed=$seed,count=145000,length=.012,width=.00024,curl=.58,kink=.66,along=.32,degrees=4,loose=.015,tall=.001)
+long = @Felt(density=1,seed=$seed+1,count=33000,length=.026,width=.00032,curl=.72,kink=.58,along=.17,degrees=8,loose=.03,tall=.001)
+# Light sheet-forming variation; subtle machine direction, not visible stripes or plaster clouds.
+slow = fractal($seed+2,6,octaves=5,roughness=.60)
+roll = fractal($seed+3,34,120,octaves=5,roughness=.58)
+grain = fractal($seed+4,238,octaves=5,roughness=.7)
+# A few noticeable darker and lighter recycling fragments, embedded in the pulp.
+spot_d = voronoi($seed+5,116,output=near)
+spot_id = voronoi($seed+5,116,output=shade)
+sp = (1-smoothstep(spot_d,.07,.23))*smoothstep(spot_id,.989,.997)
+shives = smoothstep(pulp.kind*.54+long.kind*.31+grain*.15,.75,.91)*long.mask*$flecks
+light_shives = smoothstep(long.tone*.58+grain*.42,.72,.90)*long.mask*$flecks
+big_spot_d = voronoi($seed+6,76,output=near)
+big_spot_id = voronoi($seed+6,76,output=shade)
+big_spot = (1-smoothstep(big_spot_d,.04,.18))*smoothstep(big_spot_id,.995,.999)
+spot = clamp(max(sp,big_spot)*$flecks,0,1)
+visible = @Fuzz(ground=.5,where=1,scale=$surface.scale,seed=$seed+7,count=1100,length=.016,width=.00039,lift=.008,curl=.82,kink=.48,degrees=15,loose=.86)
+pulp_tone = clamp(.48+(slow-.5)*.09+(roll-.5)*.07+(grain-.5)*.16+(pulp.tone-.5)*pulp.mask*.28+(long.tone-.5)*long.mask*.26,0,1)
+body = gradient_stops(pulp_tone,.04,srgb(145,115,79),.47,kraft,.85,srgb(211,181,136),1,srgb(223,195,150))
+fibers_color = blend(blend(body,srgb(110,87,59),shives*.38),srgb(220,199,158),light_shives*.36)
+curved_fiber = blend(srgb(119,87,54),srgb(223,201,158),visible.tone)
+speck_color = blend(srgb(83,66,43),srgb(236,220,183),smoothstep(grain,.48,.68))
+fibre_stained = blend(blend(fibers_color,curved_fiber,visible.mask*$flecks*.61),srgb(102,71,41),visible.mask*smoothstep(visible.tone,.73,.93)*$flecks*.46)
+out base_color = blend(fibre_stained,speck_color,spot*.98)
+# Calendered paper has micron-scale relief, not visible grains with deep holes.
+out height = clamp(.53+(grain-.5)*(.10-.04*$calender)+(roll-.5)*.035+(pulp.height-.5)*.11+(long.height-.5)*.045+spot*.031+visible.mask*.018,0,1)
+out roughness = clamp(.87-$calender*.13+(grain-.5)*.10+(pulp.tone-.5)*pulp.mask*.06+shives*.049,.61,.99)
 out metallic = 0
 out normal = normal(height,$surface.scale,filter=sobel)
-out ao = occlusion(height,.018,$surface.scale)
+out ao = occlusion(height,.005,$surface.scale)
