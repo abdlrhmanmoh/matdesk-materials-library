@@ -1,23 +1,42 @@
-# Coin Grip Rubber: Molded industrial flooring with circular raised grips and scuffed rubber peaks.
+# Black molded coin-stud industrial rubber flooring, calibrated to 25mm diameter / 0.5mm protrusion.
+# Independently authored procedural tile; no bitmap inputs.
 matdesk 1
-graph CoinGripRubber(
-  seed: int = 17 "Variation",
-  coins: int 3..20 = 8 "Discs per side",
-  wear: number 0..1 = .45 "Footfall wear",
-  rubber: color = srgb(47,49,47) "Rubber"
+graph CoinStudRubber(
+  seed: int = 21 "Wear variation",
+  diameter_mm: number 21..28 = 25 "Coin diameter in mm, fixed 32mm pitch",
+  stud_height_mm: number .3...7 = .5 "Raised stud height in mm",
+  use_wear: number 0..1 = .36 "Foot traffic polish and scuffs",
+  dust: number 0..1 = .17 "Fine deposited dirt",
+  rubber: color = srgb(32,33,32) "Carbon black rubber"
 )
-surface(width=0.6,height=0.6,depth=0.004)
-x = fract(u()*$coins)-.5
-y = fract(v()*$coins)-.5
-d = sqrt(x*x+y*y)
-disc = 1-smoothstep(d,.35,.41)
-crown = 1-smoothstep(d,.04,.37)
-noise_ = fractal($seed,87,octaves=5)
-scuffs = @Scratches(seed=$seed+1,count=540,length=.11,spread=70,deep=.55)
-path = smoothstep(fractal($seed+2,4,octaves=5),.3,.69)*$wear
-out height = clamp(.18+disc*(.57+crown*.09-path*.10)+(noise_-.5)*.027-scuffs*disc*.03,0,1)
-out base_color = blend(blend(rubber,srgb(89,91,83),path*.27+scuffs*.16),srgb(23,24,23),(1-disc)*.18)
-out roughness = clamp(.72-path*.32*disc+noise_*.15+scuffs*.07,.22,.96)
+surface(width=.384,height=.384,depth=.0008)
+# Actual 12-by-12 array of 32mm-pitch circular molded studs.
+cx = fract(u()*12)-.5
+cy = fract(v()*12)-.5
+radius = sqrt(cx*cx+cy*cy)
+outer = 1-smoothstep(radius,($diameter_mm-1.8)/64,$diameter_mm/64)
+inner = 1-smoothstep(radius,($diameter_mm-5.0)/64,($diameter_mm-2.0)/64)
+plateau = 1-smoothstep(radius,.02,($diameter_mm-2.5)/64)
+# Edges are rounded, with a broad, almost flat top. Peak polish is not sculpted wear.
+worn_lane = smoothstep(fractal($seed,3,5,octaves=5),.36,.76)*$use_wear
+tread = outer*(.94+plateau*.06)
+lip = outer*(1-inner)
+glossed = inner*worn_lane
+micro = fractal($seed+2,260,octaves=4,roughness=.65)
+stipple = voronoi($seed+3,307,output=near)
+pebble = 1-smoothstep(stipple,.03,.48)
+scuffs = @Scratches(seed=$seed+4,count=630,length=.053,spread=62,deep=.17)
+short = fractal($seed+5,145,187,octaves=5,roughness=.7)
+scrape = scuffs*smoothstep(short,.31,.77)*$use_wear
+# A small amount of grit persists in the low channels and around the lip.
+channel = 1-outer
+debris = smoothstep(fractal($seed+6,126,octaves=5,roughness=.72),.72,.91)*channel*$dust
+dirt_patch = smoothstep(fractal($seed+7,14,octaves=4),.45,.79)*channel*$dust
+out height = clamp(.12+tread*$stud_height_mm/.8-glossed*.013+(micro-.5)*.038+(pebble-.4)*.028*(1-glossed*.5)*(.55+inner*.45)-scrape*.010+debris*.017,0,1)
+tone = clamp((short-.5)*.08+(micro-.5)*.05+glossed*.07+scrape*.13,0,.22)
+base = blend(rubber,srgb(62,62,59),tone)
+out base_color = blend(base,srgb(121,110,93),debris*.45+dirt_patch*.24)
+out roughness = clamp(.60+(micro-.5)*.14+pebble*.055-inner*.085-lip*.25-glossed*.16+scrape*.11+dirt_patch*.11,.26,.91)
 out metallic = 0
 out normal = normal(height,$surface.scale,filter=sobel)
-out ao = occlusion(height,.018,$surface.scale)
+out ao = occlusion(height,.005,$surface.scale)
