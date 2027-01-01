@@ -1,0 +1,32 @@
+{
+  "id": "sandstone-pavers",
+  "name": "Sandstone Pavers",
+  "category": "stone",
+  "description": "Sawn buff sandstone terrace flags with fine sandblast quartz grain, individually varied curved sedimentary mineral bands, staggered 600 by 300mm pitch, 5mm joints and 3.59mm actual displacement span. Original procedural interpretation.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    1.2,
+    1.2
+  ],
+  "depth_m": 0.006,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "stone",
+    "sandstone",
+    "paving",
+    "sawn",
+    "sandblasted",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

@@ -103,7 +103,7 @@
     "id": "fish-scale-ceramic",
     "name": "Crackled Fish Scale Tiles",
     "category": "ceramic",
-    "description": "Precision-laid interlocking scallop tiles with subtly irregular handmade-style arrises, rich deep navy and sea-green glaze pooling, micro-crazing and fine exposed clay at the rims. Approx. 120mm wide ×107mm high per scallop, original procedural interpretation.",
+    "description": "Precision-laid interlocking scallop tiles with subtly irregular handmade-style arrises, rich deep navy and sea-green glaze pooling, micro-crazing and fine exposed clay at the rims. Approx. 120mm wide \u00d7107mm high per scallop, original procedural interpretation.",
     "license": "CC0-1.0",
     "engine": "matdesk 0.7.0",
     "physical_size_m": [
@@ -166,7 +166,7 @@
     "id": "cork-composite",
     "name": "Cork Board",
     "category": "organic",
-    "description": "Unsealed medium/coarse pressed cork board with angular interlocking bark granules of roughly 1–4mm, smaller filler and sparse recessed voids. Natural matte diffuse surface. 128mm square repeat; surface only, not loose granules or varnished flooring.",
+    "description": "Unsealed medium/coarse pressed cork board with angular interlocking bark granules of roughly 1\u20134mm, smaller filler and sparse recessed voids. Natural matte diffuse surface. 128mm square repeat; surface only, not loose granules or varnished flooring.",
     "license": "CC0-1.0",
     "engine": "matdesk 0.7.0",
     "physical_size_m": [
@@ -197,7 +197,7 @@
     "id": "coarse-jute-sacking",
     "name": "Burlap Fabric",
     "category": "fabric",
-    "description": "Clean natural medium-weight commercial jute hessian, plain over-under weave, 11×12 threads/inch nominal, variably twisted bundles and subtle flyaway fibers. True opacity and open holes. Not distressed sack-grade burlap.",
+    "description": "Clean natural medium-weight commercial jute hessian, plain over-under weave, 11\u00d712 threads/inch nominal, variably twisted bundles and subtle flyaway fibers. True opacity and open holes. Not distressed sack-grade burlap.",
     "license": "CC0-1.0",
     "engine": "matdesk 0.7.0",
     "physical_size_m": [
@@ -304,7 +304,7 @@
       0.3,
       0.3
     ],
-    "depth_m": 0.000065,
+    "depth_m": 6.5e-05,
     "graph": "material.matdesk",
     "preview": "sphere.webp",
     "sphere_preview": "sphere.webp",
@@ -354,7 +354,7 @@
     "id": "reclaimed-red-clay-brick",
     "name": "Old Red Brick",
     "category": "masonry",
-    "description": "Moderately reclaimed 230 × 70mm fired red clay bricks in running bond, with nominal 10mm sand-lime mortar joints, worn chips, firing variation, sparse residual lime. For heritage walls with relatively fresh pointing.",
+    "description": "Moderately reclaimed 230 \u00d7 70mm fired red clay bricks in running bond, with nominal 10mm sand-lime mortar joints, worn chips, firing variation, sparse residual lime. For heritage walls with relatively fresh pointing.",
     "license": "CC0-1.0",
     "engine": "matdesk 0.7.0",
     "physical_size_m": [
@@ -463,7 +463,7 @@
       0.12,
       0.12
     ],
-    "depth_m": 0.00009,
+    "depth_m": 9e-05,
     "graph": "material.matdesk",
     "preview": "sphere.webp",
     "sphere_preview": "sphere.webp",
@@ -658,7 +658,7 @@
     "id": "clean-sand-cast-gray-iron",
     "name": "Cast Iron",
     "category": "metal",
-    "description": "Clean unpainted gray iron sand-casting skin with fine irregular mold-grain impressions and sparse pinhole porosity, not stone or coating. 80 mm repeat; measured 117 µm total relief and 8.91 µm global mean absolute height deviation.",
+    "description": "Clean unpainted gray iron sand-casting skin with fine irregular mold-grain impressions and sparse pinhole porosity, not stone or coating. 80 mm repeat; measured 117 \u00b5m total relief and 8.91 \u00b5m global mean absolute height deviation.",
     "license": "CC0-1.0",
     "engine": "matdesk 0.7.0",
     "physical_size_m": [
@@ -760,7 +760,7 @@
     "id": "adherent-weathering-steel",
     "name": "Rusty Steel",
     "category": "metal",
-    "description": "Intermediate adherent weathering-steel (Corten-like) orange-brown oxide patina, softly mottled rust-colored spots and fine dense granular oxide. Fully oxidized nonmetallic surface, no thick exfoliating flakes. 300mm repeat and 171µm measured relief.",
+    "description": "Intermediate adherent weathering-steel (Corten-like) orange-brown oxide patina, softly mottled rust-colored spots and fine dense granular oxide. Fully oxidized nonmetallic surface, no thick exfoliating flakes. 300mm repeat and 171\u00b5m measured relief.",
     "license": "CC0-1.0",
     "engine": "matdesk 0.7.0",
     "physical_size_m": [
@@ -830,7 +830,7 @@
     "id": "sage-marbled-linoleum",
     "name": "Green Linoleum",
     "category": "flooring",
-    "description": "Muted sage-green natural linoleum with softly intermixed warm buff and cool gray-green pigment granules, subtle marbling and smooth satin face. 600 mm continuous sheet repeat, measured 60µm microrelief. Original procedural palette, not reproduction of a commercial design.",
+    "description": "Muted sage-green natural linoleum with softly intermixed warm buff and cool gray-green pigment granules, subtle marbling and smooth satin face. 600 mm continuous sheet repeat, measured 60\u00b5m microrelief. Original procedural palette, not reproduction of a commercial design.",
     "license": "CC0-1.0",
     "engine": "matdesk 0.7.0",
     "physical_size_m": [
@@ -898,7 +898,7 @@
     "id": "blue-fleck-sbr-rubber-floor",
     "name": "Blue-Fleck Rubber Flooring",
     "category": "flooring",
-    "description": "Pressed black recycled SBR crumb floor with whole embedded blue EPDM chips, nominal 1–3mm granules, matte smooth cut face and shallow interstices. 120mm repeat; measured total relief 0.151mm.",
+    "description": "Pressed black recycled SBR crumb floor with whole embedded blue EPDM chips, nominal 1\u20133mm granules, matte smooth cut face and shallow interstices. 120mm repeat; measured total relief 0.151mm.",
     "license": "CC0-1.0",
     "engine": "matdesk 0.7.0",
     "physical_size_m": [
@@ -967,14 +967,14 @@
     "id": "acid-etched-satin-glass",
     "name": "Frosted Glass",
     "category": "glass",
-    "description": "Nearly neutral clear glass with one-sided microscopically satin-etched surface. Fully transmissive material with diffuse rough reflection/transmission, not opaque paint or embossed glass. 200mm repeat, 2.36µm actual height range and mean roughness 0.542. Finite 4–6mm pane thickness belongs to destination geometry.",
+    "description": "Nearly neutral clear glass with one-sided microscopically satin-etched surface. Fully transmissive material with diffuse rough reflection/transmission, not opaque paint or embossed glass. 200mm repeat, 2.36\u00b5m actual height range and mean roughness 0.542. Finite 4\u20136mm pane thickness belongs to destination geometry.",
     "license": "CC0-1.0",
     "engine": "matdesk 0.7.0",
     "physical_size_m": [
       0.2,
       0.2
     ],
-    "depth_m": 0.000015,
+    "depth_m": 1.5e-05,
     "graph": "material.matdesk",
     "preview": "sphere.webp",
     "sphere_preview": "sphere.webp",
@@ -1072,7 +1072,7 @@
     "id": "white-subway-tiles",
     "name": "White Subway Tiles",
     "category": "ceramic",
-    "description": "Clean factory-pressed glossy white glazed ceramic in running bond, 200×100mm pitch with 2.19mm grout, rounded broad 8.9mm bevel and measured 4.50mm relief.",
+    "description": "Clean factory-pressed glossy white glazed ceramic in running bond, 200\u00d7100mm pitch with 2.19mm grout, rounded broad 8.9mm bevel and measured 4.50mm relief.",
     "physical_size_m": [
       0.8,
       0.6
@@ -1106,7 +1106,7 @@
     "id": "polished-gray-granite",
     "name": "Polished Gray Granite",
     "category": "stone",
-    "description": "Fine-grained salt-and-pepper gray granite, G603-style polished finish with interlocking pale feldspar, gray quartz and fine angular dark mica. Physical 300mm repeat and 15.89µm actual relief; original, not an exact quarry replica.",
+    "description": "Fine-grained salt-and-pepper gray granite, G603-style polished finish with interlocking pale feldspar, gray quartz and fine angular dark mica. Physical 300mm repeat and 15.89\u00b5m actual relief; original, not an exact quarry replica.",
     "physical_size_m": [
       0.3,
       0.3
@@ -1140,7 +1140,7 @@
     "id": "steel-diamond-plate",
     "name": "Steel Diamond Plate",
     "category": "metal",
-    "description": "Lightly worn hot-rolled steel tread plate with alternating raised lozenges, ~30×9mm studs on 32mm pitch. Darker dull rolled base and brighter worn crowns, actual 1.77mm relief.",
+    "description": "Lightly worn hot-rolled steel tread plate with alternating raised lozenges, ~30\u00d79mm studs on 32mm pitch. Darker dull rolled base and brighter worn crowns, actual 1.77mm relief.",
     "license": "CC0-1.0",
     "engine": "matdesk 0.7.0",
     "physical_size_m": [
@@ -1248,7 +1248,7 @@
     "id": "polished-white-marble",
     "name": "White Marble",
     "category": "stone",
-    "description": "Restrained low-vein polished white marble, Carrara-style fine gray interrupted veins, quiet pale calcite fields and subtle mineral clouds. 1.2m repeat; actual 8.55µm relief. Original material, not an exact quarry scan.",
+    "description": "Restrained low-vein polished white marble, Carrara-style fine gray interrupted veins, quiet pale calcite fields and subtle mineral clouds. 1.2m repeat; actual 8.55\u00b5m relief. Original material, not an exact quarry scan.",
     "license": "CC0-1.0",
     "engine": "matdesk 0.7.0",
     "physical_size_m": [
@@ -1281,7 +1281,7 @@
     "id": "black-powder-coat",
     "name": "Black Powder Coat",
     "category": "metal",
-    "description": "Clean factory-applied fine textured matte black polyester powder coating on metal. Fused shallow micro-knolls with softly broken reflection; actual 56.39µm height span. Dielectric cured paint, not exposed metal.",
+    "description": "Clean factory-applied fine textured matte black polyester powder coating on metal. Fused shallow micro-knolls with softly broken reflection; actual 56.39\u00b5m height span. Dielectric cured paint, not exposed metal.",
     "license": "CC0-1.0",
     "engine": "matdesk 0.7.0",
     "physical_size_m": [
@@ -1349,7 +1349,7 @@
     "id": "gray-wool-felt",
     "name": "Gray Wool Felt",
     "category": "fabric",
-    "description": "Dense pale gray natural mélange pressed wool felt top surface. Fine randomly entangled short fibers, subdued matte nonwoven surface and 75.36µm actual relief. Not woven wool or modeled cut edge.",
+    "description": "Dense pale gray natural m\u00e9lange pressed wool felt top surface. Fine randomly entangled short fibers, subdued matte nonwoven surface and 75.36\u00b5m actual relief. Not woven wool or modeled cut edge.",
     "license": "CC0-1.0",
     "engine": "matdesk 0.7.0",
     "physical_size_m": [
@@ -1383,7 +1383,7 @@
     "id": "concrete-block-wall",
     "name": "Concrete Block Wall",
     "category": "masonry",
-    "description": "Clean newly laid gray dense aggregate concrete masonry running bond, 390×190mm face with nominal 10mm mortar joints (400×200mm module). Rough compact aggregate and recessed mortar, actual 6.35mm relief. Front-face material only.",
+    "description": "Clean newly laid gray dense aggregate concrete masonry running bond, 390\u00d7190mm face with nominal 10mm mortar joints (400\u00d7200mm module). Rough compact aggregate and recessed mortar, actual 6.35mm relief. Front-face material only.",
     "license": "CC0-1.0",
     "engine": "matdesk 0.7.0",
     "physical_size_m": [
@@ -1447,5 +1447,38 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/metal/corrugated-metal"
+  },
+  {
+    "id": "sandstone-pavers",
+    "name": "Sandstone Pavers",
+    "category": "stone",
+    "description": "Sawn buff sandstone terrace flags with fine sandblast quartz grain, individually varied curved sedimentary mineral bands, staggered 600 by 300mm pitch, 5mm joints and 3.59mm actual displacement span. Original procedural interpretation.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      1.2,
+      1.2
+    ],
+    "depth_m": 0.006,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "stone",
+      "sandstone",
+      "paving",
+      "sawn",
+      "sandblasted",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/stone/sandstone-pavers"
   }
 ]

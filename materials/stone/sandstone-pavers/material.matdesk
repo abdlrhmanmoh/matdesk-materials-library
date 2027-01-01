@@ -1,0 +1,55 @@
+# Original sandblasted buff sandstone terrace flags; clean sawn 600x300mm slabs,
+# iron-oxide sedimentary laminations exposed at shallow cutting angles, subtle quartz sand.
+matdesk 1
+graph SandstonePavers(
+ seed: int=43 "Stone variation",
+ banding: number 0..1=.78 "Mineral lamination",
+ grout: number 0..1=.48 "Joint brightness",
+ stone: color=srgb(192,174,149) "Warm buff sandstone"
+)
+surface(width=1.20,height=1.20,depth=.006)
+row=floor(v()*4)
+xx=fract(u()+fract(row*.5)*.25)*2
+col=floor(xx)
+id=row*2+col
+px=fract(xx)-.5
+py=fract(v()*4)-.5
+# 5mm joint and 1.5mm softened sawn rim, with tiny detached grit.
+d=min((.5-abs(px))*.60,(.5-abs(py))*.30)
+small=fractal($seed+1,160,octaves=4,roughness=.58)
+fine=fractal($seed+2,480,octaves=3,roughness=.68)
+coarse=fractal($seed+3,63,octaves=4,roughness=.60)
+broad=fractal($seed+4,7,octaves=4,roughness=.52)
+chip=smoothstep(small*.58+fine*.42,.74,.89)*.0009
+edge=d-.0025-chip
+mask=smoothstep(edge,-.0006,.00055)
+rim=smoothstep(edge,0,.0015)
+tile=random(id,3,$seed)
+ang=(random(id,7,$seed)-.5)*1.65
+# Each slab samples a different section through slightly curved sediment beds.
+coord=py+ang*px+(px*px-.07)*(random(id,8,$seed)-.5)*1.20
+srcx=fract((px+.5)*.46+tile*7)
+srcy=fract(coord*.55+random(id,9,$seed)*5.7)
+w=(sample(fractal($seed+5,3,4,octaves=3,roughness=.54),srcx,srcy)-.5)*.033
+layer=sample(fractal($seed+6,2,19,octaves=4,roughness=.58),srcx,srcy+w)
+diffusion=sample(fractal($seed+7,2,5,octaves=4,roughness=.54),srcx,srcy+w)
+thin=sample(fractal($seed+8,2,48,octaves=3,roughness=.56),srcx,srcy+w)
+bandMask=.25+smoothstep(random(id,10,$seed),.15,.82)*.75
+oxide=clamp((diffusion-.46)*1.10+(layer-.5)*.85+(thin-.5)*.25,-.42,.45)*bandMask*$banding
+# Bright quartz and darker iron cement at very fine granular scale, not marble crystals.
+quartz=voronoi($seed+11,460,output=shade)
+near=voronoi($seed+11,460,output=near)
+pore=(1-smoothstep(near,.06,.22))*smoothstep(quartz,.72,.96)
+baseT=clamp(.5+(tile-.5)*.52+oxide*1.30+(broad-.5)*.11+(coarse-.5)*.07+(quartz-.5)*.10+(fine-.5)*.15,0,1)
+body=gradient_stops(baseT,0,srgb(148,130,108),.28,srgb(173,150,121),.50,stone,.77,srgb(208,191,164),1,srgb(226,214,189))
+cool=blend(body,srgb(161,162,147),smoothstep(random(id,22,$seed),.65,.91)*.25)
+mineral=blend(blend(cool,srgb(170,123,83),max(oxide,0)*.85),srgb(99,87,69),pore*.26)
+mortar=gradient_stops(clamp(.28+$grout*.43+(fine-.5)*.32+(small-.5)*.18,0,1),0,srgb(94,87,76),.5,srgb(139,129,115),1,srgb(181,169,147))
+out base_color=blend(mortar,blend(mineral,srgb(146,130,107),(1-rim)*.20),mask)
+slabH=.48+rim*.24+(tile-.5)*.055+(broad-.5)*.016+(coarse-.5)*.013+(fine-.5)*.03+(quartz-.5)*.019-pore*.038
+jointH=.20+(fine-.5)*.038+(small-.5)*.027
+out height=clamp(blend(jointH,slabH,mask),0,1)
+out roughness=blend(.90+(fine-.5)*.06,clamp(.72+(fine-.5)*.10+(quartz-.5)*.053+oxide*.05-pore*.016,.60,.84),mask)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.008,$surface.scale)
