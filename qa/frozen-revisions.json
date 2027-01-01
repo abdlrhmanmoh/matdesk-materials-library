@@ -32,5 +32,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/stone/map-lichen-granite"
+  },
+  {
+    "id": "pale-low-density-aac",
+    "name": "Aerated Concrete",
+    "category": "masonry",
+    "description": "Unpainted pale low-density wire-cut autoclaved aerated concrete, irregular overlapping rounded millimeter-scale cellular voids and chalky mineral matrix. 180mm repeat; actual 2.200mm total relief. Original procedural texture, not microscopy or a scan.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.18,
+      0.18
+    ],
+    "depth_m": 0.0032,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "concrete",
+      "aac",
+      "cellular",
+      "porous",
+      "masonry",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/masonry/pale-low-density-aac"
   }
 ]

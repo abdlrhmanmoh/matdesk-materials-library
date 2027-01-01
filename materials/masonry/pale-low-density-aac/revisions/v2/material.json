@@ -1,0 +1,37 @@
+{
+  "id": "pale-low-density-aac",
+  "name": "Aerated Concrete",
+  "category": "masonry",
+  "description": "Unpainted pale wire-cut low-density AAC, improved irregular partly connected void cavities with rough darker wall interiors and continuous chalky web. 180mm tile; actual 1.15mm total encoded relief. Thin surface, not microscopy or actual porous mesh.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.18,
+    0.18
+  ],
+  "depth_m": 0.0032,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "concrete",
+    "aac",
+    "cellular",
+    "porous",
+    "masonry",
+    "procedural",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json",
+  "regression_id": "pale-low-density-aac@v2",
+  "revision": 2,
+  "quality_audit": "revised",
+  "cube_preview": "cube.webp"
+}

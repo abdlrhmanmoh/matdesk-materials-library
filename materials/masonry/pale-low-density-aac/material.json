@@ -2,7 +2,7 @@
   "id": "pale-low-density-aac",
   "name": "Aerated Concrete",
   "category": "masonry",
-  "description": "Unpainted pale low-density wire-cut autoclaved aerated concrete, irregular overlapping rounded millimeter-scale cellular voids and chalky mineral matrix. 180mm repeat; actual 2.200mm total relief. Original procedural texture, not microscopy or a scan.",
+  "description": "Unpainted pale wire-cut low-density AAC, improved irregular partly connected void cavities with rough darker wall interiors and continuous chalky web. 180mm tile; actual 1.15mm total encoded relief. Thin surface, not microscopy or actual porous mesh.",
   "license": "CC0-1.0",
   "engine": "matdesk 0.7.0",
   "physical_size_m": [
@@ -10,13 +10,13 @@
     0.18
   ],
   "depth_m": 0.0032,
-  "graph": "material.matdesk",
-  "preview": "sphere.webp",
-  "sphere_preview": "sphere.webp",
-  "pathtraced_preview": "preview.webp",
-  "flat_preview": "flat.webp",
-  "oblique_preview": "oblique.webp",
-  "detail_preview": "detail.webp",
+  "graph": "revisions/v2/material.matdesk",
+  "preview": "revisions/v2/sphere.webp",
+  "sphere_preview": "revisions/v2/sphere.webp",
+  "pathtraced_preview": "revisions/v2/preview.webp",
+  "flat_preview": "revisions/v2/flat.webp",
+  "oblique_preview": "revisions/v2/oblique.webp",
+  "detail_preview": "revisions/v2/detail.webp",
   "tags": [
     "concrete",
     "aac",
@@ -28,6 +28,10 @@
     "pbr"
   ],
   "status": "approved",
-  "review_file": "review.md",
-  "qa": "qa.json"
+  "review_file": "revisions/v2/review.md",
+  "qa": "revisions/v2/qa.json",
+  "regression_id": "pale-low-density-aac@v2",
+  "revision": 2,
+  "quality_audit": "revised",
+  "cube_preview": "revisions/v2/cube.webp"
 }
