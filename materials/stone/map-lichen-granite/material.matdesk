@@ -1,0 +1,65 @@
+# Original yellow-green map lichen colonies on weathered coarse-grained granite.
+# Actual Rhizocarpon geographicum-like morphology: black prothallus, angular
+# contiguous-to-dispersed yellow areoles (0.5–2mm) and dark apothecia.
+matdesk 1
+graph MapLichenOnGranite(
+ seed: int=112 "Crystals and colony distribution",
+ coverage: number 0..1=.55 "Colony coverage",
+ vitality: number 0..1=.68 "Yellow-green areole pigmentation",
+ granite: color=srgb(132,130,122) "Weathered granite matrix",
+ lichen: color=srgb(168,177,73) "Green-yellow crustose lichen"
+)
+surface(width=.30,height=.30,depth=.0064)
+# Granite mineral crystals in a continuous interlocked rock, no grout.
+gwarp1=fractal($seed+1,21,octaves=4,roughness=.6)-.5
+gwarp2=fractal($seed+2,23,octaves=4,roughness=.62)-.5
+mineral_id=voronoi($seed+3,96,jitter=1,output=shade) | warp(gwarp1,gwarp2,.010)
+mineral_facet=voronoi($seed+3,96,jitter=1,output=facet) | warp(gwarp1,gwarp2,.010)
+cr_micro=fractal($seed+4,278,octaves=5,roughness=.69)
+rock_small=fractal($seed+5,95,octaves=5,roughness=.68)
+rock_broad=fractal($seed+6,8,octaves=5,roughness=.67)
+rock_pores=voronoi($seed+7,190,output=near)
+rock_pid=voronoi($seed+7,190,output=shade)
+stonepits=(1-smoothstep(rock_pores,.06,.24))*smoothstep(rock_pid,.63,.88)
+mica=voronoi($seed+18,188,output=shade)
+rocktone=clamp(.5+(mineral_id-.5)*.70+(mineral_facet-.5)*.06+(rock_small-.5)*.23+(cr_micro-.5)*.22+(mica-.5)*.08,0,1)
+rock=gradient_stops(rocktone,.04,srgb(65,64,59),.18,srgb(94,92,82),.38,granite,.61,srgb(158,151,143),.79,srgb(174,154,135),.98,srgb(191,186,174))
+rock0=blend(rock,srgb(77,73,66),stonepits*.21)
+rock_col=blend(rock0,srgb(67,65,60),smoothstep(mica*.61+cr_micro*.39,.72,.91)*.25)
+rock_h=.54+(rock_broad-.5)*.23+(rock_small-.5)*.10+(mineral_facet-.5)*.055+(cr_micro-.5)*.058-stonepits*.09
+# Colonies spread as irregular patches; ragged dark outer basal network.
+cwarp1=fractal($seed+8,11,octaves=5,roughness=.65)-.5
+cwarp2=fractal($seed+9,12,octaves=5,roughness=.66)-.5
+colonyd=voronoi($seed+10,4,3,jitter=1,output=near) | warp(cwarp1,cwarp2,.083)
+colid=voronoi($seed+10,4,3,jitter=1,output=shade) | warp(cwarp1,cwarp2,.083)
+colbreak=fractal($seed+11,44,octaves=5,roughness=.67)
+col_radius=.22+colid*.25+$coverage*.24
+cshape=colonyd/max(col_radius,.05)+(colbreak-.5)*.22
+active=smoothstep(colid+$coverage*.28,.31,.53)
+prothallus=(1-smoothstep(cshape,.945,1.015))*active
+inner=(1-smoothstep(cshape,.84,.955))*active
+# Minute individual areoles, contiguous in patches, but black fissures between cells.
+awarp1=fractal($seed+12,123,octaves=4,roughness=.62)-.5
+awarp2=fractal($seed+13,127,octaves=4,roughness=.64)-.5
+ad=voronoi($seed+14,280,247,jitter=1,output=near) | warp(awarp1,awarp2,.0015)
+ab=voronoi($seed+14,280,247,jitter=1,output=border) | warp(awarp1,awarp2,.0015)
+aid=voronoi($seed+14,280,247,jitter=1,output=shade) | warp(awarp1,awarp2,.0015)
+aradius=.52+aid*.25
+areole= (1-smoothstep(ad/aradius,.88,1.07))*smoothstep(ab,.026,.103)
+clusters=fractal($seed+15,36,octaves=5,roughness=.64)
+inner_cells=areole*inner*smoothstep(aid*.39+clusters*.61,.19,.49)
+# Small dark apothecia between and among areoles, deliberately sparse.
+apd=voronoi($seed+16,241,output=near)
+apid=voronoi($seed+16,241,output=shade)
+ap=(1-smoothstep(apd,.12,.29))*smoothstep(apid,.86,.97)*inner
+areole_mask=clamp(inner_cells*(1-ap*.86),0,1)
+lichentone=clamp(.5+(aid-.5)*.33+(clusters-.5)*.16+(cr_micro-.5)*.09+(colid-.5)*.12+($vitality-.5)*.17,0,1)
+lc=gradient_stops(lichentone,.05,srgb(117,131,54),.48,lichen,.81,srgb(195,198,107),1,srgb(211,210,139))
+base_l=blend(rock_col,srgb(36,42,34),prothallus*.90)
+out base_color=blend(blend(base_l,lc,areole_mask),srgb(35,37,30),ap*.88)
+# Thin crust adherent to the stone surface; do not make thick moss cushions.
+out height=clamp(rock_h+prothallus*.011+areole_mask*(.016+aid*.010)-ap*.008,0,1)
+out roughness=clamp(blend(.83+(cr_micro-.5)*.10,.79+(clusters-.5)*.08+(cr_micro-.5)*.07,prothallus),.67,.97)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.006,$surface.scale)

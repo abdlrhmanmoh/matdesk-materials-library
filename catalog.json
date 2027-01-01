@@ -552,5 +552,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/leather/natural-veg-tan-cowhide"
+  },
+  {
+    "id": "map-lichen-granite",
+    "name": "Yellow Map Lichen on Weathered Granite",
+    "category": "stone",
+    "description": "Yellow-green crustose map lichen, Rhizocarpon-like thin polygonal ~1mm areoles with dark prothallus and sparse apothecia on weathered granite. Approximate natural morphology, not botanical species certification.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.3,
+      0.3
+    ],
+    "depth_m": 0.0064,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "lichen",
+      "granite",
+      "weathered",
+      "crustose",
+      "natural",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/stone/map-lichen-granite"
   }
 ]
