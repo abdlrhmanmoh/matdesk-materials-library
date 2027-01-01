@@ -962,5 +962,43 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/masonry/fair-faced-concrete"
+  },
+  {
+    "id": "acid-etched-satin-glass",
+    "name": "Acid-Etched Satin Privacy Glass",
+    "category": "glass",
+    "description": "Nearly neutral clear glass with one-sided microscopically satin-etched surface. Fully transmissive material with diffuse rough reflection/transmission, not opaque paint or embossed glass. 200mm repeat, 2.36µm actual height range and mean roughness 0.542. Finite 4–6mm pane thickness belongs to destination geometry.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.2,
+      0.2
+    ],
+    "depth_m": 0.000015,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "optical_preview": "optical.webp",
+    "additional_maps": [
+      "transmission"
+    ],
+    "tags": [
+      "glass",
+      "satin",
+      "frosted",
+      "etched",
+      "transmission",
+      "privacy",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/glass/acid-etched-satin-glass"
   }
 ]

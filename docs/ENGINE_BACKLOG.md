@@ -1,6 +1,6 @@
 # Matdesk — Material Library Stress-Test Backlog
 **Engine:** public Matdesk v0.7.0, Linux x86-64.  
-**Updated:** 2027-01-01 21:34 Cairo; 26 independently art-approved materials.  
+**Updated:** 2027-01-01 21:38 Cairo; 27 independently art-approved materials.  
 **Scope:** real authoring and rendering friction, not general art-direction critique. A poor graph result is not automatically an engine bug.
 
 ## Confirmed engine bugs
@@ -166,6 +166,11 @@ The independent reviewer flagged normal-map x-edge/global-interior average ratio
 - **Authoring experiment:** Reference-backed 100% wool herringbone (nominal 10mm chevron width, 60mm tile, 96 threads). Analytic continuous 2/2 floats plus `@Fuzz` 42k then 54k hairs: V2 7.4/10, V3 7.7/10. Native `@Cloth` plus sampled alternating 8-end mirrored bands and 75k short hairs: V4 7.5/10, straight band transition seams, insufficient fiber loft and coherent heathered yarn coloring. Independent reviewer deferred all as wool; generic coarse cloth was closer, not published. Fuzz exists and works, so this is an art-specific limitation/authoring proposal, not a reported crash. Actual reference https://www.yorkshirefabric.com/products/grey-and-black-herringbone-harris-tweed and physical 1cm repeat https://fabworks.co.uk/products/hebe-dream-herringbone-yorkshire-tweed.
 - **Proposal:** Add optional reversal period/phase to Cloth for continuous broken twill, preserving existing default output; provide a spun-yarn mode with soft continuous fiber halo at yarn edges, locally coherent short-fiber direction/loft and heathered warp/weft tone channels. Avoid forcing a resampled visible seam at the reversal band. Test periodic output, deterministic seed, channel semantics, and existing frozen baseline.
 
+### MDL-16 — Standardized transmissive material preview with background objects (P2 feature request, 2027-01-01)
+- **Observed:** `--view sphere` provides a checker and `--view plane --light behind` or native pathtrace wall with sky help against a bright background. With actual uniform satin glass transmission=1 and roughness ~0.542, all three native previews are mostly uniform gray; the valid highly diffuse transmission is hard to distinguish visually from an opaque diffuse surface. Native export is correct, no confirmed engine defect. Hammered-glass studies had the same need for structured optical testing.
+- **Proof:** [Acid-etched satin glass](../materials/glass/acid-etched-satin-glass/) exports an actual 2048² transmission map constant 255. [Independent physical pane proof](../materials/glass/acid-etched-satin-glass/optical.webp) uses these native exported height, tint and roughness maps in a 5mm closed pane, one frosted face and clear rear, IOR 1.5, transmission=1. Colored spheres/checker at 0.11–0.16m behind pane retain diffuse silhouettes; uncovered objects remain distinct. [Reproduction script](../materials/glass/acid-etched-satin-glass/optical-proof.py) is supplemental Blender Cycles, not Matdesk native rendering.
+- **Proposal:** Add a native glass preview fixture with contrast checker/text, colored simple targets at near-contact and farther distances, explicit closed-pane thickness/IOR and front/back roughness settings. Use a standardized setup to distinguish opacity from rough transmission, while retaining current native sphere and defaults. This augments MDL-05/06; preserve export/legacy render parity.
+
 ## Material-by-material stress-test log
 
 Update this log as every new material is reviewed and approved; record a new issue only if evidence supports it. Older issues can be re-tested and closed against newer engine releases. Failed art directions are not engine defects.
@@ -198,12 +203,13 @@ Update this log as every new material is reviewed and approved; record a new iss
 | Ochre Star Encaustic-Style Cement Tile | 8.1 | Positive: original flat geometric cement pigment and periodic joints; MDL-08 true boundary effect, 12/12 new fingerprints verified |
 | Blue-Fleck Compressed SBR Rubber Floor | 8.0 | Positive: compressed granulate with true embedded color chips and 0.151mm relief, MDL-07 authoring; 12/12 new fingerprints verified; no new confirmed bug |
 | Fair-Faced Concrete with Bugholes | 8.2 | Positive: varied sparse air cavity openings with smooth cement paste; six 2K maps and 12/12 new hashes, no new confirmed defect |
+| Acid-Etched Satin Privacy Glass | 8.3 | Positive: genuine 2K transmission; physical 5mm glass proof shows correct diffuse privacy blur; MDL-16 native preview fixture, 14/14 new exact fingerprints |
 
 ## Compatibility regression gate — 2027-01-01
 
 Pixel SHA-256 baselines for every approved graph at 512 and 2048 are recorded in [regression-baseline.json](../qa/regression-baseline.json). Native v0.7.0 re-export: **110/110 maps matched, 18/18 graph/resolution cases passed**. A deliberately modified single 16-bit height pixel (one sample increment) correctly failed, identifying the map and pixel delta with exit 1; baseline unchanged. See [regression contract](REGRESSION.md) and [verification proof](../qa/regression-proof.json). Record new approved materials alongside their graph and review; never silently refresh old hashes. The library workflow checks official public binaries; the engine maintainer can invoke the same suite from the existing pre-release check script on a freshly built candidate.
 
-Current baseline: **314 pixel fingerprints** across 26 approved graphs (512 + 2048). Previous 302/302 matched on [hosted GitHub Actions](https://github.com/abdlrhmanmoh/matdesk-materials-library/actions/runs/53188079203). All 12 newly recorded fair-faced concrete hashes independently re-exported and matched locally; previous hashes unchanged.
+Current baseline: **328 pixel fingerprints** across 27 approved graphs (512 + 2048), including opacity and transmission. Previous 302/302 matched on [hosted GitHub Actions](https://github.com/abdlrhmanmoh/matdesk-materials-library/actions/runs/53188079203); 26-material CI pending at last check. All 14 newly recorded satin glass hashes independently re-exported and matched locally; previous hashes unchanged.
 
 **Deferred study:** Quartersawn white oak V5 (7.8/10) was not published; the ray anatomy remained too graphic. MDL-12 records the verified continuous-surface limitation and a proposed timber anatomy extension, not an art failure labeled as a bug.
 
