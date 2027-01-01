@@ -45,6 +45,10 @@ Use [catalog.json](catalog.json) for discovery; filter `status: approved` for re
 
 [ENGINE_BACKLOG.md](docs/ENGINE_BACKLOG.md) documents reproducible authoring gaps, performance findings, workarounds, proposed fixes and a material-by-material test log. Updated throughout library development.
 
+## Engine compatibility regression
+
+[Regression contract](docs/REGRESSION.md) · [Frozen pixel hashes](qa/regression-baseline.json) · [Initial proof](qa/regression-proof.json). Run `python tools/regression.py --engine /path/to/candidate/matdesk` before releasing an engine update. Every approved material is checked at 512 and 2048, including declared additional maps.
+
 ## Quality
 
 Before a recipe is approved: study real photographed material references and physical proportions, render honest PBR previews and details, compare against the references, then obtain an independent visual review. Rework or reject mismatches. Technical tests alone are not a realism pass. Referenced photographs are not redistributed; the procedural assets remain original CC0 recipes.

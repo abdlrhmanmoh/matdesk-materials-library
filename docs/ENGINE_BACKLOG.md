@@ -1,6 +1,6 @@
 # Matdesk — Material Library Stress-Test Backlog
 **Engine:** public Matdesk v0.7.0, Linux x86-64.  
-**Updated:** 2027-01-01 19:20 Cairo; 9 independently art-approved materials.  
+**Updated:** 2027-01-01 19:29 Cairo; 9 independently art-approved materials.  
 **Scope:** real authoring and rendering friction, not general art-direction critique. A poor graph result is not automatically an engine bug.
 
 ## Confirmed engine bugs
@@ -101,3 +101,7 @@ Update this log as every new material is reviewed and approved; record a new iss
 | Light Recycled Kraft Cardstock | 8.3 | MDL-09 sub-percent micro-flecks |
 | Large-Spangle Galvanized Zinc Steel | 8.1 | MDL-10 stable crystal regions; nearest-source workaround |
 | Reclaimed Red Clay Brick & Lime Pointing | 8.2 | MDL-08 reaffirmed (joint-edge comparison); no new confirmed defect |
+
+## Compatibility regression gate — 2027-01-01
+
+Pixel SHA-256 baselines for every approved graph at 512 and 2048 are recorded in [regression-baseline.json](../qa/regression-baseline.json). Native v0.7.0 re-export: **110/110 maps matched, 18/18 graph/resolution cases passed**. A deliberately modified single 16-bit height pixel (one sample increment) correctly failed, identifying the map and pixel delta with exit 1; baseline unchanged. See [regression contract](REGRESSION.md) and [verification proof](../qa/regression-proof.json). Record new approved materials alongside their graph and review; never silently refresh old hashes. The library workflow checks official public binaries; the engine maintainer can invoke the same suite from the existing pre-release check script on a freshly built candidate.

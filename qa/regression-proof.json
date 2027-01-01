@@ -1,0 +1,58 @@
+{
+  "tested_on": "2027-01-01",
+  "engine": {
+    "binary_sha256": "ac20468585090965201b0c980a0d0bd82df003e214241b100d8ceac107da8c13",
+    "version": "matdesk 0.7.0"
+  },
+  "baseline_sha256": "23140a07df08c8c0ef8613bfe30df4de0fec41a934b4767407bbdfd88e1a0fe3",
+  "material_count": 9,
+  "resolutions": [
+    512,
+    2048
+  ],
+  "real_reexport": {
+    "cases": 18,
+    "failed": 0,
+    "maps_compared": 110,
+    "new_baselines": 0,
+    "passed": 18
+  },
+  "negative_test": {
+    "type": "test-only wrapper modified one 16-bit height sample by one least significant unit after actual export",
+    "material": "basalt-hex-setts",
+    "size": 512,
+    "exit_code": 1,
+    "detected_failure": {
+      "actual": {
+        "bit_depth": 16,
+        "channels": 1,
+        "height": 512,
+        "pixel_sha256": "ce3be47c1adcab3022f7cd91452a9fb8a83ca80a887c3a0d091d0b6354516dad",
+        "png_color_type": 0,
+        "width": 512
+      },
+      "expected": {
+        "bit_depth": 16,
+        "channels": 1,
+        "height": 512,
+        "pixel_sha256": "217c03d068e9a1d79f5a1942328d2f768f4063a90e8b8c59466c5e2022636136",
+        "png_color_type": 0,
+        "width": 512
+      },
+      "map": "height",
+      "pixel_delta": {
+        "changed_pixel_fraction": 3.81e-06,
+        "max_abs_sample_diff": 1,
+        "mean_abs_sample_diff": 3.81e-06
+      }
+    },
+    "baseline_unchanged": true
+  },
+  "changed_graph_guard": {
+    "result": "refused recording modified existing graph",
+    "baseline_unchanged": true
+  },
+  "unit_tests": 4,
+  "unit_tests_passed": 4,
+  "workflow": "YAML parsed and matrix structure verified locally; hosted Actions execution must be verified separately"
+}

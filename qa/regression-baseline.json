@@ -1,0 +1,1101 @@
+{
+  "canonical_pixels": "PNG samples, row-major, uint8 or little-endian uint16; separate encoding metadata",
+  "flags": [
+    "--threads",
+    "2",
+    "--target",
+    "blender",
+    "--normals",
+    "opengl"
+  ],
+  "materials": {
+    "basalt-hex-setts": {
+      "graph_sha256": "ca05f20cd2b3e3d510a094f79b8dd35d72bcd4c546c5297da7fabc81d17601fb",
+      "maps": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "path": "materials/masonry/basalt-hex-setts/material.matdesk",
+      "recorded_engine": {
+        "binary_sha256": "ac20468585090965201b0c980a0d0bd82df003e214241b100d8ceac107da8c13",
+        "version": "matdesk 0.7.0"
+      },
+      "resolutions": {
+        "2048": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "0ea3ae61e32ed7663da8f3df896a79a5bb3701bc8170130e3501475394ad8d4d",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "953aef8cc3ee3fb05f43db802644646580ad2116d000946af277c9e508a4d80a",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "f025d185c45e13478e9f827d9d661d84d15b1b724351d0b7d552ecd4342ca588",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "b4c81ca59633f670b1579df4d31e4a7c8a4d583616fc607d631cd559216c1b70",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "f1dd3ea675c7af53935781bfd33a1b07640a0cb77390ceb32d2042f8a94bd8fc",
+            "png_color_type": 0,
+            "width": 2048
+          }
+        },
+        "512": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "fc6496e436d1d8a7b2bfb75239e8c6770fb529af3f9a616fd71f6f5ffbcf57d6",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "c2939d47f4318c3884483878d7c8edcfc99824e880292e84ff803193ba3f824a",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "217c03d068e9a1d79f5a1942328d2f768f4063a90e8b8c59466c5e2022636136",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "aff1bf30f1d01b90a9cd84681269dd2b0a6ed0a37ede958b03910ee1f244044d",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "da471fbec30b390456bb4cd1e28ad05500763ef651733cd6e3ae8758af78728b",
+            "png_color_type": 0,
+            "width": 512
+          }
+        }
+      }
+    },
+    "coarse-jute-sacking": {
+      "graph_sha256": "d59fd7ee2d0d246397aba2471c2d79c18b25f04b7b1bf79661d700c5ba32715a",
+      "maps": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "opacity",
+        "roughness"
+      ],
+      "path": "materials/fabric/coarse-jute-sacking/material.matdesk",
+      "recorded_engine": {
+        "binary_sha256": "ac20468585090965201b0c980a0d0bd82df003e214241b100d8ceac107da8c13",
+        "version": "matdesk 0.7.0"
+      },
+      "resolutions": {
+        "2048": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "78c8d180b37fb321869eb92b3b9052f2f6db0b514b696445ddb1b9192be5511e",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "9d0bdc25c20acb7f2ddbff3ed92755fbd7df7ac80cfc186ec0c9a9baae701588",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "dd9690ff668c8c103f6714b9ba0ab1417348dd29df81b9c7682e9adab73c7bc9",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "9001f0b318ee1f573c9aaf115fc0ed2954aefd7e74f0bae116c089316233d998",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "opacity": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "d10ccb56411f0c01b35c34481173959301e2d011292a221706b5a5751dbcc184",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "8ecabef6b76a096a529bacb0f90069db60dafff2686bfe3042398c3566371a8c",
+            "png_color_type": 0,
+            "width": 2048
+          }
+        },
+        "512": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "7911ff247ac7f194992ab6722c79004057c20b54ef36a00bfed605691de8f3ce",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "12923310466bcd20211338c523fc7dc7c9abf57aee27c2a90960d717b8deb87c",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "9af208e8a99d16d6754b046730377d5f7225ebdc013ae8e9773991b7e086d24f",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "72b4edee803fa7799963d6c6ad20cfb086a721f14f81930d40714b8ccf620bc4",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "opacity": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "065e624dafcc359a560727003b1e61697b1dc06df2a827d59a62aa4f4c846358",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "757f6f5ec59fde5212b697148699984c3e660d48209179879757d007d8356b27",
+            "png_color_type": 0,
+            "width": 512
+          }
+        }
+      }
+    },
+    "coin-grip-rubber": {
+      "graph_sha256": "861ee69ddd8312927fc6ad56b7e25ad1b46d260287214647fe78e79757fa1413",
+      "maps": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "path": "materials/plastic/coin-grip-rubber/material.matdesk",
+      "recorded_engine": {
+        "binary_sha256": "ac20468585090965201b0c980a0d0bd82df003e214241b100d8ceac107da8c13",
+        "version": "matdesk 0.7.0"
+      },
+      "resolutions": {
+        "2048": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "56edec7b9b60deaaed3ae1a698a41749f801b2324d238b3af2c231fdf375b4d1",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "27a6a579895b7eb288206c10abc5a5693532fd5f6adcdc5ad6023e1be6fd622e",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "e0df3b43a08d4cf5d857f4fe75743a29096bbf55fff7cbdaf0900ee5700ce6c9",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "d1683709a71cafcaef17a4e125a734a0a374a2c8d118461a38a5996c02e62154",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "ec1a5214f869a6ed67f16b5c6d82672c6df9e27b206bb59fe5b36ac531708667",
+            "png_color_type": 0,
+            "width": 2048
+          }
+        },
+        "512": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "cd478b23b6c9a9034d143bde24601db8dc167c20b115a4022f101d0fa09b6e57",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "9faaedddc800170aee69d29fafa1991cb3ba84beb56b440d25998aee7246f545",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "080b858399adfc49c42e103fa77932ec34dd2a1f84f65233c14e4976bdaf0715",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "9767899f4a15b38bbe20597c10058a8299c441610007a4a62d499873195aa47e",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "73051b5263710bf7be3313f5098ce3c690f18486b61b43e977806cda6fb361db",
+            "png_color_type": 0,
+            "width": 512
+          }
+        }
+      }
+    },
+    "cork-composite": {
+      "graph_sha256": "47f6e4b5f19b5a9fd8cb7cdafdc89dae93e4e429e35be94a4390c2461d336e50",
+      "maps": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "path": "materials/organic/cork-composite/material.matdesk",
+      "recorded_engine": {
+        "binary_sha256": "ac20468585090965201b0c980a0d0bd82df003e214241b100d8ceac107da8c13",
+        "version": "matdesk 0.7.0"
+      },
+      "resolutions": {
+        "2048": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "1ae8f72670e0e47c0996c7b57772fcb513e4e85db973fdca9558a94c27387097",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "77002b766fc52c0318a1727cc070c34ebce72990be0b1688a2a1e6f1977f1e47",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "7e98f16cec1a10b0c6a303b8b00e5f3cfff4c8465ffb62053d789430b7968eee",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "bf238cdde0272c3f1d792c9af31c8f759192a2c037b22c98b101d825fbc62c9e",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "3e82bea82381c3479f7206b28b41d08bfef482a891b6f6a1138f8d2b3e6375c8",
+            "png_color_type": 0,
+            "width": 2048
+          }
+        },
+        "512": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "c878ccf4652d00bb787f33e494bce619f0b3f8b1f02d4d41fd4d45cee0813ee0",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "2ef91bfa42b704b0657a6ec863b073e7f9e31c7d62bb37f13770e525a13fabed",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "059221b04952dd121ad3a8ff0425c1964281996835aff6a7245801bf8be7955a",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "b9dcf5707a6f743f4c1406d811cb3059aca220c6b68402ff2a3424ff7a44b3ce",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "dadc4929bb18439f6859e048f177d20806b30849d03b620bd1a485b37030abc1",
+            "png_color_type": 0,
+            "width": 512
+          }
+        }
+      }
+    },
+    "fish-scale-ceramic": {
+      "graph_sha256": "46cd0f0515c5f27ecd61e91d8e1fef7f5a20828e7a12518c21147dadb2459d69",
+      "maps": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "path": "materials/ceramic/fish-scale-ceramic/material.matdesk",
+      "recorded_engine": {
+        "binary_sha256": "ac20468585090965201b0c980a0d0bd82df003e214241b100d8ceac107da8c13",
+        "version": "matdesk 0.7.0"
+      },
+      "resolutions": {
+        "2048": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "7a5d60230b4a996a9d0ad7a11e30ed8cce6af4b5c4feb444e8008ab633d235f5",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "53ffb168fa7665f0bb14b7b00b0fdd2e4c3148306dd7346d2829e4f19d4c7041",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "cca111d557972cdff5df06a8df0daf42edd7ef9791d3a5613ed1f7e1c61703e7",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "bde3e5e7f7b6cf28a1948ad227f175e7d5cfa54172f0db9fbb33b5eccc2a3cad",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "95d09f0ae97f8abfaa4bb51369669e6dd0d67dedb8c6d3e3ae871f28fe4db93a",
+            "png_color_type": 0,
+            "width": 2048
+          }
+        },
+        "512": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "82ea7d3c01c800e7bbb299b25a1616979d714b6c3720ba52842331538013b70f",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "9c6a8a623e274991111c9b403990494a46e0e724ab4913e9b4662ff629bbadbe",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "97feff0296f8ee9dc3fdcbba830c6938c91dfbca82bf9067efa702aceff7db0b",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "17e27169f536dc897409d7cea5514a2cbb03449516c013c9c80fe761bcab84cf",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "18459add316ab462cab4c72e4339a525c1f422ddf6e4a74b013c4490bc01b622",
+            "png_color_type": 0,
+            "width": 512
+          }
+        }
+      }
+    },
+    "galvanized-spangle": {
+      "graph_sha256": "31f85d1e2e33c5440f91078e095273186b2d1b632e81584eccdb6331bff222aa",
+      "maps": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "path": "materials/metal/galvanized-spangle/material.matdesk",
+      "recorded_engine": {
+        "binary_sha256": "ac20468585090965201b0c980a0d0bd82df003e214241b100d8ceac107da8c13",
+        "version": "matdesk 0.7.0"
+      },
+      "resolutions": {
+        "2048": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "cd3517473707d59c3d915b52a3e16213cadce80d9ffb2b4371958fb7acb51a08",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "57fb9230dddfdc28e2901e013f71c7dfc50d0150f0911e44466b626bd863b932",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "4d50f5d507ea6a982907e70dc64e45c2e46fcc790860c0a1cabf724886341eeb",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "cd3517473707d59c3d915b52a3e16213cadce80d9ffb2b4371958fb7acb51a08",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "468c5adb95864f22f54207796329de5479e9add9a8c4333a43a5b49e9ce2b1da",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "f0edffad6217d2594d0c6a5d674140a22dbb0a3b856ce2c159e058b0ceffe2eb",
+            "png_color_type": 0,
+            "width": 2048
+          }
+        },
+        "512": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "3b874d3ba46c638fc3094f8e92fb744ca974893873f8885f54e23760f9b6311b",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "8852e156479cf97732c4a5d2f3a62ae79255ff602b93b38c3bc8d73919952be9",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "ecc95c2e2cc8c288160dea2e985cceaacb66db21840694dfbc2b2b9dade229a7",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "3b874d3ba46c638fc3094f8e92fb744ca974893873f8885f54e23760f9b6311b",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "71bac0744828f0218fc41efedd4f51063a7eff5fd381ad899ecfaef401df2ff3",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "18ca67c49eeb829a51e4a619ffc7c3b0891fa1a01abdb51fabac8901d4b5e262",
+            "png_color_type": 0,
+            "width": 512
+          }
+        }
+      }
+    },
+    "honed-travertine": {
+      "graph_sha256": "38a4f6688fc77796dc848add9a5aa1aef9acd9e447656a162593a084d0c399d8",
+      "maps": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "path": "materials/stone/honed-travertine/material.matdesk",
+      "recorded_engine": {
+        "binary_sha256": "ac20468585090965201b0c980a0d0bd82df003e214241b100d8ceac107da8c13",
+        "version": "matdesk 0.7.0"
+      },
+      "resolutions": {
+        "2048": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "0f6573f352a2cc7050f5f7de4dba99a70fa3a752158b8711fdd5c30c22e60b7c",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "33da4f4837519dadd7eca486484ef657149943ed20bc0e33d032f3099feec808",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "3074378ff366a93699e58e1d721981b7f155d35fc37f39507a04388b6d6ab034",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "8cdc62c847ad78075eaf0c08b5991fa46804cd8ac79ae1f53a961766189732fa",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "46d02ee247a27152f66150d419a5842a1d28417d5dc101e40cac4edd8cb74d89",
+            "png_color_type": 0,
+            "width": 2048
+          }
+        },
+        "512": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "6a87cf9c165ba3f8517512a3ba936cc079204ecc2f285b4eff6bb9a91ed0f83e",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "23b83740cd473bb4ae7383481f5508b81e6fd651bc6bfd164e7b12aecf03cc5f",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "4b52cdc4f25fa8e5a375254c5f8d51a2149656a70878171110a0ce56adf29c1f",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "40ea143168e66ddee7aaa165d74e25610fec8815d5f4e27b4ebaca657a807751",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "8c705ad65793bb8973f3415ada47b82182247ec6c5f2adbc8e53b7be2f516448",
+            "png_color_type": 0,
+            "width": 512
+          }
+        }
+      }
+    },
+    "reclaimed-red-clay-brick": {
+      "graph_sha256": "d265f6c3c225079450ee583b6f989978fe9c717e431688c571c49b585b4f8fc3",
+      "maps": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "path": "materials/masonry/reclaimed-red-clay-brick/material.matdesk",
+      "recorded_engine": {
+        "binary_sha256": "ac20468585090965201b0c980a0d0bd82df003e214241b100d8ceac107da8c13",
+        "version": "matdesk 0.7.0"
+      },
+      "resolutions": {
+        "2048": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "d7b5edf40d039c305421c3f2ba4fcaf80f209f1a1a27cbcf21e0f7b381974e14",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "35f3996fa712cbcd6cb81a8a0b8081bc032861b06e289bb144010b6c28f7985e",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "82be9006f9370ab224c1101dfbbf9a51afc1ceee370679d9827f7f979f7b04b7",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "e9562901a127fbeca598b3ecfe6844ba7cb710258b45eb9a6c02d7e9c0c1eed7",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "ab274cce7fa6d82712a4e9c852fae98f55d60a21ce7958b135eb662792b43476",
+            "png_color_type": 0,
+            "width": 2048
+          }
+        },
+        "512": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "c73e6df9975c4a3c9b0aa9bdad97865bb22e8aa6668251fb7dcb5c715bcd00e7",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "46bbe59df3fc592ce4b22f7bd046238c4490f1f029dc1d1c8e77f9db03718afa",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "69b2ca5676c93d98eb0dba7b591ad92065cc7e46bb7fc498b8bfda9b8de9953f",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "bc72fd772aeec6afc518531bc6ed7283c4ec1701ce09a5578283143f5a5041d6",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "ecc153798b2849e986b694f34442ffd2f5f2c6772c8e9d38d9ee932f6cbae75d",
+            "png_color_type": 0,
+            "width": 512
+          }
+        }
+      }
+    },
+    "recycled-paper-pulp": {
+      "graph_sha256": "97ea3c152d34156557a1ba68aafd73680000a18dd9f50d1bfb7e706e201bdbb5",
+      "maps": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "path": "materials/paper/recycled-paper-pulp/material.matdesk",
+      "recorded_engine": {
+        "binary_sha256": "ac20468585090965201b0c980a0d0bd82df003e214241b100d8ceac107da8c13",
+        "version": "matdesk 0.7.0"
+      },
+      "resolutions": {
+        "2048": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "348c0696b6b4351c1d2f67e796ee955f81da444e8e826856a1916378888dcfb3",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "20698b2a5a7160028ce5e00323f92d8a38ffc34b9f7f69163357839c0906c8dc",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "44cb5d5e31c0dd3d5131cebdd9132d6082392d2cf0ee0665a14fa81f2735dfbb",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "6d36dd687d3694973c1306cae0e3d4424d7bd42d26f083392c718294f8a36a2e",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "f43216f7dfaa3156efd8e9fbac4a3ccf9df90918cd63933cbf301de99637b0e4",
+            "png_color_type": 0,
+            "width": 2048
+          }
+        },
+        "512": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "3b874d3ba46c638fc3094f8e92fb744ca974893873f8885f54e23760f9b6311b",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "342e783865dcf977f61457025c31fd22b3845f3115fbf6e91df861df9993740d",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "956b166b2d7c3498a58a336b9949d0091b7e0197eceef568cd713838d24c1332",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "9b967bbfb2c3eb28200bae6a7ee1b05dec824fb85e72514dc985e72ca476da7e",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "e2ac97109c41b4142fd76f9529b1f54ee37e2f84e19e5fb32debc44b9572fce5",
+            "png_color_type": 0,
+            "width": 512
+          }
+        }
+      }
+    }
+  },
+  "reference_engine": {
+    "binary_sha256": "ac20468585090965201b0c980a0d0bd82df003e214241b100d8ceac107da8c13",
+    "version": "matdesk 0.7.0"
+  },
+  "schema": 1,
+  "sizes": [
+    512,
+    2048
+  ]
+}
