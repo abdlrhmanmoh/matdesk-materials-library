@@ -1,6 +1,6 @@
 # Matdesk — Material Library Stress-Test Backlog
 **Engine:** public Matdesk v0.7.0, Linux x86-64.  
-**Updated:** 2027-01-01 22:24 Cairo; 35 independently art-approved materials.  
+**Updated:** 2027-01-01 22:30 Cairo; 35 independently art-approved materials.  
 **Scope:** real authoring and rendering friction, not general art-direction critique. A poor graph result is not automatically an engine bug.
 
 ## Confirmed engine bugs
@@ -182,6 +182,17 @@ The independent reviewer flagged normal-map x-edge/global-interior average ratio
 - **Evidence:** [Fast sphere (left) vs path-traced sphere (right)](../materials/paper/single-face-b-flute-kraft/preview-repro-comparison.webp), and [actual material fast sphere](../materials/paper/single-face-b-flute-kraft/fast-sphere-diagnostic.webp). Fast preview artifacts survive increased detail; exported height visibly tiles continuously. This is a preview-specific observed defect, not a demonstrated export regression.
 - **Proposal:** Isolate fast renderer sphere normal/UV interpolation or self-shadow discontinuities with the minimal graph. Add an image regression fixture for periodic high-frequency relief across triangle boundaries. Workaround: native `--final shape=sphere`, slower but clean.
 
+### MDL-18 — Geometry-aware deep pile preview and optional instance export (P2 feature request, not an engine bug)
+- **Observed:** Detailed mixed river gravel V2 7.7/10 and V4 7.8/10 failed independent realism against actual photographs of 8–16mm rounded river stones. V4 used native `@RiverPebbles` with `flat=.83`, mixed mineral colors, per-pebble protrusion and 10.5mm height encoding. Native final ground at actual displacement still shows vertically stretched color on near-vertical pebble fronts, and adjacent masked boundaries lack true rounded side surfaces and occluded undersides. Top view and scale are closer, but the actual heightfield does not represent overhangs. This is not a broken PBR export or the same issue as MDL-17.
+- **Reproduction:** [Original V4 workbench graph, diagnostic only, NOT approved](../qa/diagnostics/river-gravel-relief.matdesk).
+  ```sh
+  matdesk river-gravel-relief.matdesk --pbr 2048 2048 maps
+  matdesk river-gravel-relief.matdesk --final 896 896 full.png shape=ground maps=maps samples=48 yaw=30 pitch=26 sky=studio backdrop=off
+  matdesk river-gravel-relief.matdesk --final 640 640 low.png shape=ground maps=maps samples=24 yaw=30 pitch=26 sky=studio backdrop=off displace=.35
+  ```
+- **Evidence:** [Actual native 1.0 vs 0.35 relief comparison](../qa/diagnostics/river-gravel-relief-comparison.webp) (left genuine height, right reduced). Lowering displacement reduces visible side stretch but starts reading as embedded, unnaturally flattened gravel. Existing native `@RiverPebbles` outputs mask/height/tone/kind/vein/grain; no actual per-pebble mesh output documented by `--nodes RiverPebbles`. `pile` and solid primitives already exist.
+- **Proposal:** Optional geometry-aware preview and export of deterministic Pile instances or mesh primitives with physical dimensions, material IDs and per-object/triplanar surface coordinates, preserving side/overlap detail. Keep this distinct from ordinary PBR texture export and default existing graph behavior. Consider a repeatable preview fixture for high-profile piles: river gravel, chips, roof overlaps, and deep woven objects. Native documentation should distinguish limitations of heightfield displacement vs true geometry. Preserve all existing pixel baselines; no silent heightfield output change.
+
 ## Material-by-material stress-test log
 
 Update this log as every new material is reviewed and approved; record a new issue only if evidence supports it. Older issues can be re-tested and closed against newer engine releases. Failed art directions are not engine defects.
@@ -259,3 +270,5 @@ Current baseline: **428 pixel fingerprints** across 35 approved graphs (512 + 20
 
 
 **Deferred study — natural cotton canvas:** V2 7.6/10, V3 7.8/10. Real #12 raw cotton duck reference 44×32 yarn count and 10s/2 warp/fill from https://www.trivantage.com/itemfiles/pdfs/tds/Midwest_Cotton_Duck_No_12_120_Specifications.pdf . Native @Cloth plain weave V2 too rectangular and stippled. V3 explicit 88×64 yarns on 2-inch tile, rounded crowns, directional two-ply twist and 84k short fuzz improved visible interlacing but still read as smooth repeated rope pillows rather than irregular tightly compressed cotton fiber bundles under macro. Reinforces MDL-15 coherent spun-yarn/fibril loft, subtle irregular twist and reduced relief. This is an art-specific challenge, not a confirmed engine defect; no recipe or baseline promoted.
+
+**Deferred study — mixed river gravel:** V2 7.7, V4 7.8. See MDL-18 for actual heightfield vs reduced relief proof. No approved material or regression hash added; real rounded stone reference and side-profile quality not yet met.

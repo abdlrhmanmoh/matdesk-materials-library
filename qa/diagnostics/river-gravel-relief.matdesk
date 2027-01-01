@@ -1,0 +1,38 @@
+# DIAGNOSTIC EXPERIMENT: not approved for material catalog.
+# Original rounded mixed alluvial river gravel, nominal 8–16mm stones.
+# Natural dry gravel bed, densely piled grey/brown/tan quartz and silicate pebbles.
+matdesk 1
+graph RiverGravel(
+ seed:int=82 "Pebble distribution",
+ wetness:number 0..1=.05 "Surface dampness",
+ warmth:number 0..1=.55 "Warm stone fraction"
+)
+surface(width=.20,height=.20,depth=.0105)
+pebbles=@RiverPebbles(seed=$seed,count=850,size=.115,mixed=.58,crowded=.88,flat=.83,worn=.74)
+fine=fractal($seed+1,275,octaves=5,roughness=.67)
+small=fractal($seed+2,127,octaves=4,roughness=.66)
+cloud=fractal($seed+3,19,octaves=4,roughness=.6)
+t=clamp(.50+(pebbles.tone-.5)*.68+(pebbles.grain-.5)*.04+(fine-.5)*.17+(small-.5)*.10,0,1)
+# Separate mineral families instead of generic monochrome stones.
+grey=gradient_stops(t,.0,srgb(65,67,64),.35,srgb(103,105,101),.70,srgb(155,155,145),1,srgb(183,184,173))
+warm=gradient_stops(t,.0,srgb(82,69,53),.35,srgb(130,109,81),.70,srgb(177,155,119),1,srgb(207,184,147))
+quartz=gradient_stops(t,.0,srgb(118,111,94),.45,srgb(181,174,153),1,srgb(218,210,185))
+rose=gradient_stops(t,.0,srgb(74,59,56),.5,srgb(134,105,99),1,srgb(178,151,142))
+family=clamp(pebbles.kind+($warmth-.5)*.15,0,1)
+base=blend(grey,warm,smoothstep(family,.31,.41))
+base2=blend(base,rose,smoothstep(family,.71,.76)*(1-smoothstep(family,.81,.88))*.55)
+base3=blend(base2,quartz,smoothstep(family,.79,.91))
+vein=pebbles.vein
+mottle=fractal($seed+4,98,octaves=5,roughness=.69)
+mineralGrain=voronoi($seed+5,234,212,output=shade)
+mineralMix=smoothstep(pebbles.kind,.16,.29)*(1-smoothstep(pebbles.kind,.43,.53))
+crystal=smoothstep(mineralGrain*.62+fine*.38,.64,.86)*mineralMix
+mineral=blend(blend(blend(base3,srgb(193,184,167),vein*.13),srgb(91,87,79),smoothstep(mottle*.64+fine*.36,.60,.84)*.29),srgb(203,197,182),crystal*.32)
+stoneCol=blend(mineral,srgb(72,68,59),$wetness*.33)
+soil=gradient_stops(clamp(.5+(fine-.5)*.42+(small-.5)*.31,0,1),0,srgb(48,45,39),.5,srgb(71,66,57),1,srgb(99,90,76))
+out base_color=blend(soil,stoneCol,pebbles.mask)
+out height=clamp(blur(pebbles.height*(.66+.34*pebbles.tone),.0011)+(fine-.5)*.006*pebbles.mask+(small-.5)*.005,0,1)
+out roughness=blend(.88+(fine-.5)*.055,clamp(.65-$wetness*.30+(pebbles.kind-.5)*.19+(pebbles.grain-.5)*.08+(fine-.5)*.035,.26,.93),pebbles.mask)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.011,$surface.scale)
