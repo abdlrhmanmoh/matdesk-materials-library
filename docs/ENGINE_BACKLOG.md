@@ -1,6 +1,6 @@
 # Matdesk — Material Library Stress-Test Backlog
 **Engine:** public Matdesk v0.7.0, Linux x86-64.  
-**Updated:** 2027-01-01 22:46 Cairo; 37 independently art-approved materials.  
+**Updated:** 2027-01-01 22:48 Cairo; 37 independently art-approved materials.  
 **Scope:** real authoring and rendering friction, not general art-direction critique. A poor graph result is not automatically an engine bug.
 
 ## Confirmed engine bugs
@@ -211,6 +211,8 @@ The independent reviewer flagged normal-map x-edge/global-interior average ratio
 - **Evidence:** [Actual native 1.0 vs 0.35 relief comparison](../qa/diagnostics/river-gravel-relief-comparison.webp) (left genuine height, right reduced). Lowering displacement reduces visible side stretch but starts reading as embedded, unnaturally flattened gravel. Existing native `@RiverPebbles` outputs mask/height/tone/kind/vein/grain; no actual per-pebble mesh output documented by `--nodes RiverPebbles`. `pile` and solid primitives already exist.
 - **Usage guidance:** Use the existing material maps for suitable viewing distances, avoid representing deep individual objects as perfect geometry in close grazing views, and use separately modeled/scattered geometry in the destination DCC when required. Keep the native exports and frozen hashes unchanged; no engine feature or bug fix required.
 
+**Independent candidate verification:** built commit `9eda84f` with Rust 1.100.0 and `cargo build --release --locked`, reran all 452 maps and reproduced the MDL-01 dynamic threshold acceptance and [MDL-17 fast sphere before/after](../qa/diagnostics/mdl17-candidate-before-after.webp) (public v0.7.0 left, candidate right). Candidate compatibility is verified for this exact commit/binary; no claim about a later build or release.
+
 ## Material-by-material stress-test log
 
 Update this log as every new material is reviewed and approved; record a new issue only if evidence supports it. Older issues can be re-tested and closed against newer engine releases. Failed art directions are not engine defects.
@@ -267,7 +269,7 @@ Update this log as every new material is reviewed and approved; record a new iss
 
 Pixel SHA-256 baselines for every approved graph at 512 and 2048 are recorded in [regression-baseline.json](../qa/regression-baseline.json). Native v0.7.0 re-export: **110/110 maps matched, 18/18 graph/resolution cases passed**. A deliberately modified single 16-bit height pixel (one sample increment) correctly failed, identifying the map and pixel delta with exit 1; baseline unchanged. See [regression contract](REGRESSION.md) and [verification proof](../qa/regression-proof.json). Record new approved materials alongside their graph and review; never silently refresh old hashes. The library workflow checks official public binaries; the engine maintainer can invoke the same suite from the existing pre-release check script on a freshly built candidate.
 
-Current baseline: **452 pixel fingerprints** across 37 approved graphs (512 + 2048), including opacity and transmission. Previous 440/440 matched on [hosted GitHub Actions](https://github.com/abdlrhmanmoh/matdesk-materials-library/actions/runs/53196345507). All 12 newly recorded hashes independently matched under both official v0.7.0 and independently built candidate 9eda84f; all previous hashes unchanged. Public v0.7.0 remains the reference.
+Current baseline: **452 pixel fingerprints** across 37 approved graphs (512 + 2048), including opacity and transmission. Previous 440/440 matched on [hosted GitHub Actions](https://github.com/abdlrhmanmoh/matdesk-materials-library/actions/runs/53196345507). New 12 matched under public v0.7.0. The separately built development candidate 9eda84f matched **452/452 exact samples across 74/74 material/resolution cases**, with zero new baselines; [independent full proof](../qa/candidate-9eda84f-452-proof.json). The reference remains public v0.7.0.
 
 ~~**Deferred study:** Quartersawn white oak~~ V5 (7.8/10) was not published; the ray anatomy remained too graphic. MDL-12 records the verified continuous-surface limitation and a proposed timber anatomy extension, not an art failure labeled as a bug.
 > **Tool gap closed:** see MDL-12, `@QuarterSawn`. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
