@@ -1,0 +1,66 @@
+# Original buff precast concrete blister paving: 400mm slabs, 6x6 in-line blisters.
+# 800mm nominal four-slab repeat; 25mm nominal blister diameter, 5mm height.
+matdesk 1
+graph TactilePaving(
+ seed:int=194 "Concrete batch and small imperfections",
+ wear:number 0..1=.32 "Minor pavement exposure",
+ pigment:color=srgb(191,163,110) "Buff mineral pigment",
+ joint:color=srgb(111,97,75) "Joint sand"
+)
+surface(width=.8,height=.8,depth=.0095)
+xx=u()*2
+yy=v()*2
+row=floor(yy)
+col=floor(xx)
+tile=random(col,row,$seed)
+px=fract(xx)-.5
+py=fract(yy)-.5
+d=min(.5-abs(px),.5-abs(py))*.4
+patch=fractal($seed+1,18,octaves=4,roughness=.65)
+coarse=fractal($seed+2,110,octaves=4,roughness=.65)
+fine=fractal($seed+3,335,octaves=4,roughness=.74)
+micro=fractal($seed+4,650,octaves=3,roughness=.72)
+chip=smoothstep(coarse*.6+fine*.4,.70,.88)*(.00022+$wear*.00065)
+distance=d-.0025-chip
+mask=smoothstep(distance,-.0005,.00045)
+rim=smoothstep(distance,0,.0017)
+# Each tactile stud is an integral molded blister, not a separate object.
+X=u()*12
+Y=v()*12
+ix=floor(X)
+iy=floor(Y)
+dx=(fract(X)-.5)*.0666666667
+dy=(fract(Y)-.5)*.0666666667
+studID=random(ix,iy,$seed+5)
+studX=dx+(random(ix,iy,$seed+6)-.5)*.00085
+studY=dy+(random(ix,iy,$seed+7)-.5)*.00085
+r=sqrt(studX*studX+studY*studY)
+radius=.0125+(studID-.5)*.00050+(coarse-.5)*.00035
+# Profile has a gentle crown and rounded fillets, nominal 5mm above flag.
+relr=r/radius
+dome=(1-smoothstep(relr,.61,1.035))*(.94+.06*(1-clamp(relr*relr,0,1)))
+studH=dome*(.0050-$wear*.00035*(.5+studID))
+# Fine mineral particles and sparse surface pits in molded concrete.
+mnear=voronoi($seed+8,510,output=near)
+mtone=voronoi($seed+8,510,output=shade)
+agg=(1-smoothstep(mnear,.12,.35))*smoothstep(mtone,.73,.94)
+dark=(1-smoothstep(mnear,.10,.26))*(1-smoothstep(mtone,.08,.20))
+pNear=voronoi($seed+9,245,output=near)
+pTone=voronoi($seed+9,245,output=shade)
+pore=(1-smoothstep(pNear,.08,.19))*smoothstep(pTone,.82,.97)
+# Both the blister and slab carry the concrete microtexture.
+flagH=.25+.13*rim+(tile-.5)*.045+studH/.0095+(patch-.5)*.013+(coarse-.5)*.031+(fine-.5)*.036+(micro-.5)*.013+agg*.024-dark*.014-pore*.032
+jointH=.08+(fine-.5)*.040+(coarse-.5)*.026+(mtone-.5)*.012
+out height=clamp(blend(jointH,flagH,mask),0,1)
+tone=clamp(.5+(tile-.5)*.41+(patch-.5)*.19+(coarse-.5)*.13+(fine-.5)*.15+(micro-.5)*.10+(mtone-.5)*.11,0,1)
+matrix=gradient_stops(tone,.0,srgb(147,119,76),.50,pigment,1,srgb(229,207,162))
+# Exposure of a few pale/dark tiny minerals and polish of the raised crowns.
+grained=blend(blend(matrix,srgb(221,214,188),agg*.64),srgb(106,92,68),dark*.62)
+aged=blend(grained,srgb(160,143,114),$wear*.16)
+crown=blend(aged,srgb(202,183,138),dome*$wear*.18)
+grout=blend(joint,srgb(158,143,114),fine*.39+micro*.17)
+out base_color=blend(grout,blend(crown,srgb(142,120,87),(1-rim)*.15),mask)
+out roughness=blend(.92+(fine-.5)*.055,clamp(.87+(fine-.5)*.105+(micro-.5)*.062-dome*$wear*.06+pore*.04,.70,.99),mask)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.009,$surface.scale)

@@ -1,0 +1,112 @@
+{
+  "parameter": "wear=.8",
+  "maps": {
+    "ao": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.7004542710453926,
+        0.7221302509156154
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "base_color": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.41635502740957414,
+        0.4230437799139763
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "height": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.4178541992409543,
+        0.4253468114119091
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "metallic": {
+      "deterministic": true,
+      "seed_changes": false,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.0,
+        0.0
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "normal": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        4.090948886707864,
+        4.092674284944771
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "roughness": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.44533746383345246,
+        0.4302378711587479
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "physical_height_mm": {
+    "range": 8.5950103,
+    "mean_stud_rise": 4.86953017,
+    "min_stud_rise": 4.7636263,
+    "max_stud_rise": 4.9472915,
+    "stud_sample_count": 36
+  },
+  "normal_edge_joint_8bit": {
+    "512": {
+      "edge": [
+        13.9739583,
+        14.0
+      ],
+      "center_joint": [
+        13.8671875,
+        13.8717448
+      ]
+    },
+    "2048": {
+      "edge": [
+        3.581543,
+        3.70166
+      ],
+      "center_joint": [
+        3.643555,
+        3.677409
+      ]
+    }
+  }
+}

@@ -1836,5 +1836,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/organic/natural-cane-webbing"
+  },
+  {
+    "id": "buff-tactile-paving",
+    "name": "Tactile Paving",
+    "category": "masonry",
+    "description": "Buff precast concrete warning pavers with 400mm nominal slab module, 6x6 array of molded shallow blisters (nominal 25mm diameter and 5mm height), 5mm nominal sand joints and fine exposed mineral grains. Measured average crown-to-face rise 4.870mm, total height range 8.595mm. Visual material, not certification of accessibility compliance.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.8,
+      0.8
+    ],
+    "depth_m": 0.0095,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "masonry",
+      "concrete",
+      "pavement",
+      "tactile",
+      "blister",
+      "buff",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/masonry/buff-tactile-paving"
   }
 ]
