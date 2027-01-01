@@ -1,0 +1,33 @@
+{
+  "id": "charcoal-acoustic-wedge-foam",
+  "name": "Acoustic Foam",
+  "category": "plastic",
+  "description": "Charcoal polyurethane acoustic wedge foam front surface, four 304.8mm square panels with eight 38.1mm pitch wedges each in alternating directions. Fine porous cellular finish, measured interior ridge span 16.842mm and total encoded relief 19.089mm. Intended for wall materials; not actual open-cell or end/back geometry, no acoustic performance claim.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.6096,
+    0.6096
+  ],
+  "depth_m": 0.024,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "plastic",
+    "foam",
+    "polyurethane",
+    "acoustic",
+    "wall",
+    "wedge",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

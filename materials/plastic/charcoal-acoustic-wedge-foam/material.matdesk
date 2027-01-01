@@ -1,0 +1,49 @@
+# Original charcoal open-cell polyurethane acoustic wedge foam panels.
+# Four nominal 12-inch panels, alternate horizontal/vertical ridges, 8 per panel.
+# Visual front-surface material, not acoustic performance or actual porous geometry.
+matdesk 1
+graph AcousticWedgeFoam(
+ seed:int=219 "Manufacturing and foam structure",
+ softness:number 0..1=.44 "Rounded cut edge",
+ charcoal:color=srgb(49,50,51) "Charcoal foam"
+)
+surface(width=.6096,height=.6096,depth=.024)
+X=u()*2
+Y=v()*2
+col=floor(X)
+row=floor(Y)
+tile=random(col,row,$seed)
+px=fract(X)-.5
+py=fract(Y)-.5
+rot=modulo(col+row,2)
+# Regular cut profile with a very small rounded plateau and valley.
+wander=fractal($seed+1,45,51,octaves=3,roughness=.59)-.5
+coord=blend(px,py,rot)*8+wander*.010
+tri=1-abs(fract(coord)-.5)*2
+profile=clamp((tri-.065)/(.90-$softness*.040),0,1)
+# Small rounding of peaks and troughs; slope remains linear on broad faces.
+profile2=blur(profile,.0006+$softness*.0004)
+d=min(.5-abs(px),.5-abs(py))*.3048
+joint=smoothstep(d,.0006,.0017)
+end=smoothstep(d,.0012,.0024)
+# Open cell microstructure. A fine irregular foam ligament network, not large painted holes.
+wx=fractal($seed+2,280,octaves=3,roughness=.64)-.5
+wy=fractal($seed+3,285,octaves=3,roughness=.64)-.5
+near=warp(voronoi($seed+4,795,output=near),wx,wy,.00025)
+bd=warp(voronoi($seed+4,795,output=border),wx,wy,.00025)
+id=warp(voronoi($seed+4,795,output=shade),wx,wy,.00025)
+fine=fractal($seed+5,530,octaves=4,roughness=.73)
+grain=fractal($seed+6,995,octaves=3,roughness=.61)
+cloud=fractal($seed+7,35,octaves=4,roughness=.64)
+pore=smoothstep(bd,.025,.16)*(0.55+id*.45)
+rim=(1-smoothstep(bd,.019,.075))*(.64+grain*.36)
+face=.185+profile2*.705*end+(tile-.5)*.012
+out height=clamp(blend(.12,face,joint)+(fine-.5)*.006+(grain-.5)*.004-pore*.014+rim*.005,0,1)
+tone=clamp(.42+(tile-.5)*.16+(cloud-.5)*.10+(fine-.5)*.23+(grain-.5)*.27+(id-.5)*.15,0,1)
+body=gradient_stops(tone,0,srgb(26,27,28),.5,charcoal,1,srgb(71,73,75))
+material=blend(blend(body,srgb(23,24,25),pore*.39),srgb(96,98,99),rim*.40)
+out base_color=blend(srgb(29,30,31),material,joint)
+out roughness=clamp(.95+(fine-.5)*.06+(grain-.5)*.06-pore*.025,.82,1)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.007,$surface.scale)

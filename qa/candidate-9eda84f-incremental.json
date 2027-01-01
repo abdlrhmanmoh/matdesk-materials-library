@@ -1892,9 +1892,123 @@
       },
       "size": 2048,
       "status": "pass"
+    },
+    {
+      "elapsed_seconds": 0.379,
+      "failures": [],
+      "id": "charcoal-acoustic-wedge-foam",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "a7ad1c255cf38cab3ef84afa62e97ab7e00d765f09fda28c1f655a22a5af9100",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "4ea32a1b9a3219928297f1610465fd9002033c3bcbe1c9b9a936d07ab27997f6",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "8b7c064833ff38530863863886106c1638fed654e15094eb7241bcac0a4a5545",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "72166101cc89268bfd69c7533cb5cb8f80f03e77552c9c6e4ba75b34556b3b7b",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "944339896894c07fc1cfb1a627ac9d0f64cfd4ca44149dfcc97a2088c0f150c1",
+          "png_color_type": 0,
+          "width": 512
+        }
+      },
+      "size": 512,
+      "status": "pass"
+    },
+    {
+      "elapsed_seconds": 4.972,
+      "failures": [],
+      "id": "charcoal-acoustic-wedge-foam",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "e010113d04cd5802ee1eb4e2734ff2695a84d06f217e3dba0c1e6892912d6eaf",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "232abdee784b906c1a0ee43c35f5005c6aebf07293f339e38ec16d398317e440",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "24e9a98275dfdecfe08b020a3b4bda5657f6ac0784b8b683f4e1b15f44618d23",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "0b852ad84186d53f3d10e6b68b96f77dd99177a8b14043672ff2693f93159f4b",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "f09d1b2b93475262d62f83033d5f1a1c6627988381c3a37490bf6b578e486906",
+          "png_color_type": 0,
+          "width": 2048
+        }
+      },
+      "size": 2048,
+      "status": "pass"
     }
   ],
-  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 652 exact fingerprints, 106/106 cases.",
+  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 664 exact fingerprints, 108/108 cases.",
   "engine": {
     "binary_sha256": "5a11f61235e0f546c9343c3fc759f47b41b5b3aedd667ac3450350a8ec2c1062",
     "version": "matdesk 0.7.0"
@@ -1906,6 +2020,7 @@
     "birch-plywood-edge",
     "brown-hardboard-pegboard",
     "buff-tactile-paving",
+    "charcoal-acoustic-wedge-foam",
     "clear-reeded-glass",
     "concrete-block-wall",
     "corrugated-metal",
@@ -1925,10 +2040,10 @@
   ],
   "status": "pass",
   "summary": {
-    "cases": 32,
+    "cases": 34,
     "failed": 0,
-    "maps_compared": 200,
+    "maps_compared": 212,
     "new_baselines": 0,
-    "passed": 32
+    "passed": 34
   }
 }
