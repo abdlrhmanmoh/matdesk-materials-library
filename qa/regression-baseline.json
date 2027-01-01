@@ -1441,6 +1441,124 @@
           }
         }
       }
+    },
+    "weathered-dense-asphalt": {
+      "graph_sha256": "ea60a353cfed8210a036934dfd8c9ecc46eb8741d114034db424415bef55eb80",
+      "maps": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "path": "materials/masonry/weathered-dense-asphalt/material.matdesk",
+      "recorded_engine": {
+        "binary_sha256": "ac20468585090965201b0c980a0d0bd82df003e214241b100d8ceac107da8c13",
+        "version": "matdesk 0.7.0"
+      },
+      "resolutions": {
+        "2048": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "2c304cff08a6b7e16acdbda3cf60939fabeb45d4c8470dac437f3dee8f9ec06e",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "90518b8e91c00e82a9ea350b0bfe789394e566b80a673f42d49fad1d6ed81b61",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "2cbdbb4f5a9b98daac516058ae431b59937ffa4d3f6b5b5823661255155d0503",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "359140d33ac1e484be25985c7005b4ed2fb188fffd622d9a0e370281df2e2b94",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "f59dff669581463cf50886726315deb9231d60c8a1d6fac4f10ff62b93caf3da",
+            "png_color_type": 0,
+            "width": 2048
+          }
+        },
+        "512": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "f1deab6f448a4763627ab15cad5645d2bf16e310f226b491ea93dc39ce6cae81",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "1d11b8520c33e3bf151f930583abe58e27b9c758144e76fbd019f84cdf9ad6ba",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "b33464e5040fdd9bfde3daf8e2fe2d8d1dfe0ffc71a574f9ed7ea8d96a3f9d7f",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "d53e4f38c13a31f5d70ba12f7f8ad7b2131543094b176aca3b07171807c4fe9c",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "839a6fe77faafc0db47ff52f64fbdf1995efbda64f8b2a322c83fb5092d3eb0d",
+            "png_color_type": 0,
+            "width": 512
+          }
+        }
+      }
     }
   },
   "reference_engine": {

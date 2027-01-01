@@ -392,5 +392,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/metal/satin-brushed-stainless-steel"
+  },
+  {
+    "id": "weathered-dense-asphalt",
+    "name": "Moderately Weathered Dense Asphalt",
+    "category": "masonry",
+    "description": "Compacted 0/10 dense-graded asphalt concrete wearing course with nominal 10mm angular aggregate, dark oxidized bitumen/fines and traffic-exposed gray chips. Moderately weathered; not fresh, wet or severely ravelled pavement.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.32,
+      0.32
+    ],
+    "depth_m": 0.0058,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "asphalt",
+      "road",
+      "aggregate",
+      "bitumen",
+      "weathered",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/masonry/weathered-dense-asphalt"
   }
 ]
