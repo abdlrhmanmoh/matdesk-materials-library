@@ -1,0 +1,65 @@
+# Original geometric encaustic cement tile, warm ivory/ochre/charcoal star motif.
+# 200mm handmade pieces on 800mm repeat; pigments are compressed into a flat mineral layer.
+# Pattern designed here from generic concentric squares/diamonds, not traced from a product.
+matdesk 1
+graph OchreStarEncausticCementTile(
+ seed: int=53 "Tile and pigment variation",
+ wear: number 0..1=.50 "Minor historic surface wear",
+ grout: color=srgb(151,142,120) "Mineral grout",
+ ivory: color=srgb(195,184,154) "Warm ivory cement",
+ charcoal: color=srgb(61,62,57) "Charcoal pigment",
+ ochre: color=srgb(156,112,51) "Ochre pigment"
+)
+surface(width=.8,height=.8,depth=.006)
+wx=fractal($seed+1,29,28,octaves=4,roughness=.60)-.5
+wy=fractal($seed+2,30,25,octaves=4,roughness=.61)-.5
+uu=fract(u()+wx*.0018)*4
+vv=fract(v()+wy*.0018)*4
+id=floor(uu)+floor(vv)*4
+px=fract(uu)-.5
+py=fract(vv)-.5
+dist=.5-max(abs(px),abs(py))
+micro=fractal($seed+3,260,octaves=4,roughness=.7)
+fine=fractal($seed+4,510,octaves=4,roughness=.72)
+medium=fractal($seed+5,58,octaves=4,roughness=.64)
+broad=fractal($seed+6,12,octaves=4,roughness=.63)
+rag=(micro-.5)*.0035*$wear
+face=smoothstep(dist+rag,.004,.010)
+lip=smoothstep(dist+rag,.002,.017)
+# Independently designed geometric pattern: center 8-point star formed by union of two squares.
+x=abs(px+(medium-.5)*.003)
+y=abs(py+(micro-.5)*.002)
+square=max(x,y)
+diamond=(x+y)*.70710678
+star=min(square,diamond)
+outerStar=1-smoothstep(star,.285,.289)
+innerStar=1-smoothstep(star,.202,.207)
+centerDiamond=1-smoothstep(diamond,.086,.090)
+# Small four-way diamond at each corner connects across neighboring tiles; fine frame.
+cornerDiamond=1-smoothstep((.5-x)+(.5-y),.165,.169)
+cornerInner=1-smoothstep((.5-x)+(.5-y),.074,.078)
+frame=(1-smoothstep(abs(square-.396),.008,.012))*(1-cornerDiamond)
+pattern0=blend(ivory,charcoal,outerStar)
+pattern1=blend(pattern0,ochre,innerStar)
+pattern2=blend(pattern1,ivory,centerDiamond)
+pattern3=blend(pattern2,charcoal,frame)
+pattern4=blend(pattern3,ochre,cornerDiamond)
+pattern5=blend(pattern4,charcoal,cornerInner)
+# Pigment differences remain in the solid cement, not ridged paint.
+tileTone=random(id,4,$seed)
+stain=smoothstep(broad*.50+medium*.34+micro*.16,.55,.78)*$wear
+pig=clamp(.50+(micro-.5)*.24+(medium-.5)*.22+(tileTone-.5)*.10,0,1)
+patina=fractal($seed+8,31,26,octaves=5,roughness=.68)
+scuff=smoothstep(patina*.52+medium*.27+micro*.21,.57,.80)*$wear
+edgeChip=(1-smoothstep(dist,.010,.038))*smoothstep(patina*.47+micro*.53,.57,.82)*$wear
+colored=blend(blend(blend(pattern5,srgb(179,170,150),stain*.31+scuff*.28),srgb(213,204,185),max(pig-.5,0)*.28),srgb(111,103,87),max(.5-pig,0)*.36)
+poreDist=voronoi($seed+7,215,output=near)
+poreId=voronoi($seed+7,215,output=shade)
+pit=(1-smoothstep(poreDist,.026,.12))*smoothstep(poreId,.74,.95)*$wear
+out base_color=blend(blend(grout,srgb(179,167,140),micro*.34),blend(blend(colored,srgb(123,113,91),pit*.31),srgb(164,150,128),edgeChip*.63),face)
+heightBody=.58+(tileTone-.5)*.09+(broad-.5)*.025+(medium-.5)*.015+(fine-.5)*.008+(micro-.5)*.024-pit*.041-edgeChip*.045
+out height=clamp(blend(.27+(micro-.5)*.042,heightBody,lip),0,1)
+out roughness=clamp(blend(.91+(micro-.5)*.08,.65+(medium-.5)*.085+(micro-.5)*.055+stain*.12,face),.49,.98)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.004,$surface.scale)

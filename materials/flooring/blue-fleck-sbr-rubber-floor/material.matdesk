@@ -1,0 +1,33 @@
+# Original compressed recycled SBR rubber granulate floor, scattered blue EPDM inclusions.
+# 120mm repeat. Mixed 1–3mm irregular angular granules, pressed and bonded into one floor.
+matdesk 1
+graph BlueFleckRubberGranulate(
+ seed: int=142 "Granule placement",
+ compression: number 0..1=.88 "Pressing density",
+ flecks: number 0..1=.26 "Blue EPDM fraction",
+ blue: color=srgb(55,111,161) "Blue rubber granules"
+)
+surface(width=.12,height=.12,depth=.00068)
+large=@Chippings(seed=$seed,count=5800,size=.026,uneven=.25)
+small=@Aggregate(seed=$seed+1,count=5700,size=.0135,sand=.77,angular=.94)
+grain=fractal($seed+2,236,octaves=5,roughness=.72)
+micro=fractal($seed+3,490,octaves=4,roughness=.76)
+patch=fractal($seed+4,15,octaves=3,roughness=.61)
+face=max(large.mask,small.mask*.90)
+darkValue=clamp(.50+(large.tone-.5)*.45+(grain-.5)*.13+(micro-.5)*.16+(patch-.5)*.14,0,1)
+black=gradient_stops(darkValue,.03,srgb(18,19,19),.50,srgb(32,34,33),.97,srgb(60,62,60))
+smallBlack=gradient_stops(clamp(.5+(small.tone-.5)*.52+(grain-.5)*.17,0,1),.03,srgb(20,21,21),.50,srgb(33,34,33),.97,srgb(57,59,57))
+# A randomly selected subset of whole larger particles are colored throughout, not painted dots.
+blueMask=smoothstep(large.tone,1-$flecks*.40,1-$flecks*.40+.015)*large.mask
+blueTone=clamp(.52+(grain-.5)*.25+(micro-.5)*.19+(large.face-.5)*.11,0,1)
+colored=gradient_stops(blueTone,.03,srgb(35,75,120),.50,blue,.97,srgb(92,150,202))
+granules=blend(blend(smallBlack,black,large.mask),colored,blueMask)
+binder=blend(srgb(24,25,24),srgb(39,41,40),grain*.48+micro*.28)
+out base_color=blend(binder,granules,face)
+# Pressed faces and tiny recessed intergranular voids; rubber, not tall pebbles.
+packed=blend(small.height,large.height,large.mask)
+out height=clamp(.56+(packed-.5)*(.17-$compression*.10)-(1-face)*(.15-$compression*.10)+(grain-.5)*.065+(micro-.5)*.040,0,1)
+out roughness=clamp(.91+(grain-.5)*.055+(micro-.5)*.042+(1-face)*.035-blueMask*.012,.82,.98)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0012,$surface.scale)

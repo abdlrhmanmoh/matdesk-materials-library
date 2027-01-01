@@ -767,5 +767,73 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/flooring/sage-marbled-linoleum"
+  },
+  {
+    "id": "ochre-star-encaustic-cement",
+    "name": "Ochre Star Encaustic-Style Cement Tile",
+    "category": "ceramic",
+    "description": "Original concentric geometric star design in lightly aged warm ivory, ochre and charcoal embedded cement pigments. 200mm square pieces in 800mm repeat, actual 2.343mm joint relief. No commercial motif reproduction.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.8,
+      0.8
+    ],
+    "depth_m": 0.006,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "cement-tile",
+      "encaustic-style",
+      "star",
+      "historic-inspired",
+      "pigmented",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/ceramic/ochre-star-encaustic-cement"
+  },
+  {
+    "id": "blue-fleck-sbr-rubber-floor",
+    "name": "Blue-Fleck Compressed SBR Rubber Floor",
+    "category": "flooring",
+    "description": "Pressed black recycled SBR crumb floor with whole embedded blue EPDM chips, nominal 1–3mm granules, matte smooth cut face and shallow interstices. 120mm repeat; measured total relief 0.151mm.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.12,
+      0.12
+    ],
+    "depth_m": 0.00068,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "rubber",
+      "sbr",
+      "epdm",
+      "recycled",
+      "gym-floor",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/flooring/blue-fleck-sbr-rubber-floor"
   }
 ]
