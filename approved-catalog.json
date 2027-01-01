@@ -1961,5 +1961,38 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/paper/painted-embossed-wallpaper"
+  },
+  {
+    "id": "honed-lava-stone",
+    "name": "Lava Stone",
+    "category": "stone",
+    "description": "Honed gray vesicular volcanic basalt continuous cut face, variable irregular rounded, angular and joined gas-vesicle openings approximately 0.5\u201310mm, fine dark-gray mineral matrix and occasional muted mineral accents. Actual total encoded relief 2.060mm. Front material, not true through-cavity or rock mesh.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.24,
+      0.24
+    ],
+    "depth_m": 0.0029,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "stone",
+      "basalt",
+      "volcanic",
+      "lava",
+      "porous",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/stone/honed-lava-stone"
   }
 ]

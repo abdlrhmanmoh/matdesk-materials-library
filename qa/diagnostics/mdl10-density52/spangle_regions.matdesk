@@ -1,0 +1,10 @@
+matdesk 1
+graph SpangleRegions()
+surface(width=.456,height=.60,depth=.001)
+wx=fractal(52,30,octaves=3)-.5
+wy=fractal(53,25,octaves=3)-.5
+edge=voronoi(54,52,jitter=1,output=border) | warp(wx,wy,.0031)
+mask=smoothstep(edge,.035,.060)
+regions=flood_fill(mask)
+crystal=region_map(regions,wave(7,3),random_turn=180,random_scale=.39,random_shift=.14,flip=both,resample=area,seed=55)
+out result=nearest_source(mask,crystal)

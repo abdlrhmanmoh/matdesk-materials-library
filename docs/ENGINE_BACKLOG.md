@@ -1,6 +1,6 @@
 # Matdesk — Material Library Stress-Test Backlog
 **Engine:** public Matdesk v0.7.0, Linux x86-64.  
-**Updated:** 2027-01-02 01:44 Cairo; 57 independently art-approved materials.  
+**Updated:** 2027-01-02 01:51 Cairo; 58 independently art-approved materials.  
 **Scope:** real authoring and rendering friction, not general art-direction critique. A poor graph result is not automatically an engine bug.
 
 ## Confirmed engine bugs
@@ -96,6 +96,8 @@ The independent reviewer flagged normal-map x-edge/global-interior average ratio
 - **Proposal:** A first-class Voronoi region output or documented exact lattice cell ID, center/local coordinates, domain orientation, support for stable `region_map` and wrapped cell identity without threshold gaps. Under same seed and density, verify no background, unchanged cell IDs/local frames across 256/512/2K, edge continuity, consistent per-cell random values. This would also help rocks, ceramic glaze crystals, aggregate, cells and natural pattern generation.
 
 
+
+**Independent density-52 retest (2027-01-02):** the corrugated sheet audit exposed severe resolution sensitivity at high spangle count. Minimal v0.7.0 border mask at fixed seed, 52×52 sites: 512 produced only 104 wrapped components, one occupying 95.99% of foreground; 1024/2048 produced 2708/2706 components, largest ~0.073%. This isolates subpixel-mask connectivity leakage (expected raster flood fill) rather than unstable corrugation or a fixed-size regression. Candidate 9eda84f already solves the topology issue: integer voronoi output=id, nearest-sampled warp, id_regions gives exactly **2704** pieces both at 512 and 1024. [Minimal graphs, count script and proof](../qa/diagnostics/mdl10-density52/proof.json). This verifies the existing MDL-10 fix independently, not a new bug. Do not publish a candidate-only recipe or change original frozen graphs while official release is still v0.7.0. Dendritic visual morphology remains a separate art concern.
 
 ### ~~MDL-11 — Fast polygon mask evaluation and reusable stamp templates (P1 performance investigation, 2027-01-01)~~
 > **Done.** Plain shapes are drawn about 6 to 11 times faster with identical bits. 512, 4 threads: soft polygon 0.318 s to 0.029 s, hard polygon 0.313 s to 0.029 s, disc 0.080 s to 0.013 s. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
@@ -340,11 +342,13 @@ A fresh independent second-pass [quality audit](QUALITY_AUDIT_2027-01-02.md) ret
 
 | Old Whitewashed Plaster revision 2 | 8.0 | Second-pass improvement: original ~7.6, feathered and fragmented chalk residue, aged exposed earth, localized cracks and 2.666mm measured relief. Both original and new recipes pass 24/24 on release/candidate; 12 additional revision maps, no new family or defect. |
 
+| Lava Stone | 8.0 | Positive: honed vesicular volcanic stone, repeated 6 asymmetric/connected pore stamp variants, 2.060mm total encoded relief. 12/12 exact new fingerprints. Heightfield does not represent undercut through cavities; no new defect. |
+
 ## Compatibility regression gate — 2027-01-01
 
 Pixel SHA-256 baselines for every approved graph at 512 and 2048 are recorded in [regression-baseline.json](../qa/regression-baseline.json). Native v0.7.0 re-export: **110/110 maps matched, 18/18 graph/resolution cases passed**. A deliberately modified single 16-bit height pixel (one sample increment) correctly failed, identifying the map and pixel delta with exit 1; baseline unchanged. See [regression contract](REGRESSION.md) and [verification proof](../qa/regression-proof.json). Record new approved materials alongside their graph and review; never silently refresh old hashes. The library workflow checks official public binaries; the engine maintainer can invoke the same suite from the existing pre-release check script on a freshly built candidate.
 
-Current baseline: **738 pixel fingerprints** across 57 approved material families (60 recipe versions incl frozen originals) (512 + 2048), including opacity and transmission. Previous 726/726 matched on [hosted GitHub Actions](https://github.com/abdlrhmanmoh/matdesk-materials-library/actions/runs/53217359113) using v0.7.0; 12 new revision fingerprints locally verified. Separately built development candidate 9eda84f matched **738/738 exact samples across 120/120 recipe/resolution cases**, with zero new candidate baselines; [452-map proof](../qa/candidate-9eda84f-452-proof.json) plus [incremental proof](../qa/candidate-9eda84f-incremental.json). The reference remains public v0.7.0.
+Current baseline: **750 pixel fingerprints** across 58 approved material families (61 recipe versions incl frozen originals) (512 + 2048), including opacity and transmission. Previous 726/726 matched on [hosted GitHub Actions](https://github.com/abdlrhmanmoh/matdesk-materials-library/actions/runs/53217359113) using v0.7.0; 24 new material/revision fingerprints locally verified. Separately built development candidate 9eda84f matched **750/750 exact samples across 122/122 recipe/resolution cases**, with zero new candidate baselines; [452-map proof](../qa/candidate-9eda84f-452-proof.json) plus [incremental proof](../qa/candidate-9eda84f-incremental.json). The reference remains public v0.7.0.
 
 ~~**Deferred study:** Quartersawn white oak~~ V5 (7.8/10) was not published; the ray anatomy remained too graphic. MDL-12 records the verified continuous-surface limitation and a proposed timber anatomy extension, not an art failure labeled as a bug.
 > **Tool gap closed:** see MDL-12, `@QuarterSawn`. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
