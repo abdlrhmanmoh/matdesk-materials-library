@@ -1,0 +1,33 @@
+{
+  "id": "old-laid-paper",
+  "name": "Old Laid Paper",
+  "category": "paper",
+  "description": "Lightly aged ivory handmade linen/cotton rag paper surface, faint 1mm laid wire marks and 25mm chain lines, subtle oxidation and sparse foxing. Reflected-light PBR surface only; no sheet shape, ink, watermark or validated transmitted-light model.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.25,
+    0.25
+  ],
+  "depth_m": 0.00019,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "grazing_preview": "grazing.webp",
+  "tags": [
+    "paper",
+    "rag",
+    "laid",
+    "antique",
+    "foxing",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}
