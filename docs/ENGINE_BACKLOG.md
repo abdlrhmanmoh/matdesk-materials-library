@@ -1,10 +1,10 @@
 # Matdesk — Material Library Stress-Test Backlog
 **Engine:** public Matdesk v0.7.0, Linux x86-64.  
-**Updated:** 2027-01-01 21:38 Cairo; 27 independently art-approved materials.  
+**Updated:** 2027-01-01 21:50 Cairo; 29 independently art-approved materials.  
 **Scope:** real authoring and rendering friction, not general art-direction critique. A poor graph result is not automatically an engine bug.
 
 ## Confirmed engine bugs
-No new confirmed engine defect from the latest accepted materials so far. The DSL failures below are reproducible feature gaps, not crashes. Existing v0.6-era findings need re-testing against the current engine before being called current bugs.
+MDL-17 is a newly confirmed fast-sphere preview artifact; the exported PBR maps and native path-traced sphere remain correct. The DSL failures below are reproducible feature gaps, not crashes. Existing v0.6-era findings need re-testing against the current engine before being called current bugs.
 
 ## P0/P1 — high-value feature requests
 
@@ -171,6 +171,17 @@ The independent reviewer flagged normal-map x-edge/global-interior average ratio
 - **Proof:** [Acid-etched satin glass](../materials/glass/acid-etched-satin-glass/) exports an actual 2048² transmission map constant 255. [Independent physical pane proof](../materials/glass/acid-etched-satin-glass/optical.webp) uses these native exported height, tint and roughness maps in a 5mm closed pane, one frosted face and clear rear, IOR 1.5, transmission=1. Colored spheres/checker at 0.11–0.16m behind pane retain diffuse silhouettes; uncovered objects remain distinct. [Reproduction script](../materials/glass/acid-etched-satin-glass/optical-proof.py) is supplemental Blender Cycles, not Matdesk native rendering.
 - **Proposal:** Add a native glass preview fixture with contrast checker/text, colored simple targets at near-contact and farther distances, explicit closed-pane thickness/IOR and front/back roughness settings. Use a standardized setup to distinguish opacity from rough transmission, while retaining current native sphere and defaults. This augments MDL-05/06; preserve export/legacy render parity.
 
+### MDL-17 — Fast sphere preview diagonal shading discontinuity on shallow parallel ribs (confirmed preview defect, P1)
+- **Observed:** Single-face B-flute kraft's native fast sphere displays hard diagonal staircase discontinuities crossing multiple continuous flutes. Reproduced with `--detail 4` and with the isolated constant-color analytic wave graph, so not paper texture, UV tile seams or noisy PBR maps. Native path-traced sphere from exported maps has clean continuous flutes. Exact mechanism is not yet diagnosed.
+- **Minimal repro:** [8-line wave graph](../materials/paper/single-face-b-flute-kraft/preview-repro.matdesk).
+  ```sh
+  matdesk --detail 4 preview-repro.matdesk --view sphere 896 fast.png
+  matdesk preview-repro.matdesk --pbr 1024 1024 maps
+  matdesk preview-repro.matdesk --final 640 640 final.png shape=sphere maps=maps samples=24 yaw=28 pitch=16 sky=studio backdrop=off
+  ```
+- **Evidence:** [Fast sphere (left) vs path-traced sphere (right)](../materials/paper/single-face-b-flute-kraft/preview-repro-comparison.webp), and [actual material fast sphere](../materials/paper/single-face-b-flute-kraft/fast-sphere-diagnostic.webp). Fast preview artifacts survive increased detail; exported height visibly tiles continuously. This is a preview-specific observed defect, not a demonstrated export regression.
+- **Proposal:** Isolate fast renderer sphere normal/UV interpolation or self-shadow discontinuities with the minimal graph. Add an image regression fixture for periodic high-frequency relief across triangle boundaries. Workaround: native `--final shape=sphere`, slower but clean.
+
 ## Material-by-material stress-test log
 
 Update this log as every new material is reviewed and approved; record a new issue only if evidence supports it. Older issues can be re-tested and closed against newer engine releases. Failed art directions are not engine defects.
@@ -205,11 +216,14 @@ Update this log as every new material is reviewed and approved; record a new iss
 | Fair-Faced Concrete with Bugholes | 8.2 | Positive: varied sparse air cavity openings with smooth cement paste; six 2K maps and 12/12 new hashes, no new confirmed defect |
 | Acid-Etched Satin Privacy Glass | 8.3 | Positive: genuine 2K transmission; physical 5mm glass proof shows correct diffuse privacy blur; MDL-16 native preview fixture, 14/14 new exact fingerprints |
 
+| Weathered Mediterranean Barrel Clay Roof | 8.0 | MDL-08 actual boundary agrees with course joints; V4 smoothed overlap lips; mid-distance heightfield only; 12/12 new exact hashes |
+| Single-Face B-Flute Corrugated Kraft | 8.1 | MDL-17 isolated fast sphere discontinuity; native final sphere clean; true 6.4mm flute pitch, 2.543mm relief, 12/12 new exact hashes |
+
 ## Compatibility regression gate — 2027-01-01
 
 Pixel SHA-256 baselines for every approved graph at 512 and 2048 are recorded in [regression-baseline.json](../qa/regression-baseline.json). Native v0.7.0 re-export: **110/110 maps matched, 18/18 graph/resolution cases passed**. A deliberately modified single 16-bit height pixel (one sample increment) correctly failed, identifying the map and pixel delta with exit 1; baseline unchanged. See [regression contract](REGRESSION.md) and [verification proof](../qa/regression-proof.json). Record new approved materials alongside their graph and review; never silently refresh old hashes. The library workflow checks official public binaries; the engine maintainer can invoke the same suite from the existing pre-release check script on a freshly built candidate.
 
-Current baseline: **328 pixel fingerprints** across 27 approved graphs (512 + 2048), including opacity and transmission. Previous 302/302 matched on [hosted GitHub Actions](https://github.com/abdlrhmanmoh/matdesk-materials-library/actions/runs/53188079203); 26-material CI pending at last check. All 14 newly recorded satin glass hashes independently re-exported and matched locally; previous hashes unchanged.
+Current baseline: **352 pixel fingerprints** across 29 approved graphs (512 + 2048), including opacity and transmission. Previous 328/328 matched on [hosted GitHub Actions](https://github.com/abdlrhmanmoh/matdesk-materials-library/actions/runs/53189197034). All 24 newly recorded fingerprints independently re-exported and matched locally; all previous hashes unchanged.
 
 **Deferred study:** Quartersawn white oak V5 (7.8/10) was not published; the ray anatomy remained too graphic. MDL-12 records the verified continuous-surface limitation and a proposed timber anatomy extension, not an art failure labeled as a bug.
 

@@ -1,0 +1,28 @@
+# Original single-face exposed B-flute corrugated kraft paper surface.
+# 128mm repeat 20 ribs -> 6.4mm pitch. Nominal ~2.5mm B-flute rise.
+# Heightfield covers exposed fluted face, not hollow cut edges or reverse liner.
+matdesk 1
+graph SingleFaceBFluteKraft(
+ seed: int=57 "Paper formation",
+ crush: number 0..1=.17 "Local compression variation",
+ kraft: color=srgb(176,135,86) "Natural kraft paper"
+)
+surface(width=.128,height=.128,depth=.003)
+wander=fractal($seed+1,24,12,octaves=3,roughness=.52)-.5
+curvature=wave(20,0) | warp(wander,0,.0006)
+# Lightly calendered rounded flutes, compressed only subtly along irregular pressure patches.
+pressure=fractal($seed+2,6,9,octaves=4,roughness=.59)
+shape=clamp(curvature*.88 + smoothstep(curvature,.09,.90)*.12,0,1)
+micro=fractal($seed+3,520,octaves=4,roughness=.71)
+pulp=fractal($seed+4,160,120,octaves=5,roughness=.66)
+grain=fractal($seed+5,310,147,octaves=4,roughness=.68)
+heightProfile=.075+shape*(.84-$crush*smoothstep(pressure,.46,.79)*.15)+(micro-.5)*.008
+out height=clamp(heightProfile,0,1)
+t=clamp(.49+(pulp-.5)*.26+(micro-.5)*.19+(pressure-.5)*.10+(grain-.5)*.17,0,1)
+paper=gradient_stops(t,.04,srgb(130,91,50),.50,kraft,.96,srgb(206,167,114))
+speck=smoothstep(grain*.59+micro*.41,.69,.86)
+out base_color=blend(paper,srgb(128,91,54),speck*.21)
+out roughness=clamp(.85+(micro-.5)*.075+(pulp-.5)*.066,.72,.95)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.004,$surface.scale)

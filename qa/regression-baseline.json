@@ -1931,6 +1931,124 @@
         }
       }
     },
+    "mediterranean-barrel-clay-roof": {
+      "graph_sha256": "8902382e8cb6e822d0c3e2ae62700d37fe6354ad2160c36ef1573ecc5abc05bc",
+      "maps": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "path": "materials/ceramic/mediterranean-barrel-clay-roof/material.matdesk",
+      "recorded_engine": {
+        "binary_sha256": "ac20468585090965201b0c980a0d0bd82df003e214241b100d8ceac107da8c13",
+        "version": "matdesk 0.7.0"
+      },
+      "resolutions": {
+        "2048": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "2cdbe002a3f16f31a48b988315c4eb81cb456192a930270f5971dd8b858fbaa8",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "508ecbf3d6592a922b31f9594286d67aca664ab9396638c4b137ea20eb5a7e2b",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "66d23b33760c71e6331162e4bfb84cb03861bb916f53ef37421429f22a736aa1",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "fc136c936f827935406b053b20a888d51f10e9005b5e4bd6fc68e9fc49e7ae5a",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "9341c6171b904ef6d80badeb67ae2be993dec6c50a1fff970be4e2197521441b",
+            "png_color_type": 0,
+            "width": 2048
+          }
+        },
+        "512": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "63d84c50f9a26a45c366bfdfac56ebeee03205307ad086aee8302f31d0976633",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "518d00406014eeeda05397a0b2cfde9611d842d69f256201ffec05a86a42d9e8",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "f0aa63d7b39bf05472caa137dc32f71839da0dce1308220178d86178e05130d1",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "124a3b68a1c5b8bca63857231976c8cb9a0912ee16b8b28b41bc17177632b17f",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "b33367d51e333a8c56c71dd8c9a4cecf3b6b22a94c57e12e3b0c6b9f7f35a99c",
+            "png_color_type": 0,
+            "width": 512
+          }
+        }
+      }
+    },
     "natural-riven-black-slate": {
       "graph_sha256": "d802cca0ef555ee90df93079e07633c70d5115c304f6ce853114d82aa1f7d1be",
       "maps": [
@@ -2869,6 +2987,124 @@
             "channels": 1,
             "height": 512,
             "pixel_sha256": "bac11b39d62ee4527841c7fc9964ee533ffb8d16ce6c9cdccb9c1e7456d8b099",
+            "png_color_type": 0,
+            "width": 512
+          }
+        }
+      }
+    },
+    "single-face-b-flute-kraft": {
+      "graph_sha256": "f26fff3914d7fe07ad9290c81df6bde111b7c9d9bb5acbb881abe19a995907f2",
+      "maps": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "path": "materials/paper/single-face-b-flute-kraft/material.matdesk",
+      "recorded_engine": {
+        "binary_sha256": "ac20468585090965201b0c980a0d0bd82df003e214241b100d8ceac107da8c13",
+        "version": "matdesk 0.7.0"
+      },
+      "resolutions": {
+        "2048": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "ef8963a6ef1281f2fb539abe20edb24d44f5b537cd7c741dd0fa2797d9778914",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "c03ab4cb0661f8afaefb33a5c82562f6fbc16a3dd46d7e6b487e130e71dcda17",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "e7c98e8b7721d5b171b651c83d9e6b5fd3d5b96416dc65d9ca7579e4fb8e6726",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "92228577bdaceaf6d58895fa542d43b6cda23da134078aac71633134ed2bfe8e",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "1ddfbce5c0644ffd18d6c471930a0a894d0ec30a5a5b6af6c80e5f6bc6e6b64f",
+            "png_color_type": 0,
+            "width": 2048
+          }
+        },
+        "512": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "eed87d209b907317af74e21fe320cb733cb4094a73681652031f85090eefd516",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "8dc894b57ad1fc530f47fb7620a1169626482c3cb20d62edd958b230c40f8675",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "2c88b4d21b873c55e7da5e190d349157ef73701d353f50a411d5bb600c45c5dc",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "df05cf41168baeacd8028c181d4048ba5471f40d9d639ed6364bcc39b3090e93",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "e981a7e7ccf8ba4a200b67d4b9b84dfa709a17b0ec968aed2fb89aaeca5208e2",
             "png_color_type": 0,
             "width": 512
           }

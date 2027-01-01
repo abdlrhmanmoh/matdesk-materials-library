@@ -1,0 +1,33 @@
+{
+  "id": "single-face-b-flute-kraft",
+  "name": "Single-Face B-Flute Corrugated Kraft",
+  "category": "paper",
+  "description": "Exposed single-face kraft corrugation with 6.4mm flute pitch and 2.54mm measured relief. Uncoated matte fiber surface; hollow edges and backing liner require geometry.",
+  "physical_size_m": [
+    0.128,
+    0.128
+  ],
+  "depth_m": 0.003,
+  "tags": [
+    "paper",
+    "kraft",
+    "cardboard",
+    "corrugated",
+    "packaging",
+    "tileable",
+    "pbr"
+  ],
+  "fast_sphere_diagnostic": "fast-sphere-diagnostic.webp",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}
