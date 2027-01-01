@@ -19,7 +19,8 @@
       "tileable",
       "pbr"
     ],
-    "path": "materials/metal/hammered-bronze"
+    "path": "materials/metal/hammered-bronze",
+    "status": "experimental"
   },
   {
     "id": "verdigris-copper",
@@ -41,7 +42,8 @@
       "tileable",
       "pbr"
     ],
-    "path": "materials/metal/verdigris-copper"
+    "path": "materials/metal/verdigris-copper",
+    "status": "experimental"
   },
   {
     "id": "honed-travertine",
@@ -63,7 +65,8 @@
       "tileable",
       "pbr"
     ],
-    "path": "materials/stone/honed-travertine"
+    "path": "materials/stone/honed-travertine",
+    "status": "experimental"
   },
   {
     "id": "salt-eroded-sandstone",
@@ -85,7 +88,8 @@
       "tileable",
       "pbr"
     ],
-    "path": "materials/stone/salt-eroded-sandstone"
+    "path": "materials/stone/salt-eroded-sandstone",
+    "status": "experimental"
   },
   {
     "id": "fish-scale-ceramic",
@@ -107,7 +111,8 @@
       "tileable",
       "pbr"
     ],
-    "path": "materials/ceramic/fish-scale-ceramic"
+    "path": "materials/ceramic/fish-scale-ceramic",
+    "status": "experimental"
   },
   {
     "id": "basalt-hex-setts",
@@ -129,7 +134,8 @@
       "tileable",
       "pbr"
     ],
-    "path": "materials/masonry/basalt-hex-setts"
+    "path": "materials/masonry/basalt-hex-setts",
+    "status": "experimental"
   },
   {
     "id": "cork-composite",
@@ -151,7 +157,8 @@
       "tileable",
       "pbr"
     ],
-    "path": "materials/organic/cork-composite"
+    "path": "materials/organic/cork-composite",
+    "status": "experimental"
   },
   {
     "id": "coarse-jute-sacking",
@@ -173,7 +180,8 @@
       "tileable",
       "pbr"
     ],
-    "path": "materials/fabric/coarse-jute-sacking"
+    "path": "materials/fabric/coarse-jute-sacking",
+    "status": "experimental"
   },
   {
     "id": "recycled-paper-pulp",
@@ -195,7 +203,8 @@
       "tileable",
       "pbr"
     ],
-    "path": "materials/paper/recycled-paper-pulp"
+    "path": "materials/paper/recycled-paper-pulp",
+    "status": "experimental"
   },
   {
     "id": "coin-grip-rubber",
@@ -217,7 +226,8 @@
       "tileable",
       "pbr"
     ],
-    "path": "materials/plastic/coin-grip-rubber"
+    "path": "materials/plastic/coin-grip-rubber",
+    "status": "experimental"
   },
   {
     "id": "galvanized-spangle",
@@ -239,7 +249,8 @@
       "tileable",
       "pbr"
     ],
-    "path": "materials/metal/galvanized-spangle"
+    "path": "materials/metal/galvanized-spangle",
+    "status": "experimental"
   },
   {
     "id": "coquina-limestone",
@@ -261,6 +272,7 @@
       "tileable",
       "pbr"
     ],
-    "path": "materials/stone/coquina-limestone"
+    "path": "materials/stone/coquina-limestone",
+    "status": "experimental"
   }
 ]
