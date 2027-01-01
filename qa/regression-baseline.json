@@ -6500,6 +6500,141 @@
         }
       }
     },
+    "woven-polypropylene-sack": {
+      "graph_sha256": "3556a947864b879c9be6c0f372895e74d2d41efdeae21146e29a680516f8ef75",
+      "maps": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "opacity",
+        "roughness"
+      ],
+      "path": "materials/plastic/woven-polypropylene-sack/material.matdesk",
+      "recorded_engine": {
+        "binary_sha256": "ac20468585090965201b0c980a0d0bd82df003e214241b100d8ceac107da8c13",
+        "version": "matdesk 0.7.0"
+      },
+      "resolutions": {
+        "2048": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "9c821b8ce54b343afb30e7291a0dcab5701abf92da03bcaeb0c7dbe037d07533",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "92b290b7285420394fcc817fe4112e8864484a76142a8a956b1180e7d2f961f2",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "2bba01aa94f247ec98d4d7b653e45e03ae6d338f5811ae345abba51203fc8cf5",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "29d589ede29aaf1a906f768f037937f517f7fa578077eba41dcbffa6e7f373a1",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "opacity": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "22c3ca60d439ec671fc36a4061fefa581fffefaa5d7e7bb2edc499b851a4e8a9",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "4e4e90bf93bd09d27d4f2b0dd5678ce51b6eee07fed02e657f4eddb81c8b41ed",
+            "png_color_type": 0,
+            "width": 2048
+          }
+        },
+        "512": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "450d689a4cb2ad79a8e01f450aa6d629740bb84c6e6781f8bd9e19634019bbcf",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "f1c5915d26e0a7b35bdb5e3b71dab6f4ac08e5ee4acd892eced36733f01144fe",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "3a1c1d7041bf9e6d263aff62b84a58b035699383823a7e30558ceacbfde9c3d7",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "5ad9cf49c21d204898534739909cc76db8c18242d0313e1619f14ebe9bc03fda",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "opacity": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "3b9eb82c31ff0db8c824991ca6bf11dbe3f29de9c9fe7d54f0651cccaf21e691",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "cdebccd89cbdabea0aea9fa40489cce3e51fe8c365dd956658feea68905f99f6",
+            "png_color_type": 0,
+            "width": 512
+          }
+        }
+      }
+    },
     "woven-wire-mesh": {
       "graph_sha256": "b8da9e274f369f7d0078814dd85bab12cf95d451cc92f5554b6b413317894d4c",
       "maps": [

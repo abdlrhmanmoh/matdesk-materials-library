@@ -1880,5 +1880,43 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/metal/peeling-red-painted-steel"
+  },
+  {
+    "id": "woven-polypropylene-sack",
+    "name": "Woven Plastic Sack",
+    "category": "plastic",
+    "description": "Unlaminated milky white polypropylene flat-tape sack fabric, 40\u00d736 plain interlace on 101.6mm square (2.54\u00d72.822mm pitch), longitudinal extrusion streaks and optional narrow green marker warp. Measured 0.457% alpha-weighted open area and 0.479mm encoded relief. Front material; no actual mesh or optical transmission claim.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.1016,
+      0.1016
+    ],
+    "depth_m": 0.0007,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "opacity_preview": "opacity-proof.webp",
+    "additional_maps": [
+      "opacity"
+    ],
+    "tags": [
+      "plastic",
+      "polypropylene",
+      "woven",
+      "sack",
+      "packaging",
+      "opacity",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/plastic/woven-polypropylene-sack"
   }
 ]
