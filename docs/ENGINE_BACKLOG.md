@@ -1,6 +1,6 @@
 # Matdesk — Material Library Stress-Test Backlog
 **Engine:** public Matdesk v0.7.0, Linux x86-64.  
-**Updated:** 2027-01-01 22:12 Cairo; 34 independently art-approved materials.  
+**Updated:** 2027-01-01 22:18 Cairo; 35 independently art-approved materials.  
 **Scope:** real authoring and rendering friction, not general art-direction critique. A poor graph result is not automatically an engine bug.
 
 ## Confirmed engine bugs
@@ -228,11 +228,13 @@ Update this log as every new material is reviewed and approved; record a new iss
 
 | Woven Wire Mesh | 8.2 | Positive: actual 65.89% opening matches 66% physical reference; V2 corrected graph depth headroom, opacity + 14/14 exact hashes; native final sphere and wall, no new engine defect |
 
+| White Marble | 8.0 | Positive: varied asymmetrical fine vein clusters and 8.55µm polished relief; 12/12 new exact hashes, no new confirmed engine defect |
+
 ## Compatibility regression gate — 2027-01-01
 
 Pixel SHA-256 baselines for every approved graph at 512 and 2048 are recorded in [regression-baseline.json](../qa/regression-baseline.json). Native v0.7.0 re-export: **110/110 maps matched, 18/18 graph/resolution cases passed**. A deliberately modified single 16-bit height pixel (one sample increment) correctly failed, identifying the map and pixel delta with exit 1; baseline unchanged. See [regression contract](REGRESSION.md) and [verification proof](../qa/regression-proof.json). Record new approved materials alongside their graph and review; never silently refresh old hashes. The library workflow checks official public binaries; the engine maintainer can invoke the same suite from the existing pre-release check script on a freshly built candidate.
 
-Current baseline: **416 pixel fingerprints** across 34 approved graphs (512 + 2048), including opacity and transmission. Previous 402/402 matched on [hosted GitHub Actions](https://github.com/abdlrhmanmoh/matdesk-materials-library/actions/runs/53192602283). All 14 newly recorded hashes independently re-exported and matched locally; all previous hashes unchanged.
+Current baseline: **428 pixel fingerprints** across 35 approved graphs (512 + 2048), including opacity and transmission. Previous 416/416 matched on [hosted GitHub Actions](https://github.com/abdlrhmanmoh/matdesk-materials-library/actions/runs/53193234408). All 12 newly recorded hashes independently re-exported and matched locally; all previous hashes unchanged.
 
 **Deferred study:** Quartersawn white oak V5 (7.8/10) was not published; the ray anatomy remained too graphic. MDL-12 records the verified continuous-surface limitation and a proposed timber anatomy extension, not an art failure labeled as a bug.
 

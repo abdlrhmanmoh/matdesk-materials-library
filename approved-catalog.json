@@ -1151,5 +1151,38 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/metal/woven-wire-mesh"
+  },
+  {
+    "id": "polished-white-marble",
+    "name": "White Marble",
+    "category": "stone",
+    "description": "Restrained low-vein polished white marble, Carrara-style fine gray interrupted veins, quiet pale calcite fields and subtle mineral clouds. 1.2m repeat; actual 8.55µm relief. Original material, not an exact quarry scan.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      1.2,
+      1.2
+    ],
+    "depth_m": 0.00011,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "marble",
+      "stone",
+      "white",
+      "polished",
+      "carrara style",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/stone/polished-white-marble"
   }
 ]
