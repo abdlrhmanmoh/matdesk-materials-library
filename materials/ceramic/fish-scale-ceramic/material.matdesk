@@ -1,28 +1,78 @@
-# Fish Scale Ceramic: Overlapping scalloped ceramic relief with a porcelain glaze that pools at the edge.
+# Handmade interlocking scallop ceramic, 120mm wide x ~107mm maximum tile height.
+# Original mathematical tessellation, independent glaze palette and procedural crackle.
 matdesk 1
-graph FishScaleCeramic(
-  seed: int = 17 "Variation",
-  glaze: color = srgb(44,120,108) "Glaze",
-  pooling: number 0..1 = .7 "Glaze pooling",
-  irregular: number 0..1 = .35 "Kiln irregularity"
+graph GlazedScallopCeramic(
+  seed: int = 44 "Tile and kiln variation",
+  grout_mm: number 1..4 = 1.8 "Approximate joint width",
+  glaze: color = srgb(15,128,147) "Sea-green glaze",
+  cobalt: color = srgb(8,37,105) "Blue glaze",
+  deep: color = srgb(9,55,38) "Dark green glaze",
+  color_mix: number 0..1 = .90 "Variance between fired pieces",
+  crackle: number 0..1 = .74 "Fine glaze crazing",
+  wear: number 0..1 = .42 "Minor irregularity at handmade edges"
 )
-surface(width=0.75,height=0.75,depth=0.009)
-vv = fract(v()+.037)
-row = floor(vv*8)
-x = fract(u()*6+modulo(row,2)*.5)-.5
-y = fract(vv*8)
-d = sqrt(x*x+(y-.13)*(y-.13)*.55)
-rim = abs(d-.49)
-n = fractal($seed,16,octaves=5)
-micro = fractal($seed+3,160,octaves=3)
-joint = 1-smoothstep(rim+(n-.5)*.014*$irregular,.007,.025)
-q = clamp(d/.5,0,1)
-bulge = 4*q*(1-q)
-shade = random(modulo(floor(u()*6+modulo(row,2)*.5),6),row,$seed)
-out height = clamp(.62+bulge*.19-joint*.54+(n-.5)*.05*$irregular+(micro-.5)*.016,0,1)
-coat = blend(glaze,srgb(10,38,43),joint*.75*$pooling+shade*.17)
-out base_color = blend(coat,srgb(145,128,103),joint*joint*.74)
-out roughness = blend(.14+(1-bulge)*.09+micro*.07,.82,joint*.72)
+surface(width=.96,height=.96,depth=.008)
+# Even/odd rows of interlocking elliptical arcs. No row-reset straight seam.
+# 8 columns, 18 rows, vertical step 53.333mm; arcs meet at staggered endpoints.
+# Shared periodic bounded edge warp: small handmade departures, never open the tessellation.
+jx = fractal($seed+20,29,37,octaves=4)-.5
+jy = fractal($seed+21,31,27,octaves=4)-.5
+uu = fract(u()+jx*.0035*$wear)*8
+vv = fract(v()+jy*.0035*$wear)*9
+pair = floor(vv)
+phase = fract(vv)*2
+xe = (fract(uu)-.5)*2
+xo = (fract(uu+.5)-.5)*2
+ae = sqrt(max(0,1-xe*xe))
+odd_height = sqrt(max(0,1-xo*xo))
+# Choose the tile bounded by the next arc. At degenerate endpoints the grout covers the transition.
+sel0 = 1-smoothstep(phase-ae,-.0001,.0001)
+sel2 = smoothstep(phase-(1+odd_height),-.0001,.0001)
+row = blend(blend(pair*2+1,pair*2,sel0),modulo(pair*2+2,18),sel2)
+col = blend(blend(modulo(floor(uu+.5),8),modulo(floor(uu),8),sel0),modulo(floor(uu),8),sel2)
+id = row*8+col
+tile_y = blend(blend(phase-1,phase,sel0),phase-2,sel2)
+# Euclidean-like distance to valid elliptical arcs or their endpoint when outside the upper half.
+qe = abs(sqrt(xe*xe+phase*phase)-1)
+yo = phase-1
+oddarc = abs(sqrt(xo*xo+max(yo,0)*max(yo,0))-1)
+oddend = sqrt((1-abs(xo))*(1-abs(xo))+yo*yo)
+qo = blend(oddend,oddarc,smoothstep(yo,-.0001,.0001))
+previous = abs(sqrt(xo*xo+(phase+1)*(phase+1))-1)
+nextend = sqrt((1-abs(xe))*(1-abs(xe))+(2-phase)*(2-phase))
+d0 = min(min(qe,qo),min(previous,nextend))
+rag = fractal($seed+1,66,octaves=5,roughness=.62)-.5
+local = fractal($seed+2,145,octaves=4)
+d = d0+rag*.055*$wear+(random(id,11,$seed)-.5)*.025*$wear
+face = smoothstep(d,$grout_mm/120,$grout_mm/120+.015)
+lip = smoothstep(d,$grout_mm/120-.005,$grout_mm/120+.055)
+thin_glaze = (1-smoothstep(d,$grout_mm/120+.004,$grout_mm/120+.032))*face
+# Each handmade piece has slightly different kiln color and glaze pooling.
+tone = random(id,2,$seed)
+own = random(id,3,$seed)
+lean = random(id,4,$seed)-.5
+ox = u()+random(id,5,$seed)
+oy = v()+random(id,6,$seed)
+glaze_waves = sample(fractal($seed+7,19,octaves=5,roughness=.57),ox,oy)
+fluid = sample(fractal($seed+8,6,octaves=5,roughness=.6),ox,oy)
+fine = fractal($seed+9,191,octaves=4,roughness=.68)
+kiln_color = gradient_stops(tone,.02,srgb(8,41,30),.18,deep,.37,glaze,.61,cobalt,.80,srgb(9,29,68),.98,srgb(27,179,202))
+color = blend(glaze,kiln_color,$color_mix)
+pool = clamp(smoothstep(fluid*.62+glaze_waves*.38,.35,.76)*.68+smoothstep(d,.08,.55)*.32,0,1)
+fired_speck = smoothstep(fine*.67+fractal($seed+11,247,octaves=4)*.33,.72,.88)
+color_pool = blend(blend(blend(color,srgb(7,28,39),pool*.67),srgb(42,175,177),(1-pool)*(1-own)*.26),srgb(17,70,72),fired_speck*.22)
+# Crackle is a thin glaze phenomenon: delicate dark microfissures, not broken tiles.
+cr = @Crazing(id=id,seed=$seed+10,cells=115,amount=$crackle,uneven=.76,width=.00068,curved=.67)
+clay = blend(srgb(189,163,124),srgb(219,197,155),local*.45)
+rim_color = blend(color_pool,srgb(137,202,160),thin_glaze*(.32+local*.31))
+edge_wear = thin_glaze*smoothstep(local+rag*.8,.42,.76)*(.24+$wear*.63)
+enamel = blend(blend(rim_color,clay,edge_wear),srgb(15,37,38),cr.mask*(.44+own*.19)*face)
+grout = blend(srgb(162,149,128),srgb(191,178,156),fine*.4+local*.25)
+out base_color = blend(grout,enamel,face)
+# Narrow recessed grout, softly rounded handmade arris, smooth ceramic face.
+body = .68+(own-.5)*.125+(glaze_waves-.5)*.043+lean*tile_y*.055+(fine-.5)*.006-cr.mask*.008
+out height = clamp(blend(.18+(fine-.5)*.035,body,lip),0,1)
+out roughness = clamp(blend(.91+fine*.045,.16+pool*.12+thin_glaze*.15+cr.mask*.075+(fine-.5)*.025,face),.09,.98)
 out metallic = 0
 out normal = normal(height,$surface.scale,filter=sobel)
-out ao = occlusion(height,.018,$surface.scale)
+out ao = occlusion(height,.009,$surface.scale)

@@ -1,21 +1,31 @@
 {
   "id": "fish-scale-ceramic",
-  "name": "Fish Scale Ceramic",
+  "name": "Handmade-Style Crackle Glazed Scallop Ceramic",
   "category": "ceramic",
-  "description": "Overlapping scalloped ceramic relief with a porcelain glaze that pools at the edge.",
+  "description": "Precision-laid interlocking scallop tiles with subtly irregular handmade-style arrises, rich deep navy and sea-green glaze pooling, micro-crazing and fine exposed clay at the rims. Approx. 120mm wide \u00d7107mm high per scallop, original procedural interpretation.",
   "license": "CC0-1.0",
   "engine": "matdesk 0.7.0",
   "physical_size_m": [
-    0.75,
-    0.75
+    0.96,
+    0.96
   ],
-  "depth_m": 0.009,
+  "depth_m": 0.008,
   "graph": "material.matdesk",
-  "preview": "preview.webp",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
   "tags": [
     "ceramic",
+    "glaze",
+    "scallop",
+    "crackle",
     "procedural",
     "tileable",
     "pbr"
-  ]
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
 }
