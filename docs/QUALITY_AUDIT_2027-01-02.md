@@ -108,3 +108,5 @@ Do not publish or reuse these photographs in CC0 assets. Source URLs and actual 
 ## Follow-up
 
 Rework candidates are pending separate independent review. The prior, approved recipes and their frozen outputs remain available until a new revision passes; the audit affects prioritization, not engine hashes or unique material counts.
+
+- **#15 Lichen-Covered Granite**: independent original ~7.6, first rework 7.9 (too much broad black), second rework 8.0 PASS. [Current revision 2](../materials/stone/map-lichen-granite/revisions/v2/review.md) and [original recipe](../materials/stone/map-lichen-granite/material.matdesk). 1/11 resolved; old and new separately frozen.

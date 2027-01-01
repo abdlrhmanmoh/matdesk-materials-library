@@ -1,0 +1,86 @@
+# Original yellow-green map lichen colonies on weathered coarse-grained granite.
+# Actual Rhizocarpon geographicum-like morphology: black prothallus, angular
+# contiguous-to-dispersed yellow areoles (0.5–2mm) and dark apothecia.
+matdesk 1
+graph MapLichenOnGranite(
+ seed: int=112 "Crystals and colony distribution",
+ coverage: number 0..1=.55 "Colony coverage",
+ vitality: number 0..1=.68 "Yellow-green areole pigmentation",
+ granite: color=srgb(132,130,122) "Weathered granite matrix",
+ lichen: color=srgb(175,186,68) "Green-yellow crustose lichen"
+)
+surface(width=.30,height=.30,depth=.0064)
+# Granite mineral crystals in a continuous interlocked rock, no grout.
+gwarp1=fractal($seed+1,21,octaves=4,roughness=.6)-.5
+gwarp2=fractal($seed+2,23,octaves=4,roughness=.62)-.5
+mineral_id=voronoi($seed+3,96,jitter=1,output=shade) | warp(gwarp1,gwarp2,.010)
+mineral_facet=voronoi($seed+3,96,jitter=1,output=facet) | warp(gwarp1,gwarp2,.010)
+cr_micro=fractal($seed+4,278,octaves=5,roughness=.69)
+rock_small=fractal($seed+5,95,octaves=5,roughness=.68)
+rock_broad=fractal($seed+6,8,octaves=5,roughness=.67)
+rock_pores=voronoi($seed+7,190,output=near)
+rock_pid=voronoi($seed+7,190,output=shade)
+stonepits=(1-smoothstep(rock_pores,.06,.24))*smoothstep(rock_pid,.63,.88)
+mica=voronoi($seed+18,188,output=shade)
+rocktone=clamp(.5+(mineral_id-.5)*.86+(mineral_facet-.5)*.045+(rock_small-.5)*.23+(cr_micro-.5)*.22+(mica-.5)*.08,0,1)
+rock=gradient_stops(rocktone,.04,srgb(46,44,41),.18,srgb(85,82,73),.38,granite,.61,srgb(173,165,154),.79,srgb(187,154,134),.98,srgb(211,204,186))
+rock0=blend(rock,srgb(77,73,66),stonepits*.21)
+grainpart=fractal($seed+23,380,octaves=4,roughness=.75)
+mineralpart=fractal($seed+24,190,octaves=4,roughness=.68)
+rock1=blend(rock0,srgb(43,42,38),smoothstep(mica*.61+cr_micro*.39,.65,.91)*.30)
+quartz=smoothstep(mineral_id*.61+grainpart*.39,.63,.86)
+weather=smoothstep(mineralpart*.51+cr_micro*.49,.62,.83)
+rock_col=blend(blend(rock1,srgb(215,209,195),quartz*.29),srgb(129,93,70),weather*.21)
+rock_h=.54+(rock_broad-.5)*.23+(rock_small-.5)*.10+(mineral_facet-.5)*.055+(cr_micro-.5)*.058-stonepits*.09
+# Colonies spread as irregular patches; ragged dark outer basal network.
+cwarp1=fractal($seed+8,11,octaves=5,roughness=.65)-.5
+cwarp2=fractal($seed+9,12,octaves=5,roughness=.66)-.5
+colonyd=voronoi($seed+10,4,3,jitter=1,output=near) | warp(cwarp1,cwarp2,.083)
+colid=voronoi($seed+10,4,3,jitter=1,output=shade) | warp(cwarp1,cwarp2,.083)
+colbreak=fractal($seed+11,44,octaves=5,roughness=.67)
+col_radius=.19+colid*.29+$coverage*.27
+cshape=colonyd/max(col_radius,.05)+(colbreak-.5)*.31
+active=smoothstep(colid+$coverage*.28,.31,.53)
+prothallus=(1-smoothstep(cshape,.945,1.015))*active
+inner=(1-smoothstep(cshape,.83,.975))*active
+# Minute individual areoles, contiguous in patches, but black fissures between cells.
+awarp1=fractal($seed+12,81,octaves=4,roughness=.69)-.5
+awarp2=fractal($seed+13,89,octaves=4,roughness=.67)-.5
+# Two regional growth stages, selected at colony subregion scale. Cell shape is
+# angular and uneven (distance-to-border with weak near-point gating).
+ad=voronoi($seed+14,207,191,jitter=1,output=near) | warp(awarp1,awarp2,.0024)
+ab=voronoi($seed+14,207,191,jitter=1,output=border) | warp(awarp1,awarp2,.0024)
+aid=voronoi($seed+14,207,191,jitter=1,output=shade) | warp(awarp1,awarp2,.0024)
+bd=voronoi($seed+19,327,303,jitter=1,output=near) | warp(awarp2,awarp1,.0017)
+bb=voronoi($seed+19,327,303,jitter=1,output=border) | warp(awarp2,awarp1,.0017)
+bid=voronoi($seed+19,327,303,jitter=1,output=shade) | warp(awarp2,awarp1,.0017)
+clusters=fractal($seed+15,23,octaves=5,roughness=.65)
+growth=fractal($seed+20,11,13,octaves=4,roughness=.63)
+mature=smoothstep(growth*.67+clusters*.33,.465,.525)
+# Mature areoles coalesce into irregular angular patches; younger
+# colonies have smaller, sparse, isolated yellow-green islands.
+large=(1-smoothstep(ad/(.80+aid*.29),.94,1.08))*smoothstep(ab/(.082+(.5-aid)*.061),.83,1.12)
+small=(1-smoothstep(bd/(.53+bid*.30),.92,1.08))*smoothstep(bb/(.105+(.5-bid)*.070),.82,1.16)
+# Region-centred barren interstices and gaps interrupt uniform tiny mosaic.
+regional=fractal($seed+21,46,octaves=4,roughness=.7)
+colonysparse=1
+scalar=blend(bid,aid,mature)
+morph=blend(small,large,mature)
+cellPresence=smoothstep(scalar*.59+regional*.26+clusters*.15,.265,.335)
+areole=clamp(morph*inner*cellPresence,0,1)
+# Larger dark apothecia interrupt areole faces, more frequent in mature patches.
+apd=voronoi($seed+16,174,161,output=near) | warp(awarp2,awarp1,.0009)
+apid=voronoi($seed+16,174,161,output=shade) | warp(awarp2,awarp1,.0009)
+ap=(1-smoothstep(apd/(.18+apid*.15),.77,1.1))*smoothstep(apid,.71,.87)*inner*(.75+mature*.25)
+areole_mask=clamp(areole*(1-ap*.94),0,1)
+lichentone=clamp(.50+(scalar-.5)*.48+(clusters-.5)*.24+(cr_micro-.5)*.13+(colid-.5)*.10+($vitality-.5)*.17,0,1)
+lc=gradient_stops(lichentone,.04,srgb(112,128,43),.46,lichen,.76,srgb(200,208,93),1,srgb(223,221,134))
+# Dark prothallus and age-blackened interstices, not a pale stone gap.
+base_l=blend(rock_col,srgb(15,19,16),prothallus*.98)
+out base_color=blend(blend(base_l,lc,areole_mask),srgb(18,20,17),ap*.92)
+# Thin crust adherent to the stone surface; do not make thick moss cushions.
+out height=clamp(rock_h+prothallus*.011+areole_mask*(.009+scalar*.007)-ap*.008,0,1)
+out roughness=clamp(blend(.83+(cr_micro-.5)*.10,.79+(clusters-.5)*.08+(cr_micro-.5)*.07,prothallus),.67,.97)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.006,$surface.scale)
