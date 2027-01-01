@@ -1,0 +1,33 @@
+{
+  "id": "peeling-red-painted-steel",
+  "name": "Peeling Red Paint",
+  "category": "metal",
+  "description": "Moderately degraded faded red enamel on steel, irregular shallow adhesion-failure islands revealing dark adherent rust, with localized underpaint blistering and fine oxidized grain. Total encoded relief 1.892mm; front material only, no deep detached paint curls or shiny bare metal.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.3,
+    0.3
+  ],
+  "depth_m": 0.0025,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "metal",
+    "steel",
+    "paint",
+    "peeling",
+    "rust",
+    "weathering",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

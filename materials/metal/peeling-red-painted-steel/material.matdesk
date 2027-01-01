@@ -1,0 +1,49 @@
+# Original aged red painted steel with widespread shallow adhesion failure,
+# rough oxide under chipped paint, no deep detached curls or metal geometry.
+matdesk 1
+graph PeelingRedPaintedSteel(
+ seed:int=232 "Paint failure pattern",
+ wear:number 0..1=.55 "Amount of exposed corrosion",
+ paint:color=srgb(158,64,52) "Faded red coating"
+)
+surface(width=.30,height=.30,depth=.0025)
+peel=@Peeling(seed=$seed,scale=5,amount=$wear*.66,flake=.82,curl=.41)
+finepeel=@Peeling(seed=$seed+1,scale=22,amount=.27,flake=.79,curl=.26)
+bloom=@RustBloom(seed=$seed+2,scale=8,amount=.48,size=76,drip=.18,halo=.54)
+oxid=@Rust(seed=$seed+3,scale=19,amount=.92,spots=.86,drip=.16,pits=.66)
+cloud=fractal($seed+4,7,octaves=5,roughness=.62)
+mid=fractal($seed+5,65,octaves=5,roughness=.71)
+fine=fractal($seed+6,240,octaves=4,roughness=.76)
+micro=fractal($seed+7,620,octaves=3,roughness=.73)
+px=fractal($seed+8,96,octaves=4,roughness=.72)-.5
+py=fractal($seed+9,102,octaves=4,roughness=.72)-.5
+# Local rust spreading at failure sites, smaller detached islands but not a uniform dust mask.
+large=warp(peel.bare,px,py,.0042)
+sm=warp(finepeel.bare,px,py,.0024)*smoothstep(cloud*.55+mid*.45,.55,.79)
+bare=clamp(max(large,sm*.94+bloom.mask*.19*smoothstep(cloud,.48,.77)),0,1)
+rim=warp(peel.rim,px,py,.0042)
+edge=clamp(blur(bare,.0035)-bare,0,1)
+under=clamp(edge*3.4+rim*.53+bloom.bleed*.28,0,1)*(1-bare)
+# Oxide crust is dark brown charcoal with reddish speckled oxide, not glossy fresh iron.
+rusttone=clamp(.49+(oxid.tone-.5)*.35+(mid-.5)*.27+(fine-.5)*.32+(micro-.5)*.20,0,1)
+rust=gradient_stops(rusttone,.0,srgb(36,31,27),.24,srgb(58,43,34),.53,srgb(82,51,34),.76,srgb(131,72,37),1,srgb(178,102,55))
+dark=smoothstep(cloud*.35+mid*.36+fine*.29,.46,.75)
+blackscale=smoothstep(oxid.tone*.46+mid*.34+fine*.20,.55,.75)
+oxideSpot=smoothstep(fine*.54+micro*.46,.57,.79)
+exposed=blend(blend(rust,srgb(34,36,35),dark*.64+blackscale*.16),srgb(151,86,44),oxideSpot*.25)
+pt=clamp(.5+(cloud-.5)*.23+(mid-.5)*.12+(fine-.5)*.08,0,1)
+coat=gradient_stops(pt,0,srgb(123,43,36),.5,paint,1,srgb(202,116,95))
+faded=blend(coat,srgb(200,127,103),under*.51)
+crack=@Cracks(seed=$seed+13,scale=29,width=.006,branches=.32,wobble=.55)
+minor=crack.mask*under*smoothstep(mid,.39,.76)
+damaged=blend(blend(faded,srgb(119,77,54),bloom.bleed*.20),srgb(79,48,39),minor*.42)
+out base_color=blend(damaged,exposed,bare)
+# Thin intact paint film, shallow localized rust-induced blisters along chipped margins.
+rustH=.36+(oxid.height-.5)*.15+(mid-.5)*.16+(fine-.5)*.19+(micro-.5)*.078+blackscale*.06-oxideSpot*.04
+paintH=.56+(cloud-.5)*.045+(fine-.5)*.022+(micro-.5)*.012
+blister=under*(.015+mid*.13+fine*.10)+rim*(.025+mid*.10)*(1-bare)-minor*.04
+out height=clamp(blend(paintH+blister,rustH,bare),0,1)
+out roughness=blend(clamp(.64+(fine-.5)*.06+under*.18,.52,.90),clamp(.87+(fine-.5)*.10+dark*.06,.74,1),bare)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0035,$surface.scale)
