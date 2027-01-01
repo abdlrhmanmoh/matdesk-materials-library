@@ -124,26 +124,34 @@
   },
   {
     "id": "basalt-hex-setts",
-    "name": "Basalt Hex Setts",
+    "name": "Sawn Grey Basalt Hex Paving",
     "category": "masonry",
-    "description": "Dark hexagonal volcanic pavers with porous faces and sand-filled joints.",
+    "description": "Sawn/light-honed natural volcanic grey basalt hexagon pavers with narrow grit joints, sparse variable vesicles, subtle mineral tone differences, and small arris wear. Nominal paver width 250mm and default joint 3.6mm.",
     "license": "CC0-1.0",
     "engine": "matdesk 0.7.0",
     "physical_size_m": [
-      1.8,
-      1.8
+      1.75,
+      1.75
     ],
-    "depth_m": 0.022,
+    "depth_m": 0.007,
     "graph": "material.matdesk",
-    "preview": "preview.webp",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
     "tags": [
+      "basalt",
+      "pavers",
       "masonry",
       "procedural",
       "tileable",
       "pbr"
     ],
-    "path": "materials/masonry/basalt-hex-setts",
-    "status": "experimental"
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/masonry/basalt-hex-setts"
   },
   {
     "id": "cork-composite",

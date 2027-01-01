@@ -1,0 +1,258 @@
+{
+  "parameter": "joint_mm=6",
+  "maps": {
+    "base_color": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.7010705246512826,
+        0.8822479004636717
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "roughness": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.5938765588836316,
+        0.7951849942643734
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "height": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.3356714960914423,
+        0.48515191444251504
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "normal": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        4.584726756254681,
+        0.42401987622008047
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "ao": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.33162287200308843,
+        0.2369592808702033
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "metallic": {
+      "deterministic": true,
+      "seed_changes": false,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.0,
+        0.0
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "multi_resolution_seams": {
+    "maps1k": {
+      "base_color": {
+        "seam_abs_xy": [
+          2.1064453125,
+          2.7513020833333335
+        ],
+        "mean_adjacent_xy": [
+          2.96030141383594,
+          2.9293578425382862
+        ],
+        "ratio_xy": [
+          0.711564469597316,
+          0.9392167914716641
+        ]
+      },
+      "height": {
+        "seam_abs_xy": [
+          376.6240234375,
+          590.4091796875
+        ],
+        "mean_adjacent_xy": [
+          990.2326290246212,
+          933.1877491523094
+        ],
+        "ratio_xy": [
+          0.3803389349073168,
+          0.6326799512932848
+        ]
+      },
+      "normal": {
+        "seam_abs_xy": [
+          10.041015625,
+          1.7698567708333333
+        ],
+        "mean_adjacent_xy": [
+          3.053609431003584,
+          3.0110807546228413
+        ],
+        "ratio_xy": [
+          3.2882448849450667,
+          0.5877812351058009
+        ]
+      },
+      "ao": {
+        "seam_abs_xy": [
+          0.6376953125,
+          1.05078125
+        ],
+        "mean_adjacent_xy": [
+          2.0770816150415445,
+          1.9106182795698925
+        ],
+        "ratio_xy": [
+          0.3070150468868768,
+          0.5499692197736399
+        ]
+      },
+      "roughness": {
+        "seam_abs_xy": [
+          3.2783203125,
+          4.3974609375
+        ],
+        "mean_adjacent_xy": [
+          5.183625252016129,
+          5.002486750061095
+        ],
+        "ratio_xy": [
+          0.6324377528835724,
+          0.8790549877329998
+        ]
+      },
+      "metallic": {
+        "seam_abs_xy": [
+          0.0,
+          0.0
+        ],
+        "mean_adjacent_xy": [
+          0.0,
+          0.0
+        ],
+        "ratio_xy": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "maps2": {
+      "base_color": {
+        "seam_abs_xy": [
+          1.5305989583333333,
+          2.1041666666666665
+        ],
+        "mean_adjacent_xy": [
+          2.137665416106904,
+          2.124582722683602
+        ],
+        "ratio_xy": [
+          0.716014274095664,
+          0.9903905525998756
+        ]
+      },
+      "height": {
+        "seam_abs_xy": [
+          285.11962890625,
+          472.4609375
+        ],
+        "mean_adjacent_xy": [
+          654.7582249271037,
+          629.3277361878664
+        ],
+        "ratio_xy": [
+          0.43545788055375506,
+          0.7507390987634047
+        ]
+      },
+      "normal": {
+        "seam_abs_xy": [
+          1.8896484375,
+          2.8387044270833335
+        ],
+        "mean_adjacent_xy": [
+          3.6182640881981762,
+          3.589710090859591
+        ],
+        "ratio_xy": [
+          0.5222527671324511,
+          0.7907893248548338
+        ]
+      },
+      "ao": {
+        "seam_abs_xy": [
+          0.80517578125,
+          1.8466796875
+        ],
+        "mean_adjacent_xy": [
+          2.3615358890296774,
+          2.280766727986077
+        ],
+        "ratio_xy": [
+          0.34095428385434906,
+          0.809674946913082
+        ]
+      },
+      "roughness": {
+        "seam_abs_xy": [
+          2.2509765625,
+          3.0361328125
+        ],
+        "mean_adjacent_xy": [
+          3.4109906456094286,
+          3.3265043928615046
+        ],
+        "ratio_xy": [
+          0.6599187127054228,
+          0.9127096930604622
+        ]
+      },
+      "metallic": {
+        "seam_abs_xy": [
+          0.0,
+          0.0
+        ],
+        "mean_adjacent_xy": [
+          0.0,
+          0.0
+        ],
+        "ratio_xy": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "reviewer_edge_comparison": "Independent reviewer: the 1024 normal x-edge mean difference 10.04 was lower than equivalent interior vertical cut-joint columns (~10.7\u201312.27), so the elevated normalized ratio reflects a genuine patterned joint at the repeat edge rather than an abnormal seam. 2048 normal x mean 1.890 vs adjacent mean 3.618 (ratio .522)."
+}
