@@ -2,7 +2,9 @@
 
 A growing, free and open library of **original procedural PBR recipes** for [Matdesk](https://github.com/abdlrhmanmoh/matdesk). Designed for humans and AI agents.
 
-**12 initial materials · CC0-1.0 · Matdesk v0.7.0**
+**Experimental draft: 12 pipeline candidates · 0 art-approved materials · CC0-1.0 · Matdesk v0.7.0**
+
+> This branch is a workbench, not a release-ready material library. All twelve early recipes pass basic technical export tests, but none has passed the new reference-based independent photorealism review. They will be reworked or rejected before acceptance. Visual quality takes priority over quantity.
 
 Each material includes a standalone editable `.matdesk` graph, machine-readable metadata, a native sphere preview, and a native flat preview. No external textures or bitmap inputs are needed. No 4K image archives are stored in Git.
 
@@ -18,7 +20,7 @@ matdesk --set hammer=.5 --set seed=28 materials/metal/hammered-bronze/material.m
 
 The graphs specify an intended physical tile size and relief depth. Use Matdesk to change colors, wear, scale, or seed and generate maps at the resolution you require.
 
-## Gallery
+## Experimental preview gallery (not approved)
 
 | Material | Material | Material |
 |---|---|---|
@@ -32,6 +34,9 @@ The graphs specify an intended physical tile size and relief depth. Use Matdesk 
 Use [catalog.json](catalog.json) for discovery. Each material directory contains its graph, metadata and previews. Run `matdesk <graph> --interface --json` to inspect available parameter names and types. All recipes are standalone; the only dependency is the Matdesk engine.
 
 ## Quality
+
+Before a recipe is approved: study real photographed material references and physical proportions, render honest PBR previews and details, compare against the references, then obtain an independent visual review. Rework or reject mismatches. Technical tests alone are not a realism pass. Referenced photographs are not redistributed; the procedural assets remain original CC0 recipes.
+
 
 The initial 12 recipes were authored from scratch using Matdesk's documented built-in operations. All passed native PBR export at 1024 × 1024 and native sphere/flat render. The full library is a work in progress, not a claim of scanned-material accuracy. All 12 also produced byte-identical 512px exports on repeat, and changed at least four maps when the seed was changed. The measured edge jumps were at most 1.3× mean adjacent-pixel differences for this seed and resolution; this is a numerical seam screen, not a guarantee for every parameter combination. See [QA export results](qa/batch01.json) and [repeat/tiling checks](qa/quality01.json). Generated maps are not stored here.
 
