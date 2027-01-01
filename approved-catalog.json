@@ -1043,5 +1043,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/stone/polished-gray-granite"
+  },
+  {
+    "id": "steel-diamond-plate",
+    "name": "Steel Diamond Plate",
+    "category": "metal",
+    "description": "Lightly worn hot-rolled steel tread plate with alternating raised lozenges, ~30×9mm studs on 32mm pitch. Darker dull rolled base and brighter worn crowns, actual 1.77mm relief.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.256,
+      0.256
+    ],
+    "depth_m": 0.0025,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "steel",
+      "metal",
+      "checker plate",
+      "diamond plate",
+      "industrial",
+      "floor",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/metal/steel-diamond-plate"
   }
 ]

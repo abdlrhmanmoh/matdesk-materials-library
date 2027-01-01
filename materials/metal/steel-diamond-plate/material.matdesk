@@ -1,0 +1,51 @@
+# Original lightly worn hot-rolled steel single-diamond tread plate.
+# 256mm tile, 32mm pitch, nominal ~29 x 9mm raised studs; height range 2.5mm.
+matdesk 1
+graph SteelDiamondPlate(
+ seed:int=90 "Surface variation",
+ wear:number 0..1=.56 "Stud wear",
+ oxidation:number 0..1=.36 "Fine mill scale",
+ steel:color=srgb(126,130,132) "Exposed steel"
+)
+surface(width=.256,height=.256,depth=.0025)
+# Alternate diagonal lozenges on an orthogonal grid.
+xx=u()*8
+yy=v()*8
+row=floor(yy)
+col=floor(xx)
+flip=modulo(row+col,2)*2-1
+px=(fract(xx)-.5)*.032
+py=(fract(yy)-.5)*.032
+along=(px+flip*py)*.70710678
+across=(px-flip*py)*.70710678
+idx=row*8+col
+j=random(idx,5,$seed)
+# Lenticular rolled stud: pointed oval, gently tapered ends and rounded raised crown.
+t=abs(along)/(.0151+(j-.5)*.00045)
+width=.0045*power(max(0,1-t),.60)+.00018
+d=abs(across)/width
+edge=1-smoothstep(d,.85,1.045)
+endFade=1-smoothstep(t,.955,1.025)
+mask=edge*endFade
+profile=power(clamp((1-d*d),0,1),.55)
+crown=(.10+.90*profile)*(1-smoothstep(t,.58,1.06))
+# Actual wear is confined to relatively raised stud faces and creates flattened crown.
+shape=mask*min(crown,.97-$wear*.16)/max(.97-$wear*.16,.05)
+fine=fractal($seed+1,340,octaves=4,roughness=.68)
+grain=fractal($seed+2,147,octaves=4,roughness=.67)
+patch=fractal($seed+3,18,octaves=5,roughness=.65)
+roll=fractal($seed+4,24,220,octaves=4,roughness=.68)
+small=fractal($seed+5,285,90,octaves=4,roughness=.67)
+baseH=.11+(grain-.5)*.011+(fine-.5)*.005+(roll-.5)*.009
+out height=clamp(baseH+shape*(.68+(j-.5)*.011)+(fine-.5)*mask*.009,0,1)
+# Hot rolled base is dull grey with restrained mill scale; abrasion polishes crowns.
+oxide=smoothstep(patch*.53+grain*.30+fine*.17,.38,.74)*$oxidation*(1-mask*.92)
+bare=gradient_stops(clamp(.50+(patch-.5)*.20+(roll-.5)*.14+(grain-.5)*.12,0,1),0,srgb(99,104,106),.5,steel,1,srgb(163,166,167))
+dark=blend(bare,srgb(64,70,72),oxide*.79)
+ridge=blend(bare,srgb(192,194,195),(.19+$wear*.43)*smoothstep(shape,.09,.80))
+scratch=smoothstep(small*.63+fine*.37,.68,.89)*(.10+$wear*.34)
+out base_color=blend(blend(dark,ridge,mask),srgb(195,197,198),scratch*.17)
+out metallic=clamp(.95-oxide*.64,0,1)
+out roughness=clamp(blend(.59+oxide*.12+(fine-.5)*.06+(roll-.5)*.07,.48-$wear*.18+(fine-.5)*.055,smoothstep(shape,.12,.78)),.13,.70)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.004,$surface.scale)
