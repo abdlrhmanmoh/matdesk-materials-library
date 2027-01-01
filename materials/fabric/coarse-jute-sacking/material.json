@@ -2,7 +2,7 @@
   "id": "coarse-jute-sacking",
   "name": "Burlap Fabric",
   "category": "fabric",
-  "description": "Clean natural medium-weight commercial jute hessian, plain over-under weave, 11×12 threads/inch nominal, variably twisted bundles and subtle flyaway fibers. True opacity and open holes. Not distressed sack-grade burlap.",
+  "description": "Loose coarse natural jute burlap, improved subtly twisted broken fibers and irregular interlacings, variable yarn gauge, heathered beige-brown tone and fine stray fibers. 11\u00d712 threads/inch nominal; actual 1.123mm relief, true opacity. Front material only, no individual fiber geometry.",
   "license": "CC0-1.0",
   "engine": "matdesk 0.7.0",
   "physical_size_m": [
@@ -10,12 +10,12 @@
     0.1016
   ],
   "depth_m": 0.00135,
-  "graph": "material.matdesk",
-  "preview": "sphere.webp",
-  "sphere_preview": "sphere.webp",
-  "pathtraced_preview": "preview.webp",
-  "flat_preview": "flat.webp",
-  "oblique_preview": "oblique.webp",
+  "graph": "revisions/v2/material.matdesk",
+  "preview": "revisions/v2/sphere.webp",
+  "sphere_preview": "revisions/v2/sphere.webp",
+  "pathtraced_preview": "revisions/v2/preview.webp",
+  "flat_preview": "revisions/v2/flat.webp",
+  "oblique_preview": "revisions/v2/oblique.webp",
   "tags": [
     "fabric",
     "jute",
@@ -27,9 +27,14 @@
     "pbr"
   ],
   "status": "approved",
-  "review_file": "review.md",
-  "qa": "qa.json",
+  "review_file": "revisions/v2/review.md",
+  "qa": "revisions/v2/qa.json",
   "additional_maps": [
     "opacity"
-  ]
+  ],
+  "regression_id": "coarse-jute-sacking@v2",
+  "revision": 2,
+  "quality_audit": "revised",
+  "detail_preview": "revisions/v2/detail.webp",
+  "opacity_preview": "revisions/v2/opacity-proof.webp"
 }

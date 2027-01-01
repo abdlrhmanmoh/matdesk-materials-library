@@ -2,7 +2,7 @@
   "id": "polished-white-marble",
   "name": "White Marble",
   "category": "stone",
-  "description": "Restrained low-vein polished white marble, Carrara-style fine gray interrupted veins, quiet pale calcite fields and subtle mineral clouds. 1.2m repeat; actual 8.55\u00b5m relief. Original material, not an exact quarry scan.",
+  "description": "Restrained polished Carrara-style white marble improved with long anchored directional gray veins and discontinuous branching splays over pale calcite clouds. 1.2m tile, actual 8.86\u00b5m relief, not exact quarry replication.",
   "license": "CC0-1.0",
   "engine": "matdesk 0.7.0",
   "physical_size_m": [
@@ -10,13 +10,13 @@
     1.2
   ],
   "depth_m": 0.00011,
-  "graph": "material.matdesk",
-  "preview": "sphere.webp",
-  "sphere_preview": "sphere.webp",
-  "pathtraced_preview": "preview.webp",
-  "flat_preview": "flat.webp",
-  "oblique_preview": "oblique.webp",
-  "detail_preview": "detail.webp",
+  "graph": "revisions/v2/material.matdesk",
+  "preview": "revisions/v2/sphere.webp",
+  "sphere_preview": "revisions/v2/sphere.webp",
+  "pathtraced_preview": "revisions/v2/preview.webp",
+  "flat_preview": "revisions/v2/flat.webp",
+  "oblique_preview": "revisions/v2/oblique.webp",
+  "detail_preview": "revisions/v2/detail.webp",
   "tags": [
     "marble",
     "stone",
@@ -27,6 +27,9 @@
     "pbr"
   ],
   "status": "approved",
-  "review_file": "review.md",
-  "qa": "qa.json"
+  "review_file": "revisions/v2/review.md",
+  "qa": "revisions/v2/qa.json",
+  "regression_id": "polished-white-marble@v2",
+  "revision": 2,
+  "quality_audit": "revised"
 }

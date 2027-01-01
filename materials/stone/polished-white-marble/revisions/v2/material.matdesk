@@ -1,0 +1,69 @@
+# Original light fine-veined white marble inspired by photographed Bianco Carrara slabs.
+# Approximate slab-scale repeat, not a scan or exact quarry match.
+matdesk 1
+graph WhiteMarble(
+ seed:int=91 "Vein structure",
+ veining:number 0..1=.66 "Grey vein prominence",
+ polish:number 0..1=.79 "Polished finish",
+ marble:color=srgb(197,198,196) "White calcite"
+)
+surface(width=1.2,height=1.2,depth=.00011)
+# Mineral clouds and strongly discontinuous, gently curving diagonal veins.
+cloud=fractal($seed+1,5,octaves=6,roughness=.64)
+cloud2=fractal($seed+2,12,octaves=5,roughness=.66)
+fine=fractal($seed+3,255,octaves=4,roughness=.66)
+grain=fractal($seed+4,104,octaves=5,roughness=.64)
+bend=fractal($seed+5,4,5,octaves=5,roughness=.63)-.5
+bend2=fractal($seed+6,19,15,octaves=4,roughness=.67)-.5
+bend3=fractal($seed+7,48,octaves=4,roughness=.71)-.5
+cluster=fractal($seed+11,3,2,octaves=3,roughness=.50)
+fold=(wave(1,1)-.5)*.85
+p=fract(u()*4+v()*3+fold*.78+bend*.33+bend2*.084+bend3*.024)
+d=min(p,1-p)
+active=smoothstep(cluster*.52+cloud*.24+cloud2*.24,.31,.65)*smoothstep(cloud2*.54+grain*.46,.20,.65)
+width=.003+.036*smoothstep(cloud2*.62+cluster*.38,.25,.78)
+halo=(1-smoothstep(d/width,.19,1.0))*active
+core=(1-smoothstep(d/max(width*.15,.0015),.20,1.18))*active*smoothstep(cloud2*.55+grain*.45,.30,.70)
+otherP=fract(u()*2-v()*3+(smoothstep(abs(fract(u()-v())-.5)*2,0,1)-.5)*.57+bend*.33-bend2*.045+bend3*.014)
+otherD=min(otherP,1-otherP)
+otherAct=smoothstep((1-cluster)*.36+cloud2*.46+grain*.18,.43,.72)
+otherHalo=(1-smoothstep(otherD,.008,.038))*otherAct
+otherCore=(1-smoothstep(otherD,.0011,.0044))*otherAct
+# Fine incomplete, naturally branching seams through recrystallized calcite.
+# Local offset splays diverge from and reconnect to the parent mineral seam.
+splayField=fractal($seed+21,7,5,octaves=4,roughness=.62)
+splayGate=smoothstep(splayField*.53+cloud2*.47,.38,.70)*active
+splayDisp=smoothstep(splayField,.23,.76)*.062
+splayD=abs(d-splayDisp)
+splay=(1-smoothstep(splayD,.0018,.012))*splayGate
+splayCore=(1-smoothstep(splayD,.0010,.0048))*splayGate*smoothstep(grain,.34,.66)
+# Fainter subparallel wisps are locally discontinuous, not wallpaper stripes.
+minorP=fract(u()*8+v()*6+fold*1.51+bend*.63+bend2*.15+bend3*.038)
+minorD=min(minorP,1-minorP)
+minorAct=smoothstep(cloud*.31+cloud2*.43+grain*.26,.22,.57)*smoothstep(splayField,.15,.60)
+minor=(1-smoothstep(minorD,.003,.019))*minorAct
+wx=fractal($seed+8,14,octaves=5,roughness=.66)-.5
+wy=fractal($seed+9,17,octaves=5,roughness=.65)-.5
+branch=voronoi($seed+10,12,35,jitter=1,output=border) | warp(wx,wy,.028)
+branch_id=voronoi($seed+10,12,35,jitter=1,output=shade) | warp(wx,wy,.028)
+branchAct=smoothstep(cluster*.20+cloud2*.22+cloud*.18+branch_id*.40,.39,.73)*smoothstep(splayField,.31,.70)
+microVein=(1-smoothstep(branch,.004,.054))*branchAct
+microCore=(1-smoothstep(branch,.002,.014))*branchAct*smoothstep(grain,.38,.70)
+# Slight cloudy calcite crystals; refined neutral gray pigment, no dramatic black ink.
+t=clamp(.50+(cloud-.5)*.25+(cloud2-.5)*.17+(grain-.5)*.28+(fine-.5)*.16,0,1)
+stone=gradient_stops(t,.0,srgb(158,162,163),.5,marble,1,srgb(230,229,224))
+washP=fract(u()*2+v()+fold*.48+bend*.20+bend2*.07)
+washD=min(washP,1-washP)
+washBand=(1-smoothstep(washD,.035,.23))*smoothstep(cluster,.38,.74)
+wash=clamp(smoothstep(cloud*.61+cloud2*.39,.54,.85)*.27+washBand*.21,0,.7)
+fleckDist=voronoi($seed+12,207,184,jitter=1,output=near)
+fleckId=voronoi($seed+12,207,184,jitter=1,output=shade)
+fleck=(1-smoothstep(fleckDist,.055,.20))*smoothstep(fleckId,.94,.99)*smoothstep(cloud2,.45,.74)
+stone2=blend(blend(stone,srgb(162,169,171),wash),srgb(113,125,131),fleck*.26)
+veinBase=blend(blend(stone2,srgb(147,154,159),clamp(splay*.77+minor*.96,0,1)*$veining),srgb(102,115,123),splayCore*.86*$veining)
+out base_color=blend(blend(blend(veinBase,srgb(137,144,147),(halo+otherHalo*.65)*(.37+$veining*.40)),srgb(83,91,95),(core+otherCore*.75)*(.28+$veining*.58)),srgb(126,138,146),(microVein*.44+microCore*.60)*$veining)
+out height=clamp(.5+(fine-.5)*.050+(grain-.5)*.028-core*.018-microCore*.010,0,1)
+out roughness=clamp(.34-$polish*.25+(grain-.5)*.034+halo*.015,.065,.48)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=1

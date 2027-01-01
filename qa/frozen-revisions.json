@@ -101,5 +101,174 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/plaster/weathered-whitewashed-earthen-plaster"
+  },
+  {
+    "id": "mediterranean-barrel-clay-roof",
+    "name": "Old Clay Roof",
+    "category": "ceramic",
+    "description": "Moderately weathered overlapping convex terracotta caps over concave pans. Physical 230mm cap pitch, 300mm courses, 82.66mm measured relief. Mid-distance heightfield only; hollow profiles and eaves require actual geometry.",
+    "physical_size_m": [
+      0.92,
+      1.2
+    ],
+    "depth_m": 0.1,
+    "tags": [
+      "roof",
+      "clay",
+      "terracotta",
+      "barrel tile",
+      "architectural",
+      "tileable",
+      "pbr"
+    ],
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/ceramic/mediterranean-barrel-clay-roof"
+  },
+  {
+    "id": "natural-riven-black-slate",
+    "name": "Black Slate",
+    "category": "stone",
+    "description": "Unsealed, fine-to-moderately riven charcoal slate, broad coherent stepped cleavage terraces, irregular fractured edges and restrained fine mineral grain. 600 mm repeat; measured 2.578 mm total physical relief.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.6,
+      0.6
+    ],
+    "depth_m": 0.005,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "slate",
+      "riven",
+      "stone",
+      "cleavage",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/stone/natural-riven-black-slate"
+  },
+  {
+    "id": "coarse-jute-sacking",
+    "name": "Burlap Fabric",
+    "category": "fabric",
+    "description": "Clean natural medium-weight commercial jute hessian, plain over-under weave, 11\u00d712 threads/inch nominal, variably twisted bundles and subtle flyaway fibers. True opacity and open holes. Not distressed sack-grade burlap.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.1016,
+      0.1016
+    ],
+    "depth_m": 0.00135,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "tags": [
+      "fabric",
+      "jute",
+      "hessian",
+      "open-weave",
+      "opacity",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "additional_maps": [
+      "opacity"
+    ],
+    "path": "materials/fabric/coarse-jute-sacking"
+  },
+  {
+    "id": "polished-white-marble",
+    "name": "White Marble",
+    "category": "stone",
+    "description": "Restrained low-vein polished white marble, Carrara-style fine gray interrupted veins, quiet pale calcite fields and subtle mineral clouds. 1.2m repeat; actual 8.55\u00b5m relief. Original material, not an exact quarry scan.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      1.2,
+      1.2
+    ],
+    "depth_m": 0.00011,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "marble",
+      "stone",
+      "white",
+      "polished",
+      "carrara style",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/stone/polished-white-marble"
+  },
+  {
+    "id": "light-aged-brass",
+    "name": "Aged Brass",
+    "category": "metal",
+    "description": "Light satin aged brass with subtle irregular brown chemical tarnish, tiny reaction-front mottling and fine multidirectional burnishing scuffs. Encoded relief only 11.526\u00b5m; clean non-flaking decorative metal. Metallic response is an effective single-layer approximation of thin tarnish, no independent lacquer coat.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.14,
+      0.14
+    ],
+    "depth_m": 6.5e-05,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "quick_sphere_preview": "quick-sphere.webp",
+    "tags": [
+      "metal",
+      "brass",
+      "patina",
+      "tarnish",
+      "burnished",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/metal/light-aged-brass"
   }
 ]

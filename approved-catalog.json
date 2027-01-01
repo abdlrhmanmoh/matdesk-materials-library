@@ -128,7 +128,7 @@
     "id": "coarse-jute-sacking",
     "name": "Burlap Fabric",
     "category": "fabric",
-    "description": "Clean natural medium-weight commercial jute hessian, plain over-under weave, 11\u00d712 threads/inch nominal, variably twisted bundles and subtle flyaway fibers. True opacity and open holes. Not distressed sack-grade burlap.",
+    "description": "Loose coarse natural jute burlap, improved subtly twisted broken fibers and irregular interlacings, variable yarn gauge, heathered beige-brown tone and fine stray fibers. 11\u00d712 threads/inch nominal; actual 1.123mm relief, true opacity. Front material only, no individual fiber geometry.",
     "license": "CC0-1.0",
     "engine": "matdesk 0.7.0",
     "physical_size_m": [
@@ -136,12 +136,12 @@
       0.1016
     ],
     "depth_m": 0.00135,
-    "graph": "material.matdesk",
-    "preview": "sphere.webp",
-    "sphere_preview": "sphere.webp",
-    "pathtraced_preview": "preview.webp",
-    "flat_preview": "flat.webp",
-    "oblique_preview": "oblique.webp",
+    "graph": "revisions/v2/material.matdesk",
+    "preview": "revisions/v2/sphere.webp",
+    "sphere_preview": "revisions/v2/sphere.webp",
+    "pathtraced_preview": "revisions/v2/preview.webp",
+    "flat_preview": "revisions/v2/flat.webp",
+    "oblique_preview": "revisions/v2/oblique.webp",
     "tags": [
       "fabric",
       "jute",
@@ -153,11 +153,16 @@
       "pbr"
     ],
     "status": "approved",
-    "review_file": "review.md",
-    "qa": "qa.json",
+    "review_file": "revisions/v2/review.md",
+    "qa": "revisions/v2/qa.json",
     "additional_maps": [
       "opacity"
     ],
+    "regression_id": "coarse-jute-sacking@v2",
+    "revision": 2,
+    "quality_audit": "revised",
+    "detail_preview": "revisions/v2/detail.webp",
+    "opacity_preview": "revisions/v2/opacity-proof.webp",
     "path": "materials/fabric/coarse-jute-sacking"
   },
   {
@@ -536,7 +541,7 @@
     "id": "natural-riven-black-slate",
     "name": "Black Slate",
     "category": "stone",
-    "description": "Unsealed, fine-to-moderately riven charcoal slate, broad coherent stepped cleavage terraces, irregular fractured edges and restrained fine mineral grain. 600 mm repeat; measured 2.578 mm total physical relief.",
+    "description": "Unsealed riven black slate, improved directional broad laminae and elongated irregular angular cleavage boundaries, fine mineral striae and charcoal variation. 600mm repeat; actual 2.52mm measured relief.",
     "license": "CC0-1.0",
     "engine": "matdesk 0.7.0",
     "physical_size_m": [
@@ -544,13 +549,13 @@
       0.6
     ],
     "depth_m": 0.005,
-    "graph": "material.matdesk",
-    "preview": "sphere.webp",
-    "sphere_preview": "sphere.webp",
-    "pathtraced_preview": "preview.webp",
-    "flat_preview": "flat.webp",
-    "oblique_preview": "oblique.webp",
-    "detail_preview": "detail.webp",
+    "graph": "revisions/v2/material.matdesk",
+    "preview": "revisions/v2/sphere.webp",
+    "sphere_preview": "revisions/v2/sphere.webp",
+    "pathtraced_preview": "revisions/v2/preview.webp",
+    "flat_preview": "revisions/v2/flat.webp",
+    "oblique_preview": "revisions/v2/oblique.webp",
+    "detail_preview": "revisions/v2/detail.webp",
     "tags": [
       "slate",
       "riven",
@@ -561,8 +566,11 @@
       "pbr"
     ],
     "status": "approved",
-    "review_file": "review.md",
-    "qa": "qa.json",
+    "review_file": "revisions/v2/review.md",
+    "qa": "revisions/v2/qa.json",
+    "regression_id": "natural-riven-black-slate@v2",
+    "revision": 2,
+    "quality_audit": "revised",
     "path": "materials/stone/natural-riven-black-slate"
   },
   {
@@ -923,7 +931,7 @@
     "id": "mediterranean-barrel-clay-roof",
     "name": "Old Clay Roof",
     "category": "ceramic",
-    "description": "Moderately weathered overlapping convex terracotta caps over concave pans. Physical 230mm cap pitch, 300mm courses, 82.66mm measured relief. Mid-distance heightfield only; hollow profiles and eaves require actual geometry.",
+    "description": "Moderately weathered Mediterranean barrel clay roof: revised varied buff/salmon/russet fired clay and patchy mineral/biological weathering on the cap and pan profile. 920\u00d71200mm repeat, 230mm cap pitch, 300mm course, 86.38mm measured relief. Mid-distance heightfield only; no hollow eave or side geometry.",
     "physical_size_m": [
       0.92,
       1.2
@@ -940,16 +948,19 @@
     ],
     "license": "CC0-1.0",
     "engine": "matdesk 0.7.0",
-    "graph": "material.matdesk",
-    "preview": "sphere.webp",
-    "sphere_preview": "sphere.webp",
-    "pathtraced_preview": "preview.webp",
-    "flat_preview": "flat.webp",
-    "oblique_preview": "oblique.webp",
-    "detail_preview": "detail.webp",
+    "graph": "revisions/v2/material.matdesk",
+    "preview": "revisions/v2/sphere.webp",
+    "sphere_preview": "revisions/v2/sphere.webp",
+    "pathtraced_preview": "revisions/v2/preview.webp",
+    "flat_preview": "revisions/v2/flat.webp",
+    "oblique_preview": "revisions/v2/oblique.webp",
+    "detail_preview": "revisions/v2/detail.webp",
     "status": "approved",
-    "review_file": "review.md",
-    "qa": "qa.json",
+    "review_file": "revisions/v2/review.md",
+    "qa": "revisions/v2/qa.json",
+    "regression_id": "mediterranean-barrel-clay-roof@v2",
+    "revision": 2,
+    "quality_audit": "revised",
     "path": "materials/ceramic/mediterranean-barrel-clay-roof"
   },
   {
@@ -1166,7 +1177,7 @@
     "id": "polished-white-marble",
     "name": "White Marble",
     "category": "stone",
-    "description": "Restrained low-vein polished white marble, Carrara-style fine gray interrupted veins, quiet pale calcite fields and subtle mineral clouds. 1.2m repeat; actual 8.55\u00b5m relief. Original material, not an exact quarry scan.",
+    "description": "Restrained polished Carrara-style white marble improved with long anchored directional gray veins and discontinuous branching splays over pale calcite clouds. 1.2m tile, actual 8.86\u00b5m relief, not exact quarry replication.",
     "license": "CC0-1.0",
     "engine": "matdesk 0.7.0",
     "physical_size_m": [
@@ -1174,13 +1185,13 @@
       1.2
     ],
     "depth_m": 0.00011,
-    "graph": "material.matdesk",
-    "preview": "sphere.webp",
-    "sphere_preview": "sphere.webp",
-    "pathtraced_preview": "preview.webp",
-    "flat_preview": "flat.webp",
-    "oblique_preview": "oblique.webp",
-    "detail_preview": "detail.webp",
+    "graph": "revisions/v2/material.matdesk",
+    "preview": "revisions/v2/sphere.webp",
+    "sphere_preview": "revisions/v2/sphere.webp",
+    "pathtraced_preview": "revisions/v2/preview.webp",
+    "flat_preview": "revisions/v2/flat.webp",
+    "oblique_preview": "revisions/v2/oblique.webp",
+    "detail_preview": "revisions/v2/detail.webp",
     "tags": [
       "marble",
       "stone",
@@ -1191,8 +1202,11 @@
       "pbr"
     ],
     "status": "approved",
-    "review_file": "review.md",
-    "qa": "qa.json",
+    "review_file": "revisions/v2/review.md",
+    "qa": "revisions/v2/qa.json",
+    "regression_id": "polished-white-marble@v2",
+    "revision": 2,
+    "quality_audit": "revised",
     "path": "materials/stone/polished-white-marble"
   },
   {
@@ -1793,7 +1807,7 @@
     "id": "light-aged-brass",
     "name": "Aged Brass",
     "category": "metal",
-    "description": "Light satin aged brass with subtle irregular brown chemical tarnish, tiny reaction-front mottling and fine multidirectional burnishing scuffs. Encoded relief only 11.526\u00b5m; clean non-flaking decorative metal. Metallic response is an effective single-layer approximation of thin tarnish, no independent lacquer coat.",
+    "description": "Light burnished patinated brass with improved cool olive-gray, warm brown and copper chemical clouding, granular tide edges and fine directional scuffs. Actual relief 11.38\u00b5m, no separate lacquer coat or heavy historic oxidation claim.",
     "license": "CC0-1.0",
     "engine": "matdesk 0.7.0",
     "physical_size_m": [
@@ -1801,14 +1815,14 @@
       0.14
     ],
     "depth_m": 6.5e-05,
-    "graph": "material.matdesk",
-    "preview": "sphere.webp",
-    "sphere_preview": "sphere.webp",
-    "pathtraced_preview": "preview.webp",
-    "flat_preview": "flat.webp",
-    "oblique_preview": "oblique.webp",
-    "detail_preview": "detail.webp",
-    "quick_sphere_preview": "quick-sphere.webp",
+    "graph": "revisions/v2/material.matdesk",
+    "preview": "revisions/v2/sphere.webp",
+    "sphere_preview": "revisions/v2/sphere.webp",
+    "pathtraced_preview": "revisions/v2/preview.webp",
+    "flat_preview": "revisions/v2/flat.webp",
+    "oblique_preview": "revisions/v2/oblique.webp",
+    "detail_preview": "revisions/v2/detail.webp",
+    "quick_sphere_preview": "revisions/v2/quick-sphere.webp",
     "tags": [
       "metal",
       "brass",
@@ -1819,8 +1833,11 @@
       "pbr"
     ],
     "status": "approved",
-    "review_file": "review.md",
-    "qa": "qa.json",
+    "review_file": "revisions/v2/review.md",
+    "qa": "revisions/v2/qa.json",
+    "regression_id": "light-aged-brass@v2",
+    "revision": 2,
+    "quality_audit": "revised",
     "path": "materials/metal/light-aged-brass"
   },
   {

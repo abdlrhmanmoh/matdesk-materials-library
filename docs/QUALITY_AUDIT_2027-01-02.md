@@ -114,3 +114,11 @@ Rework candidates are pending separate independent review. The prior, approved r
 - **#20 Aerated Concrete**: original 7.6, rework V3 7.9, rework V4 8.1 PASS. [Current revision 2](../materials/masonry/pale-low-density-aac/revisions/v2/review.md) and [original recipe](../materials/masonry/pale-low-density-aac/material.matdesk). 2/11 resolved; both versions independently frozen.
 
 - **#22 Old Whitewashed Plaster**: original ~7.6–7.7, rework V2 8.0 PASS. [Current revision 2](../materials/plaster/weathered-whitewashed-earthen-plaster/revisions/v2/review.md) and [original recipe](../materials/plaster/weathered-whitewashed-earthen-plaster/material.matdesk). 3/11 resolved; both versions independently frozen.
+
+- **Old Clay Roof**: original 7.8, revised 8.2 PASS. [Current revision 2](../materials/ceramic/mediterranean-barrel-clay-roof/revisions/v2/review.md) and [original recipe](../materials/ceramic/mediterranean-barrel-clay-roof/material.matdesk).
+- **Black Slate**: original 7.8, revised 8.2 PASS. [Current revision 2](../materials/stone/natural-riven-black-slate/revisions/v2/review.md) and [original recipe](../materials/stone/natural-riven-black-slate/material.matdesk).
+- **Burlap Fabric**: original 7.6, revised 8.0 PASS. [Current revision 2](../materials/fabric/coarse-jute-sacking/revisions/v2/review.md) and [original recipe](../materials/fabric/coarse-jute-sacking/material.matdesk).
+- **White Marble**: original 7.7, revised 8.0 PASS. [Current revision 2](../materials/stone/polished-white-marble/revisions/v2/review.md) and [original recipe](../materials/stone/polished-white-marble/material.matdesk).
+- **Aged Brass**: original 7.6, revised 8.0 PASS. [Current revision 2](../materials/metal/light-aged-brass/revisions/v2/review.md) and [original recipe](../materials/metal/light-aged-brass/material.matdesk).
+
+**Audit outcome:** 8 of 11 flagged families now have independently approved improved revisions; the other three (Galvanized Steel, Corrugated Metal and Brushed Stainless Steel) remain deferred. Existing unchanged original artifacts and hashes are preserved for every revision. Zinc/corrugated need authentic growth morphology and resolution-stable region IDs (MDL-10 candidate confirmed); stainless waits for official anisotropy. No cosmetic pass, no rebaseline.
