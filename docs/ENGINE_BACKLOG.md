@@ -1,6 +1,6 @@
 # Matdesk — Material Library Stress-Test Backlog
 **Engine:** public Matdesk v0.7.0, Linux x86-64.  
-**Updated:** 2027-01-01 19:34 Cairo; 10 independently art-approved materials.  
+**Updated:** 2027-01-01 19:42 Cairo; 10 independently art-approved materials.  
 **Scope:** real authoring and rendering friction, not general art-direction critique. A poor graph result is not automatically an engine bug.
 
 ## Confirmed engine bugs
@@ -103,6 +103,26 @@ The independent reviewer flagged normal-map x-edge/global-interior average ratio
 - **Related MDL-07 evidence:** A controlled same-seed `@Aggregate(size=.0533,sand=0,angular=.96)` mask at 512 had about 17.1%/30.9%/44.5% coverage for count 1400/2800/4500; `@Chippings(count=780,size=.0533,uneven=.30)` about 45.0%. These are actual expected packing outcomes, not defects; an explicit exposed aggregate coverage/size-distribution control or diagnostic would simplify reference matching.
 - **Related MDL-08 evidence:** Honed terrazzo AO was nearly uniform. The 512 global seam ratio was 14.60 despite no visible repeat seam; 2048 measured mean AO edge differences only 0.01465/0.01416 on an 8-bit scale, interior mean ~0.00667/~0.00673. Report absolute differences beside ratios to avoid alarming on tiny denominators.
 
+
+### MDL-12 — Continuous quartersawn timber surface and medullary-ray anatomy (P2 feature/documentation request, 2027-01-01)
+- **Observed v0.7.0:** `@WoodGrain` is documented for placement coordinates from Planks/Herringbone, with `arch=0` for straight quarter-sawn grain. A continuous uninterrupted one-board material (no plank boundaries) must use a different periodic construction: feeding raw `u()/v()` ramps directly caused the engine's useful tile warning.
+- **Minimal repro:**
+  ```
+  matdesk 1
+  graph ContinuousQuarterSaw()
+  surface(width=.28,height=.28,depth=.00065)
+  g=@WoodGrain(id=1,px=u()-.5,py=v()-.5,seed=87,rings=57,arch=0,knots=0,ragged=.71,fibers=820,board=1)
+  out base_color=gradient_map(g.fiber_tone,srgb(126,94,60),srgb(224,191,148))
+  out height=g.height
+  out roughness=.55
+  out metallic=0
+  out normal=normal(height,$surface.scale)
+  out ao=1
+  ```
+  `matdesk repro.matdesk --view flat 512 result.png` succeeds but warns: `g.height: breaks the tile. The edges of normal, height do not meet... It happens inside WoodGrain, at sample. A ramp of u() or v() arrives here without coming round.` This is a correctly reported authoring limitation, not a crash or a claim that WoodGrain fails with its documented placement inputs.
+- **Workaround:** Whole-repeat `fract(u()*N + periodic warp)` for annual rings, anisotropic periodic noise and warped Voronoi distance for longitudinal vessel pores; original scatter/stamp ray flecks for radial wood anatomy. Native previews of revised graph no longer emit the warning.
+- **Proposal:** Document a supported seamless continuous radial/tangential timber workflow or provide a periodic single-board mode with coherent cell orientation. Consider a ring-porous oak/ash anatomy extension with localized earlywood vessels, medium/short cluster scale, ray-fleck direction and width/density, and differentiated optical/roughness response. Validate realistic anatomy with real reference photos, repeat across edges and fixed-engine determinism; do not classify imperfect art as an engine defect.
+
 ## Material-by-material stress-test log
 
 Update this log as every new material is reviewed and approved; record a new issue only if evidence supports it. Older issues can be re-tested and closed against newer engine releases. Failed art directions are not engine defects.
@@ -125,3 +145,5 @@ Update this log as every new material is reviewed and approved; record a new iss
 Pixel SHA-256 baselines for every approved graph at 512 and 2048 are recorded in [regression-baseline.json](../qa/regression-baseline.json). Native v0.7.0 re-export: **110/110 maps matched, 18/18 graph/resolution cases passed**. A deliberately modified single 16-bit height pixel (one sample increment) correctly failed, identifying the map and pixel delta with exit 1; baseline unchanged. See [regression contract](REGRESSION.md) and [verification proof](../qa/regression-proof.json). Record new approved materials alongside their graph and review; never silently refresh old hashes. The library workflow checks official public binaries; the engine maintainer can invoke the same suite from the existing pre-release check script on a freshly built candidate.
 
 Current baseline: **122 pixel fingerprints** across 10 approved graphs (512 + 2048). Original 110/110 matched on local and hosted GitHub Actions; all 12 newly recorded terrazzo hashes independently re-exported and matched locally without changing previous hashes.
+
+**Deferred study:** Quartersawn white oak V5 (7.8/10) was not published; the ray anatomy remained too graphic. MDL-12 records the verified continuous-surface limitation and a proposed timber anatomy extension, not an art failure labeled as a bug.
