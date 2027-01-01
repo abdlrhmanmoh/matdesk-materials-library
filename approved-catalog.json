@@ -1077,5 +1077,42 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/metal/steel-diamond-plate"
+  },
+  {
+    "id": "bamboo-slat-mat",
+    "name": "Bamboo Slat Mat",
+    "category": "organic",
+    "description": "Light Japanese-style bamboo placemat inner surface, with 3mm rod pitch, dark twisted bindings at 36mm pitch, longitudinal grain and transparent gaps. Actual 3.27mm relief; top-surface heightfield and opacity only, not full edge/underside geometry.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.144,
+      0.144
+    ],
+    "depth_m": 0.0036,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "additional_maps": [
+      "opacity"
+    ],
+    "tags": [
+      "bamboo",
+      "wood",
+      "mat",
+      "sudare",
+      "weave",
+      "opacity",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/organic/bamboo-slat-mat"
   }
 ]
