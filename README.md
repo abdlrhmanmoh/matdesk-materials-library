@@ -41,6 +41,10 @@ Independent reference and visual review: [Cream Vein-Cut Honed Travertine](mater
 
 Use [catalog.json](catalog.json) for discovery; filter `status: approved` for release-quality material recipes. [approved-catalog.json](approved-catalog.json) includes only approved entries. Each material directory contains its graph, metadata and previews. Run `matdesk <graph> --interface --json` to inspect available parameter names and types. All recipes are standalone; the only dependency is the Matdesk engine.
 
+## Engine stress-test backlog
+
+[ENGINE_BACKLOG.md](docs/ENGINE_BACKLOG.md) documents reproducible authoring gaps, performance findings, workarounds, proposed fixes and a material-by-material test log. Updated throughout library development.
+
 ## Quality
 
 Before a recipe is approved: study real photographed material references and physical proportions, render honest PBR previews and details, compare against the references, then obtain an independent visual review. Rework or reject mismatches. Technical tests alone are not a realism pass. Referenced photographs are not redistributed; the procedural assets remain original CC0 recipes.

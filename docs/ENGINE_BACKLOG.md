@@ -1,0 +1,103 @@
+# Matdesk — Material Library Stress-Test Backlog
+**Engine:** public Matdesk v0.7.0, Linux x86-64.  
+**Updated:** 2027-01-01 19:20 Cairo; 9 independently art-approved materials.  
+**Scope:** real authoring and rendering friction, not general art-direction critique. A poor graph result is not automatically an engine bug.
+
+## Confirmed engine bugs
+No new confirmed engine defect from the latest accepted materials so far. The DSL failures below are reproducible feature gaps, not crashes. Existing v0.6-era findings need re-testing against the current engine before being called current bugs.
+
+## P0/P1 — high-value feature requests
+
+### MDL-01 — Field-driven smoothstep thresholds (P1)
+- **Observed:** While constructing per-granule/per-pore varying radii, a field argument in `smoothstep` is rejected. Signature is `smoothstep(input:gray, low:number, high:number)`.
+- **Minimal repro (`matdesk 1`):**
+  ```
+  graph DynamicSmoothstep()
+  threshold = noise(5,4)
+  field = noise(6,10)
+  out result = smoothstep(field,threshold*.5,threshold)
+  ```
+  `matdesk --error-format json repro.matdesk --interface` exits 1: expected number; no field can stand here.
+- **Workaround:** Normalize by `max(threshold,epsilon)`, then fixed-threshold smoothstep. This is sufficient for many radius masks but less general.
+- **Proposal:** Accept number or gray field for low/high; define behavior for equal, reversed, and invalid per-pixel bounds. Preserve existing scalar behavior, SIMD paths and determinism. Add map-vs-scalar parity tests. Useful for material growth, wear and variable-size pores.
+
+### MDL-02 — Elementary periodic functions (P1)
+- **Observed:** `sin` is not an operation in v0.7.0. Repro: `out result = sin(u()*6.283185307)` inside a graph; `--interface` exits 1: invalid operation sin. The initial ceramic attempt required a polynomial alternative. 
+- **Proposal:** `sin`, `cos`, `atan2` and documented radians/deg, with periodic-coordinate and scalar/field parity. Especially valuable for arc, wave, spiral, radial/organic pattern construction by agents. Audit existing analogous operators first; no blanket request to recreate features.
+
+### MDL-03 — First-class scallop/fish-scale placement (P1)
+- **Observed:** The early fish-scale graph had false straight horizontal row seams. A correct independently authored 120×107mm interlocking scallop uses odd/even elliptical arc regions plus modulo-stable IDs and endpoint distance formulas. Current ceramic graph has 425 evaluated steps in 512 previews (including nested Crazing and normal/AO), and ~25 lines are just placement logic.
+- **Proposal:** A documented `@Scales` / `@Scallops` generator with `id, px, py, edge, row, column`; controls for count, arc aspect, interlocking staggering, physical joint and orientation; periodic IDs and actual edge distance. Test known tessellation, no artificial row seams, changing physical aspect and 2×2 continuity. Review candidate graph before incorporating its original mathematical construction.
+
+### MDL-04 — Physical-unit helper for placement operators (P1)
+- **Observed:** `@Hexagons(columns,pairs,joint)` expresses joint in tile widths; docs suggest pairs≈.58×columns, but no aspect param. Translating physical 250mm pavers and 3.6mm joints requires arithmetic and near-regular ratio selection. Rubber needed explicit 32mm pitch / 25mm diameter formulas.
+- **Proposal:** Optional geometry helpers for nominal physical pitch/width, shape aspect and joint millimeters, or tool/metadata output of actual resulting per-piece dimensions. Preserve existing compact normalized parameters. Test against geometry anchors at multiple material surface aspects.
+
+### MDL-05 — Batch preview/export without reevaluating the same graph (P1)
+- **Observed:** Separate CLI `--view sphere 512` and `--view flat 512` on current 425-step scallop graph each cook the graph. One measured 4-thread run: sphere 1.07s total / 0.53s node work / 37 MiB; flat 0.57s / 0.35s node work / 37 MiB. These are individual noncontrolled timings, not claims of benchmark regression. Native `--view quad` and `--final maps=FOLDER` already help and should be reused where appropriate.
+- **Proposal:** One multi-output invocation with separate sphere/flat/oblique/tiled image files, optional 1K/2K PBR export and exact reusable cache. Material library QA currently needs distinct files and images. Support predictable export manifest. Avoid rebuilding existing MCP caching logic; leverage existing cache. Measure paired before/after and output parity.
+
+## P2 — authoring and QA
+
+### MDL-06 — Renderer-aware preview defaults/controls
+The same physically black rubber can look washed-out silver at an overexposed near-specular light position or almost black at other angles. `--final` already has sky/lamp/exposure and displacement; fast `--view` has limited controls. Consider shareable neutral material preview lighting presets, standardized sphere thumbnail framing and optional exposure/roughness presentation controls in fast view. Do not force artistic previews or alter maps. The library uses sphere thumbnails, supplementary ground render remains valuable.
+
+### MDL-07 — Compressed particulate material primitive
+Initial `@Aggregate` behaves as intended for stones embedded in binder, but gives too much binder for pressed cork; successful cork rework combines dense `@Chippings` and filler, compressed relief and independent fine cellular grain. A future `@PressedGranules` or broader existing primitive extension could expose granule size distribution, angularity, packing, pressure/flatness and interstitial fine material. This is new feature, not existing node bug.
+
+### MDL-08 — Seam diagnostics should distinguish intrinsic periodic geometry
+The independent reviewer flagged normal-map x-edge/global-interior average ratio 4.585 at 512 for basalt hex tiles. At 1024 absolute edge jump 10.04 is lower than comparable legitimate interior vertical joints (10.7–12.27); at 2048 normal x seam ratio .522. Visual 2×2 clean. This is **not an engine seam bug**; it is a limitation of naive QA metrics. A robust seam test compares like-to-like local edges or reports absolute jump, resolution, expected periodic geometry and global ratio together. Preserve exact case for any future `look(check=...)`/QA metric changes.
+
+## Related development discipline
+- Real measured references before authoring, procedural graphs only; independent visual acceptance separately.
+- Repeat maps byte-identically; seed and meaningful parameter edits must change appropriate channels, not unrelated channels.
+- Keep actual confirmed defects, proposed ops and workflow suggestions in separate sections.
+- Keep this authoring backlog distinct from the engine issue tracker; promote validated findings after maintainer review.
+
+## Follow-up from continued stress test — 2027-01-01 18:51 Cairo
+
+### MDL-09 — Sub-percent granular flecks / spatter (P2)
+- **Observed v0.7.0:** `@Spatter(seed=..., count=120, size=.0035, mist=.5)` rejects `size=.0035`: expected 0.01..=0.17. `--inspect Spatter` confirms largest drop minimum 1% of tile. On a 210mm recycled kraft sheet, a 1% largest drop is 2.1mm, larger than the intended tiny embedded flecks (sub-mm).
+- **Workaround:** A sparse high-density Voronoi distance mask gated by per-cell shade creates sub-mm spots; use existing scatter operations where suitable. Doesn't provide the same diameter/distribution control as Spatter.
+- **Proposal:** Allow smaller safe size on Spatter (if sub-pixel filtering is robust) or offer an explicitly scale-aware micro-inclusion/speckle scatter tool with physically meaningful size and density, robust min/max across resolutions. This is a reproducible range limitation, not a crash or defect.
+- **Positive validation:** The new open-weave hessian graph produces true `opacity.png` in addition to six PBR maps, all 2048², deterministic 512 output. Default open areas 9.31% fully transparent, 80.63% fully opaque, remainder soft fiber edges. This is functioning capability, not a missing feature.
+
+### MDL-10 — Stable full-coverage Voronoi crystal regions (P1/P2; 2027-01-01 19:03 Cairo)
+- **Observed v0.7.0:** Voronoi exposes `near, second, gap, smooth, shade, facet, border`, but does not directly return a region map or stable cell-local coordinates. Galvanized zinc crystal/dendrite authoring required `flood_fill(smoothstep(border,.035,.060))` then `region_map` per crystal. Raster fill necessarily introduces a large background gap and can merge/split tiny labels as the resolution changes.
+- **Minimal reproducible case:** 
+  ```
+  matdesk 1
+  graph RegionResolutionProbe(seed: int=51)
+  e = voronoi($seed+3,18,jitter=1,output=border)
+  reg = flood_fill(smoothstep(e,.035,.060))
+  out value = region_value(reg,what=index)/512
+  ```
+  Render `matdesk --bits 16 repro.matdesk value N N labels.png`, count unique nonzero grayscale values (distinct encoded integer IDs) and fraction zero. Actual same-seed results:
+
+  | N | Nonzero labels | Background area |
+  |---:|---:|---:|
+  | 256 | 328 | 18.037% |
+  | 512 | 324 | 18.042% |
+  | 1024 | 328 | 18.029% |
+  | 2048 | 326 | 18.038% |
+
+  These are observed raster topology variations; not a determinism failure at a fixed resolution, and flood-fill is behaving as a raster-connected operation. The background is a deliberate authoring mask, not a Voronoi engine bug.
+- **Existing workaround:** `nearest_source(smoothstep(border,.035,.060),region_map(...))` fills the artificial outline, yielding more credible contiguous zinc crystals. It does not make region identities resolution-independent.
+- **Proposal:** A first-class Voronoi region output or documented exact lattice cell ID, center/local coordinates, domain orientation, support for stable `region_map` and wrapped cell identity without threshold gaps. Under same seed and density, verify no background, unchanged cell IDs/local frames across 256/512/2K, edge continuity, consistent per-cell random values. This would also help rocks, ceramic glaze crystals, aggregate, cells and natural pattern generation.
+
+
+## Material-by-material stress-test log
+
+Update this log as every new material is reviewed and approved; record a new issue only if evidence supports it. Older issues can be re-tested and closed against newer engine releases. Failed art directions are not engine defects.
+
+| Approved material | Review | Engine feedback / outcome |
+|---|---:|---|
+| Cream Vein-Cut Honed Travertine | 8.5 | MDL-01 field-driven thresholds; procedural stratification verified |
+| Low-Profile Coin Stud Rubber | 8.5 | MDL-04 physical placement; MDL-06 lighting |
+| Sawn Grey Basalt Hex Paving | 8.3 | MDL-04, MDL-08 seam-metric comparison |
+| Pressed Agglomerated Cork | 8.5 | MDL-07 compression/packing control |
+| Handmade-Style Crackle Glazed Scallop Ceramic | 8.5 | MDL-02/03 scallop construction, MDL-05 preview workflow |
+| Clean Open-Weave Jute Hessian | 8.2 | Positive: actual 2K opacity and deterministic export |
+| Light Recycled Kraft Cardstock | 8.3 | MDL-09 sub-percent micro-flecks |
+| Large-Spangle Galvanized Zinc Steel | 8.1 | MDL-10 stable crystal regions; nearest-source workaround |
+| Reclaimed Red Clay Brick & Lime Pointing | 8.2 | MDL-08 reaffirmed (joint-edge comparison); no new confirmed defect |
