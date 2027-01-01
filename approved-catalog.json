@@ -663,5 +663,40 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/masonry/pale-low-density-aac"
+  },
+  {
+    "id": "adherent-weathering-steel",
+    "name": "Orange-Brown Weathering Steel Patina",
+    "category": "metal",
+    "description": "Intermediate adherent weathering-steel (Corten-like) orange-brown oxide patina, softly mottled rust-colored spots and fine dense granular oxide. Fully oxidized nonmetallic surface, no thick exfoliating flakes. 300mm repeat and 171µm measured relief.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.3,
+      0.3
+    ],
+    "depth_m": 0.00045,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "weathering-steel",
+      "corten-like",
+      "oxide",
+      "patina",
+      "rust",
+      "metal",
+      "procedural",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/metal/adherent-weathering-steel"
   }
 ]

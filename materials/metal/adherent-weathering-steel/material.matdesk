@@ -1,0 +1,35 @@
+# Original moderate weathering-steel architectural patina, adherent oxide not crumbling rust.
+# One 300mm square unclad surface; oxide entirely covers the underlying steel.
+matdesk 1
+graph WeatheringSteelAdherentPatina(
+ seed: int=52 "Oxide distribution",
+ maturity: number 0..1=.66 "Darker mature patina",
+ texture: number 0..1=.68 "Fine oxide texture",
+ russet: color=srgb(132,62,24) "Rust brown"
+)
+surface(width=.30,height=.30,depth=.00045)
+# Broad exposure variation and fine adherent crystalline oxide, not large peeling paint sheets.
+rust=@Rust(seed=$seed,scale=11,amount=.88,spots=.84,drip=.18,pits=.32)
+broad=fractal($seed+1,7,8,octaves=4,roughness=.57)
+cluster=fractal($seed+2,75,83,octaves=5,roughness=.67)
+grain=fractal($seed+3,290,octaves=4,roughness=.75)
+fine=fractal($seed+4,610,octaves=3,roughness=.76)
+poreNear=voronoi($seed+5,244,jitter=.94,output=near)
+poreId=voronoi($seed+5,244,jitter=.94,output=shade)
+pit=(1-smoothstep(poreNear,.023,.24))*smoothstep(poreId*.58+cluster*.42,.56,.84)
+# Fine russet-orange and dark iron oxide mixed over the panel, softly weathered blotches.
+tone=clamp(.51+(rust.tone-.5)*.29+(broad-.5)*.31+(cluster-.5)*.50+(grain-.5)*.34+(fine-.5)*.20-($maturity-.5)*.24,0,1)
+oxide=gradient_stops(tone,.03,srgb(58,32,21),.24,srgb(98,46,22),.48,russet,.72,srgb(177,84,26),.98,srgb(200,117,43))
+dark=smoothstep(cluster*.45+grain*.36+rust.tone*.19,.68,.86)
+spotD=voronoi($seed+6,195,jitter=.94,output=near)
+spotID=voronoi($seed+6,195,jitter=.94,output=shade)
+spot=(1-smoothstep(spotD/(.08+spotID*.43),.62,1))*smoothstep(cluster*.49+spotID*.51,.44,.81)
+bright=smoothstep(grain*.54+fine*.29+rust.tone*.17,.58,.80)
+out base_color=blend(blend(oxide,srgb(71,37,21),clamp(dark*.32+spot*.55+pit*.20,0,1)),srgb(192,99,31),bright*.39)
+# Low-profile adherent oxide, no need to bake relief or paint specular highlights.
+h=clamp(.55+(cluster-.5)*.16*$texture+(grain-.5)*.24*$texture+(fine-.5)*.09*$texture+(broad-.5)*.065-pit*.18*$texture-spot*.07*$texture,0,1)
+out height=h
+out roughness=clamp(.78+(tone-.5)*.11+(grain-.5)*.12+pit*.10,.60,.95)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0008,$surface.scale)
