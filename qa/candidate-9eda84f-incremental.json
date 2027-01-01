@@ -2250,9 +2250,123 @@
       },
       "size": 2048,
       "status": "pass"
+    },
+    {
+      "elapsed_seconds": 0.199,
+      "failures": [],
+      "id": "painted-embossed-wallpaper",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "5bb4236c9a0ef4284d9926e39b970256a32cddabf4977bc55ebdf9c0d76c8386",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "7b1ac3ce943326c0fcc2ef23e409484895d1ea4d5deb539bbc5a17fb6b1c6897",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "a68c74b464f15a549421ca5c0c8da92d0a931a0253b4be89f983d390656098db",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "1e03b4c1d9cd2b8e0650dc7b6a78f093b818c96c719b5eb8d6d142985ecbc9be",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "17879f59c2f31f8e805b5315751a4a3566fcc4028c61b19576bab7b920883c43",
+          "png_color_type": 0,
+          "width": 512
+        }
+      },
+      "size": 512,
+      "status": "pass"
+    },
+    {
+      "elapsed_seconds": 2.856,
+      "failures": [],
+      "id": "painted-embossed-wallpaper",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "e10cfe84b29dcf638ba8f603a7d16e2f18b839ff7bf549e778f1c8790a1c2446",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "3acd6b5e733b0fac01966ddfe039481325c2c18d82f77358afe69b4f9bcbe134",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "b5724fad7d0422283baad1f1c265f2ab83c6b4e3c47586720ff9b9961b351061",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "dfc7953ceadbb7876bda8c4b697f966140964f82f2b348e1a372c51dfce24022",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "071153261480ba5d6d886345177879f55222cfc9f54ba9fb1114e9d6e205db12",
+          "png_color_type": 0,
+          "width": 2048
+        }
+      },
+      "size": 2048,
+      "status": "pass"
     }
   ],
-  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 690 exact fingerprints, 112/112 cases.",
+  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 702 exact fingerprints, 114/114 cases.",
   "engine": {
     "binary_sha256": "5a11f61235e0f546c9343c3fc759f47b41b5b3aedd667ac3450350a8ec2c1062",
     "version": "matdesk 0.7.0"
@@ -2274,6 +2388,7 @@
     "natural-cane-webbing",
     "old-laid-paper",
     "orange-peel-painted-wall",
+    "painted-embossed-wallpaper",
     "peeling-red-painted-steel",
     "sandstone-pavers",
     "white-penny-round-tiles",
@@ -2286,10 +2401,10 @@
   ],
   "status": "pass",
   "summary": {
-    "cases": 38,
+    "cases": 40,
     "failed": 0,
-    "maps_compared": 238,
+    "maps_compared": 250,
     "new_baselines": 0,
-    "passed": 38
+    "passed": 40
   }
 }

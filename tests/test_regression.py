@@ -1,4 +1,5 @@
 import sys
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -6,7 +7,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from regression import pixels, pixel_delta, material_maps
+from regression import pixels, pixel_delta, material_maps, load_catalog
 
 
 class PixelRegressionTests(unittest.TestCase):
@@ -52,6 +53,29 @@ class PixelRegressionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "expected 8x8"):
                 material_maps(p, {"height"}, 8)
 
+
+    def test_frozen_graph_and_latest_revision_are_distinct(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "qa").mkdir()
+            mat = root / "materials" / "example"
+            (mat / "revisions" / "v2").mkdir(parents=True)
+            (mat / "material.matdesk").write_text("original")
+            (mat / "revisions" / "v2" / "material.matdesk").write_text("revised")
+            first = {"id": "example", "path": "materials/example", "graph": "material.matdesk",
+                     "status": "approved"}
+            current = dict(first, graph="revisions/v2/material.matdesk", regression_id="example@v2")
+            (root / "approved-catalog.json").write_text(json.dumps([current]))
+            (root / "qa/frozen-revisions.json").write_text(json.dumps([first]))
+            catalog = load_catalog(root)
+            self.assertEqual(set(catalog), {"example", "example@v2"})
+            self.assertEqual(catalog["example"]["path"], "materials/example/material.matdesk")
+            self.assertEqual(catalog["example@v2"]["path"], "materials/example/revisions/v2/material.matdesk")
+            self.assertNotEqual(catalog["example"]["graph_sha256"], catalog["example@v2"]["graph_sha256"])
+            self.assertEqual(catalog["example"]["family_id"], catalog["example@v2"]["family_id"])
+            (root / "qa/frozen-revisions.json").write_text(json.dumps([current]))
+            with self.assertRaisesRegex(ValueError, "Duplicate material ID"):
+                load_catalog(root)
 
 if __name__ == "__main__":
     unittest.main()

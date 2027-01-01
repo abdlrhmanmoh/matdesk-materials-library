@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -109,19 +110,31 @@ def pixel_delta(baseline: Path, candidate: Path) -> dict:
 
 
 def load_catalog(root: Path) -> dict:
-    entries = json.loads((root / "approved-catalog.json").read_text(encoding="utf-8"))
+    active = json.loads((root / "approved-catalog.json").read_text(encoding="utf-8"))
+    families = [e["id"] for e in active]
+    if len(families) != len(set(families)):
+        raise ValueError("Duplicate active material family ID")
+    legacy_path = root / "qa/frozen-revisions.json"
+    frozen = json.loads(legacy_path.read_text(encoding="utf-8")) if legacy_path.exists() else []
+    # Family IDs remain stable for discovery. Frozen recipes keep their exact
+    # original path and key; intentional new art revisions get new regression IDs.
     cat = {}
-    for e in entries:
+    for e in active + frozen:
         if e.get("status") != "approved":
-            raise ValueError(f"Nonapproved material in approved-catalog: {e.get('id')}")
-        mid = e["id"]
+            raise ValueError(f"Nonapproved recipe in regression catalogs: {e.get('id')}")
+        family = e["id"]
+        if family not in families:
+            raise ValueError(f"Frozen recipe has no active family: {family}")
+        mid = e.get("regression_id", family)
+        if not isinstance(mid, str) or (mid != family and not re.fullmatch(re.escape(family) + r"@v(?:[2-9]|[1-9][0-9]+)", mid)):
+            raise ValueError(f"Invalid regression ID for {family}: {mid}")
         if mid in cat:
             raise ValueError(f"Duplicate material ID: {mid}")
         graph = (root / e["path"] / e["graph"]).resolve()
         if not graph.is_relative_to(root) or not graph.is_file():
             raise ValueError(f"Graph missing or outside repository: {mid}")
         expected = STANDARD_MAPS | set(e.get("additional_maps", []))
-        cat[mid] = {"graph": graph, "path": str(graph.relative_to(root)),
+        cat[mid] = {"graph": graph, "family_id": family, "path": str(graph.relative_to(root)),
                     "graph_sha256": digest(graph.read_bytes()), "map_names": expected}
     if not cat:
         raise ValueError("Approved catalog is empty")
@@ -187,10 +200,17 @@ def main() -> int:
     else:
         raise ValueError("No baseline found. Maintainer must record a reviewed reference first with --record-new.")
     records = baseline["materials"]
-    requested = set(args.material or catalog)
-    unknown = requested - set(catalog)
-    if unknown:
-        raise ValueError(f"Unknown material(s): {sorted(unknown)}")
+    # A material family selector checks every retained revision. A qualified
+    # regression ID (e.g. stone@v2) checks just that recipe.
+    requested = set(catalog) if not args.material else set()
+    for selector in args.material or []:
+        matches = {k for k, item in catalog.items() if item["family_id"] == selector}
+        if matches:
+            requested.update(matches)
+        elif selector in catalog:
+            requested.add(selector)
+        else:
+            raise ValueError(f"Unknown material(s): {selector}")
     sizes = sorted(set(args.size or SIZES))
     if args.record_new and sizes != list(SIZES):
         raise ValueError("Recording requires both baseline resolutions")

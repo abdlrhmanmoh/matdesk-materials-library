@@ -1918,5 +1918,38 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/plastic/woven-polypropylene-sack"
+  },
+  {
+    "id": "painted-embossed-wallpaper",
+    "name": "Embossed Wallpaper",
+    "category": "paper",
+    "description": "Painted ivory embossed wallcovering with original double-lozenge frames and abstract four-petal motifs at 42.43mm rotated cell pitch, fine paper/paint texture and matte reflectance. Measured actual relief range 0.394mm. Editable motif relief and paint color, no copied commercial pattern.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.24,
+      0.24
+    ],
+    "depth_m": 0.00072,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "paper",
+      "wallpaper",
+      "embossed",
+      "decorative",
+      "ivory",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/paper/painted-embossed-wallpaper"
   }
 ]

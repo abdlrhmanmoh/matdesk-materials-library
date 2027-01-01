@@ -25,7 +25,7 @@ To report numerical pixel differences for a failed channel, provide the original
 python tools/regression.py --engine /path/to/candidate --reference-engine /path/to/reference
 ```
 
-This regenerates the old map for failed cases and only computes a delta if it reproduces the recorded baseline hash. No silently accepted epsilon, no automatically rewritten baselines. If a graph or output change is deliberate, review it explicitly and update the affected approved graph and baseline as a separately reviewed compatibility change. Do not reset hashes merely to obtain a green check.
+This regenerates the old map for failed cases and only computes a delta if it reproduces the recorded baseline hash. No silently accepted epsilon, no automatically rewritten baselines. If a graph change is deliberate, retain the old recipe and its existing hashes and record a separate versioned revision as described below. Do not reset hashes merely to obtain a green check.
 
 ## Add an independently approved material
 
@@ -36,6 +36,15 @@ python tools/regression.py --engine /path/to/verified/reference/matdesk --record
 ```
 
 This appends missing approved IDs only, requires both resolutions, refuses changed or removed existing graph IDs, and never overwrites old hashes. If the provided executable differs from the reference executable, it checks all previously recorded graph outputs before recording newly approved materials. Commit the material graph, reference/QA notes, manifest, baseline and the per-material update to the [engine backlog](ENGINE_BACKLOG.md) together.
+
+
+## Intentional artistic revisions after second-pass review
+
+An improvement to a recipe is not an engine regression. Preserve the original graph in its original repository path, including any previous revision paths, and preserve every existing baseline record unchanged. Keep the active material family ID stable and point its catalog graph and preview metadata at an independently approved new subdirectory such as revisions/v2/material.matdesk; provide regression_id such as family-id@v2. Add the old catalog entry (original graph path, original regression ID, additional_maps, status: approved) to qa/frozen-revisions.json. This archive is not another material in the approved discovery catalog.
+
+The full regression gate automatically checks active and frozen recipes together at both resolutions. --material family-id checks all retained versions of that family; --material family-id@v2 checks only that precise revision. --record-new appends just new recipe records. It continues to fail if any previously frozen graph path, SHA, map set or hash is missing or changes, even when invoked for a single revision. Do not count revised recipes as additional unique materials.
+
+Before merge, compare old and new previews with actual references, require a separate independent approval and meaningful improvement, verify both recipe versions on the existing official reference and candidate engine, and update catalog/README pointers and regression summaries atomically. Old direct graph and image links intentionally keep their original meaning.
 
 ## Continuous integration
 
