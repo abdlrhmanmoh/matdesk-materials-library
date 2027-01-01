@@ -1,6 +1,6 @@
 # Matdesk — Material Library Stress-Test Backlog
 **Engine:** public Matdesk v0.7.0, Linux x86-64.  
-**Updated:** 2027-01-01 19:46 Cairo; 11 independently art-approved materials.  
+**Updated:** 2027-01-01 19:54 Cairo; 12 independently art-approved materials.  
 **Scope:** real authoring and rendering friction, not general art-direction critique. A poor graph result is not automatically an engine bug.
 
 ## Confirmed engine bugs
@@ -123,6 +123,29 @@ The independent reviewer flagged normal-map x-edge/global-interior average ratio
 - **Workaround:** Whole-repeat `fract(u()*N + periodic warp)` for annual rings, anisotropic periodic noise and warped Voronoi distance for longitudinal vessel pores; original scatter/stamp ray flecks for radial wood anatomy. Native previews of revised graph no longer emit the warning.
 - **Proposal:** Document a supported seamless continuous radial/tangential timber workflow or provide a periodic single-board mode with coherent cell orientation. Consider a ring-porous oak/ash anatomy extension with localized earlywood vessels, medium/short cluster scale, ray-fleck direction and width/density, and differentiated optical/roughness response. Validate realistic anatomy with real reference photos, repeat across edges and fixed-engine determinism; do not classify imperfect art as an engine defect.
 
+
+### MDL-13 — Anisotropic material channels, export and preview (P1 feature request, 2027-01-01)
+- **Observed v0.7.0:** For No.4 satin brushed stainless steel, directional microgrooves and scalar roughness approximate the appearance, but true anisotropic specular lobes need a tangent direction and anisotropy strength (also useful for hair/fiber and brushed metals). Named generic graph outputs `anisotropy` and `anisotropy_rotation` are accepted by the DSL and exposed by `--interface --json`, but are not standard PBR export channels and do not affect the tested preview renderers.
+- **Minimal repro:**
+  ```
+  matdesk 1
+  graph AnisotropyProbe()
+  out base_color=srgb(185,188,190)
+  out roughness=.38
+  out metallic=1
+  out height=.5
+  out normal=normal(height,.0001)
+  out ao=1
+  out anisotropy=.7
+  out anisotropy_rotation=0
+  ```
+  `matdesk repro.matdesk --pbr 64 64 maps` produced six standard maps plus preview and metadata, **no anisotropy or rotation PNG**. `matdesk repro.matdesk anisotropy 64 64 aniso.png` succeeds as manual named-node export. Change only `anisotropy=.7` to `0`; compare actual outputs:
+  - `--view sphere 256`: both PNG files SHA-256 `d82d1392110251ab1768a807b1e595ec781506883254e19316095043d59782d0` (identical).
+  - `--final 256 256 ... shape=sphere maps=128 samples=24`: both SHA-256 `6137de0813f996735fa3eaecaf2e75a1f270cccf204a9536aab36543140174c3` (identical).
+  This is a missing documented material semantic, not a broken supported feature; generic outputs can be individually rendered.
+- **Proposal:** Define optional anisotropy strength and tangent rotation channels with documented conventions (including target-engine compatibility), export when explicitly present, implement anisotropic microfacet scattering in native fast and final renderers, and add reference scenes: identical roughness/color with different anisotropy strengths/rotations should visibly change highlight orientation/shape while zero reproduces legacy isotropic output exactly. Keep default/v0.7.0 graphs without anisotropy compatibility unchanged via the frozen regression suite. 
+- **Workaround:** Directional fine normal and roughness fields, or separately configured anisotropic BSDF in destination renderer; document approximation rather than exaggerating physical height or baking highlights into albedo.
+
 ## Material-by-material stress-test log
 
 Update this log as every new material is reviewed and approved; record a new issue only if evidence supports it. Older issues can be re-tested and closed against newer engine releases. Failed art directions are not engine defects.
@@ -140,11 +163,12 @@ Update this log as every new material is reviewed and approved; record a new iss
 | Reclaimed Red Clay Brick & Lime Pointing | 8.2 | MDL-08 reaffirmed (joint-edge comparison); no new confirmed defect |
 | Honed Cream Marble Terrazzo | 8.1 | MDL-11 measured polygon-mask cost; MDL-07/08 packing and near-uniform AO evidence; 12/12 new regression hashes verified |
 | Warm Fine-Sand Lime Plaster | 8.2 | No new engine defect; six 2K maps, clean repeat, 12/12 new regression hashes matched |
+| Clean Satin Brushed Stainless Steel | 8.0 | MDL-13 anisotropy export/render gap; physically restrained scalar-BSDF approximation, 12/12 hashes verified |
 
 ## Compatibility regression gate — 2027-01-01
 
 Pixel SHA-256 baselines for every approved graph at 512 and 2048 are recorded in [regression-baseline.json](../qa/regression-baseline.json). Native v0.7.0 re-export: **110/110 maps matched, 18/18 graph/resolution cases passed**. A deliberately modified single 16-bit height pixel (one sample increment) correctly failed, identifying the map and pixel delta with exit 1; baseline unchanged. See [regression contract](REGRESSION.md) and [verification proof](../qa/regression-proof.json). Record new approved materials alongside their graph and review; never silently refresh old hashes. The library workflow checks official public binaries; the engine maintainer can invoke the same suite from the existing pre-release check script on a freshly built candidate.
 
-Current baseline: **134 pixel fingerprints** across 11 approved graphs (512 + 2048). Previous 122/122 matched on hosted GitHub Actions. All 12 newly recorded plaster hashes independently re-exported and matched locally, previous hashes unchanged.
+Current baseline: **146 pixel fingerprints** across 12 approved graphs (512 + 2048). Previous 134/134 matched on hosted GitHub Actions. All 12 newly recorded stainless steel hashes independently re-exported and matched locally; previous hashes unchanged.
 
 **Deferred study:** Quartersawn white oak V5 (7.8/10) was not published; the ray anatomy remained too graphic. MDL-12 records the verified continuous-surface limitation and a proposed timber anatomy extension, not an art failure labeled as a bug.
