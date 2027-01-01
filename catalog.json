@@ -1412,5 +1412,40 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/masonry/concrete-block-wall"
+  },
+  {
+    "id": "corrugated-metal",
+    "name": "Corrugated Metal",
+    "category": "metal",
+    "description": "Clean regular-spangle galvanized steel roofing/cladding with round 76mm pitch, 18mm deep corrugations and dendritic zinc crystal response. 18.03mm actual height span. Surface material only, not a thin metal shell or eave geometry.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.456,
+      0.6
+    ],
+    "depth_m": 0.02,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "steel",
+      "metal",
+      "galvanized",
+      "corrugated",
+      "roof",
+      "cladding",
+      "zinc",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/metal/corrugated-metal"
   }
 ]
