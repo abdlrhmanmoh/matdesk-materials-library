@@ -5350,5 +5350,43 @@
       "transmission"
     ],
     "path": "materials/stone/polished-banded-agate"
+  },
+  {
+    "id": "blue-woven-tarpaulin",
+    "name": "Blue Woven Tarpaulin",
+    "category": "plastic",
+    "description": "Original royal-blue coated polyethylene tarp face, dense flat HDPE tapes beneath continuous glossy LDPE laminate, shallow checker weave imprint and very fine film scuffs. No open weave holes, seams, eyelets, folds, water or edges baked.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.1016,
+      0.1016
+    ],
+    "depth_m": 0.00028,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "scale_proof": "folded-proof.webp",
+    "tags": [
+      "tarpaulin",
+      "tarp",
+      "polyethylene",
+      "hdpe",
+      "ldpe",
+      "laminated",
+      "woven",
+      "blue",
+      "plastic",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/plastic/blue-woven-tarpaulin"
   }
 ]
