@@ -1,0 +1,46 @@
+# Original molded recycled paper pulp, lightly pressed, irregular entangled fibers.
+# Flat sheet surface material only; the geometry of an egg carton is not simulated.
+matdesk 1
+graph MoldedPaperPulp(
+ seed:int=638 "Recycled fiber variation",
+ pressed:number 0..1=.63 "Compression and smoothing",
+ flecks:number 0..1=.42 "Residual printed fragments",
+ paper:color=srgb(157,154,141) "Natural gray beige pulp"
+)
+surface(width=.10,height=.10,depth=.00072)
+# Short interwoven recycled cellulose, plus longer tangled loose pulp strands.
+short=@Felt(density=1,seed=$seed,count=75000,length=.015,width=.00056,curl=.63,kink=.67,along=.08,degrees=10,loose=.025,tall=.002)
+medium=@Felt(density=1,seed=$seed+1,count=7400,length=.034,width=.00090,curl=.75,kink=.72,along=.07,degrees=20,loose=.04,tall=.003)
+loose=@Fuzz(ground=.5,where=1,scale=$surface.scale,seed=$seed+2,count=3400,length=.022,width=.00062,lift=.011,curl=.86,kink=.68,degrees=15,loose=.7)
+# Pulp clumps of several sizes under the compressed web, partly flattened;
+# no regular fibrous fabric weave or large exposed chips.
+mac=fractal($seed+3,8,9,octaves=4,roughness=.65)
+clump=fractal($seed+4,47,55,octaves=4,roughness=.70)
+mat=fractal($seed+5,160,173,octaves=4,roughness=.67)
+micro=fractal($seed+6,460,480,octaves=3,roughness=.71)
+coarse=clamp(.54+(clump-.5)*.8+(mat-.5)*.40,0,1)
+lumpNoise=fractal($seed+15,31,39,octaves=4,roughness=.59)
+localLumps=smoothstep(lumpNoise,.46,.74)
+clumps=power(coarse,1.55)*(.66+localLumps*.34)
+voidD=voronoi($seed+7,171,output=near)
+voidK=voronoi($seed+7,171,output=shade)
+voids=(1-smoothstep(voidD+(mat-.5)*.12,.035,.25))*smoothstep(voidK,.79,.99)
+inkD=voronoi($seed+8,87,output=near)
+inkK=voronoi($seed+8,87,output=shade)
+spots=(1-smoothstep(inkD+(mat-.5)*.15,.035,.37))*smoothstep(inkK,.985,.998)*$flecks
+lightD=voronoi($seed+16,69,output=near)
+lightK=voronoi($seed+16,69,output=shade)
+lightSpots=(1-smoothstep(lightD+(mat-.5)*.12,.035,.36))*smoothstep(lightK,.982,.998)*$flecks
+bodyTone=clamp(.49+(mac-.5)*.22+(clumps-.45)*.15+(mat-.5)*.22+(micro-.5)*.12+(short.tone-.5)*short.mask*.20+(medium.tone-.5)*medium.mask*.20,0,1)
+body=gradient_stops(bodyTone,0,srgb(118,113,100),.5,paper,1,srgb(202,198,185))
+fiberTint=gradient_stops(medium.tone,0,srgb(102,98,87),.48,srgb(150,147,136),1,srgb(202,197,181))
+looseTint=gradient_stops(loose.tone,0,srgb(109,104,94),.5,paper,1,srgb(202,198,188))
+cluster=.21+.79*smoothstep(clump*.48+mac*.52,.36,.65)
+shive=loose.mask*smoothstep(loose.tone,.69,.89)
+inkBase=blend(blend(blend(blend(body,fiberTint,medium.mask*.25*cluster),looseTint,loose.mask*.39*cluster),srgb(99,95,84),voids*.13),srgb(75,76,70),spots*.79+shive*.12*cluster)
+out base_color=blend(inkBase,srgb(195,191,177),lightSpots*.72)
+out height=clamp(.45+(mac-.5)*.065+(clumps-.39)*(.47-.22*$pressed)+(localLumps-.5)*.095+(mat-.5)*(.17-.10*$pressed)+(micro-.5)*.028+(short.height-.5)*.065+(medium.height-.5)*.085+loose.mask*(.055-.037*$pressed)-voids*(.10-.04*$pressed),0,1)
+out roughness=clamp(.91-.14*$pressed+(micro-.5)*.085+(medium.tone-.5)*medium.mask*.039+voids*.04,.64,.99)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0008,$surface.scale)

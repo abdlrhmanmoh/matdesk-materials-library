@@ -4437,5 +4437,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/stone/white-quartzite"
+  },
+  {
+    "id": "molded-paper-pulp",
+    "name": "Molded Paper Pulp",
+    "category": "paper",
+    "description": "Original lightly compressed gray-beige molded recycled cellulose pulp, irregular compact clumps, subtle short embedded and curled fibers, sparse residual printed paper fragments. 100mm repeat, .47635mm actual relief. Neutral packaging surface only, no egg-carton geometry.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.1,
+      0.1
+    ],
+    "depth_m": 0.00072,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "paper",
+      "pulp",
+      "packaging",
+      "recycled",
+      "cellulose",
+      "molded",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/paper/molded-paper-pulp"
   }
 ]
