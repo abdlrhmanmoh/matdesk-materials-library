@@ -4296,5 +4296,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/masonry/broom-finished-concrete"
+  },
+  {
+    "id": "natural-mica-schist",
+    "name": "Natural Mica Schist",
+    "category": "stone",
+    "description": "Original silver-gray natural split mica-rich schist surface with wavy lamellar foliation, intergrown aligned platy silicates and pale compressed quartz lenses. 220mm repeat, 2.922mm actual encoded relief. Fine directional mineral sheen via normal/roughness; not loose detached geometry or a layered optical shader.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.22,
+      0.22
+    ],
+    "depth_m": 0.006,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "schist",
+      "mica",
+      "rock",
+      "stone",
+      "foliation",
+      "metamorphic",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/stone/natural-mica-schist"
   }
 ]
