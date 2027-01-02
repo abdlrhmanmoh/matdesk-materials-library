@@ -1,0 +1,33 @@
+{
+  "id": "diamond-quilted-fabric",
+  "name": "Diamond Quilted Fabric",
+  "category": "fabric",
+  "description": "Original lightly padded gray woven synthetic lining with continuous 35mm square diamond quilt chambers and 2.5mm machine stitches; individual thread bridges and punctures, slight asymmetric loft and fine woven grain. 197.990mm square repeat and 3.183mm encoded relief. Front-surface PBR only; larger cloth drape and backing are geometry.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.1979898987,
+    0.1979898987
+  ],
+  "depth_m": 0.005,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "fabric",
+    "quilt",
+    "stitched",
+    "lining",
+    "synthetic",
+    "upholstery",
+    "pbr",
+    "tileable"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}
