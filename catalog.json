@@ -3608,5 +3608,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/fabric/tatami-rush"
+  },
+  {
+    "id": "ribbed-clay-block",
+    "name": "Ribbed Clay Block",
+    "category": "masonry",
+    "description": "Unrendered wall face of vertically keyed extruded fired-clay hollow blocks, nominal 375x238mm face, 22 grooves, tight 2mm vertical dry seams and 10mm bed mortar. 1.131x0.992m repeat, 5.038mm encoded total relief. Generic new construction with light handling chips; no internal voids or structural specifications.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      1.131,
+      0.992
+    ],
+    "depth_m": 0.014,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "clay",
+      "brick",
+      "block",
+      "terracotta",
+      "masonry",
+      "construction",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/masonry/ribbed-clay-block"
   }
 ]

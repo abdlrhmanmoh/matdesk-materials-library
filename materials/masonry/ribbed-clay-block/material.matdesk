@@ -1,0 +1,61 @@
+# Original unrendered wall surface of vertically grooved extruded hollow clay masonry units.
+# Nominal 375x238mm front face, 2mm vertical seam, 10mm bed. No exposed internal cavities or model.
+matdesk 1
+graph RibbedClayBlock(
+ seed:int=2031 "Batch and laying variation",
+ wear:number 0..1=.18 "Light clay dust",
+ clay:color=srgb(187,112,76) "Fired orange clay"
+)
+surface(width=1.131,height=.992,depth=.014)
+# Running bond; 3 columns by 4 248mm courses. Tight tongue-groove vertical seams and wider bed mortar.
+t=@Tiles(columns=3,rows=4,stagger=.5,joint=0,aspect=1.14012096774)
+xx=fractal($seed+1,14,12,octaves=4,roughness=.59)-.5
+yy=fractal($seed+2,12,15,octaves=4,roughness=.59)-.5
+id=t.id
+px=t.px
+py=t.py
+xr=.76008065-abs(px)-.00403
+yr=.5-abs(py)-.020161
+edge=min(xr,yr)+(xx*.40+yy*.60)*.013
+body=@PieceFace(edge=edge,id=id,px=px,py=py,seed=$seed+3,weathered=.1,bevel=.008,chips=.095,level=.17,tilt=.10,joint=.27,detail=32)
+face=blur(body.mask,.00025)
+r=random(id,1,$seed)
+# Each side is keyed by narrow vertical grooves, nominal pitch 17mm. Slight extruded edge interruption.
+ribX=(px+.76008065)/1.5201613*22+xx*.017+(r-.5)*.14
+rib=abs(fract(ribX)-.5)
+groove=1-smoothstep(rib,.044,.105)
+shoulder=1-smoothstep(rib,.070,.15)
+# Submillimetre vertically oriented extrusion striations on broad bands.
+extrude=sample(fractal($seed+4,340,28,octaves=4,roughness=.62),u()+r,v()+r)
+cloud=sample(fractal($seed+5,12,15,octaves=4,roughness=.57),u()+r,v()+r)
+grain=fractal($seed+6,335,358,octaves=4,roughness=.68)
+fine=fractal($seed+7,880,920,octaves=3,roughness=.68)
+poreD=warp(voronoi($seed+8,280,318,output=near),xx,yy,.0010)
+poreID=voronoi($seed+8,280,318,output=shade)
+pore=(1-smoothstep(poreD+(fine-.5)*.15,.025,.29))*smoothstep(poreID,.65,.95)
+tone=clamp(.5+(r-.5)*.31+(cloud-.5)*.18+(extrude-.5)*.15+(grain-.5)*.14+(fine-.5)*.09,0,1)
+block=gradient_stops(tone,0,srgb(151,80,49),.5,clay,1,srgb(215,148,105))
+# Fired ceramic material, no baked black shading in the grooves.
+blockTint=blend(block,srgb(143,75,49),groove*.10+pore*.17)
+dust=clamp(smoothstep(cloud*.55+grain*.45,.63,.85)*$wear,0,1)
+dustTint=blend(blockTint,srgb(197,146,109),dust*.43)
+mortarGrain=fractal($seed+9,520,540,octaves=4,roughness=.72)
+mortarPebble=voronoi($seed+10,640,660,output=shade)
+mortar=gradient_stops(clamp(.5+(mortarGrain-.5)*.39+(mortarPebble-.5)*.19,0,1),0,srgb(143,131,112),.5,srgb(180,169,149),1,srgb(205,196,176))
+# Vertically dry-jointed blocks: narrow warm dark seam; mortar is limited to bed joints.
+bed=1-smoothstep(yr,-.004,.005)
+jointColor=blend(srgb(135,88,64),mortar,bed)
+base= blend(jointColor,dustTint,face)
+grooveH=(groove*.077+shoulder*.026)*face
+h=blur(body.height,.00026)
+heightRaw=clamp(h-grooveH+blend((mortarGrain-.5)*.060+(mortarPebble-.5)*.020,(extrude-.5)*.022+(grain-.5)*.024+(fine-.5)*.012-pore*.021,face),0,1)
+rough=clamp(blend(.94+(mortarGrain-.5)*.045,.83+(grain-.5)*.085+(extrude-.5)*.055+pore*.04-groove*.025,face),.64,.99)
+# Shared periodic phase keeps outer border away from mortar bed and keyed grooves.
+sx=u()
+sy=fract(v()+.035)
+out base_color=sample(base,sx,sy)
+out height=sample(heightRaw,sx,sy)
+out roughness=sample(rough,sx,sy)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.008,$surface.scale)
