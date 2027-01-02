@@ -1,0 +1,133 @@
+{
+  "parameter": "drying=.25",
+  "maps": {
+    "ao": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        1.378462851364611,
+        1.0233822614381891
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ],
+      "2048_wrap_mean": [
+        9.44677734375,
+        8.5732421875
+      ],
+      "2048_interior_p99": [
+        99.0,
+        100.0
+      ]
+    },
+    "base_color": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        1.2343955358149374,
+        1.0474743576134014
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ],
+      "2048_wrap_mean": [
+        2.18798828125,
+        1.865234375
+      ],
+      "2048_interior_p99": [
+        20.0,
+        20.0
+      ]
+    },
+    "height": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        1.2035891863728339,
+        1.0348977816190705
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ],
+      "2048_wrap_mean": [
+        1302.263671875,
+        1103.3017578125
+      ],
+      "2048_interior_p99": [
+        11452.0,
+        11472.0
+      ]
+    },
+    "metallic": {
+      "deterministic": true,
+      "seed_changes": false,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.0,
+        0.0
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ],
+      "2048_wrap_mean": [
+        0.0,
+        0.0
+      ],
+      "2048_interior_p99": [
+        0.0,
+        0.0
+      ]
+    },
+    "normal": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        1.1446272931415884,
+        1.0799530905840453
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ],
+      "2048_wrap_mean": [
+        13.6845703125,
+        13.027180671691895
+      ],
+      "2048_interior_p99": [
+        77.0,
+        77.0
+      ]
+    },
+    "roughness": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        1.0163123975117023,
+        1.020768524527995
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ],
+      "2048_wrap_mean": [
+        1.818359375,
+        1.8447265625
+      ],
+      "2048_interior_p99": [
+        6.0,
+        6.0
+      ]
+    }
+  },
+  "relief_mm": 4.367864608764648,
+  "max_seam_512": 1.378462851364611
+}

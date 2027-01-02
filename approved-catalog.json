@@ -4449,5 +4449,40 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/stone/red-porphyry"
+  },
+  {
+    "id": "dry-silty-clay",
+    "name": "Dry Silty Clay",
+    "category": "ground",
+    "description": "Original fine desiccated silty clay playa crust with mostly flat small polygon plates, shallow rounded crumbly shoulders, irregular fine secondary shrinkage cracks and subdued dusty granular soil. 550mm repeat, 4.3679mm actual relief. Fine settled crust, not deeply curled or broken mud slabs.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.55,
+      0.55
+    ],
+    "depth_m": 0.006,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "clay",
+      "mud",
+      "desiccated",
+      "playa",
+      "dry",
+      "earth",
+      "ground",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/ground/dry-silty-clay"
   }
 ]
