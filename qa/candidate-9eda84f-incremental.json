@@ -4920,9 +4920,139 @@
       },
       "size": 2048,
       "status": "pass"
+    },
+    {
+      "elapsed_seconds": 0.203,
+      "failures": [],
+      "id": "woven-wicker",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "5784f2886ceeb2d37bce14baa65518e8359ce8bf2eba5e629ec33cf496905b43",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "b8e04ddfa17bfeace6a76601173aa5cfa7fcac2ddffaa76f1402933a3e2a7d8b",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "f8d21aab0258e98cdfef037a45efbfcaf2a10163a5015eaea5cce57f868b7492",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "12b8110052ff1ce20251da3eb95a5a748452a84d2642f8ceeb25257edbcf224f",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "opacity": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "7636ba856424f288c3ef3fed8fc48ce41fcc186afd6e69eaf6c31a1db5f05c8b",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "17ebd28bc6a09b22c4c2a06e061cfadd7fff8684632db255019abd7b53169d10",
+          "png_color_type": 0,
+          "width": 512
+        }
+      },
+      "size": 512,
+      "status": "pass"
+    },
+    {
+      "elapsed_seconds": 4.067,
+      "failures": [],
+      "id": "woven-wicker",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "9abac3c7ce3028700665b6bdca29f3b94c25811c6a21fe73912d25a876d39d02",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "23cd23804069e4ac281680fbbbf3407944fd8e8bbb07afcf8dd62c763c0e3733",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "00370504f3ddeddf85963ff8373a5e38cddd43a058db95ef7953fb0e7037d6fc",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "e3aee7e3519bcfcf4631e2f426b17df9abf1cc617ac4895410d95894b8bb0b49",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "opacity": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "0499b3d327cdf034513922013a3f38161a962c1d64d9774d7b8c4a2210d62ed8",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "d63b8a049706c0a6b517ff719e7a4f3a1a26ad02e4a81da9d36f070ff1305736",
+          "png_color_type": 0,
+          "width": 2048
+        }
+      },
+      "size": 2048,
+      "status": "pass"
     }
   ],
-  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 972 exact fingerprints, 158/158 recipe/resolution cases across 71 material families and eight frozen originals.",
+  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 986 exact fingerprints, 160/160 recipe/resolution cases across 72 material families and eight frozen originals.",
   "engine": {
     "binary_sha256": "5a11f61235e0f546c9343c3fc759f47b41b5b3aedd667ac3450350a8ec2c1062",
     "version": "matdesk 0.7.0"
@@ -4970,7 +5100,8 @@
     "black-perforated-metal",
     "brown-sandpaper",
     "fluted-ceramic-tiles",
-    "basketball-cover"
+    "basketball-cover",
+    "woven-wicker"
   ],
   "record_new": false,
   "sizes": [
@@ -4979,10 +5110,10 @@
   ],
   "status": "pass",
   "summary": {
-    "cases": 84,
+    "cases": 86,
     "failed": 0,
-    "maps_compared": 520,
+    "maps_compared": 534,
     "new_baselines": 0,
-    "passed": 84
+    "passed": 86
   }
 }
