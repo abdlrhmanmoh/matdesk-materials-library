@@ -4448,9 +4448,139 @@
       },
       "size": 2048,
       "status": "pass"
+    },
+    {
+      "elapsed_seconds": 0.178,
+      "failures": [],
+      "id": "black-perforated-metal",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "3b874d3ba46c638fc3094f8e92fb744ca974893873f8885f54e23760f9b6311b",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "8c198afb0c717286e197729bf728ede6d18facf82972a18b55a3691a17a7f353",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "d858cc45dad41c012afda310cade63135a81e186015b8faf77f6edf2b4d2497f",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "e42f548da92caea8f6ee98d7793f23a033f56e5cefcd8ef987c977586f5ee6af",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "opacity": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "df6a2a6ad43e69f880e68e6b93400cf7d73b2e44ca5dd4d0ed1e1afacdb1adce",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "d633f1b02a15e0c480465dd11d87af9818457b60991becd803cbcdfef0c63cc6",
+          "png_color_type": 0,
+          "width": 512
+        }
+      },
+      "size": 512,
+      "status": "pass"
+    },
+    {
+      "elapsed_seconds": 2.013,
+      "failures": [],
+      "id": "black-perforated-metal",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "cd3517473707d59c3d915b52a3e16213cadce80d9ffb2b4371958fb7acb51a08",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "c6170109b0dae567f664ec05eb5fb62b4b3d985754fe149ecf8e6c4b2cfcd01b",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "3d96295387a6151852e10ee0efc32898186fc490e7091b89d36006a52d909ca3",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "b65ea66281adf7a5834f24d5ab45e1e15a5bc17152cdfb838c7bb4cabaa1adc0",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "opacity": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "7878558cdb8691d0248d64ed90c152b7d1f708f1bafc632d9b4872e93b0df109",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "bfa9dffaccb5869221202fcea46b49b2cc696b356fc4fb75a76053afa65b8a57",
+          "png_color_type": 0,
+          "width": 2048
+        }
+      },
+      "size": 2048,
+      "status": "pass"
     }
   ],
-  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 922 exact fingerprints, 150/150 recipe/resolution cases across 67 material families and eight frozen originals.",
+  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 936 exact fingerprints, 152/152 recipe/resolution cases across 68 material families and eight frozen originals.",
   "engine": {
     "binary_sha256": "5a11f61235e0f546c9343c3fc759f47b41b5b3aedd667ac3450350a8ec2c1062",
     "version": "matdesk 0.7.0"
@@ -4494,7 +4624,8 @@
     "pressed-tin-ceiling-tiles",
     "leaded-stained-glass",
     "painted-beadboard",
-    "expanded-polystyrene-foam"
+    "expanded-polystyrene-foam",
+    "black-perforated-metal"
   ],
   "record_new": false,
   "sizes": [
@@ -4503,10 +4634,10 @@
   ],
   "status": "pass",
   "summary": {
-    "cases": 76,
+    "cases": 78,
     "failed": 0,
-    "maps_compared": 470,
+    "maps_compared": 484,
     "new_baselines": 0,
-    "passed": 76
+    "passed": 78
   }
 }

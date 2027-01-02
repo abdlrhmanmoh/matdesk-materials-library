@@ -1,0 +1,37 @@
+# Original black powder-coated 60° staggered round-hole steel sheet.
+# 3mm holes, 5mm nearest-center pitch, 16 columns x 20 rows.
+# Thin material surface only: true opacity, no cylindrical hole sidewall geometry.
+matdesk 1
+graph PerforatedMetal(
+ seed: int=73 "Coating microsurface",
+ hole: number 2.2..3.8=3 "Hole diameter mm",
+ gloss: number 0..1=.52 "Powder coating sheen",
+ paint: color=srgb(31,32,33) "Black coating"
+)
+surface(width=.080,height=.0866025403784,depth=.00022)
+# A rectangular tile comprises complete alternating rows of triangular lattice.
+row=floor(v()*20)
+shift=fract(row*.5)
+x=(fract(u()*16-shift)-.5)*.005
+y=(fract(v()*20)-.5)*.00433012701892
+d=sqrt(x*x+y*y)
+# Small rounded punched/coated rim, physically smooth circular apertures.
+fine=fractal($seed+1,390,octaves=4,roughness=.60)
+micro=fractal($seed+2,610,octaves=3,roughness=.59)
+edge=d-$hole*.0005-(fine-.5)*.000008
+mask=smoothstep(edge,-.000018,.000018)
+rim=smoothstep(edge,0,.00012)
+# Powder-coat covers the steel; surface response is dielectric.
+near=voronoi($seed+3,235,249,jitter=.9,output=smooth)
+flow=fractal($seed+4,57,63,octaves=3,roughness=.55)
+skin=.52*near+.34*fine+.14*micro
+tone=clamp(.5+(flow-.5)*.16+(fine-.5)*.09,0,1)
+base=gradient_stops(tone,0,srgb(24,25,26),.5,paint,1,srgb(40,41,42))
+out base_color=base
+# Only front relief: 0.08mm rounding, not nominal panel thickness.
+out height=clamp(mask*(.38+rim*.34+(skin-.5)*.067+(micro-.5)*.016),0,1)
+out roughness=clamp(.69-$gloss*.37+(skin-.5)*.09+(1-rim)*.04,.27,.77)
+out metallic=0
+out opacity=mask
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=1

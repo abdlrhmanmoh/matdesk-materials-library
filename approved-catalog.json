@@ -2321,5 +2321,43 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/plastic/expanded-polystyrene-foam"
+  },
+  {
+    "id": "black-perforated-metal",
+    "name": "Perforated Metal",
+    "category": "metal",
+    "description": "Black satin powder-coated steel sheet front face, round 3mm holes on 5mm 60-degree triangular stagger, 16 columns and 20 rows per 80\u00d786.603mm repeat. Actual 32.640% opacity-weighted open area and 0.084mm opaque-face relief. True opacity cutouts; no panel thickness or hole sidewall mesh.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.08,
+      0.0866025403784
+    ],
+    "depth_m": 0.00022,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "opacity_preview": "opacity-proof.webp",
+    "additional_maps": [
+      "opacity"
+    ],
+    "tags": [
+      "metal",
+      "perforated",
+      "steel",
+      "powder-coat",
+      "opacity",
+      "screen",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/metal/black-perforated-metal"
   }
 ]
