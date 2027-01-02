@@ -4748,5 +4748,43 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/stone/petrified-wood"
+  },
+  {
+    "id": "black-seat-belt-webbing",
+    "name": "Black Seat Belt Webbing",
+    "category": "fabric",
+    "description": "Original black smooth high-density polyester restraint-style webbing, warp-faced alternating directional weave panels, fine transverse picks and satin aligned filament sheen. 48mm square interior surface, without strap edge, hardware, stitching or labels.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.048,
+      0.048
+    ],
+    "depth_m": 0.00016,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "scale_proof": "strap-proof.webp",
+    "tags": [
+      "polyester",
+      "seat-belt",
+      "webbing",
+      "warp",
+      "woven",
+      "black",
+      "synthetic",
+      "automotive",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "close_strap_preview": "strap-close.webp",
+    "path": "materials/fabric/black-seat-belt-webbing"
   }
 ]
