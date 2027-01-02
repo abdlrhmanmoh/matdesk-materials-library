@@ -1,0 +1,58 @@
+# Original oil-spot iron-oxide ceramic glaze inspired by a generic historic Jian/Tenmoku technique.
+# No named bowl pattern reproduced. Spots are mineral precipitates within a smooth glassy black glaze.
+matdesk 1
+graph OilSpotGlaze(
+ seed:int=1613 "Iron crystal distribution",
+ density:number 0..1=.67 "Oil spot density",
+ silver:number 0..1=.78 "Silver-blue versus warm iron tones",
+ gloss:number 0..1=.78 "Glaze gloss"
+)
+surface(width=.10,height=.10,depth=.00030)
+# Irregular coalescent growth islands with partially merged smaller crystalline cells.
+wx=fractal(21,5,6,octaves=4,roughness=.61)-.5
+wy=fractal(22,6,5,octaves=4,roughness=.62)-.5
+a=warp(shape(disc,.90,parabola,width=.89,height=1,soft=.075),wx,wy,.075)
+b=warp(shape(disc,.90,parabola,width=.78,height=1,soft=.07),wy,wx,.080)
+c=warp(max(shape(disc,.66,parabola,x=.39,y=.49,width=.95,height=.84),shape(disc,.61,parabola,x=.64,y=.58,width=.86,height=1)),wx,wy,.082)
+d=warp(shape(disc,.88,parabola,width=1,height=.65,soft=.065),wx,wy,.095)
+ma=smoothstep(a,.010,.075)
+mb=smoothstep(b,.010,.075)
+mc=smoothstep(c,.010,.07)
+md=smoothstep(d,.010,.075)
+# Nested microscopic iron-oxide crystallites and narrow cooler outer growth rims.
+cr=voronoi(31,5,7,jitter=1,output=border)
+crid=voronoi(31,5,7,jitter=1,output=shade)
+micro=fractal(32,62,55,octaves=4,roughness=.66)
+radial=fractal(33,18,23,octaves=4,roughness=.64)
+inner=clamp(.50+(crid-.5)*.46+(radial-.5)*.19+(micro-.5)*.18,0,1)
+facets=smoothstep(cr,.005,.022)
+pale=gradient_stops(inner,0,srgb(70,85,89),.5,srgb(133,146,148),1,srgb(191,192,177))
+warm=gradient_stops(inner,0,srgb(70,48,33),.5,srgb(132,104,76),1,srgb(181,149,108))
+rimColor=gradient_stops(inner,0,srgb(26,43,61),.5,srgb(64,91,116),1,srgb(134,153,158))
+crystal=blend(warm,pale,$silver)
+core=blend(crystal,srgb(59,74,83),(1-facets)*.39)
+ca=blend(rimColor,core,smoothstep(a,.15,.62))
+cb=blend(rimColor,blend(core,warm,.29),smoothstep(b,.10,.49))
+cc=blend(rimColor,blend(core,srgb(111,122,124),.22),smoothstep(c,.11,.54))
+cd=blend(rimColor,blend(core,pale,.25),smoothstep(d,.10,.51))
+# Different scales of spot islands: a few joined millimetre clusters amid many small spots.
+patch=fractal($seed+1,11,14,octaves=4,roughness=.60)
+cloud=fractal($seed+2,5,7,octaves=4,roughness=.56)
+dist=.61+$density*.24+(patch-.5)*.14
+large=scatter_layout($seed,2400,.009,.034,360,dist)
+small=scatter_layout($seed+3,3500,.0035,.015,360,dist*.90)
+baseTone=fractal($seed+4,100,124,octaves=4,roughness=.64)
+glassMicro=fractal($seed+5,650,700,octaves=4,roughness=.65)
+black=gradient_stops(clamp(.50+(cloud-.5)*.14+(baseTone-.5)*.15+(glassMicro-.5)*.08,0,1),0,srgb(12,11,13),.5,srgb(24,21,22),1,srgb(47,35,27))
+smallColor=splatter(small,black,ca,ma,cb,mb,cc,mc,cd,md,resample=area,vary=.18)
+out base_color=splatter(large,smallColor,ca,ma,cb,mb,cc,mc,cd,md,resample=area,vary=.16)
+smallMask=splatter(small,0,1,ma,1,mb,1,mc,1,md,resample=area)
+mask=splatter(large,smallMask,1,ma,1,mb,1,mc,1,md,resample=area)
+smallH=splatter(small,0,a,ma,b,mb,c,mc,d,md,resample=area,blend=max,vary=.32)
+spotH=splatter(large,smallH,a,ma,b,mb,c,mc,d,md,resample=area,blend=max,vary=.25)
+# Slight remnants of burst bubbles and gentle ceramic glaze undulation, not raised metallic foil.
+out height=clamp(.52+(cloud-.5)*.055+(glassMicro-.5)*.024+(baseTone-.5)*.022+mask*.026-spotH*.18,0,1)
+out roughness=clamp(.09+(1-$gloss)*.21+(glassMicro-.5)*.025+(baseTone-.5)*.014+mask*.019-spotH*.13,.065,.32)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.001,$surface.scale)

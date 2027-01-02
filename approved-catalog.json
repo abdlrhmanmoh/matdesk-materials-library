@@ -3243,5 +3243,38 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/metal/polished-chrome"
+  },
+  {
+    "id": "oil-spot-glaze",
+    "name": "Oil Spot Glaze",
+    "category": "ceramic",
+    "description": "Original glossy black iron-rich ceramic glaze with many irregular silver-blue and warm gray crystalline oil spots, subtle inner domains and cooler rims. 100mm repeat, 0.07093mm total relief. Visual approximation of generic Tenmoku/Jian glaze, not true spectral iridescence or named bowl pattern.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.1,
+      0.1
+    ],
+    "depth_m": 0.0003,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "ceramic",
+      "glaze",
+      "oil-spot",
+      "tenmoku",
+      "iron-oxide",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/ceramic/oil-spot-glaze"
   }
 ]
