@@ -1,0 +1,90 @@
+# Original untreated hot-rolled carbon steel, dark adherent mill scale retained.
+# Neutral 200 mm repeat, gentle directional rolling variation, no applied paint,
+# rust-heavy weathering, galvanized spangle or forged hammered texture.
+matdesk 1
+graph HotRolledSteel(
+ seed:int=872 "Scale and roll variation",
+ wear:number 0..1=.30 "Local scale thinning and abrasion",
+ oxide:number 0..1=.67 "Dark adherent mill-scale coverage",
+ scuffs:number 0..1=.31 "Minor handling marks",
+ blue:color=srgb(58,69,78) "Blue-gray mill oxide"
+)
+surface(width=.20,height=.20,depth=.000090)
+# Rolling creates broad, elongated patchiness and lighter oxidized bands.
+# A patchy scale density, not a layered paint mask slapped onto bare sheet.
+rollBroad=fractal($seed+1,5,2,octaves=4,roughness=.58)
+rollMeso=fractal($seed+2,18,6,octaves=5,roughness=.65)
+patch=fractal($seed+3,18,15,octaves=5,roughness=.67)
+finePatch=fractal($seed+4,67,58,octaves=5,roughness=.70)
+fineOx=fractal($seed+5,305,325,octaves=4,roughness=.71)
+micro=fractal($seed+6,790,810,octaves=3,roughness=.66)
+# Thin continuous oxide layer with discrete adhered darker scale islands;
+# finer grains occupy the boundary of the bigger dark streaks and patches.
+patchField=clamp(rollBroad*.52+rollMeso*.22+patch*.16+finePatch*.10,0,1)
+bed=smoothstep(patchField+(fineOx-.5)*.19,.37,.64)
+speckbed=smoothstep(patchField+(finePatch-.5)*.24,.37,.57)
+# Finely fragmented darker adherence, not broad soft clouds. The cluster
+# breakup stays visibly small and slightly irregular at the rolling streak edge.
+fragment=fractal($seed+21,156,177,octaves=4,roughness=.72)
+blackFlake=smoothstep(fineOx*.45+fragment*.55+(micro-.5)*.10,.47,.58)*speckbed
+darkCluster=smoothstep(patchField+(finePatch-.5)*.30+(fragment-.5)*.19,.45,.60)
+# Local scale thinning is concentrated around irregularly abraded regions.
+# Underlying gray steel is most often thinly oxidized, not bare chrome.
+wearField=fractal($seed+7,8,5,octaves=5,roughness=.65)
+wearMeso=fractal($seed+8,54,29,octaves=5,roughness=.70)
+brittle=fractal($seed+9,129,116,octaves=4,roughness=.70)
+weak=wearField*.45+wearMeso*.30+finePatch*.14+brittle*.11+(1-bed)*.11
+thin=smoothstep(weak+(fragment-.5)*.12+$wear*.13,.66,.82)
+bare=smoothstep(weak+(fragment-.5)*.14+$wear*.14,.80,.90)*$wear
+bareFleck=smoothstep(fragment+(micro-.5)*.14,.64,.82)*thin*$wear*.48
+# Rare fine oxide fissures and residual shallow pores, no deep corrosion holes.
+# Warp a small micro-region boundary field; break the seams in most places.
+crX=(fractal($seed+10,37,41,octaves=4,roughness=.63)-.5)*.005
+crY=(fractal($seed+11,43,40,octaves=4,roughness=.63)-.5)*.005
+crackD=sample(voronoi($seed+12,31,30,jitter=1,output=border),u()+crX,v()+crY)
+crackId=sample(voronoi($seed+12,31,30,jitter=1,output=shade),u()+crX,v()+crY)
+crack=(1-smoothstep(crackD+(finePatch-.5)*.035,.004,.028))*smoothstep(crackId,.64,.93)*smoothstep(wearMeso,.42,.72)*(.2+bed*.8)
+poreD=voronoi($seed+13,226,243,jitter=1,output=near)
+poreId=voronoi($seed+13,226,243,jitter=1,output=shade)
+pore=(1-smoothstep(poreD+(micro-.5)*.25,.04,.24))*smoothstep(poreId,.69,.96)*(.33+bed*.67)
+# Fine longitudinal roller marks, deliberately diffused through oxide.
+rollLines=fractal($seed+14,495,23,octaves=4,roughness=.60)
+fineRoll=fractal($seed+15,780,67,octaves=3,roughness=.64)
+draw=(1-smoothstep(abs(rollLines-.23),.012,.07))*smoothstep(rollMeso,.35,.69)
+# Sparse light handling scuffs, shallow linear relief, no exaggerated grooves.
+x=u()-.5
+y=v()-.5
+bend=(fractal($seed+16,4,5,octaves=3,roughness=.54)-.5)*.08
+lineY=y+bend-x*.07
+endFade=smoothstep(.48-abs(x),.005,.12)
+scratch=1-smoothstep(abs(lineY),.006,.026)
+scratchMask=scratch*endFade
+lay0=grid_layout(5,4,seed=$seed+17,stagger=.45,jitter=1)
+lay1=stamp_size(lay0,x=1.45,y=.22,random_x=.68,random_y=.55,seed=$seed+18)
+lay2=stamp_turn(lay1,random=120,seed=$seed+19)
+lay=stamp_keep(lay2,random=.72,seed=$seed+20)
+scuff=splatter(lay,0,1,scratchMask,resample=area)*$scuffs
+# Effective standard PBR: thicker black oxide mostly nonmetallic, thin compact
+# oxide has residual conductor reflection, exposed steel high metallic.
+dark=clamp(bed*(.40+$oxide*.46)+blackFlake*.23+darkCluster*.19,0,1)
+thinOx=clamp(thin*.80+(1-dark)*.13+scuff*.22+crack*.20,0,1)
+bulkTone=clamp(.57+(rollBroad-.5)*.19+(rollMeso-.5)*.14+(patch-.5)*.09+(fineOx-.5)*.15-dark*.29,0,1)
+blueBody=gradient_stops(bulkTone,0,srgb(26,29,32),.28,srgb(41,47,52),.50,blue,.78,srgb(81,89,94),1,srgb(112,119,122))
+scaleBlack=blend(srgb(23,27,31),srgb(50,57,63),fineOx)
+oxideBody=blend(blend(blueBody,scaleBlack,darkCluster*.39),scaleBlack,blackFlake*.70)
+# Dark neutral brown/hematite variation is rare and subordinate to blue-black.
+warm=smoothstep(rollMeso*.34+patch*.38+finePatch*.28,.60,.74)*bed
+oxideTint=blend(oxideBody,srgb(68,52,43),warm*.25)
+thinCol=blend(srgb(79,86,91),srgb(108,115,120),fineOx*.54+rollMeso*.20)
+steelCol=blend(srgb(141,145,146),srgb(169,174,177),fineRoll)
+steelMix=clamp(bare*.78+bareFleck+scuff*.29,0,1)
+out base_color=blend(blend(oxideTint,thinCol,thinOx),steelCol,steelMix)
+out metallic=clamp(blend(blend(.35+fineOx*.10,.76,thinOx),.98,steelMix)-blackFlake*.16-darkCluster*.09,0,1)
+# Very thin adherent film (several to several tens of microns), local
+# shallow hot-rolling pits and higher residual scale, never loose raised flakes.
+scaleH=.49+dark*.13+(fineOx-.5)*.105+(micro-.5)*.077+(rollLines-.5)*.048
+heightBody=blend(scaleH,.45+(fineRoll-.5)*.035,thinOx*.56)
+out height=clamp(heightBody-pore*.10-crack*.045-scuff*.12-bareFleck*.04+(rollMeso-.5)*.041,0,1)
+out roughness=clamp(.43+dark*.135+(fineOx-.5)*.10+(micro-.5)*.045-thinOx*.13-steelMix*.20+blackFlake*.08+pore*.03,.23,.76)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0003,$surface.scale)

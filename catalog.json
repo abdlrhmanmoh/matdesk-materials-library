@@ -4227,5 +4227,40 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/ceramic/speckled-stoneware-glaze"
+  },
+  {
+    "id": "hot-rolled-steel",
+    "name": "Hot-Rolled Steel",
+    "category": "metal",
+    "description": "Original hot-rolled carbon steel with dark blue-gray adherent mill scale, subtly elongated rolling streaks and fine discontinuous scale islands. Local scale thinning and abrasion expose brighter gray steel; sparse faint handling scratches; no heavy rust or painted coating. 200mm square repeat.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.2,
+      0.2
+    ],
+    "depth_m": 9e-05,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "steel",
+      "hot-rolled",
+      "mill-scale",
+      "iron-oxide",
+      "blue-black",
+      "metal",
+      "industrial",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/metal/hot-rolled-steel"
   }
 ]
