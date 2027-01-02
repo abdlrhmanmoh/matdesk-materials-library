@@ -380,6 +380,141 @@
         }
       }
     },
+    "aged-fiberglass-frp": {
+      "graph_sha256": "87584ded267b1bd44897366e4cfd8fd4a88a864e6d1488e58769bde3bc3b0277",
+      "maps": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness",
+        "transmission"
+      ],
+      "path": "materials/plastic/aged-fiberglass-frp/material.matdesk",
+      "recorded_engine": {
+        "binary_sha256": "ac20468585090965201b0c980a0d0bd82df003e214241b100d8ceac107da8c13",
+        "version": "matdesk 0.7.0"
+      },
+      "resolutions": {
+        "2048": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "cd3517473707d59c3d915b52a3e16213cadce80d9ffb2b4371958fb7acb51a08",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "2b48ba6cf95217dcfa3f2f82aac649cfda46b5e8d28373acbc19c9f543f7ed37",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "9dec39d86db1851c51cb1174a99187b78f69b8a17d83f5a4984e398dedecf0f6",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "57c78e9dac3035fa3ceed756eb886ea355596b0ec46839916c5b827c5844c5bb",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "ad1c4a78a4069ee38a6b27f2cb4d85009a1d005da7ddc68109ffb84e02bb2b4d",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "transmission": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "362f785164052f74c764134aa57956ad43754a38e3dd4c255f03b567b1b09a8b",
+            "png_color_type": 0,
+            "width": 2048
+          }
+        },
+        "512": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "3b874d3ba46c638fc3094f8e92fb744ca974893873f8885f54e23760f9b6311b",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "044e35e0afabd25b837d20cf09840e5792ba483142d7b55f81c6cd893015f143",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "71c26d009d026a9e7df4174cb80e3b61ed828f9e364c35c3f012843dd59fd3c6",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "948e9d5363d72dda776f98761649a63f99eeeb17b16c5b24d7ba1ee8b4b28fc9",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "c7315182b16c957fccaa01f0feead452cdb134c7ab4307bdd89b5c9450a5ac3c",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "transmission": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "e9c42e98653530cdbae0ed10d2fc2e539fc2f525f9c86a87bcf2697173199b4c",
+            "png_color_type": 0,
+            "width": 512
+          }
+        }
+      }
+    },
     "asphalt-roof-shingles": {
       "graph_sha256": "a0a6daa6709f337d905750f686a20e651d6427fe9001b392e00bec3f404749d8",
       "maps": [

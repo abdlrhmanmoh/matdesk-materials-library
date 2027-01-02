@@ -1,0 +1,72 @@
+# Original aged translucent chopped-strand fiberglass/polyester (FRP) sheet.
+# Embedded randomly oriented glass strands under continuous resin surface.
+# 120mm tile, no corrugation, overlaps, mesh, woven axes or printed markings.
+matdesk 1
+graph AgedFiberglassFRP(
+ seed:int=934 "Random glass strand distribution",
+ age:number 0..1=.53 "Amber resin weathering and haze",
+ strands:number 0..1=.77 "Visibility of embedded glass",
+ transmission_weight:number 0..1=.86 "Effective dielectric transmission weight",
+ tint:color=srgb(225,193,118) "Mature pale amber polyester resin"
+)
+surface(width=.12,height=.12,depth=.000075)
+# Clusters of fine chopped glass strands in resin. Individual glass
+# filaments are ~12-13um and mostly below 2K map resolution; represent
+# visible 0.1-0.5mm roving bundles and resolved image of overlapping strands.
+cloud=fractal($seed+1,9,10,octaves=4,roughness=.57)
+mottled=fractal($seed+2,33,32,octaves=4,roughness=.62)
+fine=fractal($seed+3,280,300,octaves=4,roughness=.65)
+micro=fractal($seed+4,990,1020,octaves=3,roughness=.66)
+# Fine almost straight translucent glass fibres at changing depth. Chopped
+# lengths up to 45-50mm and modest natural bends, not curled felt or fabric.
+deepFib=@Felt(seed=$seed+5,count=1150,length=.40,width=.00165,curl=.17,kink=.13,along=0,loose=.0,tall=.001)
+midFib=@Felt(seed=$seed+6,count=1280,length=.38,width=.00165,curl=.21,kink=.17,along=0,loose=.0,tall=.001)
+fineFib=@Felt(seed=$seed+7,count=1900,length=.27,width=.00068,curl=.22,kink=.13,along=0,loose=.0,tall=.001)
+# Chopped roving bundles with narrow groups of parallel filaments that
+# separate slightly near the tips, angled freely in the resin laminate.
+x=u()-.5
+y=v()-.5
+bend=(fractal($seed+8,4,3,octaves=3,roughness=.55)-.5)*.28
+q=y+bend+x*.18
+endFade=smoothstep(.48-abs(x),.0,.12)
+end2=smoothstep(.44-abs(x+.028),.0,.09)
+bundle0=(1-smoothstep(abs(q),.14,.37))*endFade
+l1=1-smoothstep(abs(q-.16-x*.07),.041,.115)
+l2=1-smoothstep(abs(q+.12+x*.11),.035,.110)
+l3=1-smoothstep(abs(q-.04+x*.16),.030,.105)
+l4=1-smoothstep(abs(q+.26-x*.09),.024,.082)
+bm1=clamp(max(l1,l2)*endFade+l3*.67*end2,0,1)
+bm2=clamp(max(l2,l4)*end2+l1*.40*endFade,0,1)
+bm3=clamp(max(l1,l3)*endFade+l4*.48*end2,0,1)
+lay0=scatter_layout($seed+9,680,.13,.40,360)
+lay=stamp_size(lay0,x=1,y=.026,random_x=.26,random_y=.27,seed=$seed+10)
+bundle=splatter(lay,0,1,bm1,1,bm2,1,bm3,resample=area,blend=max,vary=.42)
+bundleSoft=splatter(lay,0,1,bundle0,resample=area,blend=max,vary=.42)
+# Some visible deep bundles scatter transmitted light and appear softly
+# darker, others near surface catch a silver-white highlight. Do not turn
+# random filaments into engraved black scratches or opaque cloth.
+dLayer=blur(deepFib.mask,.00010)
+darkNear=midFib.mask*smoothstep(midFib.tone,.26,.75)
+lightNear=midFib.mask*smoothstep(1-midFib.tone,.32,.76)
+darkMask=clamp((dLayer*(.20+deepFib.tone*.48)+darkNear*.55+bundleSoft*.21+bundle*.30)*$strands,0,1)
+lightMask=clamp((lightNear*.56+fineFib.mask*(.20+fineFib.tone*.34)+bundle*.18)*$strands,0,1)
+# Ambering and clouded resin; a continuous translucent matrix, never milled
+# glass or paper. Mild fiber-bloom patches in older resin only.
+ageCloud=smoothstep(cloud*.50+mottled*.35+fine*.15,.36,.72)*$age
+resinFresh=srgb(240,232,209)
+resinAged=blend(tint,srgb(193,151,74),ageCloud*.31)
+resin=blend(resinFresh,resinAged,.40+$age*.60)
+fiberDark=blend(srgb(103,77,37),srgb(152,126,75),cloud*.52)
+fiberLight=blend(srgb(232,223,186),srgb(252,249,231),fine*.75)
+base=blend(blend(resin,fiberDark,darkMask*.68),fiberLight,lightMask*.57)
+bloom=smoothstep(mottled*.50+fine*.35+micro*.15,.63,.82)*fineFib.mask*$age
+out base_color=blend(base,srgb(229,222,195),bloom*.46)
+# Embedded fibers are primarily visible through color/tint and effective
+# transmission. Surface microrelief is slight, increasing where weathered
+# fiber bloom develops. All strands remain in continuous resin.
+out height=clamp(.50+(fine-.5)*.045+(micro-.5)*.025+(mottled-.5)*.035+(bundleSoft-.3)*.022*$strands+midFib.mask*.024*$strands+bloom*.09,0,1)
+out roughness=clamp(.22+$age*.29+(fine-.5)*.045+ageCloud*.10+bloom*.12+bundle*.018,.18,.67)
+out metallic=0
+out transmission=clamp($transmission_weight*(.96-ageCloud*.16-darkMask*.18-lightMask*.10-bloom*.13),0,1)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=1

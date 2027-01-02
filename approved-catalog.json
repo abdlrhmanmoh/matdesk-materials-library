@@ -4484,5 +4484,45 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/ground/dry-silty-clay"
+  },
+  {
+    "id": "aged-fiberglass-frp",
+    "name": "Aged Fiberglass FRP",
+    "category": "plastic",
+    "description": "Original translucent fiberglass reinforced polyester sheet, randomly oriented chopped glass bundles embedded within a warm pale amber weathered resin matrix. Varying native transmission output, restrained haze, very shallow imprint and fiber bloom. Neutral 120mm square tile with no corrugation or seams.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.12,
+      0.12
+    ],
+    "depth_m": 7.5e-05,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "optical_proof": "optical-proof.webp",
+    "tags": [
+      "fiberglass",
+      "frp",
+      "polyester",
+      "translucent",
+      "chopped-strand",
+      "resin",
+      "amber",
+      "plastic",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "additional_maps": [
+      "transmission"
+    ],
+    "path": "materials/plastic/aged-fiberglass-frp"
   }
 ]
