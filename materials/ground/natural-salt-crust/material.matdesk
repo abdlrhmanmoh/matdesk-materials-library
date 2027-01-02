@@ -1,0 +1,44 @@
+# Original dry saline playa, white halite crust polygons with irregular raised efflorescent salt ridges.
+matdesk 1
+graph NaturalSaltCrust(
+ seed:int=1207 "Salt field",
+ polygons:int 3..7=4 "Polygon density",
+ ridge:number 0..1=.66 "Salt ridge development",
+ grain:number 0..1=.73 "Crystalline grain"
+)
+surface(width=5.6,height=5.6,depth=.085)
+# Meter-scale polygonal convection cells with irregular localized ridges.
+wx=fractal($seed+1,9,11,octaves=4,roughness=.58)-.5
+wy=fractal($seed+2,11,9,octaves=4,roughness=.58)-.5
+bd=warp(voronoi($seed+3,$polygons,jitter=.86,output=border),wx,wy,.042)
+cell=warp(voronoi($seed+3,$polygons,jitter=.86,output=shade),wx,wy,.042)
+body=fractal($seed+4,8,9,octaves=4,roughness=.55)
+patch=fractal($seed+5,38,42,octaves=4,roughness=.63)
+granules=fractal($seed+6,360,390,octaves=4,roughness=.68)
+fine=fractal($seed+7,1024,octaves=3,roughness=.65)
+cryst=voronoi($seed+8,530,output=near)
+crystID=voronoi($seed+8,530,output=shade)
+crustGrain=(1-smoothstep(cryst+(fine-.5)*.15,.14,.82))*(.42+.58*crystID)
+clump=smoothstep(fractal($seed+9,103,109,octaves=4,roughness=.61),.24,.78)
+# Ragged broad shallow berm; uneven lumpy crest, not a regular mortar seam.
+w=(.013+.032*smoothstep(patch*.67+body*.33,.31,.72))*(.7+.5*$ridge)
+shoulder=1-smoothstep(bd/max(w,.005),.18,1.35)
+crest=1-smoothstep(bd/max(w*.51,.003),.08,1.0)
+ridgeHeight=(shoulder*.34+crest*.20)*(.38+.62*smoothstep(patch*.60+clump*.40,.27,.74))*$ridge
+# Irregular halite clots at 1–3 cm scale and locally compacted fine crystalline beds.
+coarseWX=fractal($seed+11,170,190,octaves=3)-.5
+coarseWY=fractal($seed+12,190,177,octaves=3)-.5
+noduleD=warp(voronoi($seed+13,245,output=near),coarseWX,coarseWY,.0018)
+noduleID=warp(voronoi($seed+13,245,output=shade),coarseWX,coarseWY,.0018)
+nodule=(1-smoothstep(noduleD+(granules-.5)*.19,.13,.61))*smoothstep(noduleID,.30,.93)
+packing=smoothstep(fractal($seed+14,49,57,octaves=4,roughness=.67),.25,.75)
+crystalBed=(.34+packing*.66)*(.46+clump*.54)
+# Small crystalline aggregates at the crest and across broad nearly flat plates.
+h=clamp(.39+(body-.5)*.056+(cell-.5)*.024+(patch-.5)*.025+ridgeHeight+((crustGrain-.36)*.051+(granules-.5)*.048+(fine-.5)*.018+nodule*.073*crystalBed)*$grain*(.64+clump*.47+shoulder*.71),0,1)
+tone=clamp(.56+(body-.5)*.12+(patch-.5)*.16+(granules-.5)*.23+(crystID-.5)*.065+(fine-.5)*.08+shoulder*.04+nodule*.075-(packing-.5)*.06,0,1)
+out base_color=gradient_stops(tone,0,srgb(190,195,193),.5,srgb(225,227,222),1,srgb(244,246,238))
+out height=h
+out roughness=clamp(.84+(granules-.5)*.11+(crystID-.5)*.05-crustGrain*.18*(.45+clump*.55)-smoothstep(noduleID,.95,.998)*nodule*.35,.46,.97)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.032,$surface.scale)

@@ -1,0 +1,215 @@
+{
+  "parameter": "translucency=.2",
+  "maps": {
+    "ao": {
+      "deterministic": true,
+      "seed_changes": false,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.0,
+        0.0
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ],
+      "2048_edge_mean_to_interior_ratio": [
+        0.0,
+        0.0
+      ],
+      "2048_wrap_mean": [
+        0.0,
+        0.0
+      ],
+      "2048_interior_p99": [
+        0.0,
+        0.0
+      ]
+    },
+    "base_color": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.9862780123211202,
+        0.8939982903057747
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ],
+      "2048_edge_mean_to_interior_ratio": [
+        0.8795700229069546,
+        0.8481368285582805
+      ],
+      "2048_wrap_mean": [
+        0.6832682490348816,
+        0.70166015625
+      ],
+      "2048_interior_p99": [
+        3.0,
+        3.0
+      ]
+    },
+    "height": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.9759021971088143,
+        0.9383050600109959
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ],
+      "2048_edge_mean_to_interior_ratio": [
+        0.9849481915857782,
+        0.9755238445938972
+      ],
+      "2048_wrap_mean": [
+        125.49951171875,
+        142.53369140625
+      ],
+      "2048_interior_p99": [
+        414.0,
+        474.0
+      ]
+    },
+    "metallic": {
+      "deterministic": true,
+      "seed_changes": false,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.0,
+        0.0
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ],
+      "2048_edge_mean_to_interior_ratio": [
+        0.0,
+        0.0
+      ],
+      "2048_wrap_mean": [
+        0.0,
+        0.0
+      ],
+      "2048_interior_p99": [
+        0.0,
+        0.0
+      ]
+    },
+    "normal": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.9939066974133266,
+        1.1134990557053208
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ],
+      "2048_edge_mean_to_interior_ratio": [
+        1.0521578738286335,
+        1.0575333269825136
+      ],
+      "2048_wrap_mean": [
+        0.1474609375,
+        0.1642252653837204
+      ],
+      "2048_interior_p99": [
+        1.0,
+        1.0
+      ]
+    },
+    "roughness": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.9641321797962369,
+        0.9492698787820621
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ],
+      "2048_edge_mean_to_interior_ratio": [
+        1.0155648988376633,
+        1.0111281575396556
+      ],
+      "2048_wrap_mean": [
+        0.47509765625,
+        0.544921875
+      ],
+      "2048_interior_p99": [
+        2.0,
+        2.0
+      ]
+    },
+    "transmission": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        1.0017697061335562,
+        0.8668286923042203
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ],
+      "2048_edge_mean_to_interior_ratio": [
+        0.9336433643169932,
+        0.8200635087923456
+      ],
+      "2048_wrap_mean": [
+        1.5673828125,
+        1.45703125
+      ],
+      "2048_interior_p99": [
+        6.0,
+        7.0
+      ]
+    }
+  },
+  "physical_height_range_mm": 0.014881361104753184,
+  "effective_transmission_weight": {
+    "min": 0.15294117647058825,
+    "max": 0.6705882352941176,
+    "mean": 0.4703656888475605
+  },
+  "additional_parameters": {
+    "cloudiness": {
+      "ao": false,
+      "base_color": true,
+      "height": false,
+      "metallic": false,
+      "normal": false,
+      "roughness": false,
+      "transmission": true
+    },
+    "impurities": {
+      "ao": false,
+      "base_color": true,
+      "height": false,
+      "metallic": false,
+      "normal": false,
+      "roughness": false,
+      "transmission": true
+    },
+    "polish": {
+      "ao": false,
+      "base_color": false,
+      "height": false,
+      "metallic": false,
+      "normal": false,
+      "roughness": true,
+      "transmission": false
+    }
+  }
+}

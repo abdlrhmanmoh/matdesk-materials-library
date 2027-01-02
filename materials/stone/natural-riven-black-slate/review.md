@@ -1,0 +1,11 @@
+# Natural riven charcoal slate — reviewed and approved
+2027-01-01. Original natural-cleft unsealed fine-to-moderately riven charcoal/blue-gray slate. Single 600mm continuous surface, no tile joints. Broad approximately planar cleavage terraces, fractured irregular stepped outlines and subdued mineral sheen. 2K map measured total relief 2.578mm using 5mm height encoding.
+Actual photographed manufacturer/supplier references:
+- https://mrs-stone-store.com/products/brazilian-natural-riven-slate-paving (600mm slate paving, large irregular continuous stepped sheets).
+- https://www.granitbutikken.dk/granit-i-boligen/granit-fliser-til-gulv-og-vaeg/skiferfliser-sort-30-x-60-cm.htm (black cleft slate, finer mineral texture and sheen).
+- https://www.jonastone.it/magazine/conoscenza-dei-materiali/ardesia/ardesia-rathscheck/ (dark blue-gray natural split slab surfaces).
+- https://blueskystone.com/products/black-slate-paving-patio-slabs-600-x-400-collection-milton-keynes (broad continuous split surfaces with coherent gray variation).
+V1 independent REWORK 7.5: numerous disconnected thread-like grooves. V2 author rejected smooth oversized rounded contours. V3 broad uninterrupted plateaus with more fractured edge outlines, reduced level-correlated color contrast, restrained mineral directional grain. Independent **PASS 8.1/10**: V3 resembles genuine fine/moderately riven slate; grazing-light render demonstrates coherent stepped clefts, actual 187mm high-resolution crop supports mineral texture. Limitations: some closed island-like outlines, and fine mineral grain slightly homogeneous; vary seed for extensive continuous use because repeated large terraces are recognizable. Native sphere primary, pathtraced grazing ground secondary. 2×2 actual height inspection shows clean joins.
+All six native 2048² PBR maps, 512 repeat deterministic, seed/cleft affect applicable maps, metallic constant 0. AO edge ratio at 512 2.20 on one axis; at 2048 actual boundary differences .63/.67 levels vs interior .55/.59 (8-bit), no isolated seam. MDL-08 existing metric nuance, not a new defect. References used only as observation, no sampled or distributed photos.
+
+Exact decoded pixel regression: all 12 new fingerprints independently re-exported at 512 and 2048; prior 194 records preserved.

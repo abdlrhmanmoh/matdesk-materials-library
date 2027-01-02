@@ -1,0 +1,123 @@
+{
+  "parameter": "ripple=.25",
+  "maps": {
+    "ao": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.0,
+        0.0
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "base_color": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.5236977153984542,
+        0.5612101172627392
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "height": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.20960385338529766,
+        0.21547775597037933
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "metallic": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.0,
+        0.0
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "normal": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        4.100189345964297,
+        4.063148215408464
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "roughness": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        1.13519262320481,
+        1.1684272759723995
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "transmission": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.0,
+        0.0
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "physical_relief_mm": 2.2986709391927973,
+  "transmission_fraction": 0.9046942364935782,
+  "fully_transmissive_fraction": 0.8977634906768799,
+  "opaque_came_fraction": 0.0883169174194336,
+  "seam_steps": {
+    "512": {
+      "outer_mean_absolute_normal_sample_step_xy": [
+        9.649739583333334,
+        9.688802083333334
+      ],
+      "center_lead_only_mean_absolute_normal_step_xy": [
+        9.485175202156334,
+        9.498652291105122
+      ]
+    },
+    "2048": {
+      "outer_mean_absolute_normal_sample_step_xy": [
+        2.4860026041666665,
+        2.5636393229166665
+      ],
+      "center_lead_only_mean_absolute_normal_step_xy": [
+        2.655187936079226,
+        2.662390276839973
+      ]
+    }
+  },
+  "optical_diagnostic": "Actual maps used by independently modeled closed 500mm pane, nominal 5mm thickness, IOR=1.5, no denoising available. Visible tinted transmission, distortion of checker and colored spheres and opaque cames; not calibrated absorption."
+}

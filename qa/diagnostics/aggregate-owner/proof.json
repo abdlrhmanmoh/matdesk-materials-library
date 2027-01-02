@@ -1,0 +1,12 @@
+{
+  "scope": "Observed generator limitation; no confirmed engine regression or generic rendering defect",
+  "reference_engine": "official matdesk v0.7.0",
+  "development_candidate": "9eda84fc003be878a30a290c5eba6c4354d92714",
+  "command": "matdesk repro.matdesk --view flat 1024 output.png",
+  "actual_1024_flat_decoded_pixel_sha256": "f0ba41648171fb6543c6d59429ab861891de929ab76a266f5d8160ef83f97bdf",
+  "candidate_flat_decoded_pixel_sha256": "f0ba41648171fb6543c6d59429ab861891de929ab76a266f5d8160ef83f97bdf",
+  "fields": ["mask", "tone", "height"],
+  "observation": "Standalone native Aggregate shows internal low crescent/closed boundaries where independently scattered stones overlap; in crop flat / mask / tone / height, dark ring-shaped boundaries appear within combined white mask. Same actual decoded flat pixels on reference and candidate. This is inherent to current stacked scatter layout design, not a newly introduced regression.",
+  "proposed_optional_feature": "Preserve existing defaults; offer an owner-consistent packed/exposure mode which conditions nonoverlap or selects a top solid owner and consistent mask/tone/height, with bounded flat-cut embedded cross-sections. Do not globally replace or rebaseline historical material outputs.",
+  "art_disposition": "Exposed aggregate concrete deferred; best V5 independent 7.8, V6 7.2. No approved recipe count or fingerprint added."
+}

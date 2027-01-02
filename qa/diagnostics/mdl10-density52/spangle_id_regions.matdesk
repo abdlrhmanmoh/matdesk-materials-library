@@ -1,0 +1,8 @@
+matdesk 1
+graph SpangleIdRegions()
+surface(width=.456,height=.60,depth=.001)
+wx=fractal(52,30,octaves=3)-.5
+wy=fractal(53,25,octaves=3)-.5
+owner=voronoi(54,52,jitter=1,output=id) | warp(wx,wy,.0031,resample=nearest)
+regions=id_regions(owner)
+out result=region_map(regions,wave(7,3),random_turn=180,random_scale=.39,random_shift=.14,flip=both,resample=area,seed=55)

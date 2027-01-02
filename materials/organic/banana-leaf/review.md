@@ -1,0 +1,7 @@
+# Banana Leaf — independently reviewed
+
+2027-01-02 Cairo. Actual [green leaf venation close-up](https://commons.wikimedia.org/wiki/File:Banana_leaf_close_up.jpg), [green leaf in daylight](https://commons.wikimedia.org/wiki/File:Banana_leaf_green.jpg), [backlit leaf](https://commons.wikimedia.org/wiki/File:Banana_leaf_green_(1).jpg), and [sunlit aging lamina](https://commons.wikimedia.org/wiki/File:Sunlit_Musa_(banana)_leaf_blade_venation_detail.jpg) photographs examined before authoring. Original graph; no reference pixels used.
+
+V1 veining was too regular and shiny. V2 varied spacing and curvature, added finer intervein lines and greener waxy tissue. **8.1/10 PASS** independently reviewed native sphere/ground and backlit detail plus supplemental generic-leaf proof. Some major veins still equally emphasized, and broad color mottling is stronger than healthy reference. The graph is interior lamina only; midrib and leaf outline in the supplemental diagnostic are separate illustrative geometry, never delivered. Native transmission weight is an effective appearance parameter, not a measured optical property. Diagnostic Blender lightweight leaf uses native maps and diffuse translucent shader approximation.
+
+180mm tile, nominal 41 lateral veins across; .185088mm actual relief. Seven native maps including transmission, exact repeated 512 output, max normalized seam .990 (nonconstant). 2048 wrap means below p99 except near-constant AO 252–255, mean254.959, absolute edge mean <.055/255; no visual seam. No confirmed engine defect.

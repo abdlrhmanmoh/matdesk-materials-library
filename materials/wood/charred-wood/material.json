@@ -1,0 +1,32 @@
+{
+  "id": "charred-wood",
+  "name": "Charred Wood (Yakisugi)",
+  "category": "wood",
+  "description": "Moderately charred timber cladding with restrained graphite black carbon sheen, interrupted transverse shrinkage checks, continuous longitudinal grain and localized splits. Three nominal 180mm boards in 0.54x0.72m repeat, 3.877mm total encoded relief including board joints. Generic Yakisugi, not exact branded deep-char finish.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.54,
+    0.72
+  ],
+  "depth_m": 0.008,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "charred",
+    "wood",
+    "yakisugi",
+    "cladding",
+    "carbon",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

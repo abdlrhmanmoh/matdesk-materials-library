@@ -1,0 +1,10 @@
+# Sage marbled natural linoleum — reviewed and approved
+2027-01-01. Original muted sage-green, warm buff and gray-green marbled and speckled natural linoleum. Softly intermixed granular pigment colors in a continuous smooth calendered sheet. 600mm repeat; 180µm microrelief encoding; actual measured total surface relief range 60.10µm at 2048², not total flooring thickness. Satin surface, no stone veins or raised colored granules.
+Photographed material references:
+- https://www.baumuster.ch/de/Linoleum__18/getProdInfos_-_2221/getProdInfos_-_2221/ and actual held sheet photo https://www.baumuster.ch/files_db/1484658286_4095__16.jpg .
+- Independent reviewer also saw a second physical held sample https://www.baumuster.ch/files_db/1548757836_7106__10.jpg .
+- https://view.publitas.com/forboflooring-uk/2020-marmoleum-brochure-double-pages/page/28-29 (range of fine mixed pigment treatments, not copied).
+- Katy Hollbacher actual photographed linoleum swatch fan (2010, iStock); independent reviewer compared additional commercial sample photos.
+V1 author found dominant two-tone camouflage. V2 independent REWORK 7.7; physical sheen appropriate, but insufficient granular mixing. V3 reduced broad contrast, introduced independent fine compressed pigment populations, more varied intermediate tones, and mild coherent local stretch. Independent **PASS 8.0/10**: actual native sphere/floor/plane and 187mm detail now show softly intermixed fine pigments embedded in smooth flooring matrix. Limitation: some cream/yellow rounded fine granules still slightly too evenly dispersed; real samples may show more irregular joined/elongated granules. Restrained original marbled-speckled design, not a literal Forbo product copy. 2×2 actual height repeat continuous. Six native 2K maps, 512 deterministic, seed and marbling affect applicable maps, metallic zero, AO one appropriate to flat sheet. No new confirmed engine defect. Reference photos only observed, not sampled or redistributed.
+
+Exact decoded-pixel regression: 12/12 independently re-exported at 512 and 2048; all prior 266 fingerprints unchanged.

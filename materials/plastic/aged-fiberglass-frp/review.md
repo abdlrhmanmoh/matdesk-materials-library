@@ -1,0 +1,7 @@
+# Aged Fiberglass FRP — independently reviewed
+
+2027-01-02 Cairo. Actual [Japanese FRP material collage](https://www.eheya.net/terms/detail/1212/), [Sealine polyester reinforced sheet](https://sealine-products.no/polyester-resin-brukes-til/), [weathered fiberglass panel macro](https://commons.wikimedia.org/wiki/File:Closeup_of_Weathered_FRP_Panel_Texture.jpg), [chopped-strand reinforcement specification](https://www.hp-textiles.com/proddat/HP-MP450C_E.pdf), and [Valto FRP panel information](https://valtoem.com/frp-wall-panels/engineered-solutions/) inspected before authoring. Original procedural graph, no source pixels.
+
+V1 fibers too faint; V2 excessively dry fibrous contrast; V3 balanced embedded random glass bundles with continuous pale amber resin. **8.1/10 PASS** independent native sphere/wall/backlit detail and optical pane proof. Corrected supplemental 2mm pane uses native maps and confirmed practical diffuse partial visibility of targets, not clear glass. Some strands remain too straight/long in extreme detail; generic aged material not a specific product.
+
+120mm repeat, typical visible chopped bundles 15–48mm, .1–.5mm width; 12.44µm actual relief (not sheet thickness). Seven native maps including varying transmission (mean effective weight .736, not measured luminous transmittance); 512 deterministic, max seam1.074 and all 2K wraps below p99 or constant zero. Roughness for effective diffusion, no volume scattering or optical certification; no panel geometry or seams. No confirmed engine defect.

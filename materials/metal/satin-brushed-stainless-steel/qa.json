@@ -1,0 +1,92 @@
+{
+  "parameter": "brush=.15",
+  "maps": {
+    "base_color": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        1.0647760382908016,
+        1.0025643955292187
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "roughness": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.9484940679448564,
+        0.8675054228830901
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "height": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        1.0007258716289054,
+        1.0225163986530654
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "normal": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.9166765544857238,
+        0.9817349561485343
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "ao": {
+      "deterministic": true,
+      "seed_changes": false,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.0,
+        0.0
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "metallic": {
+      "deterministic": true,
+      "seed_changes": false,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.0,
+        0.0
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "regression": {
+    "resolutions": [
+      512,
+      2048
+    ],
+    "maps_matched": 12,
+    "decoded_pixel_sha256": "qa/regression-baseline.json",
+    "engine": "matdesk 0.7.0"
+  }
+}

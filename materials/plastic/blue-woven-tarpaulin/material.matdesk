@@ -1,0 +1,68 @@
+# Original double-laminated woven polyethylene tarpaulin face.
+# HDPE flat tape reinforcement under continuous glossy blue LDPE skin.
+# No exposed weave holes, seams, grommets, edge, droplets or baked folds.
+matdesk 1
+graph BlueWovenTarpaulin(
+ seed:int=481 "Loom and laminated film variation",
+ laminate:number 0..1=.66 "Smooth coating over woven tapes",
+ gloss:number 0..1=.79 "Polyethylene film gloss",
+ wear:number 0..1=.17 "Fine handling scuff",
+ blue:color=srgb(20,77,161) "Royal blue polyethylene coating"
+)
+surface(width=.1016,height=.1016,depth=.00028)
+# 40 × 40 reinforcement tapes across 101.6mm, 10×10 tape mesh per inch.
+# Subtle tape tension wander beneath fully continuous surface laminate.
+wx=(fractal($seed+1,40,15,octaves=4,roughness=.55)-.5)*.0019
+wy=(fractal($seed+2,15,40,octaves=4,roughness=.55)-.5)*.0019
+X=fract(u()+wx+.00625)*40
+Y=fract(v()+wy+.00625)*40
+col=modulo(floor(X+.5),40)
+row=modulo(floor(Y+.5),40)
+px=fract(X+.5)-.5
+py=fract(Y+.5)-.5
+rv=random(col,7,$seed)
+rh=random(row,8,$seed)
+# Flat tight tape profile, continuous polymer film bridges all crossing
+# recesses. Not woven sack: actual exposed isolated tape edges are absent.
+width=.46
+tx=abs(px)/(.46+(rv-.5)*.023)
+ty=abs(py)/(.46+(rh-.5)*.023)
+vx=1-smoothstep(tx,.79,1.12)
+hy=1-smoothstep(ty,.79,1.12)
+cv=power(max(0,1-tx*tx),.23)
+ch=power(max(0,1-ty*ty),.23)
+oddX=modulo(col,2)
+oddY=modulo(row,2)
+phaseX=smoothstep(abs(fract(X*.5)-.5)*2,.07,.93)
+phaseY=smoothstep(abs(fract(Y*.5)-.5)*2,.07,.93)
+vLift=blend(1-phaseY,phaseY,oddX)
+hLift=blend(phaseX,1-phaseX,oddY)
+# Shallow impressions over alternate flat tapes in the coated laminate.
+vH=(.19+vLift*.25+cv*.085+(rv-.5)*.025)*vx
+hH=(.19+hLift*.25+ch*.085+(rh-.5)*.025)*hy
+visibleV=smoothstep(vH-hH,-.025,.025)
+core=max(vH,hH)
+soft=blur(core,.000092)
+coating=blend(core,soft,$laminate*.86)
+# Small directional flow streaks in film as extrusion presses over the
+# underlying reinforcement. No cut holes or woven tape ends.
+filmV=fractal($seed+3,590,62,octaves=4,roughness=.57)
+filmH=fractal($seed+4,62,590,octaves=4,roughness=.57)
+fine=fractal($seed+5,239,244,octaves=4,roughness=.61)
+micro=fractal($seed+6,810,803,octaves=3,roughness=.65)
+cloud=fractal($seed+7,12,14,octaves=4,roughness=.55)
+film=blend(filmH,filmV,visibleV)
+# Minor lamination tension and thin handling scars, not folded sheet geometry.
+haze=smoothstep(cloud*.48+fine*.52,.60,.78)*$wear
+scratch=@Scratches(seed=$seed+8,count=120,length=.055,spread=360,deep=.11)
+scuff=scratch.mask*$wear
+out height=clamp(.41+(coating-.40)*(.51-$laminate*.10)+(film-.5)*.041+(fine-.5)*.026+(micro-.5)*.018+(cloud-.5)*.017-scuff*.028,0,1)
+# Continuous saturated blue dye layer, slight underlying alternating tape
+# optical variation without painted checker contrast, highlights remain PBR.
+tone=clamp(.50+(blend(rh,rv,visibleV)-.5)*.075+(film-.5)*.095+(fine-.5)*.082+(cloud-.5)*.045+(coating-.40)*.17,0,1)
+coatCol=gradient_stops(tone,0,srgb(13,45,115),.50,blue,1,srgb(40,109,192))
+out base_color=blend(coatCol,srgb(76,119,193),scuff*.20+haze*.12)
+out metallic=0
+out roughness=clamp(.47-$gloss*.24+(film-.5)*.077+(fine-.5)*.047+(micro-.5)*.035+(1-coating)*.042+haze*.08+scuff*.09,.21,.57)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=1

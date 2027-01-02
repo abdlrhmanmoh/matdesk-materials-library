@@ -1,0 +1,229 @@
+# Original subtractive conchoidal fracture of dark chalk flint.
+matdesk 1
+graph FreshFracturedFlint(
+ seed:int=94 "Natural fracture pattern",
+ cortex:number 0..1=.52 "Residual chalk cortex",
+ relief:number 0..1=.74 "Conchoidal fracture relief",
+ waxiness:number 0..1=.65 "Fresh fracture waxy sheen"
+)
+surface(width=.15,height=.15,depth=.013)
+# Start with locally convex parent skin, then cut intersecting shallow curved
+# shells. The final stone is a lower envelope, with continuous cut-boundary heights.
+wx=fractal($seed+1,4,5,octaves=3,roughness=.54)-.5
+wy=fractal($seed+2,5,4,octaves=3,roughness=.54)-.5
+x=u()+wx*.027
+y=v()+wy*.027
+body=fractal($seed+3,3,3,octaves=3,roughness=.51)
+fine=fractal($seed+4,155,165,octaves=3,roughness=.58)
+micro=fractal($seed+5,460,510,octaves=2,roughness=.62)
+parent=.62+(body-.5)*.21
+h0=parent
+tone0=.50
+rr0=0
+# Competing shells emerge where the true envelope intersects, never stamped outline masks.
+a1=fract(x-0.2-(random(1,17,$seed)-.5)*.06+.5)-.5
+b1=fract(y-0.18-(random(1,29,$seed)-.5)*.06+.5)-.5
+aa1=(a1+b1*0.3)/0.28
+bb1=b1/0.23
+rad1=aa1*aa1+bb1*bb1
+p1=sqrt((aa1+-0.46)*(aa1+-0.46)+(bb1+0.67)*(bb1+0.67))
+p1a=fract(p1*7+.34*p1*p1+(random(1,49,$seed)-.5)*.20)
+wave1=smoothstep(1-abs(p1a*2-1),.24,.91)
+ripple1=wave1*smoothstep(p1,.18,.63)*(1-smoothstep(p1,1.12,1.78))*(.28+smoothstep(body,.28,.63)*.72)
+# The curved cut rises past parent height outside its local region, so the min-envelope
+# clips all obsolete ripple fronts and naturally intersects earlier cuts.
+cut1=0.405+rad1*0.19+aa1*-0.032200000000000006+bb1*0.05025+.010*ripple1+(random(1,72,$seed)-.5)*.032
+owner1=smoothstep(h0-cut1,-.006,.006)
+h1=min(h0,cut1)
+tone1=blend(tone0,random(1,31,$seed),owner1)
+rr1=blend(rr0,ripple1,owner1)
+a2=fract(x-0.64-(random(2,17,$seed)-.5)*.06+.5)-.5
+b2=fract(y-0.12-(random(2,29,$seed)-.5)*.06+.5)-.5
+aa2=(a2+b2*-0.45)/0.31
+bb2=b2/0.2
+rad2=aa2*aa2+bb2*bb2
+p2=sqrt((aa2+0.35)*(aa2+0.35)+(bb2+-0.52)*(bb2+-0.52))
+p2a=fract(p2*8+.34*p2*p2+(random(2,49,$seed)-.5)*.20)
+wave2=smoothstep(1-abs(p2a*2-1),.24,.91)
+ripple2=wave2*smoothstep(p2,.18,.63)*(1-smoothstep(p2,1.12,1.78))*(.28+smoothstep(body,.28,.63)*.72)
+# The curved cut rises past parent height outside its local region, so the min-envelope
+# clips all obsolete ripple fronts and naturally intersects earlier cuts.
+cut2=0.375+rad2*0.18+aa2*0.0245+bb2*-0.039+.010*ripple2+(random(2,72,$seed)-.5)*.032
+owner2=smoothstep(h1-cut2,-.006,.006)
+h2=min(h1,cut2)
+tone2=blend(tone1,random(2,31,$seed),owner2)
+rr2=blend(rr1,ripple2,owner2)
+a3=fract(x-0.72-(random(3,17,$seed)-.5)*.06+.5)-.5
+b3=fract(y-0.48-(random(3,29,$seed)-.5)*.06+.5)-.5
+aa3=(a3+b3*0.22)/0.29
+bb3=b3/0.32
+rad3=aa3*aa3+bb3*bb3
+p3=sqrt((aa3+-0.24)*(aa3+-0.24)+(bb3+0.65)*(bb3+0.65))
+p3a=fract(p3*8+.34*p3*p3+(random(3,49,$seed)-.5)*.20)
+wave3=smoothstep(1-abs(p3a*2-1),.24,.91)
+ripple3=wave3*smoothstep(p3,.18,.63)*(1-smoothstep(p3,1.12,1.78))*(.28+smoothstep(body,.28,.63)*.72)
+# The curved cut rises past parent height outside its local region, so the min-envelope
+# clips all obsolete ripple fronts and naturally intersects earlier cuts.
+cut3=0.465+rad3*0.25+aa3*-0.016800000000000002+bb3*0.04875+.010*ripple3+(random(3,72,$seed)-.5)*.032
+owner3=smoothstep(h2-cut3,-.006,.006)
+h3=min(h2,cut3)
+tone3=blend(tone2,random(3,31,$seed),owner3)
+rr3=blend(rr2,ripple3,owner3)
+a4=fract(x-0.28-(random(4,17,$seed)-.5)*.06+.5)-.5
+b4=fract(y-0.76-(random(4,29,$seed)-.5)*.06+.5)-.5
+aa4=(a4+b4*-0.32)/0.25
+bb4=b4/0.27
+rad4=aa4*aa4+bb4*bb4
+p4=sqrt((aa4+0.43)*(aa4+0.43)+(bb4+0.55)*(bb4+0.55))
+p4a=fract(p4*7+.34*p4*p4+(random(4,49,$seed)-.5)*.20)
+wave4=smoothstep(1-abs(p4a*2-1),.24,.91)
+ripple4=wave4*smoothstep(p4,.18,.63)*(1-smoothstep(p4,1.12,1.78))*(.28+smoothstep(body,.28,.63)*.72)
+# The curved cut rises past parent height outside its local region, so the min-envelope
+# clips all obsolete ripple fronts and naturally intersects earlier cuts.
+cut4=0.435+rad4*0.23+aa4*0.030100000000000002+bb4*0.04125+.010*ripple4+(random(4,72,$seed)-.5)*.032
+owner4=smoothstep(h3-cut4,-.006,.006)
+h4=min(h3,cut4)
+tone4=blend(tone3,random(4,31,$seed),owner4)
+rr4=blend(rr3,ripple4,owner4)
+a5=fract(x-0.02-(random(5,17,$seed)-.5)*.06+.5)-.5
+b5=fract(y-0.54-(random(5,29,$seed)-.5)*.06+.5)-.5
+aa5=(a5+b5*0.45)/0.22
+bb5=b5/0.17
+rad5=aa5*aa5+bb5*bb5
+p5=sqrt((aa5+-0.58)*(aa5+-0.58)+(bb5+-0.33)*(bb5+-0.33))
+p5a=fract(p5*6+.34*p5*p5+(random(5,49,$seed)-.5)*.20)
+wave5=smoothstep(1-abs(p5a*2-1),.24,.91)
+ripple5=wave5*smoothstep(p5,.18,.63)*(1-smoothstep(p5,1.12,1.78))*(.28+smoothstep(body,.28,.63)*.72)
+# The curved cut rises past parent height outside its local region, so the min-envelope
+# clips all obsolete ripple fronts and naturally intersects earlier cuts.
+cut5=0.355+rad5*0.18+aa5*-0.040600000000000004+bb5*-0.02475+.010*ripple5+(random(5,72,$seed)-.5)*.032
+owner5=smoothstep(h4-cut5,-.006,.006)
+h5=min(h4,cut5)
+tone5=blend(tone4,random(5,31,$seed),owner5)
+rr5=blend(rr4,ripple5,owner5)
+a6=fract(x-0.46-(random(6,17,$seed)-.5)*.06+.5)-.5
+b6=fract(y-0.39-(random(6,29,$seed)-.5)*.06+.5)-.5
+aa6=(a6+b6*-0.35)/0.21
+bb6=b6/0.16
+rad6=aa6*aa6+bb6*bb6
+p6=sqrt((aa6+0.65)*(aa6+0.65)+(bb6+0.17)*(bb6+0.17))
+p6a=fract(p6*7+.34*p6*p6+(random(6,49,$seed)-.5)*.20)
+wave6=smoothstep(1-abs(p6a*2-1),.24,.91)
+ripple6=wave6*smoothstep(p6,.18,.63)*(1-smoothstep(p6,1.12,1.78))*(.28+smoothstep(body,.28,.63)*.72)
+# The curved cut rises past parent height outside its local region, so the min-envelope
+# clips all obsolete ripple fronts and naturally intersects earlier cuts.
+cut6=0.445+rad6*0.24+aa6*0.045500000000000006+bb6*0.012750000000000001+.010*ripple6+(random(6,72,$seed)-.5)*.032
+owner6=smoothstep(h5-cut6,-.006,.006)
+h6=min(h5,cut6)
+tone6=blend(tone5,random(6,31,$seed),owner6)
+rr6=blend(rr5,ripple6,owner6)
+a7=fract(x-0.92-(random(7,17,$seed)-.5)*.06+.5)-.5
+b7=fract(y-0.87-(random(7,29,$seed)-.5)*.06+.5)-.5
+aa7=(a7+b7*-0.57)/0.23
+bb7=b7/0.21
+rad7=aa7*aa7+bb7*bb7
+p7=sqrt((aa7+0.31)*(aa7+0.31)+(bb7+-0.58)*(bb7+-0.58))
+p7a=fract(p7*8+.34*p7*p7+(random(7,49,$seed)-.5)*.20)
+wave7=smoothstep(1-abs(p7a*2-1),.24,.91)
+ripple7=wave7*smoothstep(p7,.18,.63)*(1-smoothstep(p7,1.12,1.78))*(.28+smoothstep(body,.28,.63)*.72)
+# The curved cut rises past parent height outside its local region, so the min-envelope
+# clips all obsolete ripple fronts and naturally intersects earlier cuts.
+cut7=0.425+rad7*0.23+aa7*0.0217+bb7*-0.0435+.010*ripple7+(random(7,72,$seed)-.5)*.032
+owner7=smoothstep(h6-cut7,-.006,.006)
+h7=min(h6,cut7)
+tone7=blend(tone6,random(7,31,$seed),owner7)
+rr7=blend(rr6,ripple7,owner7)
+a8=fract(x-0.49-(random(8,17,$seed)-.5)*.06+.5)-.5
+b8=fract(y-0.94-(random(8,29,$seed)-.5)*.06+.5)-.5
+aa8=(a8+b8*0.48)/0.13
+bb8=b8/0.11
+rad8=aa8*aa8+bb8*bb8
+p8=sqrt((aa8+-0.6)*(aa8+-0.6)+(bb8+0.24)*(bb8+0.24))
+p8a=fract(p8*5+.34*p8*p8+(random(8,49,$seed)-.5)*.20)
+wave8=smoothstep(1-abs(p8a*2-1),.24,.91)
+ripple8=wave8*smoothstep(p8,.18,.63)*(1-smoothstep(p8,1.12,1.78))*(.28+smoothstep(body,.28,.63)*.72)
+# The curved cut rises past parent height outside its local region, so the min-envelope
+# clips all obsolete ripple fronts and naturally intersects earlier cuts.
+cut8=0.515+rad8*0.18+aa8*-0.042+bb8*0.018+.010*ripple8+(random(8,72,$seed)-.5)*.032
+owner8=smoothstep(h7-cut8,-.006,.006)
+h8=min(h7,cut8)
+tone8=blend(tone7,random(8,31,$seed),owner8)
+rr8=blend(rr7,ripple8,owner8)
+a9=fract(x-0.46-(random(9,17,$seed)-.5)*.06+.5)-.5
+b9=fract(y-0.05-(random(9,29,$seed)-.5)*.06+.5)-.5
+aa9=(a9+b9*-0.26)/0.14
+bb9=b9/0.11
+rad9=aa9*aa9+bb9*bb9
+p9=sqrt((aa9+0.14)*(aa9+0.14)+(bb9+-0.64)*(bb9+-0.64))
+p9a=fract(p9*5+.34*p9*p9+(random(9,49,$seed)-.5)*.20)
+wave9=smoothstep(1-abs(p9a*2-1),.24,.91)
+ripple9=wave9*smoothstep(p9,.18,.63)*(1-smoothstep(p9,1.12,1.78))*(.28+smoothstep(body,.28,.63)*.72)
+# The curved cut rises past parent height outside its local region, so the min-envelope
+# clips all obsolete ripple fronts and naturally intersects earlier cuts.
+cut9=0.515+rad9*0.21+aa9*0.009800000000000001+bb9*-0.048+.010*ripple9+(random(9,72,$seed)-.5)*.032
+owner9=smoothstep(h8-cut9,-.006,.006)
+h9=min(h8,cut9)
+tone9=blend(tone8,random(9,31,$seed),owner9)
+rr9=blend(rr8,ripple9,owner9)
+a10=fract(x-0.84-(random(10,17,$seed)-.5)*.06+.5)-.5
+b10=fract(y-0.34-(random(10,29,$seed)-.5)*.06+.5)-.5
+aa10=(a10+b10*0.26)/0.15
+bb10=b10/0.1
+rad10=aa10*aa10+bb10*bb10
+p10=sqrt((aa10+-0.32)*(aa10+-0.32)+(bb10+0.65)*(bb10+0.65))
+p10a=fract(p10*6+.34*p10*p10+(random(10,49,$seed)-.5)*.20)
+wave10=smoothstep(1-abs(p10a*2-1),.24,.91)
+ripple10=wave10*smoothstep(p10,.18,.63)*(1-smoothstep(p10,1.12,1.78))*(.28+smoothstep(body,.28,.63)*.72)
+# The curved cut rises past parent height outside its local region, so the min-envelope
+# clips all obsolete ripple fronts and naturally intersects earlier cuts.
+cut10=0.515+rad10*0.22+aa10*-0.022400000000000003+bb10*0.04875+.010*ripple10+(random(10,72,$seed)-.5)*.032
+owner10=smoothstep(h9-cut10,-.006,.006)
+h10=min(h9,cut10)
+tone10=blend(tone9,random(10,31,$seed),owner10)
+rr10=blend(rr9,ripple10,owner10)
+a11=fract(x-0.38-(random(11,17,$seed)-.5)*.06+.5)-.5
+b11=fract(y-0.57-(random(11,29,$seed)-.5)*.06+.5)-.5
+aa11=(a11+b11*0.39)/0.12
+bb11=b11/0.09
+rad11=aa11*aa11+bb11*bb11
+p11=sqrt((aa11+-0.61)*(aa11+-0.61)+(bb11+0.19)*(bb11+0.19))
+p11a=fract(p11*5+.34*p11*p11+(random(11,49,$seed)-.5)*.20)
+wave11=smoothstep(1-abs(p11a*2-1),.24,.91)
+ripple11=wave11*smoothstep(p11,.18,.63)*(1-smoothstep(p11,1.12,1.78))*(.28+smoothstep(body,.28,.63)*.72)
+# The curved cut rises past parent height outside its local region, so the min-envelope
+# clips all obsolete ripple fronts and naturally intersects earlier cuts.
+cut11=0.525+rad11*0.23+aa11*-0.0427+bb11*0.014249999999999999+.010*ripple11+(random(11,72,$seed)-.5)*.032
+owner11=smoothstep(h10-cut11,-.006,.006)
+h11=min(h10,cut11)
+tone11=blend(tone10,random(11,31,$seed),owner11)
+rr11=blend(rr10,ripple11,owner11)
+
+# True surviving parent skin has zero cut depth. Chalk is confined to these parent remnants.
+cutDepth=max(parent-h11,0)
+cField=fractal($seed+11,4,4,octaves=4,roughness=.60)
+cBreak=fractal($seed+12,27,29,octaves=4,roughness=.63)
+cValue=cField*.82+cBreak*.18
+chalkSelect=smoothstep(cValue,.62-$cortex*.41,.69-$cortex*.41)*smoothstep($cortex,0,.09)
+edgeBreak=(cBreak-.5)*.012
+cort=(1-smoothstep(cutDepth+max(edgeBreak,0),.0015,.024))*chalkSelect
+halo=(1-smoothstep(cutDepth,.015,.042))*chalkSelect
+stoneShade=clamp(.50+(body-.5)*.27+(fine-.5)*.10+(tone11-.5)*.06,0,1)
+dark=gradient_stops(stoneShade,0,srgb(35,37,37),.35,srgb(44,46,46),.62,srgb(61,62,60),1,srgb(85,81,73))
+local=fractal($seed+13,18,21,octaves=4,roughness=.55)
+mineral=blend(dark,srgb(101,93,80),smoothstep(local,.65,.85)*.13)
+pin=fractal($seed+14,270,300,octaves=2,roughness=.65)
+inclusion=smoothstep(pin,.80,.91)*smoothstep(local,.42,.69)
+stoneCol=blend(mineral,srgb(159,153,139),inclusion*.28)
+chalkFine=fractal($seed+15,112,128,octaves=4,roughness=.66)
+chalkCoarse=fractal($seed+16,36,42,octaves=4,roughness=.62)
+chalkCol=gradient_stops(chalkFine*.52+chalkCoarse*.48,0,srgb(119,116,108),.3,srgb(163,158,146),.53,srgb(192,189,177),.76,srgb(217,213,201),1,srgb(231,229,221))
+contact=blend(stoneCol,srgb(111,104,86),halo*.30)
+out base_color=blend(contact,chalkCol,cort)
+# Convex chalk residue has actual microrelief on parent, not paint layered on cut.
+stoneH=.60+(h11-.60)*$relief+(fine-.5)*.0025+(micro-.5)*.0012
+chalkRelief=cort*(.012+(chalkCoarse-.5)*.024+(chalkFine-.5)*.013)
+out height=clamp(stoneH+chalkRelief,0,1)
+out roughness=clamp(blend(.65-$waxiness*.42+(fine-.5)*.038+(rr11-.5)*.016,.81+(chalkFine-.5)*.085,cort),.20,.9)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.006,$surface.scale)

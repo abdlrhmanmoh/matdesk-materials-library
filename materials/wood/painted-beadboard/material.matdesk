@@ -1,0 +1,47 @@
+# Original white painted traditional milled tongue-and-groove beadboard face.
+matdesk 1
+graph PaintedBeadboard(
+ seed:int=88 "Paint and wood variation",
+ bead_depth:number .2..1=.77 "Bead and groove relief",
+ sheen:number 0..1=.46 "Eggshell paint sheen",
+ paint:color=srgb(228,226,217) "Warm white interior paint"
+)
+surface(width=.508,height=.508,depth=.0064)
+# Eight continuous nominal 2.5-inch finished boards, one bead by each joint.
+warp=fractal($seed+1,18,4,octaves=3,roughness=.52)-.5
+X=fract(u()+warp*.00040)*8
+id=floor(X)
+p=fract(X)
+board=random(id,1,$seed)
+# Profile from traditional bead-and-V-groove section: low groove at board seam,
+# rounded bead rises to face height, then a shallow valley between bead and face.
+r=abs(p-.094)/.066
+rim=sqrt(max(0,1-r*r))
+bead=.27+rim*.39
+beadMask=1-smoothstep(r,.94,1.04)
+left=smoothstep(p,.150,.187)
+right=1-smoothstep(p,.948,.999)
+faceMask=left*right
+flat=.65+(board-.5)*.018
+profile=max(max(.254,bead*beadMask),blend(.254,flat,faceMask))
+# A modest rounded inside valley and virtually closed tongue seam.
+seamDist=min(p,1-p)
+seam=1-smoothstep(seamDist,.002,.014)
+cove=1-smoothstep(abs(p-.159),.005,.018)
+softProfile=blur(profile,.00042)
+# Paint follows the face, not a deep exposed timber surface.
+brush=fractal($seed+2,255,24,octaves=4,roughness=.62)
+brush2=fractal($seed+3,520,55,octaves=3,roughness=.65)
+fine=fractal($seed+4,330,330,octaves=3,roughness=.65)
+cloud=fractal($seed+5,21,8,octaves=4,roughness=.59)
+fiber=fractal($seed+6,124,9,octaves=4,roughness=.58)
+poreD=voronoi($seed+7,455,output=near)
+poreR=voronoi($seed+7,455,output=shade)
+pin=(1-smoothstep(poreD,.07,.20))*smoothstep(poreR,.96,.995)*faceMask
+out height=clamp(.25+softProfile*$bead_depth+(board-.5)*.012+(brush-.5)*.013+(brush2-.5)*.008+(fine-.5)*.008+(fiber-.5)*.009-pin*.040,0,1)
+tone=clamp(.045+(board-.5)*.036+(cloud-.5)*.034+(brush-.5)*.018+(fine-.5)*.016,0,.13)
+out base_color=blend(blend(paint,srgb(198,196,187),tone),srgb(177,175,164),seam*.065)
+out roughness=clamp(.69-$sheen*.30+(brush-.5)*.055+(fine-.5)*.037+seam*.07+cove*.025,.35,.78)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.004,$surface.scale)

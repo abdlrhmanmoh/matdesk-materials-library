@@ -1,0 +1,65 @@
+# Original Mediterranean curved terracotta roof surface: overlapping convex caps over concave pans.
+# Heightfield for mid-distance roofs; true undercuts/eave cut profiles need mesh geometry.
+# 920mm x 1200mm repeat, four 230mm cap spacing and four 300mm exposed courses.
+matdesk 1
+graph WeatheredMediterraneanBarrelRoof(
+ seed: int=78 "Tile positions and firing variation",
+ age: number 0..1=.67 "Surface aging",
+ clay: color=srgb(161,91,57) "Fired terracotta"
+)
+surface(width=.92,height=1.20,depth=.100)
+jx=fractal($seed+1,13,7,octaves=3,roughness=.53)-.5
+jy=fractal($seed+2,15,21,octaves=3,roughness=.59)-.5
+x=fract(u()+jx*.010)*4
+y=fract(v()+jy*.013)*4
+col=floor(x)
+row=floor(y)
+cy=fract(y)
+capid=row*4+col
+cx=fract(x)-.5+(random(capid,18,$seed)-.5)*.034
+widthvar=random(capid,1,$seed)
+# Caps flare towards the lower, visible butt end, narrower upslope.
+half=.325+.075*(1-cy)+(widthvar-.5)*.016
+d=abs(cx)/half
+capMask=1-smoothstep(d,.96,1.025)
+curve=sqrt(max(0,1-d*d))
+# A thin projected butt edge, about 8–12mm, and gentle slope across each course.
+chip=fractal($seed+27,64,24,octaves=4,roughness=.73)
+butt=(1-smoothstep(cy,.007,.039))*clamp(.77+chip*.44,0,1)
+capH=.215+curve*(.52+.078*(1-cy))+(.067*(1-cy))+butt*.073
+# Concave channels between cover rows, with an independent offset overlap.
+pid=modulo(floor(x+.5),4)+floor(fract(v()+.095)*4)*4
+panx=abs(fract(x+.5)-.5)*2
+pany=fract(fract(v()+.095)*4)
+panH=.09+.24*panx*panx+.075*(1-pany)+(1-smoothstep(pany,.008,.045))*.025
+tileHeight=blend(panH,capH,capMask)-butt*smoothstep(chip,.57,.84)*.021*capMask
+# Hand-fired clay subtle surface marks, sparse mineral spotting and lichen-like patina.
+grain=fractal($seed+3,245,octaves=4,roughness=.72)
+small=fractal($seed+4,68,octaves=5,roughness=.65)
+broad=fractal($seed+5,18,27,octaves=4,roughness=.63)
+vein=fractal($seed+6,113,27,octaves=4,roughness=.65)
+tone=clamp(.50+(random(capid,4,$seed)-.5)*.83+(broad-.5)*.32+(small-.5)*.23+(grain-.5)*.14,0,1)
+terracotta=gradient_stops(tone,.03,srgb(94,50,33),.30,srgb(141,72,47),.50,clay,.76,srgb(188,114,77),.97,srgb(222,160,112))
+pantone=gradient_stops(random(pid,7,$seed),.03,srgb(117,76,54),.55,srgb(163,105,69),.97,srgb(188,130,91))
+chalkPatch=fractal($seed+31,29,37,octaves=5,roughness=.73)
+patina=smoothstep(broad*.42+small*.25+chalkPatch*.24+grain*.09,.43,.68)*$age*(.36+random(capid,17,$seed)*.94)
+blackColonies=fractal($seed+32,71,85,octaves=5,roughness=.71)
+lichen=smoothstep(small*.31+blackColonies*.44+grain*.15+broad*.10,.49,.74)*smoothstep(random(capid,8,$seed),.32,.65)*$age
+firedEdge=butt*(.35+smoothstep(grain*.47+broad*.53,.42,.67)*.50)
+darkWeather=smoothstep(broad*.47+small*.32+blackColonies*.21,.49,.76)*smoothstep(random(capid,10,$seed),.33,.71)*$age
+firing=gradient_stops(random(capid,33,$seed),0,srgb(108,65,44),.27,srgb(161,84,49),.50,clay,.75,srgb(200,149,97),1,srgb(212,183,127))
+bodyColor=blend(terracotta,firing,.61)
+salt=smoothstep(chalkPatch*.39+small*.24+grain*.37,.54,.77)*$age
+capColor=blend(blend(blend(blend(blend(bodyColor,srgb(173,164,141),patina*.83),srgb(66,65,51),min(1,lichen*.81+darkWeather*.63)),srgb(112,71,46),firedEdge*.55),srgb(201,181,143),salt*.79),srgb(230,217,185),salt*smoothstep(grain,.60,.82)*.41)
+panDirt=(1-smoothstep(panx,.15,.64))*smoothstep(broad*.52+small*.31+grain*.17,.32,.71)*$age
+panColor=blend(blend(pantone,srgb(112,89,62),panDirt*.84+patina*.21),srgb(184,134,87),grain*.19)
+edgeBand=1-smoothstep(min(cy,1-cy),.006,.022)
+edgeTint=blend(srgb(126,76,51),terracotta,.42)
+lipMineral=blend(edgeTint,srgb(127,110,86),smoothstep(chip*.42+grain*.58,.46,.76))
+capFinish=blend(capColor,lipMineral,edgeBand*.64)
+out base_color=blend(panColor,capFinish,capMask)
+out height=clamp(blur(tileHeight,.0017)+(small-.5)*.010+(vein-.5)*.004+(grain-.5)*.005+salt*.003+lichen*.002,0,1)
+out roughness=clamp(.84+(grain-.5)*.09+(small-.5)*.09+patina*.03,.68,.98)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.035,$surface.scale)

@@ -1,0 +1,11 @@
+{
+  "issue": "MDL-17 follow-up",
+  "graph_sha256": "42dbb9aebc94aa0b7b6d60e709765ed9390cfe1bef8e8e5116ea32c033ea1a62",
+  "command": "matdesk material.matdesk --view sphere 512 OUT.png",
+  "public_engine": "v0.7.0",
+  "candidate_engine": "9eda84f",
+  "same_graph_settings": true,
+  "official_png_sha256": "746617d80f002862c60d8f43db952aefd9f7f5fa0a3ae7cd1f923ebc4d9fb387",
+  "candidate_png_sha256": "88fe66edf43a8d788c9768b83844b370a4f0edf38ed7593adf89f8ff140c32ac",
+  "observed": "Public shows diagonal discontinuity across V pleats; candidate resolves visible discontinuity. Final pathtraced reference on v0.7.0 is clean. No new map regression."
+}

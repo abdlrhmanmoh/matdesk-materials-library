@@ -1,0 +1,77 @@
+# Original dense resin-bonded mineral stone wool insulation slab face.
+# Fibrous compacted ochre/olive gray aggregate, no slab boundary or seam.
+matdesk 1
+graph StoneWoolInsulation(
+ seed:int=861 "Mineral fiber clump distribution",
+ compact:number 0..1=.66 "Compacted batt face",
+ fibers_visible:number 0..1=.77 "Surface mineral filament visibility",
+ roll:number 0..1=.78 "Subtle manufactured face compression",
+ ochre:color=srgb(159,150,107) "Natural warm olive mineral wool"
+)
+surface(width=.08,height=.08,depth=.0023)
+# Irregular packed mineral-fiber clumps (several mm) with partly coherent
+# orientations. Microscopic 3–8um strands are individually unresolved at 2K;
+# resolved surface traces stand for compact mineral fiber bundles and crossings.
+broad=fractal($seed+1,8,11,octaves=4,roughness=.60)
+mid=fractal($seed+2,21,32,octaves=4,roughness=.62)
+fine=fractal($seed+3,73,87,octaves=4,roughness=.70)
+micro=fractal($seed+4,580,615,octaves=3,roughness=.65)
+wx=(fractal($seed+5,11,14,octaves=4,roughness=.61)-.5)*.036
+wy=(fractal($seed+6,16,12,octaves=4,roughness=.62)-.5)*.043
+# Faint swirling compression pattern in the compacted face. Not fabric weave
+# or regular foam. The base field is elongated, irregular and broken up.
+fold=sample(fractal($seed+7,13,39,octaves=4,roughness=.62),u()+wx,v()+wy)
+clump=clamp(.50+(broad-.5)*.43+(fold-.5)*.45+(mid-.5)*.25,0,1)
+low=smoothstep(clump,.25,.58)
+pocket=smoothstep((1-clump)*.62+(1-fine)*.38,.57,.83)
+# Irregular shallow compressed lanes on factory pressed face, nominal
+# 2.96mm pitch with slowly wavering phase and interrupted local patches.
+compressionWaver=(fractal($seed+17,8,5,octaves=3,roughness=.52)-.5)*.38
+compressionGate=smoothstep(broad*.43+fold*.35+mid*.22,.28,.57)
+compressionBreak=smoothstep(mid*.55+fine*.45,.27,.52)
+rollPhase=fract(v()*27+compressionWaver+wx*.55)
+rollLine=(1-smoothstep(abs(rollPhase-.36),.06,.29))*$roll*compressionGate*compressionBreak
+rollValley=(1-smoothstep(abs(rollPhase-.70),.04,.18))*$roll*compressionGate*compressionBreak
+# Dense overlapping elongated bundles, then bend their coherent paths with
+# gradually varying flow. This creates tangled irregular mineral wool mats
+# rather than scattered stamped straight scratches or coarse woven textile.
+flowX=(fractal($seed+12,6,7,octaves=3,roughness=.55)-.5)*.018
+flowY=(fractal($seed+13,7,6,octaves=3,roughness=.55)-.5)*.027
+coarseF=@Felt(seed=$seed+14,count=4800,length=.205,width=.00135,curl=.21,kink=.13,along=.92,loose=.10,tall=.002)
+midF=@Felt(seed=$seed+15,count=7800,length=.130,width=.00082,curl=.25,kink=.15,along=.87,loose=.1,tall=.001)
+fineF=@Felt(seed=$seed+16,count=10000,length=.071,width=.00066,curl=.29,kink=.18,along=.60,loose=.1,tall=.001)
+coarseMask=sample(coarseF.mask,u()+flowX,v()+flowY)
+coarseTone=sample(coarseF.tone,u()+flowX,v()+flowY)
+midMask=sample(midF.mask,u()+flowX*.73,v()+flowY*.74)
+midTone0=sample(midF.tone,u()+flowX*.73,v()+flowY*.74)
+fineMask=fineF.mask
+fiberField=clamp(coarseMask*.65+midMask*.40+fineMask*.24,0,1)
+baseH=clamp(.38+(clump-.5)*(.40-$compact*.13)+(fine-.5)*.064+(micro-.5)*.015-pocket*.105+rollLine*.095-rollValley*.045+coarseMask*.030+midMask*.023+fineMask*.010,0,1)
+# Tangled shortish mineral wool bundles: generally straight or wavy, no
+# characteristic twisted wool loops, spun yarn or colored textile mélange.
+deep=@Fuzz(ground=baseH,where=1,scale=.08,seed=$seed+8,count=35000,length=.033,width=.00078,lift=.057,curl=.30,kink=.37,degrees=155,loose=.30)
+upperBase=baseH+max(0,deep.height-baseH)*deep.mask*.75
+mids=@Fuzz(ground=upperBase,where=clamp(.40+clump*.65,0,1),scale=.08,seed=$seed+9,count=16000,length=.058,width=.00070,lift=.069,curl=.37,kink=.34,degrees=120,loose=.37)
+midBase=upperBase+max(0,mids.height-upperBase)*mids.mask*.73
+top=@Fuzz(ground=midBase,where=smoothstep(clump,.28,.74),scale=.08,seed=$seed+10,count=7000,length=.088,width=.00062,lift=.080,curl=.26,kink=.26,degrees=155,loose=.41)
+# Soft, dense fibrous loft above darker air-pore recesses. Surface only:
+# no internal volume, scattering, actual thermal or acoustic simulation.
+out height=clamp(blend(baseH,midBase+max(0,top.height-midBase)*top.mask*.56,$fibers_visible),0,1)
+tone=clamp(.49+(clump-.5)*.47+(fold-.5)*.23+(fine-.5)*.13+(micro-.5)*.08-pocket*.16,0,1)
+groundCol0=gradient_stops(tone,0,srgb(89,79,47),.33,srgb(129,118,72),.54,ochre,.78,srgb(188,177,131),1,srgb(211,198,153))
+bundleCol=gradient_stops(coarseTone,0,srgb(101,91,55),.40,srgb(149,135,83),.73,srgb(194,180,124),1,srgb(217,203,148))
+midCol=gradient_stops(midTone0,0,srgb(104,99,66),.5,srgb(168,155,104),1,srgb(216,203,153))
+groundCol=blend(blend(blend(groundCol0,bundleCol,coarseMask*.52),midCol,midMask*.37),srgb(199,185,136),fineMask*.19)
+clumpShade=blend(srgb(117,111,78),srgb(195,183,135),smoothstep(clump,.30,.70))
+clumpColor0=blend(groundCol,clumpShade,.25+pocket*.20)
+clumpColor=blend(blend(clumpColor0,srgb(184,173,123),rollLine*.17),srgb(116,105,68),rollValley*.17)
+# Mineral strands have subtly variable olive-grey, straw and binder tint,
+# not soft cotton hair or yarn. Some near surface strands brighter and drier.
+deepTone=gradient_stops(deep.tone,0,srgb(98,90,54),.28,srgb(133,122,77),.55,srgb(166,154,101),.78,srgb(197,184,127),1,srgb(211,202,154))
+midTone=gradient_stops(mids.tone,0,srgb(107,101,66),.31,srgb(142,131,85),.58,ochre,.82,srgb(197,185,133),1,srgb(213,202,158))
+topTone=gradient_stops(top.tone,0,srgb(115,109,73),.40,srgb(161,149,102),.72,srgb(192,180,128),1,srgb(217,207,167))
+out base_color=blend(blend(blend(clumpColor,deepTone,deep.mask*.43*$fibers_visible),midTone,mids.mask*.40*$fibers_visible),topTone,top.mask*.35*$fibers_visible)
+out roughness=clamp(.86+(micro-.5)*.07+(deep.tone-.5)*.055-top.mask*.035,.73,.98)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.00145,$surface.scale)

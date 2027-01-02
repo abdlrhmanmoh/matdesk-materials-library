@@ -1,0 +1,24 @@
+# Coquina Limestone: Fossil-rich beach limestone with pale shell inclusions embedded in porous sandy matrix.
+matdesk 1
+graph CoquinaLimestone(
+  seed: int = 17 "Variation",
+  shell_amount: number 0..1 = .6 "Abundance of shell fragments",
+  matrix: color = srgb(174,145,109) "Cemented sand",
+  shell: color = srgb(229,214,187) "Calcareous fragments"
+)
+surface(width=0.65,height=0.65,depth=0.006)
+p = voronoi($seed,25,jitter=.9,output=near)
+id = voronoi($seed,25,jitter=.9,output=shade)
+a = fractal($seed+2,65,octaves=5)
+shard = (1-smoothstep(abs(p-.22)+(a-.5)*.14,.015,.085))*smoothstep(a,.32,.62)
+patch = smoothstep(id+.55*$shell_amount,.49,.66)
+shells = shard*patch*smoothstep(fractal($seed+8,39,octaves=5),.27,.61)
+sand = fractal($seed+4,185,octaves=5,roughness=.8)
+void = (1-smoothstep(voronoi($seed+5,92,output=near),.04,.22))*(1-shells)
+tone = fractal($seed+6,7,octaves=4)
+out height = clamp(.56+shells*.22+(sand-.5)*.14-void*.30+(tone-.5)*.06,0,1)
+out base_color = blend(blend(blend(matrix,srgb(209,183,139),sand*.38+tone*.2),srgb(103,84,58),void*.64),shell,shells*.91)
+out roughness = blend(.84+sand*.11,.56+sand*.19,shells)
+out metallic = 0
+out normal = normal(height,$surface.scale,filter=sobel)
+out ao = occlusion(height,.018,$surface.scale)

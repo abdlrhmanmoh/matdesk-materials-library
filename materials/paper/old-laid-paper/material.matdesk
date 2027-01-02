@@ -1,0 +1,49 @@
+# Original aged handmade laid cotton/linen rag paper, a blank reusable surface.
+# 250mm repeat, ~1mm laid wire spacing, 25mm chain wire spacing, modest foxing.
+matdesk 1
+graph OldLaidPaper(
+ seed: int=86 "Papermaking and foxing",
+ age: number 0..1=.62 "Natural foxing and yellowing",
+ marks: number 0..1=.85 "Mould impression visibility",
+ compression: number 0..1=.64 "Smoothing after pressing",
+ paper: color=srgb(208,195,166) "Ivory rag paper"
+)
+surface(width=.25,height=.25,depth=.00019)
+pulp=@Felt(density=1,seed=$seed,count=120000,length=.010,width=.00022,curl=.63,kink=.63,along=.14,degrees=5,loose=.012,tall=.001)
+long=@Felt(density=1,seed=$seed+1,count=26000,length=.014,width=.00025,curl=.65,kink=.58,along=.15,degrees=7,loose=.022,tall=.001)
+grain=fractal($seed+2,290,octaves=4,roughness=.66)
+clump=fractal($seed+3,68,octaves=5,roughness=.63)
+mottle=fractal($seed+4,12,octaves=5,roughness=.64)
+slow=fractal($seed+5,4,octaves=5,roughness=.57)
+# Chain marks record the support wires; laid lines are much closer and fainter.
+# Local disruptions come from variable wire impressions and rag fibre distribution.
+wireX=(fractal($seed+6,8,15,octaves=3,roughness=.48)-.5)*.00045
+wireY=(fractal($seed+7,20,7,octaves=3,roughness=.53)-.5)*.00025
+chainDist=abs(fract((u()+wireX)*10)-.5)
+laidDist=abs(fract((v()+wireY)*250)-.5)
+chain=(1-smoothstep(chainDist,.004,.020))*(.45+.55*mottle)*$marks
+laid=(1-smoothstep(laidDist,.055,.23))*(.36+.64*clump)*$marks
+# Slight chain-adjacent fibre accumulation and sparse irregular freckles from ageing.
+shadow=(1-smoothstep(chainDist,.015,.058))*(.4+.6*clump)*$marks
+spotWarpX=(fractal($seed+9,35,octaves=4)-.5)*.0035
+spotWarpY=(fractal($seed+10,40,octaves=4)-.5)*.0035
+dist=voronoi($seed+11,84,jitter=1,output=near) | warp(spotWarpX,spotWarpY,.95)
+identity=voronoi($seed+11,84,jitter=1,output=shade) | warp(spotWarpX,spotWarpY,.95)
+cluster=smoothstep(mottle*.55+slow*.45,.43,.67)
+selected=smoothstep(identity,.958,.994)*(.15+cluster*.85)
+spot=(1-smoothstep(dist,.04,.24))*selected*$age
+halo=(1-smoothstep(dist,.14,.56))*selected*$age
+faint=smoothstep(mottle*.63+clump*.37,.62,.82)*$age
+tone=clamp(.5+(slow-.5)*.16+(mottle-.5)*.15+(clump-.5)*.16+(grain-.5)*.19+(pulp.tone-.5)*pulp.mask*.15+(long.tone-.5)*long.mask*.18,0,1)
+body=gradient_stops(tone,0,srgb(169,153,124),.28,srgb(195,183,154),.5,paper,.80,srgb(231,221,196),1,srgb(238,230,212))
+fiberT=blend(srgb(156,139,113),srgb(228,219,191),long.tone)
+rag=blend(body,fiberT,long.mask*.105)
+patina=blend(rag,srgb(189,156,110),faint*.63+halo*.54)
+wireTone=clamp(chain*.12+laid*.060,0,.18)
+out base_color=blend(blend(blend(patina,srgb(135,116,86),shadow*.042),srgb(230,222,201),wireTone),srgb(124,88,49),spot*.88)
+# Thin compact paper: small fibre web and shallow wire impression, never engraved grooves.
+out height=clamp(.54+(grain-.5)*(.13-$compression*.05)+(clump-.5)*.09+(pulp.height-.5)*.11+(long.height-.5)*.08-chain*.145-laid*.083+shadow*.034,0,1)
+out roughness=clamp(.92-$compression*.15+(grain-.5)*.10+(pulp.tone-.5)*pulp.mask*.07+halo*.07,.64,.97)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.003,$surface.scale)

@@ -1,0 +1,121 @@
+{
+  "parameter": "crackle=.15",
+  "maps": {
+    "base_color": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.34578581659637087,
+        2.1148523214900736
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "roughness": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.35221955748227846,
+        2.6349219570341273
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "height": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.22644401057521935,
+        2.240552923655715
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "normal": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        1.2902854201156218,
+        2.5059426833277296
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "ao": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.3476348593051164,
+        2.5520328452460297
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "metallic": {
+      "deterministic": true,
+      "seed_changes": false,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.0,
+        0.0
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "periodic_pattern_edge_check_2048": {
+    "height": {
+      "edge_y_abs_mean": 1304.5546875,
+      "edge_y_ratio_to_all_adjacents": 2.0116087572086014,
+      "periodic_interior_row_edge_max": 1666.04931640625,
+      "periodic_interior_row_edge_median": 1598.99853515625
+    },
+    "base_color": {
+      "edge_y_abs_mean": 6.180826822916667,
+      "edge_y_ratio_to_all_adjacents": 1.311231513657619,
+      "periodic_interior_row_edge_max": 8.814290364583334,
+      "periodic_interior_row_edge_median": 7.829915364583333
+    },
+    "normal": {
+      "edge_y_abs_mean": 6.814778645833333,
+      "edge_y_ratio_to_all_adjacents": 2.013602281667816,
+      "periodic_interior_row_edge_max": 8.710286458333334,
+      "periodic_interior_row_edge_median": 7.941731770833333
+    },
+    "roughness": {
+      "edge_y_abs_mean": 11.4140625,
+      "edge_y_ratio_to_all_adjacents": 1.6653261390230678,
+      "periodic_interior_row_edge_max": 18.64306640625,
+      "periodic_interior_row_edge_median": 15.54736328125
+    },
+    "ao": {
+      "edge_y_abs_mean": 3.43603515625,
+      "edge_y_ratio_to_all_adjacents": 2.0883415531035343,
+      "periodic_interior_row_edge_max": 4.04443359375,
+      "periodic_interior_row_edge_median": 3.58935546875
+    },
+    "metallic": {
+      "edge_y_abs_mean": 0.0,
+      "edge_y_ratio_to_all_adjacents": 0.0,
+      "periodic_interior_row_edge_max": 0.0,
+      "periodic_interior_row_edge_median": 0.0
+    }
+  }
+}

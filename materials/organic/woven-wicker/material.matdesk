@@ -1,0 +1,70 @@
+# Original tightly randed natural willow basket side surface.
+# Round weavers in alternating over/under passes around thicker upright stakes.
+# Material heightfield and optional small apertures, not a complete basket mesh.
+matdesk 1
+graph WovenWicker(
+ seed: int=41 "Natural rod variation",
+ irregularity: number 0..1=.72 "Hand woven variation",
+ tightness: number 0..1=.90 "Weave packing",
+ buff: color=srgb(167,123,79) "Buff willow"
+)
+surface(width=.192,height=.128,depth=.0055)
+# 8 upright stakes on 24mm centers; 32 horizontal passes on 4mm centers.
+wx=fractal($seed+1,10,22,octaves=4,roughness=.57)-.5
+wy=fractal($seed+2,13,31,octaves=4,roughness=.56)-.5
+warpY=fractal($seed+12,8,32,octaves=3,roughness=.53)-.5
+i0=floor(u()*8)
+stakeDrift=(fractal($seed+20,8,6,octaves=3,roughness=.47)-.5)*.024
+X=fract(u()+(wx*.0048+stakeDrift)*$irregularity)*8
+j0=floor(v()*32)
+rodDrift=(fractal($seed+21,5,32,octaves=3,roughness=.49)-.5)*.012
+Y=fract(v()+(wy*.006+warpY*.0065+rodDrift)*$irregularity)*32
+i=floor(X)
+j=floor(Y)
+x=fract(X)-.5
+y=fract(Y)-.5
+vkind=random(i,4,$seed)
+hkind=random(j,2,$seed)
+crimp=(1-smoothstep(abs(x),.015,.48))
+over=modulo(i+j,2)
+# Horizontal weaver bends continuously ahead/behind each stake, merging to level between.
+lift=(1-2*over)*crimp
+taper=1-abs(fract(u()+hkind)-.5)*2
+hr=clamp(.405+$tightness*.065+(hkind-.5)*.18*$irregularity+(taper-.5)*.19*$irregularity+(fractal($seed+3,8,32,octaves=4)-.5)*.12,.31,.57)
+vr=clamp(.100+(vkind-.5)*.054*$irregularity+(fractal($seed+4,8,45,octaves=3)-.5)*.026,.07,.14)
+dy=abs(y)/hr
+dx=abs(x)/vr
+mh=1-smoothstep(dy,.93,1.025)
+mv=1-smoothstep(dx,.93,1.025)
+rh=sqrt(max(0,1-dy*dy))
+rv=sqrt(max(0,1-dx*dx))
+# Smooth compressed round cross section, true over-under top envelope.
+hH=.19+mh*rh*(.39+lift*.19+(hkind-.5)*.052)
+hV=.19+mv*rv*(.34+(vkind-.5)*.075)
+pick=smoothstep(hH-hV,-.018,.018)
+cover=max(mh,mv)
+# Natural axial willow grain, subtle longitudinal growth striations and small dark lenticels.
+hf=fractal($seed+5,10,480,octaves=4,roughness=.64)
+vf=fractal($seed+6,480,10,octaves=4,roughness=.64)
+hf2=fractal($seed+7,61,710,octaves=3,roughness=.62)
+vf2=fractal($seed+8,710,61,octaves=3,roughness=.62)
+micro=fractal($seed+9,430,430,octaves=4,roughness=.64)
+hl=fractal($seed+10,28,116,octaves=3,roughness=.65)
+vl=fractal($seed+11,116,28,octaves=3,roughness=.65)
+grain=blend(vf,hf,pick)
+fine=blend(vf2,hf2,pick)
+speck=blend(vl,hl,pick)
+tone=blend(vkind,hkind,pick)
+shade=clamp(.51+(tone-.5)*.47+(grain-.5)*.18+(fine-.5)*.08+(micro-.5)*.05+(speck-.5)*.13,0,1)
+body=gradient_stops(shade,0,srgb(91,73,52),.25,srgb(132,101,69),.50,buff,.78,srgb(195,158,111),1,srgb(216,186,139))
+lentH=voronoi($seed+13,30,105,output=near)
+lentV=voronoi($seed+14,105,30,output=near)
+lent=1-smoothstep(blend(lentV,lentH,pick),.025,.12)
+marks=clamp(smoothstep(speck*.72+grain*.28,.64,.88)*.62+lent*.24,0,1)
+out base_color=blend(body,srgb(105,76,48),marks*.72)
+out height=clamp(max(hH,hV)+(grain-.5)*.010*cover+(fine-.5)*.008*cover+(micro-.5)*.008*cover-marks*.012,0,1)
+out normal=normal(height,$surface.scale,filter=sobel)
+out roughness=clamp(.74+(grain-.5)*.095+(micro-.5)*.07+marks*.09,.62,.91)
+out metallic=0
+out ao=occlusion(height,.0042,$surface.scale)
+out opacity=cover

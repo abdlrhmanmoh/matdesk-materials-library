@@ -1,0 +1,47 @@
+# Original front-face PBR of galvanized chain-link mesh, 50mm clear aperture, nominal 3mm round wire.
+# Each vertical zigzag bends around its neighbor at the turns, with true alpha openings. No wire mesh model.
+matdesk 1
+graph ChainLinkFence(
+ seed:int=2057 "Galvanized finish",
+ tarnish:number 0..1=.19 "Mild weathering",
+ zinc:color=srgb(179,183,184) "Galvanized wire"
+)
+surface(width=.299813275,height=.299813275,depth=.008)
+# 53mm centerline spacing along perpendicular to diagonals; 74.953mm vertical/horizontal repeat.
+# Zigzag paths, projected flattened interlocking loops instead of simple X line intersections.
+t=fract(v()*4)
+raw=.5-abs(t-.5)
+bottom=blend(-.022,raw,smoothstep(raw,.004,.084))
+zig=blend(bottom,.522,smoothstep(raw,.416,.496))
+bend=clamp((1-smoothstep(raw,.012,.085))+smoothstep(raw,.415,.488),0,1)
+# Slight wire positioning variation, coherent tile periodic.
+warpX=(fractal($seed+1,5,8,octaves=3,roughness=.52)-.5)*.025
+x=u()*4+warpX
+fa=fract(x-zig+.5)-.5
+fb=fract(x+zig+.5)-.5
+# At diagonal spans projected horizontal width is 3mm*sqrt(2), at curved turns it is 3mm.
+r=(.0015/.07495331875)*(1.41421356-.41421356*bend)
+da=abs(fa)/max(r,.001)
+db=abs(fb)/max(r,.001)
+ma=1-smoothstep(da,.94,1.04)
+mb=1-smoothstep(db,.94,1.04)
+ca=sqrt(clamp(1-da*da,0,1))
+cb=sqrt(clamp(1-db*db,0,1))
+# Bend has alternating front/back visible depth, with approximate round wire profiles.
+phase=smoothstep(wave(0,4,phase=.25),.44,.56)
+ha=(.31+ca*.34+(phase-.5)*bend*.25)*ma
+hb=(.31+cb*.34+(.5-phase)*bend*.25)*mb
+winner=smoothstep(ha-hb,-.004,.004)
+alpha=max(ma,mb)
+fine=fractal($seed+2,750,840,octaves=3,roughness=.66)
+grain=fractal($seed+3,280,310,octaves=4,roughness=.64)
+weather=fractal($seed+4,21,24,octaves=4,roughness=.58)
+# Zinc micro texture and modest natural dulling, no rust claims or dark painted fake holes.
+col=gradient_stops(clamp(.5+(grain-.5)*.18+(fine-.5)*.08+(weather-.5)*.11,0,1),0,srgb(174,177,176),.5,zinc,1,srgb(203,205,204))
+out base_color=blend(col,srgb(147,151,151),clamp($tarnish*(.17+.35*weather)+bend*.025,0,.36))
+out opacity=alpha
+out height=clamp(max(ha,hb)+(grain-.5)*.009*alpha+(fine-.5)*.004*alpha,0,1)
+out roughness=clamp(.42+$tarnish*.20+(grain-.5)*.06+(fine-.5)*.025+bend*.02,.32,.70)
+out metallic=1
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.003,$surface.scale)

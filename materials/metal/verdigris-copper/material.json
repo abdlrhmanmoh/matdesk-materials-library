@@ -1,0 +1,21 @@
+{
+  "id": "verdigris-copper",
+  "name": "Verdigris Copper",
+  "category": "metal",
+  "description": "Layered blue-green carbonate patina with surviving warm sheet copper and powdery crust.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.8,
+    0.8
+  ],
+  "depth_m": 0.0018,
+  "graph": "material.matdesk",
+  "preview": "preview.webp",
+  "tags": [
+    "metal",
+    "procedural",
+    "tileable",
+    "pbr"
+  ]
+}

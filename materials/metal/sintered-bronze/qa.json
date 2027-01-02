@@ -1,0 +1,224 @@
+{
+  "parameter": "fusion=.25",
+  "maps": {
+    "ao": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.7422822334943701,
+        1.2901337399206394
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ],
+      "2048_wrap_mean": [
+        2.83447265625,
+        5.11962890625
+      ],
+      "2048_interior_p99": [
+        56.0,
+        58.0
+      ]
+    },
+    "base_color": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.656785515174095,
+        0.9390886571986722
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ],
+      "2048_wrap_mean": [
+        1.79833984375,
+        2.5861002604166665
+      ],
+      "2048_interior_p99": [
+        44.0,
+        47.0
+      ]
+    },
+    "height": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.8770351041027632,
+        1.21185407475791
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ],
+      "2048_wrap_mean": [
+        1213.62353515625,
+        1812.81689453125
+      ],
+      "2048_interior_p99": [
+        12623.0,
+        13351.0
+      ]
+    },
+    "metallic": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.6710692910307118,
+        0.9436172643823857
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ],
+      "2048_wrap_mean": [
+        4.056640625,
+        5.55029296875
+      ],
+      "2048_interior_p99": [
+        94.0,
+        102.0
+      ]
+    },
+    "normal": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.8693095120356749,
+        1.13713446873033
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ],
+      "2048_wrap_mean": [
+        7.3955078125,
+        9.168294270833334
+      ],
+      "2048_interior_p99": [
+        68.0,
+        71.0
+      ]
+    },
+    "roughness": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.9058250673742635,
+        1.0214095912543908
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ],
+      "2048_wrap_mean": [
+        3.86279296875,
+        4.38818359375
+      ],
+      "2048_interior_p99": [
+        21.0,
+        22.0
+      ]
+    }
+  },
+  "physical_qa": {
+    "normal": {
+      "min": 1.0,
+      "max": 255.0,
+      "mean": 160.79523412386575,
+      "wrap_mean": [
+        7.3955078125,
+        9.168294270833334
+      ],
+      "interior_p99": [
+        68.0,
+        71.0
+      ]
+    },
+    "ao": {
+      "min": 54.0,
+      "max": 255.0,
+      "mean": 249.32936143875122,
+      "wrap_mean": [
+        2.83447265625,
+        5.11962890625
+      ],
+      "interior_p99": [
+        56.0,
+        58.0
+      ]
+    },
+    "base_color": {
+      "min": 24.0,
+      "max": 190.0,
+      "mean": 119.52508640289307,
+      "wrap_mean": [
+        1.79833984375,
+        2.5861002604166665
+      ],
+      "interior_p99": [
+        44.0,
+        47.0
+      ]
+    },
+    "metallic": {
+      "min": 69.0,
+      "max": 230.0,
+      "mean": 197.2677390575409,
+      "wrap_mean": [
+        4.056640625,
+        5.55029296875
+      ],
+      "interior_p99": [
+        94.0,
+        102.0
+      ]
+    },
+    "roughness": {
+      "min": 127.0,
+      "max": 199.0,
+      "mean": 166.64022564888,
+      "wrap_mean": [
+        3.86279296875,
+        4.38818359375
+      ],
+      "interior_p99": [
+        21.0,
+        22.0
+      ]
+    },
+    "height": {
+      "min": 0.0,
+      "max": 62133.0,
+      "mean": 33656.23565745354,
+      "wrap_mean": [
+        1213.62353515625,
+        1812.81689453125
+      ],
+      "interior_p99": [
+        12623.0,
+        13351.0
+      ]
+    },
+    "relief_um": 161.17509727626458,
+    "projected_deep_pores": {
+      "height_threshold": 0.1,
+      "area_fraction": 0.1404421329498291,
+      "inscribed_diameter_um_quantiles_10_50_90_99_max": [
+        33.14563036811942,
+        58.59375,
+        116.00970628841796,
+        164.1168392600434,
+        216.08307321780205
+      ],
+      "note": "2D projected geometry approximation, not 3D pore throat or filtration rating"
+    }
+  }
+}

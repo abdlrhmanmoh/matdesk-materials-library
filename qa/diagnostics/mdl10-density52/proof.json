@@ -1,0 +1,36 @@
+{
+  "reference_engine": "matdesk 0.7.0",
+  "candidate_commit": "9eda84fc003be878a30a290c5eba6c4354d92714",
+  "test": "52 \u00d7 52 Voronoi spangles, warped border and threshold mask; count 4-connected components of exported 16-bit mask > 32767.5 with labels merged across periodic image edges; candidate uses integer Voronoi owner IDs and nearest-resampled warp.",
+  "reference_mask_components": [
+    {
+      "size": 512,
+      "regions": 104,
+      "largest_fraction_of_foreground": 0.9599,
+      "foreground_fraction": 0.8478240966796875
+    },
+    {
+      "size": 1024,
+      "regions": 2708,
+      "largest_fraction_of_foreground": 0.0007,
+      "foreground_fraction": 0.81817626953125
+    },
+    {
+      "size": 2048,
+      "regions": 2706,
+      "largest_fraction_of_foreground": 0.0007,
+      "foreground_fraction": 0.8192040920257568
+    }
+  ],
+  "candidate_id_region_counts": [
+    {
+      "size": 512,
+      "pieces": 2704
+    },
+    {
+      "size": 1024,
+      "pieces": 2704
+    }
+  ],
+  "interpretation": "Sampling a subpixel thin border lets raster components connect at 512. Expected topology of this authored mask, not fixed-resolution nondeterminism. Existing unreleased MDL-10 integer region ID path preserves all 2704 cell identities at tested sizes. Defer 52-spangle rework until release. No new defect or baseline."
+}

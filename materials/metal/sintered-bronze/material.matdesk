@@ -1,0 +1,77 @@
+# Original gravity-sintered porous tin bronze filter material. Fine spherical
+# alloy powder thermally fused at necks, small interconnected pore mouths.
+# This is an opaque surface approximation only, not a flow/permeability model.
+matdesk 1
+graph SinteredBronze(
+ seed:int=532 "Powder distribution",
+ fusion:number 0..1=.71 "Particle neck bonding",
+ oxidation:number 0..1=.34 "Light brown surface oxidation",
+ bronze:color=srgb(181,140,84) "Tin bronze alloy"
+)
+surface(width=.012,height=.012,depth=.00017)
+# Spherical powders about 0.23–0.38mm diameter, varying slightly in size
+# and shape. Spherical cap shape, flattening through gravity/thermal contact.
+x=u()-.5
+y=v()-.5
+ragX=(fractal($seed+1,5,7,octaves=3,roughness=.58)-.5)*.018
+ragY=(fractal($seed+2,7,5,octaves=3,roughness=.58)-.5)*.018
+r1=(x+ragX)*(x+ragX)+(y+ragY)*(y+ragY)
+r2=((x+ragY)*1.04)*((x+ragY)*1.04)+((y+ragX)*.97)*((y+ragX)*.97)
+r3=((x+ragX*.45)*.96)*((x+ragX*.45)*.96)+((y+ragY*.65)*1.045)*((y+ragY*.65)*1.045)
+m1=1-smoothstep(r1,.220,.241)
+m2=1-smoothstep(r2,.218,.241)
+m3=1-smoothstep(r3,.222,.243)
+cap1=power(max(0,1-r1/.245),.52)
+cap2=power(max(0,1-r2/.245),.56)
+cap3=power(max(0,1-r3/.245),.49)
+localFine=fractal($seed+3,18,21,octaves=4,roughness=.65)
+localMeso=fractal($seed+4,6,7,octaves=4,roughness=.58)
+h1=clamp(.18+cap1*.67+(localFine-.5)*.023+(localMeso-.5)*.037,0,1)
+h2=clamp(.18+cap2*.66+(localFine-.5)*.025+(localMeso-.5)*.034,0,1)
+h3=clamp(.17+cap3*.68+(localFine-.5)*.024+(localMeso-.5)*.033,0,1)
+# Dense randomized packed top powder. Slight overlap at contacts approximates
+# diffusion bonding, rather than loose balls in a tray. Smaller grains fill
+# selected gaps in a recessed layer without closing all pore mouths.
+lay0=grid_layout(42,44,seed=$seed+5,stagger=.5,jitter=.78)
+lay1=stamp_size(lay0,x=1.18,y=1.23,random=.24,seed=$seed+6)
+lay=stamp_turn(lay1,random=360,seed=$seed+13)
+rawTop=splatter(lay,0,h1,m1,h2,m2,h3,m3,resample=area,blend=max,vary=.11)
+reg=stamp_tops(lay,h1,m1,h2,m2,h3,m3,resample=area,vary=.11)
+piece=region_random(reg,$seed+7)
+mask=splatter(lay,0,1,m1,1,m2,1,m3,resample=area,blend=max)
+# Subjacent fine particles visible between the top grains; actual continuous
+# pore passages cannot be followed through an opaque height texture.
+under0=grid_layout(52,53,seed=$seed+8,stagger=.5,jitter=1)
+underLay=stamp_size(under0,x=1.09,y=1.08,random=.29,seed=$seed+14)
+uh1=.06+cap1*.31
+uh2=.06+cap2*.32
+uh3=.05+cap3*.30
+under=splatter(underLay,0,uh1,m1,uh2,m2,uh3,m3,resample=area,blend=max,vary=.22)
+ur=stamp_tops(underLay,uh1,m1,uh2,m2,uh3,m3,resample=area,vary=.22)
+underPiece=region_random(ur,$seed+9)
+# Sintered necks raise the saddles between touching particles, smoothing a
+# small region around the contacts without closing the larger pores.
+raw=max(rawTop,under*.82)
+bridge=blur(raw,.000056)
+neck=clamp(max(raw,bridge*(.92+$fusion*.26)),0,1)
+fused=blend(neck,blur(neck,.000023),$fusion*.52)
+subvis=smoothstep(rawTop-under*.82,-.008,.016)
+metalSolid=smoothstep(fused,.045,.22)
+# Small real pores are dark because the visible deeper powder has little
+# illumination; do not fill every space with a uniform black artificial grid.
+pore=1-smoothstep(fused,.065,.285)
+grain=fractal($seed+10,390,420,octaves=3,roughness=.65)
+micro=fractal($seed+11,990,1030,octaves=3,roughness=.67)
+cloud=fractal($seed+12,10,11,octaves=4,roughness=.59)
+tone=clamp(.50+(blend(underPiece,piece,subvis)-.5)*.26+(grain-.5)*.10+(cloud-.5)*.09+(micro-.5)*.055,0,1)
+alloy=gradient_stops(tone,0,srgb(150,105,53),.50,bronze,1,srgb(218,178,112))
+# Light oxidation is warmer, low intensity; alloy remains metallic on crowns.
+tarnish=smoothstep(grain*.38+cloud*.36+blend(underPiece,piece,subvis)*.26,.47,.76)*$oxidation
+bronzeTint=blend(alloy,srgb(114,75,33),tarnish*.83)
+cavityCol=blend(srgb(55,29,11),srgb(120,75,34),clamp(fused*3.6,0,1))
+out base_color=blend(bronzeTint,cavityCol,pore*.91)
+out height=clamp(fused+(micro-.5)*.025*metalSolid+(grain-.5)*.019*metalSolid,0,1)
+out metallic=clamp(blend(.27,.90-tarnish*.55,metalSolid),0,1)
+out roughness=clamp(.62+tarnish*.24+(grain-.5)*.09+(micro-.5)*.08+(blend(underPiece,piece,subvis)-.5)*.10+pore*.15,.40,.78)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.00018,$surface.scale)

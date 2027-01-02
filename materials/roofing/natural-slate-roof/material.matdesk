@@ -1,0 +1,70 @@
+# Original rectangular natural slate roof covering: overlapping double-lap staggered courses.
+# Nominal 500 x 250mm slate, 90mm headlap, 205mm exposure and 5mm side joints.
+matdesk 1
+graph NaturalSlateRoof(
+ seed:int=1307 "Slate layout and cleavage",
+ riven:number 0..1=.74 "Natural cleavage texture",
+ weather:number 0..1=.30 "Weathering and mineral bloom",
+ variation:number 0..1=.38 "Slate shade variation",
+ slate:color=srgb(69,73,77) "Blue-gray slate"
+)
+surface(width=1.53,height=1.64,depth=.012)
+# Bounded periodic course placement. Six 255mm columns and eight 205mm exposed rows.
+ew=fractal($seed+1,47,39,octaves=4,roughness=.59)-.5
+edgeY=fractal($seed+2,36,14,octaves=4,roughness=.62)-.5
+yy=fract(v()+.047+edgeY*.0018)*8
+row=floor(yy)
+offset=fract(row*.5)/6
+xx=fract(u()+.028+offset+ew*.0013)*6
+col=floor(xx)
+id=row*6+col
+px=fract(xx)-.5
+py=fract(yy)
+shade=random(id,17,$seed)
+offsetX=random(id,23,$seed)
+offsetY=random(id,31,$seed)
+tileThick=random(id,43,$seed)
+# Shallow chamfered side slots and locally chipped dressing along the visible bottom.
+dist=(.5-abs(px))*.255
+notch=fractal($seed+3,117,99,octaves=4,roughness=.66)
+chipGate=smoothstep(fractal($seed+4,36,42,octaves=4),.54,.80)
+side=dist-.00250-(notch-.5)*.0016-chipGate*.0017
+sideMask=smoothstep(side,-.00055,.0007)
+butt=(py*.205)-(.0005+.005*chipGate*chipGate)*(1-smoothstep(notch,.31,.68))
+buttMask=smoothstep(butt,-.0004,.00065)
+tileMask=sideMask*buttMask
+# Natural slate cleavage sheets, sampled independently inside each slab so fractures terminate at joints.
+a=sample(fractal($seed+5,11,16,octaves=4,roughness=.56),u()+offsetX,v()+offsetY)
+b=sample(fractal($seed+6,30,46,octaves=4,roughness=.59),u()+offsetY,v()+offsetX)
+stria=sample(fractal($seed+7,64,228,octaves=5,roughness=.63),u()+offsetX,v()+offsetY)
+mineral=sample(fractal($seed+8,310,355,octaves=4,roughness=.68),u()+offsetX,v()+offsetY)
+fine=fractal($seed+9,930,978,octaves=3,roughness=.67)
+layer0=smoothstep(a+(b-.5)*.13,.36,.39)
+layer1=smoothstep(a+(b-.5)*.15,.54,.56)
+layer2=smoothstep(a+(b-.5)*.12,.69,.71)
+cleavage=(layer0*.2+layer1*.5+layer2*.3)
+sliv=sample(fractal($seed+17,17,96,octaves=4,roughness=.59),u()+offsetY,v()+offsetX)
+slivGate=smoothstep(sample(fractal($seed+18,22,31,octaves=3),u()+offsetX,v()+offsetY),.37,.65)
+lamina=(smoothstep(b,.45,.475)*smoothstep(a,.46,.67)*.35+smoothstep(sliv,.52,.546)*slivGate*.42+smoothstep(sliv,.68,.703)*slivGate*.30)
+slateH=((cleavage-.36)*.064+lamina*.104+(stria-.5)*.048+(mineral-.5)*.019)*$riven
+# Heightfield shows real course overlap, not tiled mortar. The lower course remains visible in joints.
+pitch=(.64+(tileThick-.5)*.075)*(1-py)+.20
+chamfer=(1-smoothstep(side,.0003,.0029))*.022+(1-smoothstep(butt,.0001,.0024))*(.026+chipGate*.011)
+underslate=max(.035,pitch-.43)+(mineral-.5)*.013
+profile=blend(.20+(mineral-.5)*.012,blend(underslate,pitch-chamfer+slateH,sideMask),buttMask)
+# Sparse grey and pale mineral/lichen bloom, independently gated per slab.
+lichenNear=warp(voronoi($seed+10,118,126,output=near),fractal($seed+19,157,166,octaves=3)-.5,fractal($seed+20,175,153,octaves=3)-.5,.0032)
+lichenTone=voronoi($seed+10,118,126,output=shade)
+lichenCloud=fractal($seed+11,29,32,octaves=4,roughness=.65)
+bloom=(1-smoothstep(lichenNear+(fine-.5)*.32,.07,.46))*smoothstep(lichenTone,.76,.97)*smoothstep(lichenCloud,.59,.74)*$weather
+age=fractal($seed+12,17,21,octaves=4,roughness=.63)
+tone=clamp(.50+(shade-.5)*(.15+$variation*.37)+(a-.5)*.045+(b-.5)*.05+(cleavage-.5)*.048+(stria-.5)*.105+(mineral-.5)*.12+(sliv-.5)*.08+lamina*.025+(age-.5)*.065*$weather,0,1)
+face=gradient_stops(tone,0,srgb(38,41,44),.5,slate,1,srgb(110,117,121))
+face2=blend(face,srgb(144,146,133),bloom*.70)
+under=blend(face,srgb(41,43,45),.30)
+out base_color=blend(under,face2,tileMask)
+out height=clamp(profile+bloom*.009+(fine-.5)*.009,0,1)
+out roughness=clamp(.68+(shade-.5)*.09+(mineral-.5)*.13+(stria-.5)*.12+bloom*.19+age*$weather*.07,.43,.94)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.014,$surface.scale)

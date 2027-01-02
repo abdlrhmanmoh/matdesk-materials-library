@@ -1,0 +1,7 @@
+# Expanded Polyethylene Foam — independently reviewed
+
+2027-01-02 Cairo. Actual [MekkeRe EPE close-up](https://www.mekkere.com/en/epe-foam), [Shimojima 1mm foam sheet](https://shimojima.jp/shop/g/g4901755662382/), [Foam Sales EPE roll](https://www.foamsales.com.au/collections/packaging/products/epe-foam-roll), and [Adherex magnified cell brochure p.1](https://www.adherexpackaging.com/wp-content/uploads/2025/03/Foams-and-Converting-Brochure-1.pdf#page=1) consulted before authoring. Original graph, not sampled photography.
+
+V3 independently held 7.8 for opaque angular plaster-like top. V4 smoother swollen continuous round cells, occasional soft collapse, ~31% lower skin height, gentle PE sheen, softly cut cell face. **8.0/10 PASS** independent native macro and metric stacked-sheet comparison; V4 now reads distinctly continuous extruded closed-cell face, not separate EPS beads. Practical curved wrapping proof confirms scale; real internal foam voids and thin membranes remain heightfield approximations.
+
+36mm tile, .50–.62mm nominal visible pitch, 65.28µm actual skin relief and 96.13µm cut. Seven native maps including weak effective transmission; 512 deterministic max seam1.287 AO, all 2K wrap means below p99. Separate cut=1 14/14 fingerprint proof across both engines at 512 and 2048. Neither variant models through-voids, bulk density, measured insulation or cushioning behavior. No confirmed engine defect.

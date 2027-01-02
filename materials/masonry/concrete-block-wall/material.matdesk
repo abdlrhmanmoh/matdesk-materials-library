@@ -1,0 +1,55 @@
+# Original rough grey pressed concrete masonry block wall and mortar.
+# 390x190mm face, 10mm joints, 400x200mm running bond module.
+matdesk 1
+graph ConcreteBlockWall(
+ seed:int=93 "Aggregate and block variation",
+ age:number 0..1=.22 "Minor exposure",
+ concrete:color=srgb(139,141,137) "Pressed gray concrete",
+ mortar:color=srgb(161,157,146) "Gray mortar"
+)
+surface(width=.8,height=.8,depth=.011)
+wx=fractal($seed+1,29,octaves=4,roughness=.62)-.5
+wy=fractal($seed+2,35,octaves=4,roughness=.62)-.5
+yy=fract(v()+wy*.0025)*4
+row=floor(yy)
+xx=fract(u()+modulo(row,2)*.25+wx*.0022)*2
+col=floor(xx)
+id=row*2+col
+px=fract(xx)-.5
+py=fract(yy)-.5
+dx=(.5-abs(px))*.4
+dy=(.5-abs(py))*.2
+edge=min(dx,dy)-.005
+micro=fractal($seed+3,480,octaves=4,roughness=.70)
+medium=fractal($seed+4,135,octaves=5,roughness=.65)
+broad=fractal($seed+5,16,octaves=4,roughness=.61)
+# Small spalled corner/edge defects are subordinate to compact manufactured block faces.
+chip=(1-smoothstep(max(edge,0),.001,.005))*smoothstep(medium*.54+micro*.46,.67,.91)
+edge2=edge-chip*.0018
+mask=smoothstep(edge2,-.0006,.0010)
+bevel=smoothstep(edge2,0,.0031)
+# Granular dry-vibropressed aggregate concrete, not large round aerated-concrete pores.
+gwx=fractal($seed+6,110,octaves=4,roughness=.65)-.5
+gwy=fractal($seed+7,124,octaves=4,roughness=.65)-.5
+pore=voronoi($seed+8,260,243,jitter=1,output=near) | warp(gwx,gwy,.0025)
+poreID=voronoi($seed+8,260,243,jitter=1,output=shade) | warp(gwx,gwy,.0025)
+r=.10+poreID*.26
+cavity=(1-smoothstep(pore/max(r,.02)+(micro-.5)*.43+(medium-.5)*.28,.56,1.12))*smoothstep(poreID,.38,.76)
+minor=voronoi($seed+9,530,493,jitter=1,output=shade)
+agg=voronoi($seed+10,320,285,jitter=1,output=shade) | warp(gwy,gwx,.0014)
+aggMask=smoothstep(agg*.66+micro*.34,.49,.84)
+tone=clamp(.5+(random(id,3,$seed)-.5)*.15+(broad-.5)*.08+(medium-.5)*.22+(agg-.5)*.42+(micro-.5)*.23,0,1)
+cement=gradient_stops(tone,0,srgb(110,114,110),.50,concrete,1,srgb(173,175,169))
+faceCol=blend(blend(cement,srgb(175,177,169),aggMask*.39),srgb(88,91,84),cavity*.29)
+stain=smoothstep(broad*.58+medium*.42,.61,.83)*$age
+faceCol2=blend(faceCol,srgb(103,99,86),stain*.35)
+mortarTone=clamp(.5+(micro-.5)*.25+(medium-.5)*.17+(broad-.5)*.13,0,1)
+mortarCol=gradient_stops(mortarTone,0,srgb(125,123,114),.50,mortar,1,srgb(188,184,171))
+out base_color=blend(mortarCol,faceCol2,mask)
+faceH=.34+.31*bevel+(random(id,7,$seed)-.5)*.07+(medium-.5)*.038+(micro-.5)*.041+(minor-.5)*.026-cavity*.075+aggMask*.063
+jointH=.25+(medium-.5)*.04+(micro-.5)*.055+smoothstep(medium,.58,.84)*.028
+out height=clamp(blend(jointH,faceH,mask),0,1)
+out roughness=blend(.92+(micro-.5)*.045,.88+(micro-.5)*.06+(agg-.5)*.035-cavity*.025,mask)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.009,$surface.scale)

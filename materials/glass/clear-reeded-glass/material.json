@@ -1,0 +1,38 @@
+{
+  "id": "clear-reeded-glass",
+  "name": "Reeded Glass",
+  "category": "glass",
+  "description": "Clear architectural reeded glass with fire-polished, rounded 12.7mm parallel ribs and near-neutral fully transmissive surface. 1.19mm measured peak-to-trough, not opaque stripes. Native renders plus independent refraction diagnostic derived from exported maps; finite pane thickness belongs to destination model.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.1524,
+    0.1524
+  ],
+  "depth_m": 0.00175,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "optical_preview": "optical.webp",
+  "candidate_chart_preview": "candidate-chart.webp",
+  "additional_maps": [
+    "transmission"
+  ],
+  "tags": [
+    "glass",
+    "reeded",
+    "ribbed",
+    "fluted",
+    "clear",
+    "transmission",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

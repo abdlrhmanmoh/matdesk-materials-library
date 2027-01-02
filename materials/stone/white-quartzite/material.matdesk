@@ -1,0 +1,85 @@
+# Original pale natural quartzite, fractured through a fused dense quartz grain mosaic.
+matdesk 1
+graph WhiteQuartzite(
+ seed:int=88 "Quartz grain fabric and subtle banding",
+ grains:int 85..170=126 "Recrystallized quartz grain density",
+ bedding:number 0..1=.73 "Preserved faint original lamination",
+ iron:number 0..1=.42 "Trace iron oxide variation"
+)
+surface(width=.145,height=.145,depth=.0030)
+# Interlocking sutured quartz grain mosaic (mean approx 1.15 mm). A small high-frequency
+# warp distorts the Voronoi boundaries into irregular mineral junctions, without rounded sand.
+wx=fractal($seed+1,170,octaves=3,roughness=.60)-.5
+wy=fractal($seed+2,163,octaves=3,roughness=.59)-.5
+gs0=voronoi($seed+3,$grains,$grains,output=shade)
+gf0=voronoi($seed+3,$grains,$grains,output=facet)
+gb0=voronoi($seed+3,$grains,$grains,output=border)
+gsA=warp(gs0,wx,wy,.0029,resample=nearest)
+gsB=warp(voronoi($seed+25,$grains+31,$grains+31,output=shade),wx,wy,.0019,resample=nearest)
+grainDomain=fractal($seed+26,8,9,octaves=3,roughness=.51)
+domain=smoothstep(grainDomain,.53,.69)*.70
+gs=blend(gsA,gsB,domain)
+gfA=warp(gf0,wx,wy,.0029,resample=bilinear)
+gfB=warp(voronoi($seed+25,$grains+31,$grains+31,output=facet),wx,wy,.0019,resample=bilinear)
+gf=blend(gfA,gfB,domain)
+gb=warp(gb0,wx,wy,.0029,resample=bilinear)
+# Grain interiors have mildly variable clouded optical appearance. A few fine recrystallized
+# subgrains, not separate sediment clasts with a binder.
+sub=voronoi($seed+4,284,output=shade)
+subfacet=voronoi($seed+4,284,output=facet)
+cloud=fractal($seed+5,32,octaves=4,roughness=.57)
+fine=fractal($seed+6,140,octaves=4,roughness=.62)
+micro=fractal($seed+7,480,octaves=3,roughness=.62)
+fracture=fractal($seed+8,13,18,octaves=5,roughness=.56)
+largeFacet=voronoi($seed+9,25,29,output=facet)
+largeShade=voronoi($seed+9,25,29,output=shade)
+# Rare gentle residual sedimentary laminae, retained despite recrystallization.
+bend=fractal($seed+12,4,5,octaves=3,roughness=.54)-.5
+lam=warp(fractal($seed+13,2,21,octaves=3,roughness=.56),0,bend,.095)
+lam2=warp(fractal($seed+14,5,37,octaves=2,roughness=.55),0,bend,.087)
+broad=fractal($seed+15,7,9,octaves=4,roughness=.53)
+# Broader softened bedding remnants, locally less pure quartz and traces of iron.
+oldBed=warp(fractal($seed+22,1,9,octaves=3,roughness=.49),0,bend,.065)
+grayBand=smoothstep(oldBed,.41,.73)*smoothstep(broad,.23,.59)*$bedding
+rustBand=smoothstep(lam2,.51,.78)*smoothstep(oldBed,.55,.79)*smoothstep(broad,.34,.63)*$iron*$bedding
+sed=clamp((lam-.5)*.47+(lam2-.5)*.20, -.3,.30)*$bedding
+warmzone=smoothstep(lam,.57,.84)*smoothstep(broad,.42,.70)*$iron*$bedding
+# Faint isolated ferric stains within the quartz mosaic; no thick painted veins.
+ironCloud=smoothstep(fractal($seed+18,37,octaves=4,roughness=.61),.63,.87)*smoothstep(broad,.40,.73)
+pinDist=voronoi($seed+19,120,output=near)
+pinID=voronoi($seed+19,120,output=shade)
+blackMineral0=(1-smoothstep(pinDist,.095,.25))*smoothstep(pinID,.989,.998)*(.36+$iron*.55)
+# Occasional angular trace opaque minerals seen in real quartzite, very small area fraction.
+x=u()-.5
+y=v()-.5
+sx=x+(fractal($seed+28,6,5,octaves=2,roughness=.55)-.5)*.09
+sy=y+(fractal($seed+29,5,7,octaves=2,roughness=.55)-.5)*.08
+opaque1=smoothstep(min(.32-abs(sx),.24-abs(sy),.29-abs(sx*.65+sy*.73)),-.015,.025)
+opaque2=1-smoothstep(sqrt((sx/.27)*(sx/.27)+(sy/.34)*(sy/.34)),.49,.98)
+ol=scatter_layout($seed+30,125,.0025,.0072,360,density=.55+$iron*.34)
+opaque=splatter(ol,0,1,opaque1,1,opaque2,resample=area,blend=max,vary=.40)
+blackMineral=max(blackMineral0,opaque*.86)
+rustMineral=(1-smoothstep(pinDist,.10,.30))*smoothstep(pinID,.975,.995)*$iron
+# Quartz shades are mostly milky white, some muted gray/blue cloudy crystals.
+qt=clamp(.51+(gs-.5)*.34+(sub-.5)*.115+(cloud-.5)*.23+(fine-.5)*.17+(micro-.5)*.055+sed,0,1)
+silica=gradient_stops(qt,0,srgb(146,153,158),.24,srgb(169,174,174),.51,srgb(192,196,192),.76,srgb(216,219,213),1,srgb(234,236,227))
+# Grain boundaries mostly bonded and invisible; selective cloudy quartz contacts only.
+contact=(1-smoothstep(gb,.005,.048))*smoothstep(fine,.37,.66)*.14
+lamTrace=clamp(smoothstep(lam,.36,.68)*smoothstep(broad,.34,.69)*$bedding,0,1)
+silica1=blend(blend(silica,srgb(153,161,170),lamTrace*.29),srgb(159,159,164),grayBand*.62)
+silica2=blend(silica1,srgb(182,185,183),contact)
+silica3=blend(blend(silica2,srgb(200,178,150),warmzone*.58+ironCloud*$iron*.32+rustBand*.86),srgb(139,93,65),rustMineral*.37)
+out base_color=blend(silica3,srgb(76,72,67),blackMineral*.89)
+# Fresh fracture breaks through fused grains: planar tilted facets with modest height,
+# superimposed on larger conchoidal undulation. No rounded grain individual height domes.
+facetStep=(gf-.5)*.061+(gs-.5)*.014
+macro=fractal($seed+21,6,8,octaves=3,roughness=.51)
+hostH=(fracture-.5)*.26+(macro-.5)*.20+(largeFacet-.5)*.045+(largeShade-.5)*.009
+out height=clamp(.50+hostH+facetStep+(subfacet-.5)*.022+(fine-.5)*.018+(micro-.5)*.009+sed*.14-blackMineral*.025,0,1)
+# Quartz facet sheen varies with fracture angle; nonmetal. Pale rough microtexture between faces.
+rCell=fract(gs*19.843)
+crystalSmooth=clamp(.66-rCell*.42+(fine-.5)*.09+(micro-.5)*.05,.22,.69)
+out roughness=clamp(crystalSmooth+contact*.08+ironCloud*$iron*.04,.18,.76)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.003,$surface.scale)

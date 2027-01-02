@@ -1,0 +1,192 @@
+{
+  "parameter": "imprint=.25",
+  "maps": {
+    "ao": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.8062607948463018,
+        2.4866051435306504
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "base_color": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        1.0613362900427445,
+        5.708816008256366
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "height": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.9456391524179812,
+        2.2156378988104306
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "metallic": {
+      "deterministic": true,
+      "seed_changes": false,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.0,
+        0.0
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "normal": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.8778907023741063,
+        2.5991636292708176
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "roughness": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        1.0215133138191412,
+        1.0616190920672521
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "physical_relief_mm": 6.583199816891737,
+  "seam_steps": {
+    "512": {
+      "base_color": {
+        "outer_mean_absolute_sample_step_xy": [
+          1.912109375,
+          10.211588541666666
+        ],
+        "center_mean_absolute_sample_step_xy": [
+          1.7845052083333333,
+          11.65625
+        ]
+      },
+      "height": {
+        "outer_mean_absolute_sample_step_xy": [
+          1206.55859375,
+          5737.142578125
+        ],
+        "center_mean_absolute_sample_step_xy": [
+          1306.771484375,
+          5261.2265625
+        ]
+      },
+      "normal": {
+        "outer_mean_absolute_sample_step_xy": [
+          3.3053385416666665,
+          18.794270833333332
+        ],
+        "center_mean_absolute_sample_step_xy": [
+          7.014322916666667,
+          19.41015625
+        ]
+      },
+      "roughness": {
+        "outer_mean_absolute_sample_step_xy": [
+          3.06640625,
+          2.82421875
+        ],
+        "center_mean_absolute_sample_step_xy": [
+          2.919921875,
+          2.607421875
+        ]
+      },
+      "ao": {
+        "outer_mean_absolute_sample_step_xy": [
+          1.478515625,
+          10.111328125
+        ],
+        "center_mean_absolute_sample_step_xy": [
+          5.5078125,
+          8.498046875
+        ]
+      }
+    },
+    "2048": {
+      "base_color": {
+        "outer_mean_absolute_sample_step_xy": [
+          0.7747395833333334,
+          10.03662109375
+        ],
+        "center_mean_absolute_sample_step_xy": [
+          0.8447265625,
+          11.456705729166666
+        ]
+      },
+      "height": {
+        "outer_mean_absolute_sample_step_xy": [
+          471.107421875,
+          3995.669921875
+        ],
+        "center_mean_absolute_sample_step_xy": [
+          504.03955078125,
+          4077.9150390625
+        ]
+      },
+      "normal": {
+        "outer_mean_absolute_sample_step_xy": [
+          5.200032552083333,
+          16.1669921875
+        ],
+        "center_mean_absolute_sample_step_xy": [
+          5.567708333333333,
+          13.074544270833334
+        ]
+      },
+      "roughness": {
+        "outer_mean_absolute_sample_step_xy": [
+          1.591796875,
+          1.25927734375
+        ],
+        "center_mean_absolute_sample_step_xy": [
+          1.54638671875,
+          1.173828125
+        ]
+      },
+      "ao": {
+        "outer_mean_absolute_sample_step_xy": [
+          2.7431640625,
+          32.38525390625
+        ],
+        "center_mean_absolute_sample_step_xy": [
+          3.30908203125,
+          34.75439453125
+        ]
+      }
+    }
+  },
+  "height_maximum_clipped_percent": 0.005626678466796875,
+  "visual_tiling": "Actual 2\u00d72 base color and normal inspected; repeated horizontal course boundary intentional."
+}

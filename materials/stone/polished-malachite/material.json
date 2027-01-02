@@ -1,0 +1,33 @@
+{
+  "id": "polished-malachite",
+  "name": "Polished Malachite",
+  "category": "stone",
+  "description": "Original polished green malachite copper-carbonate mineral with unequal botryoidal and oblique stalactitic growth nuclei, coalescing concentric layered bands and deep emerald masses. 120mm specimen-scale repeat, .02373mm actual polished relief; repeated pattern may show on large slabs.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.12,
+    0.12
+  ],
+  "depth_m": 0.0003,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "malachite",
+    "mineral",
+    "stone",
+    "banded",
+    "polished",
+    "ornamental",
+    "pbr",
+    "tileable"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

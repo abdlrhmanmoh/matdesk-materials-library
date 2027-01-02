@@ -1,0 +1,33 @@
+{
+  "id": "ochre-star-encaustic-cement",
+  "name": "Ochre Star Tiles",
+  "category": "ceramic",
+  "description": "Original concentric geometric star design in lightly aged warm ivory, ochre and charcoal embedded cement pigments. 200mm square pieces in 800mm repeat, actual 2.343mm joint relief. No commercial motif reproduction.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.8,
+    0.8
+  ],
+  "depth_m": 0.006,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "cement-tile",
+    "encaustic-style",
+    "star",
+    "historic-inspired",
+    "pigmented",
+    "procedural",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "map-lichen-granite",
+  "name": "Lichen-Covered Granite",
+  "category": "stone",
+  "description": "Yellow-green crustose map lichen, improved angular chartreuse areoles with dark prothallus, local dark puncta and granite mineral variation. 300mm tile, actual 2.806mm height range. Generalized Rhizocarpon-like material, not botanical species certification.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.3,
+    0.3
+  ],
+  "depth_m": 0.0064,
+  "graph": "revisions/v2/material.matdesk",
+  "preview": "revisions/v2/sphere.webp",
+  "sphere_preview": "revisions/v2/sphere.webp",
+  "pathtraced_preview": "revisions/v2/preview.webp",
+  "flat_preview": "revisions/v2/flat.webp",
+  "oblique_preview": "revisions/v2/oblique.webp",
+  "detail_preview": "revisions/v2/detail.webp",
+  "tags": [
+    "lichen",
+    "granite",
+    "weathered",
+    "crustose",
+    "natural",
+    "procedural",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "revisions/v2/review.md",
+  "qa": "revisions/v2/qa.json",
+  "regression_id": "map-lichen-granite@v2",
+  "revision": 2,
+  "quality_audit": "revised"
+}

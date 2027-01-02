@@ -1,0 +1,33 @@
+{
+  "status": "pass",
+  "graph_sha256": "881565c0e9f9b09f040f969ad94833f7d800d9afa5866195c3a0815cf35c6f8b",
+  "flags": [
+    "--threads",
+    "2",
+    "--target",
+    "blender",
+    "--normals",
+    "opengl",
+    "--normal16"
+  ],
+  "decoder": "ffmpeg direct RGB48LE raw video preserving PNG 16-bit samples; verified IHDR and byte length",
+  "reference_engine_sha256": "ac20468585090965201b0c980a0d0bd82df003e214241b100d8ceac107da8c13",
+  "candidate_engine_sha256": "5a11f61235e0f546c9343c3fc759f47b41b5b3aedd667ac3450350a8ec2c1062",
+  "normal": {
+    "width": 2048,
+    "height": 2048,
+    "bit_depth": 16,
+    "channels": 3,
+    "pixel_sha256": "76ca037e846d5cb2e52c4250059917b62b54f1fe18971e1650105f934c6abf5c",
+    "channel_min": [
+      32735,
+      32737,
+      65535
+    ],
+    "channel_max": [
+      32798,
+      32796,
+      65535
+    ]
+  }
+}

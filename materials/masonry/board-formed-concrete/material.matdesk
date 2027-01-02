@@ -1,0 +1,84 @@
+# Original gray cast-in-place board-formed concrete: imprint of sandblasted softwood.
+matdesk 1
+graph BoardFormedConcrete(
+ seed:int=513 "Board and air-void distribution",
+ imprint:number .1..1=.78 "Wood grain imprint strength",
+ color:color=srgb(159,155,142) "Concrete tone"
+)
+surface(width=1.8,height=.9144,depth=.0075)
+p=@Planks(seed=$seed,rows=6,pieces=1,joint=.012,uneven=.82,aspect=1.9685)
+g=@WoodGrain(id=p.id,px=p.px,py=p.py,seed=$seed+1,rings=26,arch=.48,knots=.40,ragged=.35,fibers=480,board=.166667)
+# The concrete forms against softwood topography: invert its mold relief.
+board=random(p.id,2,$seed)
+field=fractal($seed+3,13,8,octaves=4,roughness=.64)
+fine=fractal($seed+4,370,260,octaves=4,roughness=.68)
+grit=fractal($seed+5,210,160,octaves=4,roughness=.69)
+micro=fractal($seed+6,640,440,octaves=3,roughness=.65)
+# Some areas have less grain transfer due to surface paste and separation.
+transfer=clamp(.70+(field-.5)*.68+(board-.5)*.25,.28,1)
+# Long shallow fiber tracks: gentle varying longitudinal grain rather than repeated pith eyes.
+flow=fractal($seed+12,4,17,octaves=4,roughness=.57)-.5
+flow2=fractal($seed+13,13,23,octaves=3,roughness=.57)-.5
+# Longitudinally elongated curved annual growth arcs from different log positions.
+cy=(.95+random(p.id,4,$seed)*2.3)*blend(-1,1,smoothstep(random(p.id,5,$seed),.499,.501))
+cx=(random(p.id,6,$seed)-.5)*8
+dx=(p.px-cx)*(.08+random(p.id,7,$seed)*.115)
+dy=p.py-cy
+r=sqrt(dx*dx+dy*dy)
+spacing=fractal($seed+16,7,16,octaves=3,roughness=.56)-.5
+f=15+board*15
+phase=fract(r*f+flow*1.12+spacing*1.72+flow2*.20+(grit-.5)*.060)
+transferPatch0=fractal($seed+17,18,35,octaves=4,roughness=.62)
+width=.10+transferPatch0*.10
+ribbon=(1-smoothstep((abs(phase-.24)-.028)/max(width-.028,.01),0,1))
+fib=fractal($seed+14,27,260,octaves=4,roughness=.66)
+transferPatch=fractal($seed+15,8,11,octaves=4,roughness=.59)
+# A minority of the actual boards expose cathedral-ring and knot sections.
+row0=floor(v()*6)
+cathedral=max(1-smoothstep(abs(row0-1),0,.5),1-smoothstep(abs(row0-4),0,.5))
+woodPattern0=blend(ribbon,g.late,cathedral*.60)
+# Two localized elongated knot imprints with taper into nearby grain.
+ku1=(u()-.34)/.028
+kv1=(v()-.245)/.022
+kr1=sqrt(ku1*ku1+kv1*kv1)
+ku2=(u()-.72)/.038
+kv2=(v()-.745)/.022
+kr2=sqrt(ku2*ku2+kv2*kv2)
+kr=min(kr1,kr2)
+knotMask=1-smoothstep(kr,.76,1.65)
+knotLine=1-smoothstep(abs(fract(kr*3.6+(fib-.5)*.20)-.18),.04,.17)
+woodPattern=blend(woodPattern0,knotLine,knotMask*.80)
+rib=woodPattern*(.55+smoothstep(fib,.30,.72)*.45)*(.52+smoothstep(transferPatch0,.30,.67)*.48)
+knot=(1-smoothstep(kr,.10,.31))*knotMask
+
+grain=clamp((rib-.5)*.73+(fib-.5)*.35+(.5-g.height)*.13+knot*.095,-.5,.5)
+# Narrow positive casting flash, occasional rough chipped fins along formwork joints.
+dist=p.edge
+joint=1-smoothstep(dist,.004,.018)
+roughjoint=fractal($seed+7,160,92,octaves=4,roughness=.63)
+seamSegment=fractal($seed+18,25,9,octaves=4,roughness=.64)
+seamKeep=smoothstep(seamSegment,.27,.57)
+flash=joint*(.13+roughjoint*.32)*smoothstep(grit,.22,.65)*(.06+seamKeep*.94)
+# Shallow horizontal material step plus occasional broken edges, not mortar or open joints.
+jointW=1-smoothstep(dist,.009,.030)
+ridge=jointW*(.027+board*.042)*(.36+seamKeep*.64)
+# Cast cement body has irregular, sparse trapped air cavities, not timber vessels.
+wx=fractal($seed+8,72,46,octaves=4,roughness=.61)-.5
+wy=fractal($seed+9,63,55,octaves=4,roughness=.62)-.5
+d1=voronoi($seed+10,80,44,jitter=1,output=near) | warp(wx,wy,.0027)
+v1=voronoi($seed+10,80,44,jitter=1,output=shade)
+d2=voronoi($seed+11,315,160,jitter=1,output=near)
+v2=voronoi($seed+11,315,160,jitter=1,output=shade)
+holeCluster=fractal($seed+19,14,9,octaves=3,roughness=.58)
+a1=(1-smoothstep((d1+(fine-.5)*.030)/(.11+v1*.15),.32,1))*smoothstep(v1,.83,.94)*smoothstep(holeCluster,.25,.58)
+a2=(1-smoothstep((d2+(grit-.5)*.044)/(.13+v2*.14),.22,1))*smoothstep(v2,.79,.91)
+holes=max(a1*.22,a2*.062)
+# A weak differential in the concrete tone is separate from the grain's relief.
+tone=clamp(.52+(board-.5)*.25+(field-.5)*.47+(fine-.5)*.12+(grit-.5)*.14+(micro-.5)*.07+grain*.10*$imprint,0,1)
+body=gradient_stops(tone,0,srgb(117,114,103),.50,color,1,srgb(184,181,170))
+out base_color=blend(blend(body,srgb(190,184,170),joint*.10*smoothstep(field,.38,.68)),srgb(93,90,80),holes*.45)
+out height=clamp(.53+(board-.5)*.065+(field-.5)*.034+grain*$imprint*transfer*(.15+smoothstep(transferPatch,.25,.75)*.48)+(fine-.5)*.045+(grit-.5)*.078+(micro-.5)*.019+flash+ridge-holes,0,1)
+out roughness=clamp(.82+(grit-.5)*.09+(micro-.5)*.047+holes*.13,.63,.96)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0040,$surface.scale)

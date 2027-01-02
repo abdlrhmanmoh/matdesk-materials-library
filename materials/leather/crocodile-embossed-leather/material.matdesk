@@ -1,0 +1,56 @@
+# Original brown cowhide with a pressed crocodile-like belly relief.
+matdesk 1
+graph CrocodileEmbossedLeather(
+ seed:int=752 "Embossing variation",
+ color:color=srgb(91,46,29) "Brown leather",
+ emboss:number .2..1=.78 "Embossing strength"
+)
+surface(width=.38,height=.34,depth=.00110)
+# Two longitudinal belly zones in a repeating embossing plate.
+wx=fractal($seed+1,7,5,octaves=4,roughness=.57)-.5
+wy=fractal($seed+2,7,12,octaves=4,roughness=.60)-.5
+b=fract((u()+wx*.027)*2)
+# Compressed flank scales transition gradually to broad belly scales.
+remap=clamp(b/.16,0,1)*4+clamp((b-.16)/.68,0,1)*7+clamp((b-.84)/.16,0,1)*4
+X=remap+floor(fract(u()+wx*.027)*2)*15
+# Warp the longitudinal transverse rows, plus low-amplitude hand-like irregularity.
+rowwave=fractal($seed+3,6,6,octaves=3,roughness=.53)-.5
+YY=fract(v()+rowwave*.059+wy*.018)*22
+# Unified field: one continuous scale tessellation with compressed lateral spacing.
+# Use longer scales at flanks rather than mixing incompatible height masks.
+flank=1-smoothstep(min(b,1-b),.11,.24)
+sx=fract(X/30 +(fractal($seed+7,10,15,octaves=3,roughness=.63)-.5)*.009)
+sy=fract(YY/22 +(fractal($seed+9,13,9,octaves=3,roughness=.60)-.5)*.008)
+dist=sample(voronoi($seed+8,30,22,jitter=.29,output=border),sx,sy)
+tone=sample(voronoi($seed+8,30,22,jitter=.29,output=shade),sx,sy,resample=nearest)
+near=sample(voronoi($seed+8,30,22,jitter=.29,output=near),sx,sy)
+edge0=dist*blend(.0175,.0082,flank)
+# Naturally narrower flank scales receive extra shallow subdivision, fading into broad scales.
+splitwarp=fractal($seed+14,23,32,octaves=3,roughness=.59)-.5
+split=abs(fract(YY+.50+splitwarp*.46)-.5)*.014
+splitGate=smoothstep(min(b,1-b),.066,.165)*.0028
+edge=min(edge0,split+splitGate)
+cen=1-smoothstep(near,.12,.72)
+fine=fractal($seed+4,260,octaves=5,roughness=.68)
+micro=fractal($seed+5,680,octaves=3,roughness=.66)
+# Preserve a definite recessed narrow channel. Use the broad scale area dominant.
+side=1-smoothstep(min(b,1-b),.075,.155)
+relief=smoothstep(edge,.00009,.00069)
+lip=smoothstep(edge,.00054,.0016)
+seam=1-smoothstep(edge,.00008,.00032)
+# Leather grain on broad scutes and smaller flank plates.
+grainborder=voronoi($seed+10,530,515,jitter=1,output=border)
+crease=(1-smoothstep(grainborder,.017,.064))*.76
+folds=fractal($seed+11,42,57,octaves=4,roughness=.59)
+wrinkle=fractal($seed+12,25,100,octaves=4,roughness=.64)
+wrinkleline=(1-smoothstep(abs(wrinkle-.50),.010,.037))*smoothstep(folds,.47,.64)
+surfaceH=.25+relief*(.20+lip*.08+cen*.018+(tone-.5)*.045)*$emboss
+out height=clamp(surfaceH+(fine-.5)*.024+(micro-.5)*.012-(crease*.025+wrinkleline*.018)*relief,0,1)
+colortone=clamp(.49+(tone-.5)*.14+(folds-.5)*.19+(fine-.5)*.15+(micro-.5)*.055,0,1)
+scute=gradient_stops(colortone,0,srgb(60,30,21),.5,color,1,srgb(144,84,55))
+joint=blend(srgb(63,32,21),srgb(87,48,30),fine*.55)
+out base_color=blend(joint,blend(scute,srgb(53,29,21),crease*.23+wrinkleline*.18),1-seam*.64)
+out roughness=clamp(blend(.64,.47+(tone-.5)*.10+(folds-.5)*.09+(fine-.5)*.075,relief),.27,.75)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0018,$surface.scale)

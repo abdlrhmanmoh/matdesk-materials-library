@@ -1,0 +1,12 @@
+# Clean sand-cast gray iron — reviewed and approved
+2027-01-01. Clean unpainted unmachined as-cast gray iron, no rust, paint, black cooking oil, machining lines or object-specific casting seams. 80mm tile, genuine continuous submillimeter irregular mold-grain texture; nominal 0.16mm encoding, actual height range 117µm on 2048² export and global mean absolute deviation 8.91µm (not standardized profilometer Ra).
+Actual photographs inspected:
+- https://www.soucy-group.com/en/units/soucy-belgen-sainte-claire (green-sand foundry cast surface, granularity visible).
+- https://ja.nc-net.or.jp/company/79101/product/detail/247564/ (unmachined cast iron components, clean gray even mold texture).
+- https://www.greycastironcasting.com/sale-12016362-lightweight-grey-cast-iron-casting-resin-sand-casting-bracket-support.html (actual resin-sand bracket, direct detail https://www.greycastironcasting.com/photo/greycastironcasting/editor/20190623090300_91179.png).
+- https://cdnus.globalso.com/steel-foundry/8a2e4427.jpg (independent reviewer brighter green-sand cast bracket).
+Physical reference https://www.jstage.jst.go.jp/article/matertrans/64/1/64_MT-F2022003/_html/-char/en: 100–400µm sand grains, 5.84–10.19µm measured gray iron casting Ra in one molding study. Procedural model is inspired by those dimensions, not a claim of metrological equivalence.
+V1 appeared too shiny/silver in author review. V2 increased roughness, darker neutral metal, slightly varied microtexture and sparse pinhole lows. Independent **PASS 8.2/10**: actual 25mm crop and native sphere/cube/pathtrace match the expected tightly packed sub-mm cast skin, metallic response and restrained relief; not sandpaper/leather. Limitations: represents clean brighter end of cast iron, not dark oxidized castings; additional larger sparse pits or grain density variation could improve a rougher variant. Realistic neutral roughness variation, metallic constant one. Native sphere primary, cube and pathtrace supplementary.
+Six native PBR 2048² maps, 512 deterministic, meaningful seed/mold grain changes. AO edge ratio 2.16 on one axis at 512; actual 2048 differences .054/.039 levels vs interior .055/.055 (8-bit), no seam. Actual 2×2 height visually seamless. MDL-08 metric again, no new confirmed engine defect. Reference images only observed, never sampled/distributed.
+
+Exact decoded pixel regression: all 12 new fingerprints independently re-exported at 512 and 2048; prior 194 records preserved.

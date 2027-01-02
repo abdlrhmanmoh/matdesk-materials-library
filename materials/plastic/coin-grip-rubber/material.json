@@ -1,0 +1,30 @@
+{
+  "id": "coin-grip-rubber",
+  "name": "Rubber Coin Flooring",
+  "category": "plastic",
+  "description": "Black molded industrial rubber flooring with 25mm circular studs on 32mm centers, approximately 0.5mm rise, satin lips and microtextured faces. Represents the surface relief, not the full backing thickness.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.384,
+    0.384
+  ],
+  "depth_m": 0.0008,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "tags": [
+    "rubber",
+    "flooring",
+    "industrial",
+    "procedural",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json",
+  "pathtraced_preview": "preview.webp"
+}

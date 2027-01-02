@@ -1,0 +1,33 @@
+{
+  "id": "natural-veg-tan-cowhide",
+  "name": "Natural Tan Leather",
+  "category": "leather",
+  "description": "Clean warm undyed vegetable-tanned full-grain cowhide, smooth fine sub-mm irregular grain, sparse hair follicle pores, restrained satin response. Not coarse embossed upholstery or distressed leather.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.16,
+    0.16
+  ],
+  "depth_m": 0.0003,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "leather",
+    "cowhide",
+    "vegetable-tanned",
+    "natural",
+    "full-grain",
+    "procedural",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

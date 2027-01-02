@@ -1,0 +1,64 @@
+# Original dense automotive black polyester seat-belt webbing.
+# 48mm square interior material tile, no strap edges, stitching or label.
+matdesk 1
+graph BlackSeatBeltWebbing(
+ seed:int=672 "Loom and filament variation",
+ black:color=srgb(27,27,29) "Dyed multifilament polyester",
+ sheen:number 0..1=.65 "Smooth drawn-filament sheen",
+ panel:number 0..1=.68 "Subtle alternation of narrow weave panels",
+ wear:number 0..1=.12 "Light filament surface abrasion"
+)
+surface(width=.048,height=.048,depth=.00016)
+# ~384 longitudinal warp ends across 48mm, 64 cross picks along 48mm
+# (0.125mm × .75mm pitch). Tight densely packed multifilament bundles;
+# four repeating 12mm panels alternate twill direction with small phase shift.
+jitter=fractal($seed+1,84,23,octaves=3,roughness=.55)-.5
+yjitter=fractal($seed+2,31,29,octaves=3,roughness=.56)-.5
+X=fract(u()+jitter*.00030)*384
+Y=fract(v()+yjitter*.00085)*64
+col=modulo(floor(X+.5),384)
+row=modulo(floor(Y+.5),64)
+px=fract(X+.5)-.5
+py=fract(Y+.5)-.5
+rv=random(col,7,$seed)
+rh=random(row,8,$seed)
+band=modulo(floor(col/96),2)
+direction=blend(1,-1,band)
+# Satin-like warp-faced 3/1 interlacing. A warp dips only near every fourth
+# pick, where narrow transverse yarn is raised. Adjacent ends stagger dips.
+phase=fract((Y+direction*col+band*1)/4)
+dip=1-smoothstep(abs(phase-.5),.065,.21)
+warpLift=1-dip
+# Narrow multifilament ends gently flatten side-by-side; cross-pick bundle
+# remains buried except where a warp end dips under it.
+wWidth=.48+(rv-.5)*.025
+wProfile=power(max(0,1-(abs(px)/wWidth)*(abs(px)/wWidth)),.38)
+crossPhase=fract(Y+.5)-.5
+pickWidth=.155+(rh-.5)*.025
+pickMask=1-smoothstep(abs(crossPhase)/pickWidth,.70,1.40)
+pickCrown=power(max(0,1-(abs(crossPhase)/(.185))*(abs(crossPhase)/(.185))),.40)
+weftVisible=dip*pickMask
+# Long silky filaments vary with twist and tension. Fine aligned texture,
+# no cotton fuzz, broad polymer tapes, squares, or weave through-holes.
+grain=fractal($seed+3,990,83,octaves=3,roughness=.64)
+longitudinal=fractal($seed+4,330,21,octaves=4,roughness=.56)
+crossgrain=fractal($seed+5,42,970,octaves=3,roughness=.62)
+cloud=fractal($seed+6,18,20,octaves=4,roughness=.62)
+micro=fractal($seed+7,822,856,octaves=3,roughness=.65)
+# Ground plane never exposed: warp channels rest on packed weft underneath.
+warpHeight=.36+wProfile*.13+warpLift*.18+(grain-.5)*.026+(longitudinal-.5)*.023
+weftHeight=.39+pickCrown*.18+(crossgrain-.5)*.022
+out height=clamp(max(warpHeight,blend(.32,weftHeight,weftVisible))+(cloud-.5)*.014,0,1)
+# True black dye with mild filament value variation; directional sparkle is
+# rendered from normal and low roughness rather than painted white shine.
+panelTone=(band-.5)*.11*$panel
+tone=clamp(.50+(rv-.5)*.16+(grain-.5)*.18+(longitudinal-.5)*.10+(cloud-.5)*.07+panelTone+(wProfile-.5)*.14,0,1)
+warpCol=gradient_stops(tone,0,srgb(12,12,14),.50,black,1,srgb(46,46,50))
+crossCol=gradient_stops(clamp(.50+(crossgrain-.5)*.20+(rh-.5)*.14,0,1),0,srgb(12,12,13),.5,srgb(24,24,27),1,srgb(40,40,44))
+abrasion=smoothstep(micro*.55+grain*.45,.77,.95)*$wear
+out base_color=blend(blend(warpCol,crossCol,weftVisible*.82),srgb(67,67,70),abrasion*.32)
+# Synthetic, smooth dense drawn PET, with finer roughness for exposed warp.
+out roughness=clamp(.55-$sheen*.23+(grain-.5)*.064+(longitudinal-.5)*.035+weftVisible*.05+abrasion*.18,.19,.68)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=clamp(occlusion(height,.00012,$surface.scale),.78,1)

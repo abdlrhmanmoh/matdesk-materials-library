@@ -1,0 +1,67 @@
+# Original Roman-inspired opus tessellatum floor; hand-set worn limestone and red fired clay tesserae.
+# The repeat is an original geometric diamond, not a replica of an archaeological mosaic.
+matdesk 1
+graph RomanStoneMosaic(
+ seed:int=1882 "Stone variation and setting",
+ wear:number 0..1=.55 "Worn stone & mortar",
+ ivory:color=srgb(193,184,161) "Cream limestone",
+ basalt:color=srgb(54,54,51) "Dark stone",
+ red:color=srgb(145,78,53) "Red fired clay"
+)
+surface(width=.528,height=.528,depth=.005)
+# 48x48 courses, c.11mm nominal cubes with narrow mortar and irregular hand-dressed outlines.
+p=@Courses(seed=$seed,rows=48,columns=48,joint=.080,uneven=.67,wander=.60,outline=.54,round=.039)
+wx=fractal($seed+41,13,14,octaves=3,roughness=.50)-.5
+wy=fractal($seed+42,14,12,octaves=3,roughness=.50)-.5
+xx=fract(u()+wx*.009)
+yy=fract(v()+wy*.008)
+id=sample(p.id,xx,yy,resample=nearest)
+px=sample(p.px,xx,yy)
+py=sample(p.py,xx,yy)
+edge=sample(p.edge,xx,yy)
+row=floor(id/48)
+col=modulo(id,48)
+# Motif ownership is assigned to each whole stone, not a smooth printed overlay.
+mx=abs(modulo(col-modulo(row,2)*.5+12,24)-12)
+my=abs(modulo(row+12,24)-12)
+d=mx+my
+outer=smoothstep(d,9.72,9.78)*(1-smoothstep(d,12.22,12.28))
+small=smoothstep(d,3.22,3.28)*(1-smoothstep(d,5.22,5.28))
+corner=smoothstep(d,20.22,20.28)*(1-smoothstep(d,23.22,23.28))
+cross=max(1-smoothstep(mx,.72,.78),1-smoothstep(my,.72,.78))*(1-smoothstep(d,7.22,7.28))*smoothstep(d,5.22,5.28)
+black=clamp(max(max(outer,small),max(corner,cross)),0,1)
+terra=clamp(max(1-smoothstep(d,3.22,3.28),smoothstep(d,23.22,23.28)),0,1)*(1-black)
+body=@PieceFace(edge=edge,id=id,px=px,py=py,seed=$seed+1,weathered=$wear,bevel=.035,chips=.28,level=.28,tilt=.19,joint=.24,detail=125)
+r=random(id,2,$seed)
+cx=u()+random(id,3,$seed)
+cy=v()+random(id,4,$seed)
+broad=fractal($seed+12,7,9,octaves=4,roughness=.55)
+stone=sample(fractal($seed+13,112,117,octaves=4,roughness=.58),cx,cy)
+cloud=sample(fractal($seed+14,44,47,octaves=4,roughness=.55),cx,cy)
+grain=fractal($seed+15,350,380,octaves=5,roughness=.70)
+fine=fractal($seed+16,940,960,octaves=3,roughness=.69)
+poreD=voronoi($seed+17,470,output=near)
+poreK=voronoi($seed+17,470,output=shade)
+pore=(1-smoothstep(poreD+(fine-.5)*.15,.025,.29))*smoothstep(poreK,.77,.96)
+t=clamp(.5+(r-.5)*.48+(cloud-.5)*.15+(stone-.5)*.20+(grain-.5)*.14+(fine-.5)*.05+(broad-.5)*.14,0,1)
+lime=gradient_stops(t,0,srgb(149,139,113),.50,ivory,1,srgb(222,216,193))
+dark=gradient_stops(t,0,srgb(35,35,33),.50,basalt,1,srgb(106,103,96))
+clay=gradient_stops(t,0,srgb(100,55,41),.50,red,1,srgb(190,125,94))
+pigment=blend(blend(lime,dark,black),clay,terra)
+# Rough mineral mortar, worn almost flush but subtly recessed with grit.
+mortargrain=fractal($seed+18,500,534,octaves=4,roughness=.70)
+mortar=gradient_stops(clamp(.50+(mortargrain-.5)*.36+(broad-.5)*.16+(grain-.5)*.10,0,1),0,srgb(114,106,91),.5,srgb(158,148,126),1,srgb(180,172,151))
+face=blur(body.mask,.00032)
+base= blend(mortar,blend(pigment,blend(srgb(127,117,98),srgb(42,41,38),black),pore*.25),face)
+h=blur(body.height,.00035)
+heightRaw=clamp(h+blend((mortargrain-.5)*.055,(stone-.5)*.025+(grain-.5)*.016+(fine-.5)*.008-pore*.024,face)+(broad-.5)*.025,0,1)
+rough=clamp(blend(.90+(mortargrain-.5)*.08,.71-$wear*.24+terra*.08+(grain-.5)*.10+(stone-.5)*.07+pore*.06,face),.45,.97)
+# Periodic phase shift places tile boundaries inside tessera courses rather than along a mortar row.
+sx=fract(u()+.0065)
+sy=fract(v()+.0104)
+out base_color=sample(base,sx,sy)
+out height=sample(heightRaw,sx,sy)
+out roughness=sample(rough,sx,sy)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0035,$surface.scale)

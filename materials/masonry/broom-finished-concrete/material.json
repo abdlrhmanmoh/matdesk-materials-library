@@ -1,0 +1,33 @@
+{
+  "id": "broom-finished-concrete",
+  "name": "Broom-Finished Concrete",
+  "category": "masonry",
+  "description": "Original fine/medium broom-finished cured gray concrete, shallow continuous but irregular bristle grooves and raised shoulders dragged through cement paste, fine granular matrix, small pores and varied stroke pressure. 500mm repeat, 1.643mm encoded total relief. Seamless monolithic field; joints and borders are separate from the material.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.5,
+    0.5
+  ],
+  "depth_m": 0.0021,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "concrete",
+    "broom-finish",
+    "paving",
+    "sidewalk",
+    "cement",
+    "exterior",
+    "pbr",
+    "tileable"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

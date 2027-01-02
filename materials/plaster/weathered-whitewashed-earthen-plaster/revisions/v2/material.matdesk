@@ -1,0 +1,74 @@
+# Original weathered whitewashed earthen/lime-rich plaster wall, moderate coating failure.
+# 800mm surface, thin uneven wash and small eroded areas of underlying ochre plaster.
+matdesk 1
+graph WeatheredWhitewashedEarthenPlaster(
+ seed: int=133 "Weathering distribution",
+ damage: number 0..1=.58 "Exposed substrate",
+ damp: number 0..1=.41 "Localized old moisture discoloration",
+ wash: color=srgb(211,207,190) "Chalky whitewash",
+ earth: color=srgb(132,104,80) "Ochre plaster below"
+)
+surface(width=.8,height=.8,depth=.007)
+# Soft chalky wash erodes gradually in patches, and chips at localized adhesion loss.
+coat=@Peeling(seed=$seed,scale=5,amount=.13+$damage*.42,flake=.83,curl=.09)
+rough_under=fractal($seed+1,59,octaves=5,roughness=.67)
+grain_under=fractal($seed+2,211,octaves=5,roughness=.73)
+irreg=fractal($seed+3,13,11,octaves=5,roughness=.60)
+brush=fractal($seed+4,61,13,octaves=4,roughness=.51)
+washmottle=fractal($seed+5,24,25,octaves=4,roughness=.63)
+fine=fractal($seed+6,325,octaves=4,roughness=.72)
+# Some abrasion is gradual: mineral particulate soil under a thinning, milky coating.
+erosion=smoothstep(rough_under*.45+washmottle*.35+fine*.20,.57,.81)*smoothstep(irreg,.40,.68)*$damage*.58
+halo=blur(coat.bare,.008)*(1-coat.bare)
+coat2=@Peeling(seed=$seed+12,scale=18,amount=.39,flake=.82,curl=.10)
+frag=coat2.bare*smoothstep(halo+irreg*.25,.12,.48)*$damage
+raw=clamp(max(max(coat.bare,erosion),frag*.82),0,1)
+# Weathering leaves a broken band of chalk islands and feathered residue,
+# not a uniformly crisp outline. Actual inward distance places the fragments
+# by a physical mm-scale zone around the exposed plaster.
+din=distance(1-raw,.028)
+dout=distance(raw,.028)
+edgeInside=(1-smoothstep(din,.0015,.020))*raw
+edgeOutside=(1-smoothstep(dout,.0015,.013))*(1-raw)
+chalkgrain=fractal($seed+15,86,octaves=5,roughness=.73)
+chalkdetail=fractal($seed+16,229,octaves=4,roughness=.75)
+residuebits=smoothstep(chalkgrain*.58+chalkdetail*.42,.48,.70)*edgeInside
+feather=smoothstep(chalkgrain*.29+chalkdetail*.41+rough_under*.30,.57,.73)*edgeOutside
+bare=clamp(max(raw*(1-residuebits*.64),feather*.55),0,1)
+broken=blur(bare,.00065)
+# Heterogeneous earthy lime-sand and fine straw fragments embedded in mortar.
+d=voronoi($seed+17,272,jitter=.97,output=near)
+id=voronoi($seed+17,272,jitter=.97,output=shade)
+pits=(1-smoothstep(d/(.11+id*.28),.64,1))*smoothstep(id,.56,.88)
+agg=fractal($seed+18,155,octaves=4,roughness=.78)
+straw1=shape(capsule,.90,dome,width=1,height=.055,soft=.2)
+straw2=shape(capsule,.82,dome,width=.70,height=.060,soft=.2)
+strawLayout=scatter_layout($seed+19,1450,.0035,.022,360,density=raw*smoothstep(irreg,.24,.77))
+straw=splatter(strawLayout,0,straw1,straw1,straw2,straw2,blend=max,vary=.58,resample=area)*bare
+substrate_H=.49+(irreg-.5)*.11+(rough_under-.5)*.17+(grain_under-.5)*.095+(agg-.5)*.060-pits*.075+straw*.070
+white_H=.55+(irreg-.5)*.12+(brush-.5)*.065+(fine-.5)*.049+(chalkgrain-.5)*.038
+# Some patches lose a fine plaster layer, not merely a thick plastic paint chip.
+recess=smoothstep(irreg*.55+rough_under*.45,.52,.76)*broken*$damage
+cr=@Cracks(seed=$seed+7,scale=4,width=.009,branches=.27,wobble=.53)
+finecr=@Cracks(seed=$seed+20,scale=12,width=.0055,branches=.39,wobble=.68)
+cr_mask=clamp(cr.mask*smoothstep(irreg*.63+washmottle*.37,.31,.58)*.94+finecr.mask*smoothstep(washmottle*.35+chalkgrain*.36+edgeOutside*.29,.37,.65)*.76,0,1)
+out height=clamp(blend(white_H,substrate_H,broken)-recess*.095-cr_mask*.083+coat.rim*.020+residuebits*.016,0,1)
+stainF=fractal($seed+8,11,8,octaves=4,roughness=.57)
+dark=smoothstep(stainF*.60+washmottle*.40,.53,.79)*$damp
+watermark=fractal($seed+13,22,5,octaves=4,roughness=.61)
+worn=halo*smoothstep(washmottle*.48+fine*.52,.47,.77)*.58+erosion*.37
+ochreTone=clamp(.52+(rough_under-.5)*.27+(grain_under-.5)*.29+(irreg-.5)*.19+(agg-.5)*.15,0,1)
+baseEarth=gradient_stops(ochreTone,.03,srgb(103,81,58),.52,earth,.97,srgb(187,154,111))
+whiteShade=clamp(.50+(brush-.5)*.23+(washmottle-.5)*.24+(fine-.5)*.12,0,1)
+baseWhite=gradient_stops(whiteShade,.05,srgb(177,163,137),.52,wash,.97,srgb(233,228,211))
+# Powdery residual whitewash around exposed edges, with local gray-beige discoloration.
+residual=clamp(residuebits*.44+coat.rim*smoothstep(fine,.47,.8)*.25,0,1)
+earthW=blend(baseEarth,srgb(73,59,46),smoothstep(rough_under*.49+grain_under*.38+agg*.13,.56,.84)*.45+pits*.21)
+earthVar=blend(earthW,srgb(185,153,100),straw*.73)
+baseWash=blend(baseWhite,srgb(185,168,138),clamp(worn+edgeOutside*.21+feather*.27,0,1))
+weather=blend(blend(baseWash,earthVar,bare),baseWhite,residual)
+out base_color=blend(blend(blend(weather,srgb(143,132,113),dark*.76),srgb(181,157,119),dark*smoothstep(watermark,.54,.79)*.35),srgb(98,83,62),cr_mask*.74)
+out roughness=clamp(blend(.88+(fine-.5)*.074,.92+(grain_under-.5)*.088,bare),.76,.99)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.005,$surface.scale)

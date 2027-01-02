@@ -1,0 +1,75 @@
+# Original geometric leaded stained-glass front surface: amber, sage green and teal.
+matdesk 1
+graph LeadedStainedGlass(
+ seed:int=66 "Glass ripples and lead patina",
+ ripple:number 0..1=.70 "Glass texture strength",
+ amber:color=srgb(224,148,49) "Amber center pane",
+ green:color=srgb(97,157,111) "Green diamond panes",
+ teal:color=srgb(75,139,146) "Teal border"
+)
+surface(width=.50,height=.50,depth=.0038)
+x=u()-.5
+y=v()-.5
+ax=abs(x)
+ay=abs(y)
+sq=max(ax,ay)
+dia=ax+ay
+# Original geometrical construction: concentric diamonds, rectangular border,
+# central full amber lozenge; no lines end mid-pane.
+outerD=(.5-sq)*.5
+borderD=abs(sq-.422)*.5
+medD=abs(dia-.344)*.35355339
+innerD=abs(dia-.145)*.35355339
+crossD=min(ax,ay)*.5
+crossGate=smoothstep(dia,.143,.147)
+cornerD=min(abs(ax-.422),abs(ay-.422))*.5
+cornerGate=smoothstep(sq,.420,.423)
+d=min(min(min(outerD,borderD),min(medD,innerD)),min(blend(1,crossD,crossGate),blend(1,cornerD,cornerGate)))
+# Slight irregularity in the extruded and hand-soldered 5mm lead cames.
+wr=fractal($seed+1,70,octaves=4,roughness=.63)-.5
+fine=fractal($seed+2,300,octaves=4,roughness=.66)
+micro=fractal($seed+3,680,octaves=3,roughness=.62)
+w=.00245+wr*.00027
+edgeD=d/max(w,.0001)
+lead=1-smoothstep(edgeD,.90,1.05)
+crown=sqrt(max(0,1-edgeD*edgeD))
+# Small rounded solder joints on diamond vertices and border-crossings.
+j1=sqrt(ax*ax+(ay-.344)*(ay-.344))
+j2=sqrt(ay*ay+(ax-.344)*(ax-.344))
+j3=sqrt(ax*ax+(ay-.145)*(ay-.145))
+j4=sqrt(ay*ay+(ax-.145)*(ax-.145))
+j5=sqrt((ax-.422)*(ax-.422)+(ay-.422)*(ay-.422))
+j6=sqrt(ax*ax+(ay-.422)*(ay-.422))
+j7=sqrt(ay*ay+(ax-.422)*(ax-.422))
+joinD=min(min(j1,j2),min(min(j3,j4),min(j5,min(j6,j7))))
+solder=1-smoothstep(joinD,.0035,.0068)
+leadMask=max(lead,solder)
+# Smooth irregular rolled/cathedral glass waves, variable among pane types.
+r1=fractal($seed+4,37,42,octaves=4,roughness=.54)
+r2=fractal($seed+5,65,57,octaves=4,roughness=.58)
+r3=fractal($seed+6,11,8,octaves=4,roughness=.50)
+wave=blur(r1*.70+r2*.30,.00115)
+insideBorder=1-smoothstep(sq,.420,.423)
+insideMed=1-smoothstep(dia,.342,.346)
+insideCore=1-smoothstep(dia,.143,.147)
+corner=smoothstep(min(ax,ay),.420,.423)
+q=blend(.82,1.0,smoothstep(x*y,-.001,.001))
+clear=srgb(237,243,237)
+border=blend(teal,amber,corner)
+ring=blend(green,srgb(137,184,136),q*.19)
+glass0=blend(border,clear,insideBorder)
+glass1=blend(glass0,ring,insideMed)
+glass=blend(glass1,amber,insideCore)
+# Tiny tonal variation acts as transmitted glass tint, not baked-in background.
+paintTone=clamp((r3-.5)*.075+(wave-.5)*.042,-.08,.08)
+glassCol=blend(glass,srgb(250,247,223),max(0,paintTone))
+leadCol=gradient_stops(clamp(.5+(fine-.5)*.22+(wr-.5)*.12,0,1),0,srgb(33,36,34),.5,srgb(61,63,57),1,srgb(108,110,101))
+glassH=.25+(wave-.5)*$ripple*(.18+insideBorder*.10)+(r3-.5)*.016+(micro-.5)*.003
+leadH=.36+crown*.33+solder*.062+(fine-.5)*.023
+out height=clamp(blend(glassH,max(leadH,glassH),leadMask),0,1)
+out base_color=blend(glassCol,leadCol,leadMask)
+out metallic=leadMask*.74
+out roughness=blend(.07+(fine-.5)*.014+insideBorder*.025,.49+(fine-.5)*.10,leadMask)
+out transmission=1-leadMask
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=blend(1,occlusion(height,.0028,$surface.scale),leadMask)

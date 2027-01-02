@@ -1,0 +1,62 @@
+# Original diamond-stitched lightly padded grey woven synthetic fabric.
+matdesk 1
+graph DiamondQuilt(
+ seed:int=2063 "Puckering and dye variation",
+ loft:number 0..1=.72 "Wadding loft",
+ dye:color=srgb(108,109,111) "Outer fabric dye"
+)
+surface(width=.1979898987,height=.1979898987,depth=.005)
+# 35mm normal pitch, two crossed rows of stitches, orthogonal in physical space.
+warp1=fractal($seed+1,11,13,octaves=3)-.5
+warp2=fractal($seed+2,13,11,octaves=3)-.5
+a=(u()+v())*4+warp1*.015
+b=(u()-v())*4+warp2*.015
+pa=fract(a)-.5
+pb=fract(b)-.5
+da=.5-abs(pa)
+db=.5-abs(pb)
+i=floor(a)
+j=floor(b)
+rand=random(modulo(i+j,8),modulo(i-j,8),$seed)
+rand2=random(modulo(i+j,8),modulo(i-j,8),$seed+3)
+# Pillow is almost flat at its crown, gently steepens at the continuous pinched seam.
+sa0=1-da*2
+puffA=1-sa0*sa0*sa0*sa0*sa0
+sb0=1-db*2
+puffB=1-sb0*sb0*sb0*sb0*sb0
+puff=blend(puffA*puffB,sqrt(max(puffA*puffB,0)),.3)
+seam=min(da,db)
+# Light constrained folds alongside stitching rather than independent raised lumps.
+ripA=(smoothstep(abs(fract(b*5+warp1*.63)-.5),0,.5)*2-1)*sa0*sa0*sa0*sa0*sa0*sa0*sa0*sa0*sa0*sa0
+ripB=(smoothstep(abs(fract(a*6+warp2*.75)-.5),0,.5)*2-1)*sb0*sb0*sb0*sb0*sb0*sb0*sb0*sb0*sb0*sb0
+pucker=(ripA+ripB)*(.050+rand*.030)*smoothstep(seam,.008,.035)
+crown=fractal($seed+5,22,27,octaves=3)-.5
+# 2.5mm seam stitch pitch, individual synthetic thread bridges about 1.7mm.
+sa=abs(fract(b*14)-.5)
+sb=abs(fract(a*14)-.5)
+tha=(1-smoothstep(da,.003,.0075))*(1-smoothstep(sa,.30,.38))
+thb=(1-smoothstep(db,.003,.0075))*(1-smoothstep(sb,.30,.38))
+thread=max(tha,thb)
+# Slight recessed punctures at stitch ends.
+holeA=(1-smoothstep(da,.004,.011))*(1-smoothstep(abs(sa-.36),.025,.06))
+holeB=(1-smoothstep(db,.004,.011))*(1-smoothstep(abs(sb-.36),.025,.06))
+hole=max(holeA,holeB)
+cx=u()*540
+cy=v()*540
+fx=abs(fract(cx)-.5)
+fy=abs(fract(cy)-.5)
+warpY=sqrt(max(1-fx*fx*4,0))
+weftX=sqrt(max(1-fy*fy*4,0))
+twill=smoothstep(modulo(floor(cx)+floor(cy),3),.8,1.2)
+weave=blend(warpY,weftX,twill)
+weaveTone=random(modulo(floor(cx),540),modulo(floor(cy),540),$seed+7)
+micro=fractal($seed+8,900,880,octaves=3,roughness=.60)
+h=.15+$loft*puff*(.72+(rand-.5)*.18+(rand2-.5)*pa*.10+(rand-.5)*pb*.10)+(crown*.12+pucker)*puff*$loft+(weave-.5)*.014+(micro-.5)*.003+thread*.036-hole*.020
+tone=clamp(.5+(weaveTone-.5)*.12+(weave-.5)*.10+(micro-.5)*.08+crown*.05+(rand2-.5)*.025,0,1)
+fabric=gradient_stops(tone,0,srgb(80,81,83),.5,dye,1,srgb(140,142,143))
+out base_color=blend(fabric,srgb(152,151,148),thread*.62)
+out height=clamp(h,0,1)
+out roughness=clamp(.55+(weave-.5)*.08+(micro-.5)*.034+thread*.08,.35,.68)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0035,$surface.scale)

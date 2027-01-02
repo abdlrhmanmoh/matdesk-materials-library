@@ -1,0 +1,35 @@
+# Original paraffin-coated bleached food-wrap paper, smooth milky translucent.
+# Continuous sheet with embedded pressed pulp, not baking parchment or glassine.
+matdesk 1
+graph GreaseproofWaxPaper(
+ seed:int=713 "Pressed paper pulp distribution",
+ wax:number 0..1=.73 "Degree of smooth wax coverage",
+ haze:number 0..1=.55 "Cloudy compressed pulp formation",
+ translucency:number 0..1=.76 "Effective transmission weight",
+ tint:color=srgb(239,237,230) "Warm neutral bleached pulp"
+)
+surface(width=.045,height=.045,depth=.000018)
+# Paper formation clouds are only slight, approximately 1–4mm in width.
+cloud=fractal($seed+1,14,17,octaves=4,roughness=.58)
+formation=fractal($seed+2,39,55,octaves=4,roughness=.59)
+fine=fractal($seed+3,185,237,octaves=4,roughness=.61)
+micro=fractal($seed+4,743,933,octaves=3,roughness=.64)
+# Pulp fibers lie buried within the thin wax impregnated web. Resolve only
+# the occasional fiber bundle or soft overlapping formation streak.
+pulp=@Felt(seed=$seed+5,count=4700,length=.022,width=.0011,curl=.35,kink=.20,along=.55,loose=.0,tall=.001)
+soft=blur(pulp.mask,.00008)
+fiber=soft*(.35+pulp.tone*.65)
+density=clamp(.50+(cloud-.5)*.53+(formation-.5)*.42+(fiber-.12)*.15+(fine-.5)*.10,0,1)
+# Tiny pale density differences, not the flecks and black fibers of recycled stock.
+tone=clamp(.50+(density-.5)*(.11+$haze*.19)+(micro-.5)*.06,0,1)
+paper=gradient_stops(tone,0,srgb(218,215,207),.50,tint,1,srgb(249,247,243))
+out base_color=blend(paper,srgb(243,241,234),$wax*.10)
+out metallic=0
+# Fine calendered topography, a few microns total apparent profile.
+out height=clamp(.50+(formation-.5)*.055+(fine-.5)*(.14-$wax*.07)+(micro-.5)*(.14-$wax*.08)+fiber*.025,0,1)
+out normal=normal(height,$surface.scale,filter=sobel)
+# Satin wax coating smooths high points, leaving soft local paper haze.
+out roughness=clamp(.57-$wax*.27+(density-.5)*.033+(fine-.5)*.045+(micro-.5)*.025,.24,.65)
+# Effective renderer transmission weight, not measured photometric transmittance.
+out transmission=clamp($translucency*(.91-(density-.5)*(.10+$haze*.14)+$wax*.05),0,1)
+out ao=1

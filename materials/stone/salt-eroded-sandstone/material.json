@@ -1,0 +1,21 @@
+{
+  "id": "salt-eroded-sandstone",
+  "name": "Salt-Eroded Sandstone",
+  "category": "stone",
+  "description": "Honeycomb tafoni cavities, dry quartz grains and pale salt deposits on ochre sandstone.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.9,
+    0.9
+  ],
+  "depth_m": 0.027,
+  "graph": "material.matdesk",
+  "preview": "preview.webp",
+  "tags": [
+    "stone",
+    "procedural",
+    "tileable",
+    "pbr"
+  ]
+}

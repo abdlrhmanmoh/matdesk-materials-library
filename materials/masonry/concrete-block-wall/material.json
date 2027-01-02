@@ -1,0 +1,33 @@
+{
+  "id": "concrete-block-wall",
+  "name": "Concrete Block Wall",
+  "category": "masonry",
+  "description": "Clean newly laid gray dense aggregate concrete masonry running bond, 390\u00d7190mm face with nominal 10mm mortar joints (400\u00d7200mm module). Rough compact aggregate and recessed mortar, actual 6.35mm relief. Front-face material only.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.8,
+    0.8
+  ],
+  "depth_m": 0.011,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "concrete",
+    "blockwork",
+    "CMU",
+    "masonry",
+    "wall",
+    "gray",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

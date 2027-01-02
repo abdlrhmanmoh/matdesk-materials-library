@@ -1,0 +1,109 @@
+{
+  "parameter": "softness=.8",
+  "maps": {
+    "ao": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        1.2138784908662943,
+        1.2018716306989436
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "base_color": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.0,
+        0.0
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "height": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.24513999392852348,
+        0.23361137728009623
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "metallic": {
+      "deterministic": true,
+      "seed_changes": false,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.0,
+        0.0
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "normal": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        14.258347098750521,
+        14.230403048710016
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "roughness": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.9516193847799185,
+        1.0029431000578088
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "physical_height_mm": {
+    "total_range": 19.0894026,
+    "interior_p97_minus_p3": 16.8415656
+  },
+  "normal_edge_joint_8bit": {
+    "512": {
+      "edge": [
+        78.4830729,
+        78.4244792
+      ],
+      "center_joint": [
+        78.7994792,
+        78.5996094
+      ]
+    },
+    "2048": {
+      "edge": [
+        14.3548177,
+        13.9357096
+      ],
+      "center_joint": [
+        15.1472982,
+        15.546224
+      ]
+    }
+  }
+}

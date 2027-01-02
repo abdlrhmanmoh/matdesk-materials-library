@@ -1,0 +1,87 @@
+# Original weathered rolled lead sheet surface for historic flashing/roofing.
+# Continuous gray matte patina, subtle pale rain pathways, irregular droplet
+# residue, gentle shallow dressing marks, no seams, folds or through-cracks.
+matdesk 1
+graph WeatheredLeadSheet(
+ seed:int=472 "Natural weathering distribution",
+ runoff:number 0..1=.49 "Pale rain traces",
+ spots:number 0..1=.54 "Irregular dark moisture marks",
+ dressing:number 0..1=.37 "Shallow soft-metal surface marks",
+ lead:color=srgb(131,139,143) "Weathered blue-gray lead"
+)
+surface(width=.36,height=.36,depth=.00034)
+# A mature dull gray patina. Broad mild variations in the thin protective
+# weathered surface, slightly lighter wash zones, not flakes or rust.
+broad=fractal($seed+1,7,8,octaves=4,roughness=.58)
+patch=fractal($seed+2,24,29,octaves=5,roughness=.65)
+fine=fractal($seed+3,105,122,octaves=4,roughness=.64)
+micro=fractal($seed+4,510,550,octaves=3,roughness=.69)
+draw=fractal($seed+5,390,19,octaves=4,roughness=.58)
+softDents=fractal($seed+6,18,15,octaves=4,roughness=.57)
+# Relatively long natural rainfall paths run in v. Coarsely flowing,
+# broken, diffuse pale traces with directional variations and tiny side rivulets.
+flowX=(fractal($seed+7,12,7,octaves=4,roughness=.65)-.5)*.012
+flowY=(fractal($seed+8,13,9,octaves=4,roughness=.61)-.5)*.008
+flowField=sample(fractal($seed+9,40,5,octaves=5,roughness=.65),u()+flowX,v()+flowY)
+flowFine=sample(fractal($seed+10,100,13,octaves=4,roughness=.66),u()+flowX,v()+flowY)
+flowGate=fractal($seed+11,11,9,octaves=4,roughness=.58)
+wash=smoothstep(flowField*.66+flowFine*.22+fine*.12,.56,.76)*smoothstep(flowGate,.37,.67)
+# Local irregular drip marks: a small patch with softly meandering tail;
+# pale mineral residue on its edge. Multiple variants prevent identical droplets.
+x=u()-.5
+y=v()-.5
+rag1=(fractal($seed+12,9,11,octaves=4,roughness=.68)-.5)*.13
+rag2=(fractal($seed+13,8,17,octaves=4,roughness=.66)-.5)*.14
+bendy=(fractal($seed+14,4,8,octaves=3,roughness=.59)-.5)*.28
+q=x+bendy
+s1=1-smoothstep(power(((x+rag1)/.30),2)+power(((y+.27+rag2)/.13),2),.55,1.0)
+s2=1-smoothstep(power(((x-.06+rag2)/.22),2)+power(((y+.21+rag1)/.10),2),.42,1.0)
+s3=1-smoothstep(power(((x+.07+rag1)/.31),2)+power(((y-.04+rag2)/.18),2),.47,1.0)
+taper=max(.035,.14*(1-smoothstep(y,-.20,.47)))
+tail=(1-smoothstep(abs(q)/(taper),.20,1.12))*smoothstep(y,-.33,-.23)*(1-smoothstep(y,.23,.48))
+tail2=(1-smoothstep(abs(q-.05)/(taper*.75),.20,1.09))*smoothstep(y,-.30,-.19)*(1-smoothstep(y,.03,.34))
+m1=max(s1*.86,tail*.64)
+m2=max(s2*.77,tail2*.56)
+m3=s3*.64
+s4a=1-smoothstep(power(((x+.10+rag1)/.18),2)+power(((y+.06+rag2)/.18),2),.39,1.0)
+s4b=1-smoothstep(power(((x-.09+rag2)/.15),2)+power(((y-.12+rag1)/.14),2),.32,1.0)
+m4=max(s4a*.62,s4b*.59)
+m5=max(smoothstep(.14-abs(q),.02,.11)*(1-smoothstep(abs(y+.10),.18,.45))*.40,s2*.48)
+# Marks on the naturally dressed lead face are relatively sparse and
+# individually irregular, often a few mm wide with much longer tails.
+lay0=grid_layout(10,7,seed=$seed+15,stagger=.5,jitter=1)
+lay1=stamp_size(lay0,x=.67,y=1.20,random_x=.60,random_y=.69,seed=$seed+16)
+lay=stamp_keep(stamp_turn(lay1,random=13,flip_x=.5,seed=$seed+17),random=.46,seed=$seed+18)
+mark=splatter(lay,0,1,m1,1,m2,1,m3,1,m4,1,m5,resample=area,blend=max,vary=.47)
+# Thin pale tracks outside some darker spots; not a thick painted white stripe.
+darkFlow=smoothstep(flowField*.44+flowFine*.16+(1-flowGate)*.40,.69,.86)*.32
+stainCore=clamp((mark*(.72+patch*.28+fine*.14)+darkFlow)*$spots,0,1)
+stainRim=clamp((blur(mark,.0018)-mark)*1.8,0,1)*$runoff
+# Soft lead forms broad tool/dressing undulations by hand pressure, with
+# fine matte grain and a few very thin handling scratches.
+sx=u()-.5
+sy=v()-.5
+scratchBend=(fractal($seed+19,3,4,octaves=3,roughness=.58)-.5)*.045
+scrLine=1-smoothstep(abs(sy-scratchBend-sx*.09),.003,.019)
+scrFade=smoothstep(.49-abs(sx),.006,.15)
+scrMask=scrLine*scrFade
+scr0=grid_layout(5,5,seed=$seed+20,jitter=1,stagger=.43)
+scr1=stamp_size(scr0,x=1.65,y=.20,random_x=.71,random_y=.56,seed=$seed+21)
+scrLay=stamp_keep(stamp_turn(scr1,random=167,seed=$seed+22),random=.77,seed=$seed+23)
+scratch=splatter(scrLay,0,1,scrMask,resample=area)*$dressing
+# Gray lead patina, gentle weather variation; dark stains and pale runnels
+# mostly alter roughness/color, with little actual relief.
+tone=clamp(.50+(broad-.5)*.23+(patch-.5)*.16+(fine-.5)*.16+(micro-.5)*.070+(draw-.5)*.056,0,1)
+leadBase=gradient_stops(tone,0,srgb(91,99,105),.50,lead,1,srgb(165,171,172))
+pale=wash*$runoff*.57+stainRim*.18
+paleCol=blend(srgb(175,180,179),srgb(193,196,192),fine*.25)
+body=blend(leadBase,paleCol,clamp(pale,0,1))
+marked=blend(body,srgb(76,83,87),stainCore*.89)
+out base_color=blend(marked,srgb(172,179,181),scratch*.28)
+# Mature weathered lead is matte, softly reflecting; limited exposed metal
+# highlights from faint scratches and smoother washed regions.
+out metallic=clamp(.40+(broad-.5)*.10+(fine-.5)*.048-pale*.22-stainCore*.16+scratch*.43,0,1)
+out roughness=clamp(.60+(patch-.5)*.09+(fine-.5)*.075+(micro-.5)*.042+pale*.09+stainCore*.05-scratch*.18,.44,.86)
+out height=clamp(.50+(softDents-.5)*.54*$dressing+(broad-.5)*.16*$dressing+(fine-.5)*.052+(micro-.5)*.034+(draw-.5)*.054+stainRim*.018-scratch*.045,0,1)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0005,$surface.scale)

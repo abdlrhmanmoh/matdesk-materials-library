@@ -1,0 +1,24 @@
+# Salt-Eroded Sandstone: Honeycomb tafoni cavities, dry quartz grains and pale salt deposits on ochre sandstone.
+matdesk 1
+graph SaltErodedSandstone(
+  seed: int = 17 "Variation",
+  erosion: number 0..1 = .77 "Cavity depth",
+  scale_buildup: number 0..1 = .45 "Salt crust",
+  sand: color = srgb(189,142,83) "Sandstone"
+)
+surface(width=0.9,height=0.9,depth=0.027)
+a = fractal($seed,7,octaves=6)
+b = fractal($seed+1,9,octaves=5)
+r = voronoi($seed+2,13,output=near) | warp(a-.5,b-.5,.065)
+cell = voronoi($seed+2,13,output=shade) | warp(a-.5,b-.5,.065)
+grit = fractal($seed+3,195,octaves=4,roughness=.75)
+hole = (1-smoothstep(r+grit*.08,.06,.37))*smoothstep(cell,.08,.65)
+rind = smoothstep(hole,.06,.22)*(1-smoothstep(hole,.28,.64))
+salt = rind*smoothstep(b+grit*.25,.37,.77)*$scale_buildup
+out height = clamp(.69-hole*$erosion*.77+(grit-.5)*.07+(a-.5)*.14+salt*.08,0,1)
+body = blend(sand,srgb(224,192,136),a*.46+grit*.17)
+out base_color = blend(blend(body,srgb(115,84,52),hole*.6),srgb(230,225,205),salt*.88)
+out roughness = clamp(.83+(grit-.5)*.15+salt*.1,.65,1)
+out metallic = 0
+out normal = normal(height,$surface.scale,filter=sobel)
+out ao = occlusion(height,.018,$surface.scale)

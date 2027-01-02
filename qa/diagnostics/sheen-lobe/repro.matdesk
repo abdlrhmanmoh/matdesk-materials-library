@@ -1,0 +1,12 @@
+# Optional optical channel diagnostic, not a library material.
+matdesk 1
+graph SheenProbe(sheen:number 0..1=0)
+surface(width=.08,height=.08,depth=.00068)
+out base_color=srgb(169,135,104)
+out height=.5
+out normal=normal(height,$surface.scale)
+out roughness=.71
+out metallic=0
+out ao=1
+out sheen_weight=$sheen
+out sheen_roughness=.45

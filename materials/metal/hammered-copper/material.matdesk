@@ -1,0 +1,36 @@
+# Original hand-hammered natural copper sheet; overall fine beehive hammering pattern.
+matdesk 1
+graph HammeredCopper(
+ seed:int=2064 "Handwork arrangement",
+ strike:number 0..1=.72 "Hammer mark depth",
+ satin:number 0..1=.48 "Surface finish",
+ copper:color=srgb(250,199,169) "Natural copper"
+)
+surface(width=.2032,height=.2032,depth=.0015)
+# Original shallow overlapping hammer blows, nominal 12.7mm pitch.
+px=u()-.5
+py=v()-.5
+w=fractal(94,7,8,octaves=3)-.5
+r1=sqrt((px*1.05+w*.080)*(px*1.05+w*.12)+(py*.95+px*.08)*(py*.95+px*.08))
+r2=sqrt((px*.95-py*.11)*(px*.95-py*.11)+(py*1.06+w*.070)*(py*1.06+w*.11))
+# Convex hammer face leaves a flattened concave bowl and a rounded shoulder.
+m1=1-smoothstep(r1,.26,.48)
+m2=1-smoothstep(r2,.24,.47)
+h1=(1-smoothstep(r1,.05,.48))*.35+m1*.65
+h2=(1-smoothstep(r2,.04,.47))*.42+m2*.58
+l0=grid_layout(16,18,seed=$seed,stagger=1,jitter=.84,scale=1)
+l1=stamp_size(l0,x=1.72,y=1.79,random=.16,random_x=.19,random_y=.20,seed=$seed+1)
+l2=stamp_turn(l1,random=1,seed=$seed+2)
+dents=splatter(l2,0,h1,1,h2,1,resample=area,blend=max,vary=.30)
+# Minor planishing marks and fine physically shallow tooling.
+grain=fractal($seed+4,330,350,octaves=4,roughness=.64)
+micro=fractal($seed+5,840,910,octaves=3,roughness=.69)
+cloud=fractal($seed+6,6,9,octaves=3,roughness=.55)
+texture=fractal($seed+7,460,270,octaves=3,roughness=.68)
+h=.74-dents*.70*$strike+(cloud-.5)*.035+(grain-.5)*.006+(micro-.5)*.004+(texture-.5)*.0045
+out height=clamp(h,0,1)
+out base_color=blend(copper,srgb(218,161,137),clamp(.025+(cloud-.5)*.065+(grain-.5)*.04,0,.10))
+out roughness=clamp(.33+$satin*.25+(grain-.5)*.05+(micro-.5)*.025-dents*.035,.16,.62)
+out metallic=1
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0025,$surface.scale)

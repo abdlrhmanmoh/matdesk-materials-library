@@ -1,0 +1,38 @@
+# Original ripe yellow lemon outer flavedo, gland depressions in living waxy rind.
+# Surface only, no white pith, cut flesh, stem or fruit silhouette.
+matdesk 1
+graph LemonPeel(
+ seed:int=731 "Oil gland distribution",
+ glands:int 36..95=61 "Oil gland density",
+ wax:number 0..1=.52 "Natural rind sheen",
+ ripe:number 0..1=.82 "Ripeness"
+)
+surface(width=.05,height=.05,depth=.00058)
+# Oil glands sit under the pigmented epidermis. Irregular shallow dimple in
+# a rounded turgid patch surrounded by smaller natural cellular bumps.
+d=voronoi($seed,$glands,$glands,jitter=.86,output=near)
+id=voronoi($seed,$glands,$glands,jitter=.86,output=shade)
+rr=.055+id*.115
+skinD=fractal($seed+1,190,185,octaves=3,roughness=.62)
+mound=1-smoothstep(d+(skinD-.5)*.035,.03,.59)
+depthPick=fractal($seed+20,86,91,octaves=3,roughness=.62)
+pit=(1-smoothstep((d+(skinD-.5)*.06)/rr,.02,1.25))*(.23+.36*smoothstep(id,.06,.91)+.40*smoothstep(depthPick,.66,.96))
+crown=mound*(.70+id*.30)
+# Secondary irregular minor pores, gently varied in depth and color.
+fd=voronoi($seed+2,$glands*2,$glands*2,jitter=.94,output=near)
+fi=voronoi($seed+2,$glands*2,$glands*2,jitter=.94,output=shade)
+finepit=(1-smoothstep(fd,.035,.16))*smoothstep(fi,.68,.94)*(1-pit)
+macro=fractal($seed+3,7,8,octaves=4,roughness=.57)
+meso=fractal($seed+4,31,34,octaves=4,roughness=.61)
+micro=fractal($seed+5,425,440,octaves=3,roughness=.67)
+skinTone=clamp(.49+(macro-.5)*.22+(meso-.5)*.14+(skinD-.5)*.23+(micro-.5)*.12+(crown-.5)*.06-pit*.048,0,1)
+yellow=gradient_stops(skinTone,0,srgb(176,139,25),.48,srgb(226,190,33),1,srgb(245,218,64))
+unripe=gradient_stops(skinTone,0,srgb(91,105,18),.5,srgb(160,160,31),1,srgb(211,205,54))
+leaf=blend(unripe,yellow,$ripe)
+tinyMarks=(1-smoothstep(fd,.025,.075))*smoothstep(fi,.94,.995)
+out base_color=blend(blend(leaf,srgb(170,134,26),pit*.12),srgb(146,102,27),tinyMarks*.19)
+out height=clamp(.51+crown*.175-pit*(.083+id*.025)-finepit*.047+(macro-.5)*.065+(meso-.5)*.10+(skinD-.5)*.065+(micro-.5)*.035,0,1)
+out roughness=clamp(.56-$wax*.30+(skinD-.5)*.065+(micro-.5)*.045+pit*.045+finepit*.02,.23,.58)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.00045,$surface.scale)

@@ -1,0 +1,27 @@
+# Original polished decorative chromium plating on a smooth substrate.
+# Base conductor reflectance is measured chromium approximately 0.555 linear visible F0.
+# No baked reflection or fabricated metal-colour gradients.
+matdesk 1
+graph PolishedChrome(
+ seed:int=1567 "Fine polishing marks",
+ wear:number 0..1=.22 "Cleaning wear and micro scratches",
+ polish:number 0..1=.86 "Mirror polish"
+)
+surface(width=.12,height=.12,depth=.000002)
+# Hairlines and thin curved polishing passes primarily change reflection roughness.
+hair=@Scratches(seed=$seed,count=670,length=.17,spread=360,deep=.06)
+fineHair=@Scratches(seed=$seed+1,count=960,length=.085,spread=360,deep=0)
+wipe=@Smudges(seed=$seed+2,count=43,size=.24,amount=.44,streaks=.75)
+micro=fractal($seed+3,960,915,octaves=4,roughness=.68)
+buff=fractal($seed+4,292,156,octaves=4,roughness=.63)
+field=fractal($seed+5,37,39,octaves=4,roughness=.56)
+marks=clamp(max(hair.mask,fineHair.mask*.53)*$wear,0,1)
+smudge=wipe.mask*$wear
+# Measured visibly neutral Cr normal-incidence reflectance (Johnson & Christy 1974) ~55.5%,
+# encoded approximately sRGB 196. Variations are microscopic, not painted light or albedo scratches.
+out base_color=blend(srgb(196,196,197),srgb(193,194,195),clamp(smudge*.13+(micro-.5)*.06+.03,0,1))
+out height=clamp(.50+(micro-.5)*.045+(buff-.5)*.027-marks*.20,0,1)
+out roughness=clamp(.039+(1-$polish)*.19+(micro-.5)*.016+(buff-.5)*.012+(field-.5)*.011+marks*.24+smudge*.11,.028,.45)
+out metallic=1
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0002,$surface.scale)

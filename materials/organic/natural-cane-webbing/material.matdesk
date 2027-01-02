@@ -1,0 +1,97 @@
+# Original six-way open octagonal cane webbing, unbleached natural rattan.
+# 127mm tile / 10 repeats, 12.7mm pitch, nominal 2.1–2.4mm flat cane ribbons.
+matdesk 1
+graph CaneWebbing(
+ seed:int=183 "Natural strand variation",
+ width:number 0..1=.52 "Cane strip width",
+ warmth:number 0..1=.45 "Warmth of unbleached cane",
+ cane:color=srgb(203,183,143) "Natural cane color"
+)
+surface(width=.127,height=.127,depth=.0020)
+# Paired vertical and horizontal strands bound square cells. Bias dual diagonal
+# families by half a pitch to cut their four corners. No painted holes.
+wx=fractal($seed+1,13,9,octaves=3,roughness=.57)-.5
+wy=fractal($seed+2,9,13,octaves=3,roughness=.57)-.5
+X=fract(u()+wx*.0028)*10
+Y=fract(v()+wy*.0028)*10
+xx=fract(X+.5)-.5
+yy=fract(Y+.5)-.5
+vx=smoothstep(xx,-.0001,.0001)
+hy=smoothstep(yy,-.0001,.0001)
+dv=abs(xx-blend(-.132,.132,vx))
+dh=abs(yy-blend(-.132,.132,hy))
+idv=modulo(floor(X+.5),10)*2+vx
+idh=modulo(floor(Y+.5),10)*2+hy
+rv=random(idv,7,$seed)
+rh=random(idh,8,$seed)
+wp=.074+$width*.024
+tv=dv/(wp+(rv-.5)*.012)
+th=dh/(wp+(rh-.5)*.012)
+vm=1-smoothstep(tv,.96,1.02)
+hm=1-smoothstep(th,.96,1.02)
+# Diagonals in the two bias directions, with their own minor strand wander.
+A=X+Y+.015*(fractal($seed+3,11,15,octaves=3)-.5)
+B=X-Y+.015*(fractal($seed+4,15,11,octaves=3)-.5)
+a=fract(A)-.5
+b=fract(B)-.5
+ra=random(modulo(floor(A),10),9,$seed)
+rb=random(modulo(floor(B),10),10,$seed)
+ta=abs(a)/((wp+(ra-.5)*.010)*1.41421356)
+tb=abs(b)/((wp+(rb-.5)*.010)*1.41421356)
+am=1-smoothstep(ta,.96,1.02)
+bm=1-smoothstep(tb,.96,1.02)
+# Flat narrow stripped cane with slightly rounded upper edges, not round rods.
+cv=power(max(0,1-tv*tv),.16)
+ch=power(max(0,1-th*th),.16)
+ca=power(max(0,1-ta*ta),.16)
+cb=power(max(0,1-tb*tb),.16)
+# Two opposed horizontal/vertical interlaces. The wood strips dip smoothly
+# as they pass under the neighbouring strip of each pair.
+phaseX=blend(smoothstep(xx,-.13,.13),1-smoothstep(xx,-.13,.13),hy)
+phaseY=blend(1-smoothstep(yy,-.13,.13),smoothstep(yy,-.13,.13),vx)
+# Return smoothly to centre height between orthogonal pair crossings.
+nearX=1-smoothstep(abs(xx),.18,.40)
+nearY=1-smoothstep(abs(yy),.18,.40)
+hLevel=.35+nearX*(phaseX-.5)*.26
+vLevel=.35+nearY*(phaseY-.5)*.26
+# The diagonal bands lace each orthogonal pair in turn. Alternating high/low
+# profile along each actual strip aligns with ±.132 and ±.368 pitch crossings.
+tri=abs(fract(X*2-.26)-.5)*2
+lift=smoothstep(tri,.05,.95)
+diagA=.32+.25*lift
+diagB=.32+.25*(1-lift)
+# Give opposing bias strands a definite winner at their crossings.
+crossA=(1-smoothstep(abs(b),.12,.29))
+crossB=(1-smoothstep(abs(a),.12,.29))
+diagA2=diagA+crossA*.14*(1-2*smoothstep(abs(xx),.12,.36))
+diagB2=diagB-crossB*.14*(1-2*smoothstep(abs(xx),.12,.36))
+# Longitudinal fibres and colour variations follow each direction.
+gv=fractal($seed+11,425,15,octaves=3,roughness=.64)
+gh=fractal($seed+12,15,425,octaves=3,roughness=.64)
+ga=wave(387,387)*.28+wave(571,571)*.23+wave(239,239)*.19+fractal($seed+13,60,65,octaves=3)*.30
+gb=mirror(wave(397,397)*.28+wave(563,563)*.23+wave(227,227)*.19,axis=1)+fractal($seed+14,65,60,octaves=3)*.30
+fine=fractal($seed+15,550,octaves=3,roughness=.66)
+weather=fractal($seed+16,24,26,octaves=4,roughness=.62)
+vH=(vLevel+.12*cv+(gv-.5)*.013+(fine-.5)*.005)*vm
+hH=(hLevel+.12*ch+(gh-.5)*.013+(fine-.5)*.005)*hm
+aH=(diagA2+.12*ca+(ga-.5)*.013+(fine-.5)*.005)*am
+bH=(diagB2+.12*cb+(gb-.5)*.013+(fine-.5)*.005)*bm
+vh=max(vH,hH)
+ab=max(aH,bH)
+visibleV=smoothstep(vH-hH,-.006,.006)
+visibleA=smoothstep(aH-bH,-.006,.006)
+visibleBias=smoothstep(ab-vh,-.006,.006)
+vTone=clamp(.5+(rv-.5)*.46+(gv-.5)*.23+(weather-.5)*.13-(1-cv)*.055,0,1)
+hTone=clamp(.5+(rh-.5)*.46+(gh-.5)*.23+(weather-.5)*.13-(1-ch)*.055,0,1)
+aTone=clamp(.5+(ra-.5)*.46+(ga-.5)*.23+(weather-.5)*.13-(1-ca)*.055,0,1)
+bTone=clamp(.5+(rb-.5)*.46+(gb-.5)*.23+(weather-.5)*.13-(1-cb)*.055,0,1)
+tone=blend(blend(hTone,vTone,visibleV),blend(bTone,aTone,visibleA),visibleBias)
+natural=gradient_stops(tone,0,srgb(147,119,80),.5,cane,1,srgb(236,220,187))
+out base_color=blend(natural,srgb(203,168,112),$warmth*.09)
+out height=clamp(max(vh,ab),0,1)
+out opacity=max(max(vm,hm),max(am,bm))
+out metallic=0
+g=blend(blend(gh,gv,visibleV),blend(gb,ga,visibleA),visibleBias)
+out roughness=clamp(.59+(g-.5)*.12+(weather-.5)*.09+(fine-.5)*.06,.34,.72)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0013,$surface.scale)

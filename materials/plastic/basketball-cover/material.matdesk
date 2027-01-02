@@ -1,0 +1,51 @@
+# Original burnt-orange molded pebbled basketball cover, rubber-type cover surface.
+# No brand, lettering, channel pattern or whole-ball geometry.
+matdesk 1
+graph PebbledBasketballCover(
+ seed: int=64 "Mold and wear variation",
+ pebble: number .5..1.3=.88 "Pebble crown height",
+ wear: number 0..1=.42 "Subtle grip wear",
+ orange: color=srgb(180,76,29) "Burnt orange cover"
+)
+surface(width=.12,height=.12124355653,depth=.00078)
+# Staggered 2.5mm nearest center pitch, 48 columns and 56 rows.
+# Slight unevenness of molded shapes, not random overlapping stones.
+wx=fractal($seed+1,44,47,octaves=4,roughness=.61)-.5
+wy=fractal($seed+2,47,44,octaves=4,roughness=.61)-.5
+X=fract(u()+wx*.00165)*48
+Y=fract(v()+wy*.00165)*56
+row=floor(Y)
+shift=fract(row*.5)
+ix=floor(X-shift)
+x=(fract(X-shift)-.5)*.0025
+y=(fract(Y)-.5)*.00216506350946
+id=random(modulo(ix,48),row,$seed)
+id2=random(modulo(ix,48),row,$seed+3)
+id3=random(modulo(ix,48),row,$seed+7)
+grain=fractal($seed+4,295,290,octaves=4,roughness=.63)
+fine=fractal($seed+5,620,610,octaves=3,roughness=.67)
+cloud=fractal($seed+6,21,23,octaves=4,roughness=.61)
+# Rounded nubs with irregular flattened crowns and soft rubber shoulders.
+a=((x+(id3-.5)*.00017)*(.89+id2*.23)+(grain-.5)*.00017)
+b=((y+(id-.5)*.00010)*(1.11-id2*.21)+(fine-.5)*.00014)
+d=sqrt(a*a+b*b)
+r=.001075+(id-.5)*.00014
+p=clamp(d/r,0,1)
+nub=1-smoothstep(p,.62,1.035)
+crest=sqrt(max(0,1-p*p))
+# Smooth tapered full crown: zero shoulder slope, no annular lip.
+p2=d/(r*(1.10+id2*.035))
+dome=power(max(0,1-p*p),1.35)
+shoulder=power(max(0,1-p2*p2),1.65)
+cap=clamp(dome*.80+shoulder*.20,0,1)
+wearmask=smoothstep(cloud*.61+id*.39,.56,.82)*$wear
+h=.28+(grain-.5)*(.075-cap*.045)+(fine-.5)*(.064-cap*.031)+cap*.52*$pebble*(.77+id2*.32)*(1-wearmask*.42)
+out height=clamp(h,0,1)
+# Surface pigmentation remains orange, worn tops only subtly lighter.
+tone=clamp(.51+(cloud-.5)*.22+(grain-.5)*.12+(fine-.5)*.10+(id-.5)*cap*.25+cap*.058,0,1)
+base=gradient_stops(tone,0,srgb(142,59,25),.5,orange,1,srgb(215,115,59))
+out base_color=blend(base,srgb(202,113,65),wearmask*cap*.27)
+out roughness=clamp(.82+(grain-.5)*.10+(fine-.5)*.09-cap*.055-wearmask*cap*.095,.62,.94)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.00085,$surface.scale)

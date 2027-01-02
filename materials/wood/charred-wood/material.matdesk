@@ -1,0 +1,79 @@
+# Original moderately charred wood cladding with alligator-like cracks in the carbonized surface.
+# Three 180mm vertical boards, cross-grain shrinkage cracks and narrower longitudinal checking.
+matdesk 1
+graph CharredWood(
+ seed:int=1491 "Char pattern",
+ checking:number 0..1=.70 "Cross-grain shrinkage checking",
+ burn:number 0..1=.82 "Depth of char",
+ sheen:number 0..1=.34 "Carbon surface sheen"
+)
+surface(width=.54,height=.72,depth=.008)
+# Continuous vertical cedar/fir grain is independent of the cross-grain surface cracks.
+drift=fractal($seed+1,8,7,octaves=4,roughness=.62)-.5
+grainWarp=fractal($seed+2,12,8,octaves=4,roughness=.55)-.5
+bc=fract(u()+.045+drift*.0013)*3
+board=floor(bc)
+bx=fract(bc)-.5
+boardTone=random(board,9,$seed)
+boardDist=(.5-abs(bx))*.18
+boardMask=smoothstep(boardDist-.0018,-.0006,.00065)
+grain=warp(fractal($seed+3,221,16,octaves=5,roughness=.59),grainWarp,drift,.007)
+fineGrain=warp(fractal($seed+4,660,38,octaves=4,roughness=.65),grainWarp,drift,.003)
+cloud=fractal($seed+5,11,17,octaves=4,roughness=.60)
+micro=fractal($seed+6,390,455,octaves=4,roughness=.70)
+wood=@SplitWood(seed=$seed+35,knots=5,knot_size=.20,splits=.68,torn=.48,wander=.36)
+burnStreak=fractal($seed+36,19,5,octaves=4,roughness=.64)
+# Occasional knots and longitudinal checks disrupt the transverse crack pattern.
+knotHalo=blur(wood.knot,.006)
+knotWarp=(wood.fiber-.5)*knotHalo*.015
+# Cross checks broadly follow horizontal rows but have nonuniform, interrupted widths and rough edges.
+rowWave=fractal($seed+7,13,11,octaves=4,roughness=.60)-.5
+rowWarp=fractal($seed+8,27,24,octaves=3,roughness=.68)-.5
+yy=fract(v()+.073+(boardTone-.5)*.10+rowWave*.013+rowWarp*.010+knotWarp)*floor(29+boardTone*25)
+row=floor(yy)
+ry=fract(yy)-.5
+rid=board*64+row
+rshade=random(rid,10,$seed)
+rowOffset=random(rid,22,$seed)
+cells=floor(28+boardTone*11+rshade*16)
+longWarp=fractal($seed+12,45,7,octaves=4,roughness=.57)-.5
+xx=fract(u()+.025+(rowOffset-.5)*.020+drift*.014+grainWarp*.009+longWarp*.014)*cells
+xdist=fract(xx)
+col=floor(xx)
+rx=xdist-.5
+pid=rid*64+col
+pieceTone=random(pid,35,$seed)
+edgeNoise=fractal($seed+9,111,128,octaves=4,roughness=.69)
+dy=(.5-abs(ry))*(.72/floor(29+boardTone*25))
+dx=(.5-abs(rx))*(.54/cells)
+wy=(.00025+.00070*$checking)*(.55+.82*smoothstep(edgeNoise*.55+rshade*.45,.28,.77))
+wx=(.00018+.00060*$checking)*(.55+.76*smoothstep(edgeNoise*.49+pieceTone*.51,.25,.78))
+burnBand=fractal($seed+13,12,6,octaves=4,roughness=.57)
+irregularBreak=smoothstep(cloud*.31+burnBand*.28+burnStreak*.34+edgeNoise*.07,.36,.63)*(1-knotHalo*.80)
+cross=(1-smoothstep(dy-wy,-.00015,.00055))*(.045+.955*irregularBreak)
+side=(1-smoothstep(dx-wx,-.0001,.00055))*(.14+.86*smoothstep(pieceTone*.27+grain*.30+burnStreak*.31+cloud*.12,.31,.73))
+# Some shorter longitudinal cracks terminate inside individual charred scales.
+splitPhase=fract(u()*34+grainWarp*.27+drift*.19)
+splitD=min(splitPhase,1-splitPhase)*(.54/46)
+splitMask=(1-smoothstep(splitD,.00025,.0011))*smoothstep(burnBand*.6+cloud*.30+edgeNoise*.10,.40,.68)
+crack=max(cross,max(side*.86,max(splitMask*.80,wood.split*.85)))
+# Carbonized plates are flattened and gently convex; their edges are chipped not pebble domes.
+body=(1-crack)
+grainLine=warp(fractal($seed+15,136,8,octaves=4,roughness=.57),grainWarp,drift,.007)
+grainRaised=smoothstep(grainLine,.49,.66)
+faceRelief=(grain-.5)*.067+(fineGrain-.5)*.038+(micro-.5)*.049+grainRaised*.018+(wood.fiber-.5)*.073
+crest=((1-smoothstep(abs(ry),.08,.48))*.033+(1-smoothstep(abs(rx),.06,.48))*.019)
+plate=.26+(pieceTone-.5)*.035+crest
+flakeLip=(1-smoothstep(dy,.0012,.0033))*smoothstep(ry,-.40,.26)*(.018+.035*edgeNoise)*irregularBreak*(1-cross)
+h=clamp(.19+(plate-crack*(.14+.09*$checking))*$burn+faceRelief+flakeLip+max(grain-.53,0)*.04+(cloud-.5)*.025-wood.knot*.020,0,1)
+out height=blend(.075+(micro-.5)*.009,h,boardMask)
+# Charcoal black carbon: restrained silvery-gray variation on high char, darker fissures.
+tone=clamp(.48+(boardTone-.5)*.11+(pieceTone-.5)*.23+(grain-.5)*.25+(fineGrain-.5)*.11+(grainRaised-.5)*.05+(wood.fiber-.5)*.12+(cloud-.5)*.07+(micro-.5)*.11,0,1)
+carbon=gradient_stops(tone,0,srgb(24,23,21),.5,srgb(45,44,41),1,srgb(80,78,72))
+ash=blend(carbon,srgb(103,102,95),smoothstep(micro*.61+grain*.39,.70,.90)*.20)
+crackColor=blend(srgb(10,9,8),srgb(33,28,23),smoothstep(cloud,.29,.72)*.45)
+out base_color=blend(crackColor,blend(ash,crackColor,crack*.87),boardMask)
+out roughness=clamp(.77-$sheen*.33+(pieceTone-.5)*.12+(grain-.5)*.050+(micro-.5)*.16+wood.fray*.07+crack*.21,.34,.95)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.006,$surface.scale)

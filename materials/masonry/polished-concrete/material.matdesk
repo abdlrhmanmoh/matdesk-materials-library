@@ -1,0 +1,55 @@
+# Original lightly ground salt-and-pepper polished concrete, small aggregate exposed flush.
+matdesk 1
+graph PolishedConcrete(
+ seed:int=1016 "Aggregate distribution",
+ exposure:number 0..1=.91 "Fine aggregate exposure",
+ polish:number 0..1=.72 "Polished finish",
+ cement:color=srgb(132,128,119) "Cement matrix"
+)
+surface(width=1.2,height=1.2,depth=.0007)
+# Original irregular cross sections of naturally crushed/partly rounded aggregate.
+x=u()-.5
+y=v()-.5
+q=fractal(11,7,octaves=4,roughness=.66)-.5
+r=fractal(12,5,octaves=4,roughness=.68)-.5
+m=fractal(15,16,octaves=4,roughness=.65)
+a=smoothstep(.40-abs(x+q*.24)*.94-abs(y*1.01+r*.22)*.72+(m-.5)*.13,-.030,.030)
+b=smoothstep(min(.39-abs(x+q*.11),.29-abs(y+x*.18+r*.13))+(m-.5)*.11,-.024,.025)*(1-smoothstep(x+y,.25,.39))
+c=smoothstep(min(.42-abs(x+q*.09),.21-abs(y-x*.16+r*.098))+(m-.5)*.12,-.020,.032)*(1-smoothstep(x-y,.28,.40))
+d=smoothstep(.37-sqrt((x*1.15+q*.28)*(x*1.15+q*.28)+(y*.78+r*.24)*(y*.78+r*.24))+(m-.5)*.20,-.030,.038)
+e=smoothstep(min(.39-abs(x+q*.16),.30-abs(y+r*.18))+(m-.5)*.15,-.023,.035)*(1-smoothstep(x-y,.16,.36))
+# Internal mineral tones in cut faces, not highlights or raised stones.
+dark=gradient_stops(m,0,srgb(28,29,29),.5,srgb(49,49,46),1,srgb(96,93,87))
+pale=gradient_stops(m,0,srgb(140,134,116),.5,srgb(185,178,156),1,srgb(221,216,195))
+brown=gradient_stops(m,0,srgb(76,65,51),.5,srgb(110,98,76),1,srgb(146,132,109))
+gray=gradient_stops(m,0,srgb(68,70,68),.5,srgb(103,104,98),1,srgb(147,148,139))
+patch=fractal($seed+1,6,8,octaves=4,roughness=.62)
+dens=.36+.64*smoothstep(patch,.21,.72)
+S=scatter_layout($seed,47000,.0010,.0066,360,dens)
+L=scatter_layout($seed+2,6300,.0025,.0118,360,dens)
+matrixCloud=fractal($seed+3,7,9,octaves=5,roughness=.64)
+matrixMid=fractal($seed+4,65,57,octaves=4,roughness=.63)
+fine=fractal($seed+5,410,370,octaves=4,roughness=.68)
+micro=fractal($seed+6,790,750,octaves=3,roughness=.64)
+tone=clamp(.50+(matrixCloud-.5)*.27+(matrixMid-.5)*.21+(fine-.5)*.32+(micro-.5)*.23,0,1)
+base=gradient_stops(tone,0,srgb(99,96,89),.5,cement,1,srgb(169,163,150))
+smallColor=splatter(S,base,dark,a,pale,b,gray,c,dark,d,brown,e,gray,a,dark,c,pale,d,resample=area,vary=.19)
+bigColor=splatter(L,smallColor,dark,a,gray,b,brown,c,pale,d,dark,e,gray,a,dark,c,brown,d,resample=area,vary=.19)
+XL=scatter_layout($seed+17,440,.006,.016,360,smoothstep(patch,.36,.71))
+coarse=splatter(XL,bigColor,dark,a,gray,b,brown,c,dark,d,dark,e,gray,a,resample=area,vary=.13)
+stoneMask=splatter(S,0,1,a,1,b,1,c,1,d,1,e,1,a,1,c,1,d,resample=area,vary=0)
+largeMask=splatter(L,stoneMask,1,a,1,b,1,c,1,d,1,e,1,a,1,c,1,d,resample=area,vary=0)
+coarseMask=splatter(XL,largeMask,1,a,1,b,1,c,1,d,1,e,1,a,resample=area,vary=0)
+aggregate=clamp(coarseMask*$exposure,0,1)
+# Small residual pore depressions in cement, no rough exposed pebbles above floor.
+pitD=voronoi($seed+7,245,output=near)
+pitK=voronoi($seed+7,245,output=shade)
+pits=(1-smoothstep(pitD+(micro-.5)*.06,.035,.18))*smoothstep(pitK,.92,.99)*(1-aggregate)
+# Subtle polishing tracks softly mottled only, no baked reflection.
+track=fractal($seed+8,64,15,octaves=4,roughness=.58)
+out base_color=blend(blend(base,coarse,$exposure),srgb(94,91,83),pits*.28)
+out height=clamp(.53+(fine-.5)*.056+(micro-.5)*.028+(matrixMid-.5)*.035-aggregate*.012-pits*.18,0,1)
+out roughness=clamp(.52-$polish*.39+(micro-.5)*.045+(track-.5)*.035-aggregate*.025+pits*.15,.14,.68)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0011,$surface.scale)

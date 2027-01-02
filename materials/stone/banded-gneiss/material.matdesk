@@ -1,0 +1,73 @@
+# Original coarse folded quartz-feldspar biotite gneiss exposure.
+matdesk 1
+graph BandedGneiss(
+ seed:int=96 "Metamorphic fabric",
+ darkness:number 0..1=.60 "Mafic mineral concentration",
+ fold_strength:number .2..1.4=1 "Fold deformation",
+ grains:int 65..135=95 "Recrystallized grain size",
+ weathering:number 0..1=.37 "Differential surface weathering"
+)
+surface(width=.25,height=.25,depth=.0035)
+# Axial strain field: uneven broad folds and smaller re-folds; integer-period UV field.
+wx=fractal($seed+1,3,3,octaves=3,roughness=.48)-.5
+wy=fractal($seed+2,3,3,octaves=3,roughness=.48)-.5
+u1=u()+wx*.23*$fold_strength
+v1=v()+wy*.22*$fold_strength
+bend=sample(fractal($seed+3,4,3,octaves=3,roughness=.51),u1,v1,resample=bilinear)-.5
+bend2=sample(fractal($seed+4,6,3,octaves=3,roughness=.53),u1,v1,resample=bilinear)-.5
+phase=v()+((wy*.21+bend*.21+bend2*.07)*$fold_strength)+wx*.07
+zone=sample(fractal($seed+5,5,4,octaves=4,roughness=.55),u1,phase,resample=bilinear)
+# Finite bands with unequal thickness and local interlayer pinching.
+thick=1-abs(fract(phase*5+zone*.20)*2-1)
+t2=1-abs(fract(phase*9+zone*.30+.17)*2-1)
+t3=1-abs(fract(phase*14+zone*.26+.42)*2-1)
+sub=sample(fractal($seed+6,15,45,octaves=3,roughness=.60),u1,phase,resample=bilinear)
+# Local narrow quartz veins and bimodal thickness retained during folding.
+thinPhase=1-abs(fract(phase*17+zone*.32+.21)*2-1)
+thinLeuco=smoothstep(thinPhase,.72,.94)*smoothstep(zone,.46,.69)*smoothstep(thick,.39,.72)
+narrowBiot=smoothstep(t3,.71,.93)*(1-smoothstep(zone,.30,.62))*(1-smoothstep(thick,.54,.74))
+broad=clamp(.64*thick+.16*t2+.10*t3+.15*(zone-.5)+.11*(sub-.5)-thinLeuco*.31+narrowBiot*.28,0,1)
+# Grain maps are aligned into the regional fabric (long dimension along foliation).
+q1=u()+wx*.032*$fold_strength
+q2=v()+(phase-v())*.22
+gw1=fractal($seed+7,35,39,octaves=3,roughness=.58)-.5
+gw2=fractal($seed+8,37,43,octaves=3,roughness=.58)-.5
+gx=q1+gw1*.007
+gy=q2+gw2*.006
+# Interlocking medium/coarse feldspar/quartz grains and finer elongate biotite aggregates.
+grainNear=sample(voronoi($seed+10,$grains,175,jitter=1,output=near),gx,gy,resample=bilinear)
+grainBorder=sample(voronoi($seed+10,$grains,175,jitter=1,output=border),gx,gy,resample=bilinear)
+grainShade=sample(voronoi($seed+10,$grains,175,jitter=1,output=shade),gx,gy,resample=nearest)
+grain2=sample(voronoi($seed+11,122,300,jitter=1,output=shade),gx,gy,resample=nearest)
+grain2Border=sample(voronoi($seed+11,122,300,jitter=1,output=border),gx,gy,resample=bilinear)
+# Biotite abundance varies by metamorphic segregation; grains still interpenetrate across bands.
+mafic=clamp(.07+broad*1.04+(grainShade-.5)*.34+(grain2-.5)*.14+($darkness-.60)*.40,0,1)
+darkMask=smoothstep(mafic,.47,.59)
+# Feldspar salmon-cream and smoky quartz; both irregularly interlocking, not diffuse stripe paint.
+segreg=sample(fractal($seed+13,8,12,octaves=4,roughness=.56),u1,phase,resample=bilinear)
+feldMask=smoothstep(grainShade*.40+grain2*.18+segreg*.42,.43,.57)
+feld=gradient_stops(clamp(grain2*.55+grainShade*.45,0,1),0,srgb(127,113,103),.25,srgb(164,148,135),.52,srgb(194,174,151),.76,srgb(220,192,168),1,srgb(226,218,203))
+quartz=gradient_stops(clamp(grainShade*.76+grain2*.24,0,1),0,srgb(135,133,128),.25,srgb(167,163,154),.52,srgb(198,193,183),.75,srgb(225,220,208),1,srgb(236,233,222))
+felsic=blend(quartz,feld,feldMask*.76)
+biotite=gradient_stops(grain2,0,srgb(25,25,25),.24,srgb(43,43,41),.52,srgb(70,68,63),.77,srgb(102,97,87),1,srgb(139,130,116))
+host=blend(felsic,biotite,darkMask)
+# Tiny within-grain mineral mottling and surface crystal faces.
+fine=fractal($seed+15,205,247,octaves=3,roughness=.58)
+micro=fractal($seed+16,570,650,octaves=2,roughness=.59)
+weather=fractal($seed+17,22,25,octaves=4,roughness=.58)
+body0=blend(host,srgb(106,99,86),smoothstep(weather,.62,.85)*$weathering*.24)
+# Grain interiors are optically mottled and textured, no perfectly flat island fill.
+body1=blend(body0,srgb(72,67,62),max(.52-fine,0)*.29+max(.50-micro,0)*.14)
+body=blend(body1,srgb(215,206,188),max(fine-.46,0)*.34+max(micro-.5,0)*.13)
+out base_color=blend(blend(body,srgb(49,47,42),(1-smoothstep(grainBorder,.015,.070))*.12),srgb(221,217,202),smoothstep(fine*.6+micro*.4,.61,.82)*.13)
+# Subtle compositional differential weathering, compact rock aggregate rather than stacked flakes.
+facet=smoothstep(grainBorder,.015,.19)
+facet2=smoothstep(grain2Border,.014,.16)
+grainH=facet*(grainShade*.55+.45)*.040+facet2*.016
+macro=sample(fractal($seed+18,20,33,octaves=3,roughness=.56),u1,phase,resample=bilinear)
+out height=clamp(.53+(macro-.5)*.066+(fine-.5)*.072+(micro-.5)*.025+grainH*(.48+$weathering*.52)-darkMask*.035*$weathering,0,1)
+# Tiny mica facets can catch light locally but all constituent minerals are dielectric.
+out roughness=clamp(blend(.66+(grainShade-.5)*.12,.52+(grain2-.5)*.31,darkMask)+$weathering*.12+(fine-.5)*.06,.30,.88)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.003,$surface.scale)

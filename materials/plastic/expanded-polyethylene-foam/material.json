@@ -1,0 +1,42 @@
+{
+  "id": "expanded-polyethylene-foam",
+  "name": "Expanded Polyethylene Foam",
+  "category": "plastic",
+  "description": "Original non-crosslinked extruded EPE packaging foam with continuous fine compressed closed-cell bubble skin, white milky polymer, gently irregular extrusion wave and optional sliced cellular face. Neutral 36mm repeat with modest effective thin-sheet transmission; no EPS beads or open-cell material.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.036,
+    0.036
+  ],
+  "depth_m": 0.00021,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "cut_face_preview": "cut-flat.webp",
+  "scale_proof": "sheet-proof.webp",
+  "tags": [
+    "epe",
+    "polyethylene",
+    "closed-cell",
+    "foam",
+    "packaging",
+    "white",
+    "extruded",
+    "pbr",
+    "tileable"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json",
+  "curved_scale_proof": "curved-sheet-proof.png",
+  "curved_proof": "curved-sheet-proof.webp",
+  "cut_regression": "cut-regression.json",
+  "additional_maps": [
+    "transmission"
+  ]
+}

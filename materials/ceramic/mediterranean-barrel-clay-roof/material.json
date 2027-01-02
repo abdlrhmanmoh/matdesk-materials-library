@@ -1,0 +1,35 @@
+{
+  "id": "mediterranean-barrel-clay-roof",
+  "name": "Old Clay Roof",
+  "category": "ceramic",
+  "description": "Moderately weathered Mediterranean barrel clay roof: revised varied buff/salmon/russet fired clay and patchy mineral/biological weathering on the cap and pan profile. 920\u00d71200mm repeat, 230mm cap pitch, 300mm course, 86.38mm measured relief. Mid-distance heightfield only; no hollow eave or side geometry.",
+  "physical_size_m": [
+    0.92,
+    1.2
+  ],
+  "depth_m": 0.1,
+  "tags": [
+    "roof",
+    "clay",
+    "terracotta",
+    "barrel tile",
+    "architectural",
+    "tileable",
+    "pbr"
+  ],
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "graph": "revisions/v2/material.matdesk",
+  "preview": "revisions/v2/sphere.webp",
+  "sphere_preview": "revisions/v2/sphere.webp",
+  "pathtraced_preview": "revisions/v2/preview.webp",
+  "flat_preview": "revisions/v2/flat.webp",
+  "oblique_preview": "revisions/v2/oblique.webp",
+  "detail_preview": "revisions/v2/detail.webp",
+  "status": "approved",
+  "review_file": "revisions/v2/review.md",
+  "qa": "revisions/v2/qa.json",
+  "regression_id": "mediterranean-barrel-clay-roof@v2",
+  "revision": 2,
+  "quality_audit": "revised"
+}

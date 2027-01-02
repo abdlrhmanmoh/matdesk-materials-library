@@ -1,0 +1,48 @@
+# Original painted embossed wallcovering, small abstract geometric rosettes
+# inside shallow lozenges. No copied commercial wallpaper motif.
+matdesk 1
+graph EmbossedWallpaper(
+ seed:int=259 "Fine wallcovering fiber",
+ relief:number 0..1=.56 "Embossed relief",
+ color:color=srgb(207,204,191) "Painted ivory"
+)
+surface(width=.24,height=.24,depth=.00072)
+# Rotated periodic coordinate system: 42.43mm rotated square cell.
+wx=fractal($seed+1,27,31,octaves=3,roughness=.60)-.5
+wy=fractal($seed+2,31,27,octaves=3,roughness=.60)-.5
+A=(u()+v())*4+wx*.0035
+B=(u()-v())*4+wy*.0035
+x=abs(fract(A+.5)-.5)
+y=abs(fract(B+.5)-.5)
+# A simple original softened lozenge double rim.
+q=max(x,y)+min(x,y)*.035
+outer=1-smoothstep(abs(q-.407),.008,.035)
+inner=1-smoothstep(abs(q-.325),.005,.019)
+# Four restrained almond-shaped impressions around a small centered dot.
+pv=sqrt((x/.051)*(x/.051)+((y-.157)/.090)*((y-.157)/.090))
+ph=sqrt((y/.051)*(y/.051)+((x-.157)/.090)*((x-.157)/.090))
+petalV=power(max(0,1-pv*pv),.66)*(1-smoothstep(pv,.87,1.035))
+petalH=power(max(0,1-ph*ph),.66)*(1-smoothstep(ph,.87,1.035))
+center=sqrt(x*x+y*y)/.047
+dot=power(max(0,1-center*center),.52)
+ornament=max(max(petalV,petalH),dot*.78)
+# Mechanical embossing is soft, not an engraved or carved plaster relief.
+form=max(outer*.68,max(inner*.39,ornament*.66))
+cellX=modulo(floor(A+.5),4)
+cellY=modulo(floor(B+.5),4)
+pressure=.93+random(cellX,cellY,$seed)*.10
+emb=blur(form*pressure,.00135)
+cloud=fractal($seed+3,28,octaves=4,roughness=.61)
+paper=fractal($seed+4,380,octaves=4,roughness=.71)
+fiber=fractal($seed+5,165,610,octaves=3,roughness=.68)
+micro=fractal($seed+6,650,octaves=3,roughness=.69)
+grain=voronoi($seed+7,520,output=shade)
+# Fine paper/paint texture remains across pattern, slightly compressed at peaks.
+fine=(paper-.5)*.073+(fiber-.5)*.038+(micro-.5)*.038+(grain-.5)*.014
+out height=clamp(.32+emb*(.47+$relief*.33)+fine*(1-emb*.24)+(cloud-.5)*.018,0,1)
+tone=clamp(.52+(cloud-.5)*.13+(paper-.5)*.11+(fiber-.5)*.065+(grain-.5)*.04,0,1)
+out base_color=gradient_stops(tone,0,srgb(190,187,173),.5,color,1,srgb(225,222,208))
+out roughness=clamp(.89+(paper-.5)*.09+(micro-.5)*.070-emb*.045,.72,.96)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0012,$surface.scale)

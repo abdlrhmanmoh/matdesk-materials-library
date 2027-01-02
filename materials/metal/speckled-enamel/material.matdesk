@@ -1,0 +1,49 @@
+# Original black vitreous enamel over steel, tiny pale fired splashes and gentle use scuffs.
+matdesk 1
+graph SpeckledEnamel(
+ seed:int=329 "Speckle and use variation",
+ speckle:number 0..1=.82 "Pale fired speckle contrast",
+ gloss:number 0..1=.78 "Vitreous finish",
+ wear:number 0..1=.24 "Fine use scratches",
+ enamel:color=srgb(23,24,25) "Dark enamel"
+)
+surface(width=.12,height=.12,depth=.00016)
+# Original miniature frit droplets and irregular soft-boundary splashes, not aggregate grains.
+x=u()-.5
+y=v()-.5
+n=fractal(10,9,octaves=3,roughness=.65)-.5
+m=fractal(11,7,octaves=3,roughness=.64)-.5
+r1=sqrt((x+n*.10)*(x+n*.10)+(y*1.14+m*.13)*(y*1.14+m*.13))
+a=1-smoothstep(r1+(n-.02)*.041,.29,.39)
+r2=sqrt((x*1.42+n*.18)*(x*1.42+n*.18)+(y*.79+m*.17)*(y*.79+m*.17))
+b=1-smoothstep(r2+(m-.02)*.047,.27,.39)
+r3=sqrt((x+n*.16)*(x+n*.16)+(y+m*.11)*(y+m*.11))
+c=(1-smoothstep(r3+(n-.02)*.11,.27,.41))*(.55+.45*smoothstep(fractal(14,13,octaves=3),.16,.65))
+# Small satellite-like irregular lobes.
+d=max(1-smoothstep(sqrt((x+.105+n*.10)*(x+.105+n*.10)+(y+m*.10)*(y+m*.10)),.16,.27),(1-smoothstep(sqrt((x-.16+n*.07)*(x-.16+n*.07)+(y+.12+m*.08)*(y+.12+m*.08)),.085,.16))*.76)
+L=scatter_layout($seed,4300,.0013,.0082,360)
+S=scatter_layout($seed+1,270,.004,.014,360)
+fine=splatter(L,0,a,a,b,b,c,c,d,d,resample=area,vary=.57)
+large=splatter(S,0,a,a,b,b,c,c,d,d,resample=area,vary=.46)
+dots=clamp(max(fine,large)*$speckle,0,1)
+# Random spray density is gently heterogeneous; different pigment concentrations in the fired enamel.
+cloud=fractal($seed+3,7,8,octaves=4,roughness=.58)
+micro=fractal($seed+4,510,octaves=4,roughness=.65)
+pinD=voronoi($seed+5,250,output=near)
+pinK=voronoi($seed+5,250,output=shade)
+pin=(1-smoothstep(pinD,.035,.14))*smoothstep(pinK,.94,.998)
+base=gradient_stops(clamp(.5+(cloud-.5)*.11+(micro-.5)*.07,0,1),0,srgb(15,16,18),.5,enamel,1,srgb(37,39,42))
+spotColor=gradient_stops(clamp(.60+(micro-.5)*.17+(dots-.5)*.19,0,1),0,srgb(133,139,142),.5,srgb(214,216,210),1,srgb(239,239,228))
+# Sparse short curving use scratches, only shallow disruption of gloss.
+scx=u()-.5
+scy=v()-.5
+scar1=smoothstep(.42-abs(scx),.005,.035)*(1-smoothstep(abs(scy+.13*scx*scx+(n-.02)*.015),.003,.018))
+scar2=smoothstep(.39-abs(scy),.005,.03)*(1-smoothstep(abs(scx+.11*scy*scy+(m-.02)*.014),.003,.017))
+scrLayout=scatter_layout($seed+6,85,.025,.13,360)
+scratch=splatter(scrLayout,0,scar1,scar1,scar2,scar2,resample=area,vary=.65)*$wear
+out base_color=blend(blend(base,spotColor,dots),srgb(115,117,117),scratch*.055)
+out height=clamp(.52+(cloud-.5)*.055+(micro-.5)*.017+dots*.027-pin*.095-scratch*.012,0,1)
+out roughness=clamp(.24-$gloss*.18+(micro-.5)*.023+dots*.010+pin*.07+scratch*.15,.045,.36)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=1

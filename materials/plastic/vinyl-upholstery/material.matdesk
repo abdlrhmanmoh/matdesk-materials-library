@@ -1,0 +1,35 @@
+# Original black PVC upholstery with fine irregular embossed leather-like grain.
+# Continuous film without hair follicles, backing, seams, or molded folds.
+matdesk 1
+graph VinylUpholstery(
+ seed:int=123 "Embossed grain variation",
+ emboss:number 0..1=.72 "Grain depth",
+ satin:number 0..1=.57 "Vinyl sheen",
+ black:color=srgb(42,40,39) "Charcoal black vinyl"
+)
+surface(width=.05,height=.05,depth=.00025)
+# Unequal sub-millimeter to 2mm grain islands from warped elliptical cell network.
+wx=fractal($seed+11,27,29,octaves=4,roughness=.59)-.5
+wy=fractal($seed+12,31,24,octaves=4,roughness=.59)-.5
+d=warp(voronoi($seed,59,53,jitter=.94,output=border),wx,wy,.006)
+id=warp(voronoi($seed,59,53,jitter=.94,output=shade),wx,wy,.006)
+patch=fractal($seed+2,8,7,octaves=4,roughness=.59)
+local=fractal($seed+3,42,46,octaves=4,roughness=.63)
+skin=fractal($seed+4,165,180,octaves=4,roughness=.63)
+micro=fractal($seed+5,480,490,octaves=3,roughness=.65)
+# Narrow softly rounded grooves, with broad compressed shoulders.
+w=.040+(local-.5)*.021+(patch-.5)*.02
+crease=1-smoothstep(d/w,.05,1.70)
+shoulder=smoothstep(d,.018,.24)
+# Sparse fine secondary wrinkles within larger islands, not full second grid.
+dd=warp(voronoi($seed+6,94,81,jitter=1,output=border),wy,wx,.003)
+fine=(1-smoothstep(dd,.005,.035))*smoothstep(local*.65+patch*.35,.58,.82)*(1-crease)
+# Smooth polymer film with only restrained secondary crease texture.
+tone=clamp(.50+(patch-.5)*.12+(local-.5)*.10+(skin-.5)*.09+(micro-.5)*.04-crease*.038*$emboss,0,1)
+out base_color=gradient_stops(tone,0,srgb(29,28,26),.5,black,1,srgb(58,55,53))
+embossGrain=@Leather(seed=$seed+8,columns=67,rows=59,folds=.07,grain=.58)
+out height=clamp(.48+(shoulder-.5)*.10*$emboss-crease*.055*$emboss-fine*.018*$emboss+(embossGrain.height-.5)*.16*$emboss+(skin-.5)*.032+(micro-.5)*.013+(local-.5)*.032,0,1)
+out roughness=clamp(.63-$satin*.20+(skin-.5)*.044+(local-.5)*.035+crease*.041+fine*.021,.32,.66)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.00045,$surface.scale)

@@ -1,0 +1,86 @@
+# Original polished massive rhodonite with naturally oxidized manganese-rich fracture fills.
+matdesk 1
+graph PolishedRhodonite(
+ seed:int=484 "Metamorphic mineral and fracture layout",
+ manganese:number 0..1=.67 "Dark manganese mineral abundance",
+ pale:number 0..1=.38 "Pale silicate and carbonate intergrowth",
+ polish:number 0..1=.78 "Polished ornamental stone finish",
+ rose:color=srgb(194,118,135) "Natural muted rose rhodonite"
+)
+surface(width=.14,height=.14,depth=.00045)
+# Massive interlocking mineral aggregate, not a dyed continuous color.
+wx=fractal($seed+1,4,6,octaves=4,roughness=.56)-.5
+wy=fractal($seed+2,6,4,octaves=4,roughness=.58)-.5
+jx=fractal($seed+3,38,47,octaves=3,roughness=.62)-.5
+jy=fractal($seed+4,44,35,octaves=3,roughness=.62)-.5
+xx=u()+wx*.054+wy*.017+jx*.014
+yy=v()+wy*.055-wx*.020+jy*.014
+macro=sample(fractal($seed+5,5,7,octaves=4,roughness=.56),xx,yy,resample=bilinear)
+meso=sample(fractal($seed+6,21,29,octaves=4,roughness=.60),xx,yy,resample=bilinear)
+fine=fractal($seed+7,119,146,octaves=4,roughness=.64)
+micro=fractal($seed+8,535,620,octaves=3,roughness=.64)
+grainID=sample(voronoi($seed+9,108,143,jitter=1,output=shade),xx,yy,resample=nearest)
+grainNear=sample(voronoi($seed+9,108,143,jitter=1,output=near),xx,yy,resample=bilinear)
+microID=voronoi($seed+10,315,370,jitter=1,output=shade)
+# Slightly aligned natural pink/red mineral domains and medium-grained aggregate.
+band=sample(fractal($seed+11,4,17,octaves=4,roughness=.57),xx,yy,resample=bilinear)
+rhT=clamp(.50+(macro-.5)*.76+(band-.5)*.45+(meso-.5)*.28+(fine-.5)*.15+(grainID-.5)*.17+(microID-.5)*.09,0,1)
+rh=gradient_stops(rhT,0,srgb(108,53,72),.19,srgb(145,73,89),.43,srgb(179,101,117),.60,rose,.82,srgb(216,150,157),1,srgb(233,177,183))
+# Local pale silica/calcite and minor brownish mineral intergrowth.
+lightZone=sample(fractal($seed+12,8,11,octaves=4,roughness=.58),xx,yy,resample=bilinear)
+light=smoothstep(lightZone*.59+meso*.17+fine*.12+grainID*.12,.55,.72)*$pale
+lightCol=gradient_stops(clamp(.50+(fine-.5)*.42+(grainID-.5)*.22,0,1),0,srgb(157,125,129),.5,srgb(216,184,181),1,srgb(233,216,208))
+rhP=blend(rh,lightCol,light*.90)
+# Old angular fracture family, naturally irregular thickness, locally mineral filled.
+fractureX=u()+wx*.025+wy*.014+jx*.006
+fractureY=v()+wy*.026-wx*.016+jy*.006
+coarseD=sample(voronoi($seed+15,4,5,jitter=1,output=border),fractureX,fractureY,resample=bilinear)
+coarseID=sample(voronoi($seed+15,4,5,jitter=1,output=shade),fractureX,fractureY,resample=nearest)
+zone=fractal($seed+16,5,6,octaves=4,roughness=.58)
+zoneFine=fractal($seed+17,27,31,octaves=4,roughness=.63)
+oxideLocal=smoothstep(zone*.65+zoneFine*.35,.35,.72)
+width=.006+oxideLocal*.145*max(.22,sqrt($manganese/.67))
+core=(1-smoothstep((coarseD+(fine-.5)*.019+jx*.009)/width,.42,.68))*smoothstep(zone*.58+macro*.42,.34,.57)
+borderGrowth=(1-smoothstep((coarseD+(fine-.5)*.052+jx*.025)/(width*2.2),.32,.74))*smoothstep(zone*.53+zoneFine*.29+fine*.18,.45,.64)
+# Local manganese mineralized patches join some of the main fractures, not an even black mesh.
+patchZone=sample(fractal($seed+19,5,7,octaves=4,roughness=.59),xx,yy,resample=bilinear)
+patch=smoothstep(patchZone*.48+zone*.27+meso*.13+fine*.12,.64,.72)*smoothstep(1-coarseD,.56,.86)
+# Secondary veinlets, terminating preferentially near existing mineralized fracture areas.
+secD=sample(voronoi($seed+22,13,16,jitter=1,output=border),u()+wx*.026+jx*.014,v()+wy*.027+jy*.014,resample=bilinear)
+secZone=fractal($seed+23,17,21,octaves=4,roughness=.61)
+sec=(1-smoothstep(secD,.003,.021))*smoothstep(secZone*.54+zone*.46,.46,.66)*(1-smoothstep(coarseD,.05,.24))
+# Three asymmetric small branching oxidation dendrites, localized to old fractured veins.
+px=u()-.5
+py=v()-.5
+d1=@CrackLine(s=py+.46,t=px+.075,key=.24,length=.79,width=.027,branches=.91,crooked=.26)
+d2=@CrackLine(s=py+.44,t=px-.085+py*.12,key=.58,length=.83,width=.018,branches=.93,crooked=.19)
+d3=@CrackLine(s=py+.40,t=px+py*.17,key=.82,length=.70,width=.025,branches=.96,crooked=.33)
+d4=@CrackLine(s=py+.42,t=px-py*.12,key=.44,length=.76,width=.032,branches=.98,crooked=.22)
+dm1=d1.mask*(1-smoothstep(abs(px),.37,.46))
+dm2=d2.mask*(1-smoothstep(abs(px),.37,.46))
+dm3=d3.mask*(1-smoothstep(abs(px),.37,.46))
+dm4=d4.mask*(1-smoothstep(abs(px),.37,.46))
+dZone=(1-smoothstep(coarseD,.07,.30))*smoothstep(zone,.37,.76)*$manganese
+dL=scatter_layout($seed+24,145,.044,.18,360,density=dZone)
+dendrite=splatter(dL,0,1,dm1,1,dm2,1,dm3,1,dm4,resample=area,blend=max,vary=.13)
+# Fracture-bound black oxide with warm brown alteration halo; several generations intergrow.
+oxideThreshold=max(0,.60*(1-$manganese/.67))
+oxideRaw=max(max(core,borderGrowth*.85),max(patch,sec*.93))*max($manganese,.67)*1.65
+oxideMask=clamp((oxideRaw-oxideThreshold)/(1-oxideThreshold)+dendrite*.94,0,1)*min(1,$manganese/.12)
+alter=(1-smoothstep((coarseD+(fine-.5)*.018)/(width*3.5),.15,1))*smoothstep(zone*.55+macro*.45,.35,.64)*$manganese
+oxideTone=clamp(.48+(meso-.5)*.40+(fine-.5)*.42+(microID-.5)*.17,0,1)
+oxideCol=gradient_stops(oxideTone,0,srgb(15,15,16),.30,srgb(26,24,25),.52,srgb(38,34,35),.76,srgb(64,50,48),1,srgb(105,78,66))
+brownCol=gradient_stops(clamp(.5+(fine-.5)*.50+(grainID-.5)*.26,0,1),0,srgb(65,44,39),.5,srgb(114,74,65),1,srgb(155,106,91))
+c0=blend(rhP,brownCol,alter*.37)
+c1=blend(c0,oxideCol,oxideMask)
+# A few pale healed microfractures cross old dark mineral and pink domains.
+hair=sample(voronoi($seed+31,20,22,jitter=1,output=border),u()+jx*.007+wx*.019,v()+jy*.007+wy*.020,resample=bilinear)
+hairZone=fractal($seed+32,12,13,octaves=4,roughness=.60)
+hairMask=(1-smoothstep(hair,.001,.009))*smoothstep(hairZone,.58,.75)*$pale
+out base_color=blend(c1,srgb(208,176,169),hairMask*.65)
+# Polished solid cross section; shallow differential polish rather than deep black grooves.
+out height=clamp(.54+(fine-.5)*.031+(micro-.5)*.018+(grainID-.5)*.020-oxideMask*.020+light*.012,0,1)
+out roughness=clamp(.50-$polish*.34+(fine-.5)*.035+(micro-.5)*.016+oxideMask*.063+light*.018,.13,.57)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=1

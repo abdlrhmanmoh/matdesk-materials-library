@@ -1,0 +1,7 @@
+# Wood Wool Board — independently reviewed
+
+2027-01-02 Cairo. Real references before authoring: [Troldtekt natural wood sample and colour photographs, p3](https://www.troldtekt.de/media/i1oj3bkp/troldtekt-akustik-plus-25-en.pdf#page=3), [installed mineral-coated wood-wool panels, cover](https://www.troldtekt.com/media/2u4movoj/troldtekt_designloesninger_en_v02b.pdf#page=1) and [manufacturer nominal fine 1.5mm wood wool width](https://www.troldtekt.co.uk/products/structures-colours/). Original generic unpainted mineral/cement-coated wood wool surface, no branding, panel seams or acoustic performance claim.
+
+V1 7.3/10: loose tall tubular straw. V2 7.7/10: improved relief but round winding strands. V3 **8.1/10 PASS** independent reviewer: compressed flat angular ribbons, porous dark interspaces and restrained mineral-coated beige tone. Native sphere, flat, actual close crop of native lit texture and PBR preview reviewed. A few tips retain round ends and the cross-over depth remains heightfield approximation. No claim of genuine open pores, undercuts, mesh, or acoustic performance.
+
+250mm tile, 4900 candidate ribbons across three layers (2100+1000+1800); nominal 1.5mm width plus variation, 2.671mm encoded actual relief. All five nonmetal maps deterministic, seed and compact parameter change their outputs, six native 2048 exports. Maximum 512 seam ratio 1.162. No new confirmed engine defect.

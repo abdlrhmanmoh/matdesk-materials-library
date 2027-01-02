@@ -1,0 +1,58 @@
+# Original 4-mesh stainless woven wire screen.
+# 16x16 plain weave over 101.6mm, pitch 6.35mm, nominal diameter 1.2mm.
+matdesk 1
+graph WovenWireMesh(
+ seed:int=94 "Minor wire finish variation",
+ diameter:number 0..1=.50 "Wire thickness",
+ polish:number 0..1=.66 "Wire finish",
+ steel:color=srgb(178,181,183) "Stainless steel"
+)
+surface(width=.1016,height=.1016,depth=.0036)
+# Wire centerlines. Subtle skew/wander without changing periodic topology.
+wanderx=fractal($seed+1,16,11,octaves=3,roughness=.53)-.5
+wandery=fractal($seed+2,11,17,octaves=3,roughness=.53)-.5
+xx=fract(u()+wanderx*.00048)*16
+yy=fract(v()+wandery*.00048)*16
+col=modulo(floor(xx+.5),16)
+row=modulo(floor(yy+.5),16)
+dx=abs(fract(xx+.5)-.5)*.00635
+dy=abs(fract(yy+.5)-.5)*.00635
+radius=.00045+$diameter*.00030
+rx=dx/radius
+ry=dy/radius
+vmask=1-smoothstep(rx,.95,1.045)
+hmask=1-smoothstep(ry,.95,1.045)
+vround=sqrt(max(0,1-rx*rx))
+hround=sqrt(max(0,1-ry*ry))
+# Each wire bends through alternating over/under intersections. At every crossing
+# upper/lower center heights differ by ~one wire diameter, keeping wires separated.
+ty=abs(fract(yy*.5)-.5)*2
+tx=abs(fract(xx*.5)-.5)*2
+vphase=smoothstep(ty,0,1)
+hphase=smoothstep(tx,0,1)
+cv=modulo(col,2)
+rh=modulo(row,2)
+vbend=vphase*(1-cv)+(1-vphase)*cv
+hbend=(1-hphase)*(1-rh)+hphase*rh
+# Cross section and centerline height calibrated to nominal 1.2mm wire.
+rad=radius/.0036
+vH=.12+rad*(1+2*vbend+vround)
+hH=.12+rad*(1+2*hbend+hround)
+grit=fractal($seed+3,510,octaves=4,roughness=.67)
+vgrain=fractal($seed+4,700,39,octaves=4,roughness=.65)
+hgrain=fractal($seed+5,39,700,octaves=4,roughness=.65)
+vH2=vH+(vgrain-.5)*.007+(grit-.5)*.003
+hH2=hH+(hgrain-.5)*.007+(grit-.5)*.003
+vout=vH2*vmask
+hout=hH2*hmask
+visibleV=smoothstep(vout-hout,-.004,.004)
+mask=max(vmask,hmask)
+out height=clamp(max(vout,hout),0,1)
+vcolor=blend(steel,srgb(148,151,152),clamp((vgrain-.5)*.32+(random(col,5,$seed)-.5)*.13+.09,0,.5))
+hcolor=blend(steel,srgb(148,151,152),clamp((hgrain-.5)*.32+(random(row,6,$seed)-.5)*.13+.09,0,.5))
+out base_color=blend(hcolor,vcolor,visibleV)
+out roughness=clamp(.44-$polish*.26+(blend(hgrain,vgrain,visibleV)-.5)*.055+(grit-.5)*.035,.12,.48)
+out metallic=1
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0015,$surface.scale)
+out opacity=mask

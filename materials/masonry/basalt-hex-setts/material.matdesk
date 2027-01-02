@@ -1,0 +1,64 @@
+# Sawn, finely textured 250mm hexagonal volcanic basalt paving, dark narrow grit joints.
+# Original material, physically referenced to natural stone paver photographs.
+matdesk 1
+graph SawnBasaltHexPaving(
+  seed: int = 27 "Stone and laying variation",
+  joint_mm: number 2..7 = 3.6 "Nominal joint width in mm",
+  pores: number 0..1 = .65 "Open volcanic vesicles",
+  wear: number 0..1 = .36 "Minor edge wear",
+  variation: number 0..1 = .48 "Differences in mineral tone",
+  basalt: color = srgb(72,73,73) "Dark natural basalt",
+  grout: color = srgb(54,52,48) "Dark grit joint"
+)
+surface(width=1.75,height=1.75,depth=.007)
+# 7 columns and 8 interleaved rows preserve near-regular hexagons in square repeat.
+p = @Hexagons(columns=7,pairs=4,joint=$joint_mm/250)
+own = random(p.id,1,$seed)
+lean = random(p.id,2,$seed)-.5
+ox = u()+random(p.id,3,$seed)
+oy = v()+random(p.id,4,$seed)
+# Each slab is cut out of a slightly different piece of fine-grained volcanic rock.
+broad = sample(fractal($seed+5,15,octaves=5,roughness=.64),ox,oy)
+small = sample(fractal($seed+6,69,octaves=5,roughness=.66),ox,oy)
+micro = fractal($seed+7,280,octaves=4,roughness=.72)
+crystals = voronoi($seed+8,290,output=shade)
+stone_cut = sample(fractal($seed+9,14,260,octaves=4,roughness=.65),ox,oy)
+# Joint arrises are machine-cut; fine abrasion and rare tiny edge losses, not chunky bevels.
+chip_field = fractal($seed+10,133,octaves=5,roughness=.7)
+chip = smoothstep(chip_field,.67,.83)*$wear*.019*smoothstep(own,.63,.89)
+edge = p.edge-chip
+face = smoothstep(edge,-.001,.005)
+bevel = smoothstep(edge,-.002,.010)
+# Fine vesicles in uneven mineral patches, larger voids rare, each with ragged outline.
+wx = fractal($seed+11,94,octaves=4)-.5
+wy = fractal($seed+12,113,octaves=4)-.5
+hole_d = voronoi($seed+13,230,output=near) | warp(wx,wy,.002)
+hole_id = voronoi($seed+13,230,output=shade) | warp(wx,wy,.002)
+patch = smoothstep(broad*.45+small*.40+own*.15,.33,.71)
+hole_radius = .05+hole_id*.19
+gate = smoothstep(hole_id*.44+patch*.37+$pores*.21,.48,.74)
+vesicles = (1-smoothstep(hole_d/max(hole_radius,.01),.34,1))*gate
+big_d = voronoi($seed+14,88,output=near) | warp(wx,wy,.003)
+big_id = voronoi($seed+14,88,output=shade) | warp(wx,wy,.003)
+big_r = .06+big_id*.19
+big_gate = smoothstep(big_id*.50+patch*.35+$pores*.12,.63,.84)
+bigger = (1-smoothstep(big_d/max(big_r,.01),.32,1))*big_gate
+voids = max(vesicles*.6,bigger)
+# Occasional hairline cooled-mineral seams on some pieces, not a repeating network.
+seam_field = sample(fractal($seed+15,12,22,octaves=4),ox,oy)
+seam = (1-smoothstep(abs(seam_field-.5),.002,.010))*smoothstep(own,.86,.97)*smoothstep(small,.46,.7)
+# The face is sawn planar; joints recessed a few mm, tiny microscopic texture on finished surface.
+body = .61+(own-.5)*.075+lean*p.py*.04+(micro-.5)*.046+(crystals-.5)*.019+(stone_cut-.5)*.014-voids*.31-seam*.035
+joint_grain = fractal($seed+16,235,octaves=5,roughness=.69)
+out height = clamp(blend(.18+(joint_grain-.5)*.05,body,bevel),0,1)
+shade = clamp(.5+(own-.5)*$variation*.74+(broad-.5)*.22+(small-.5)*.21+(micro-.5)*.18+(crystals-.5)*.13,0,1)
+stone = gradient_stops(shade,.1,srgb(44,45,45),.47,basalt,.81,srgb(105,105,102),.98,srgb(128,124,115))
+speck = smoothstep(micro*.58+crystals*.42,.69,.87)
+mineral = blend(stone,srgb(139,136,128),speck*.26)
+stone_color = blend(blend(mineral,srgb(40,40,39),voids*.70),srgb(126,120,108),seam*.35)
+joint_color = blend(grout,srgb(85,81,72),joint_grain*.34)
+out base_color = blend(joint_color,stone_color,face)
+out roughness = clamp(blend(.89+joint_grain*.07,.61+(micro-.5)*.11+(crystals-.5)*.08+voids*.12+seam*.06,face),.35,1)
+out metallic = 0
+out normal = normal(height,$surface.scale,filter=sobel)
+out ao = occlusion(height,.010,$surface.scale)

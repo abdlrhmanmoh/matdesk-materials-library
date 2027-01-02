@@ -1,0 +1,35 @@
+{
+  "id": "natural-riven-black-slate",
+  "name": "Black Slate",
+  "category": "stone",
+  "description": "Unsealed riven black slate, improved directional broad laminae and elongated irregular angular cleavage boundaries, fine mineral striae and charcoal variation. 600mm repeat; actual 2.52mm measured relief.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.6,
+    0.6
+  ],
+  "depth_m": 0.005,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "slate",
+    "riven",
+    "stone",
+    "cleavage",
+    "procedural",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json",
+  "regression_id": "natural-riven-black-slate@v2",
+  "revision": 2,
+  "quality_audit": "revised"
+}

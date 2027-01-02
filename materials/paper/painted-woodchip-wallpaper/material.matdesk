@@ -1,0 +1,51 @@
+# Original painted medium-grade ingrain paper wallpaper, hidden wood fragments beneath paper.
+matdesk 1
+graph WoodchipWallpaper(
+ seed:int=2071 "Woodchip distribution",
+ relief:number 0..1=.71 "Chip profile relief",
+ paint:color=srgb(223,222,213) "Painted paper color",
+ coats:number 0..1=.42 "Repeated paint layer softness"
+)
+surface(width=.15,height=.15,depth=.0015)
+# Buried thin angular slivers lift the intact paper rather than exposing stone or wood patches.
+px=u()-.5
+py=v()-.5
+w=fractal(201,8,12,octaves=3,roughness=.61)-.5
+w2=fractal(202,12,8,octaves=3,roughness=.65)-.5
+# gently tapered asymmetrical chip profiles with a broad upper face.
+aa=abs(px+py*.23+w*.11)/.27
+ab=abs(py+px*.10+w2*.055)/.43
+dA=blend(max(aa,ab),sqrt(aa*aa+ab*ab),.54)
+ba=abs(px-py*.22+w2*.10)/.30
+bb=abs(py-px*.18+w*.055)/.39
+dB=blend(max(ba,bb),sqrt(ba*ba+bb*bb),.52)
+dC=sqrt((px+py*.18+w*.08)*(px+py*.18+w*.08)*9+(py+w2*.04)*(py+w2*.04)*5.4)
+ma=1-smoothstep(dA,.62,1.08)
+mb=1-smoothstep(dB,.62,1.08)
+mc=1-smoothstep(dC,.60,1.08)
+ha=ma*(.59+(py+.5)*.24+(w-.5)*.09)
+hb=mb*(.51+(px+.5)*.22+(w2-.5)*.08)
+hc=mc*(.49+(py+.5)*.21+(w-.5)*.07)
+# Mixed size hidden wood chips, medium texture. Smaller fibre fragments fill intervals.
+large0=scatter_layout($seed,950,.018,.053,360)
+large=stamp_size(large0,x=.82,y=1.18,random_x=.20,random_y=.12,seed=$seed+1)
+big=splatter(large,0,ha,ma,hb,mb,hc,mc,resample=area,blend=max,vary=.64)
+litt=scatter_layout($seed+2,1900,.006,.020,360)
+small=splatter(litt,0,ha,ma,hb,mb,hc,mc,resample=area,blend=max,vary=.55)
+# Paper skin spanning the buried material rounds abrupt edges and softens the profile with repainting.
+chip=blend(big,blur(big,.0036),.64+$coats*.27)
+tiny=blend(small,blur(small,.0015),.77)
+paper=fractal($seed+3,250,290,octaves=4,roughness=.67)
+fiber=fractal($seed+4,640,740,octaves=4,roughness=.72)
+cloud=fractal($seed+5,15,20,octaves=3,roughness=.60)
+pits=voronoi($seed+6,480,output=near)
+pitID=voronoi($seed+6,480,output=shade)
+pin=(1-smoothstep(pits,.04,.15))*smoothstep(pitID,.82,.97)
+h=.28+$relief*max(chip*.75,tiny*.115)+(cloud-.5)*.018+(paper-.5)*.048*(1-$coats*.35)+(fiber-.5)*.022-pin*.019
+out height=clamp(h,0,1)
+# Intact matte painted surface, no visible wood substrate. Very low pigment variation only.
+out base_color=blend(paint,srgb(202,200,191),clamp(.025+(paper-.5)*.055+(cloud-.5)*.030+pin*.07,0,.12))
+out roughness=clamp(.83+(paper-.5)*.060+(fiber-.5)*.035+pin*.03,.74,.93)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0014,$surface.scale)

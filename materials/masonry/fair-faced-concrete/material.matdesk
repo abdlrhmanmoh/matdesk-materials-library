@@ -1,0 +1,42 @@
+# Original unpainted smooth off-form architectural concrete with sparse varied entrapped air voids.
+# 600mm continuous panel section, no tie holes, seams or board impressions.
+matdesk 1
+graph FairFacedConcreteWithBugholes(
+ seed: int=78 "Air void pattern",
+ air_voids: number 0..1=.60 "Visible bughole population",
+ finish: number 0..1=.74 "Smooth form finish",
+ cement: color=srgb(161,162,157) "Gray concrete"
+)
+surface(width=.6,height=.6,depth=.005)
+warpX=fractal($seed+1,65,47,octaves=3,roughness=.65)-.5
+warpY=fractal($seed+2,51,65,octaves=3,roughness=.60)-.5
+# Rare irregular entrapped bubble sections, varying in opening and depth.
+d=voronoi($seed+3,35,32,jitter=.95,output=near) | warp(warpX,warpY,.0045)
+id=voronoi($seed+3,35,32,jitter=.95,output=shade) | warp(warpX,warpY,.0045)
+cloud=fractal($seed+4,9,8,octaves=4,roughness=.58)
+size=.035+id*.235
+sel=smoothstep(fract(id*37.7)*.75+cloud*.25,.86-$air_voids*.17,.95-$air_voids*.13)
+r=clamp(d/size,0,1)
+bowl=sqrt(max(0,1-r*r))*(1-smoothstep(r,.89,1.04))*sel
+big=bowl*(.26+id*.54)
+d2=voronoi($seed+5,95,91,jitter=.95,output=near)
+id2=voronoi($seed+5,95,91,jitter=.95,output=shade)
+little=(1-smoothstep(d2/(.04+id2*.16),.28,1))*smoothstep(fract(id2*51.4)*.75+cloud*.25,.79-$air_voids*.09,.94)*(.16+id2*.18)
+d3=voronoi($seed+10,63,58,jitter=.89,output=near) | warp(warpX,warpY,.0022)
+i3=voronoi($seed+10,63,58,jitter=.89,output=shade) | warp(warpX,warpY,.0022)
+r3=clamp(d3/(.035+i3*.19),0,1)
+medium=sqrt(max(0,1-r3*r3))*(1-smoothstep(r3,.87,1.04))*smoothstep(fract(i3*37.2)*.8+cloud*.2,.85-$air_voids*.18,.96)*(.20+i3*.33)
+micro=fractal($seed+6,420,octaves=4,roughness=.69)
+fine=fractal($seed+7,175,octaves=4,roughness=.66)
+faintForm=fractal($seed+8,12,103,octaves=4,roughness=.5)
+broad=fractal($seed+9,17,19,octaves=4,roughness=.55)
+pore=max(max(big,medium),little)
+# Relatively smooth cement paste; varied few depressions are not coarse aggregate.
+out height=clamp(.62-pore*.88+(micro-.5)*(.045-$finish*.026)+(fine-.5)*.018+(faintForm-.5)*.013+(cloud-.5)*.025,0,1)
+tone=clamp(.5+(cloud-.5)*.21+(broad-.5)*.18+(fine-.5)*.17+(micro-.5)*.12+(faintForm-.5)*.065,0,1)
+matrix=gradient_stops(tone,.03,srgb(124,126,121),.5,cement,.98,srgb(200,201,194))
+out base_color=blend(matrix,srgb(132,133,127),pore*.25)
+out roughness=clamp(.76-$finish*.12+(fine-.5)*.065+(micro-.5)*.06+pore*.11,.53,.92)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.004,$surface.scale)

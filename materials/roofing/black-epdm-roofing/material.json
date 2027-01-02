@@ -1,0 +1,34 @@
+{
+  "id": "black-epdm-roofing",
+  "name": "Black EPDM Roofing",
+  "category": "roofing",
+  "description": "Original dry matte black EPDM roofing membrane with fine calendered rubber grain, mild outdoor gray fading, scattered thin chalk/dust residue, and subtle shallow handling rubs. Continuous seamless 500mm square repeat, no imposed roof seams, tread, grit aggregate or printed branding.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.5,
+    0.5
+  ],
+  "depth_m": 0.00029,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "epdm",
+    "rubber",
+    "roofing",
+    "membrane",
+    "black",
+    "matte",
+    "weathered",
+    "pbr",
+    "tileable"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

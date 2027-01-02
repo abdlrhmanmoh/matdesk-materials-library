@@ -1,0 +1,44 @@
+# Original spar-dash exterior wall: angular mixed calcined flint chips embedded in gray lime/cement base.
+matdesk 1
+graph FlintSparDash(
+ seed:int=1243 "Chip distribution",
+ embedded:number 0..1=.59 "Mortar embedment",
+ warmth:number 0..1=.38 "Warm flint fraction",
+ cement:color=srgb(122,123,108) "Mortar colour"
+)
+surface(width=.26,height=.26,depth=.0062)
+# Native angular flint chip fields. Scale supports approximately 3–8mm aggregate.
+chip=@Chippings(seed=$seed,count=7200,size=.040,uneven=.58)
+grout=fractal($seed+1,32,35,octaves=4,roughness=.64)
+grain=fractal($seed+2,370,425,octaves=4,roughness=.65)
+micro=fractal($seed+3,840,890,octaves=3,roughness=.68)
+cloud=fractal($seed+4,9,12,octaves=4,roughness=.57)
+# Wet mortar surrounds each lower section. Larger facets remain raised but are not loose gravel.
+bed=.17+$embedded*.115+(grout-.5)*.045+(grain-.5)*.035+(cloud-.5)*.033
+stoneH=blur(chip.height,.00042)*.76+.10
+stoneMask=smoothstep(stoneH-bed,.006,.050)*chip.mask
+h=max(bed,stoneH*chip.mask)+(grain-.5)*(.023+stoneMask*.025)+(micro-.5)*.016+(chip.face-.5)*.014*stoneMask
+# Per-piece native owner-based lithology: pale flint fracture, gray, ochre and oxidized rusty red.
+kind=clamp(chip.tone+($warmth-.5)*.13,0,1)
+mineral=clamp(.50+(chip.face-.5)*.76+(grain-.5)*.32+(micro-.5)*.20,0,1)
+light=gradient_stops(mineral,0,srgb(119,128,126),.5,srgb(189,196,195),1,srgb(232,233,226))
+slate=gradient_stops(mineral,0,srgb(52,58,59),.5,srgb(112,120,122),1,srgb(169,174,171))
+brown=gradient_stops(mineral,0,srgb(59,44,34),.5,srgb(113,91,65),1,srgb(162,141,109))
+rust=gradient_stops(mineral,0,srgb(69,36,28),.5,srgb(116,72,52),1,srgb(173,126,99))
+quartz=gradient_stops(mineral,0,srgb(128,127,111),.5,srgb(185,181,155),1,srgb(224,218,201))
+base=blend(light,slate,smoothstep(kind,.39,.415))
+base2=blend(base,brown,smoothstep(kind,.59,.61))
+base3=blend(base2,rust,smoothstep(kind,.74,.76))
+flint=blend(base3,quartz,smoothstep(kind,.91,.925))
+cementTone=clamp(.5+(grout-.5)*.33+(grain-.5)*.33+(micro-.5)*.24+(cloud-.5)*.10,0,1)
+mortar=gradient_stops(cementTone,0,srgb(88,87,74),.5,cement,1,srgb(176,173,155))
+# weathered mineral grain and tiny fracture marks, independent of lighting
+flintMicro=fractal($seed+8,205,181,octaves=4,roughness=.69)
+vein=(1-smoothstep(abs(chip.face-.5),.015,.050))*smoothstep(flintMicro,.32,.72)
+weathered=blend(blend(flint,srgb(151,146,126),vein*.16),srgb(88,82,70),smoothstep(flintMicro,.63,.83)*.21)
+out base_color=blend(mortar,weathered,stoneMask)
+out roughness=blend(.87+(grain-.5)*.09,clamp(.64+(chip.face-.5)*.12+(kind-.5)*.22+(micro-.5)*.055,.37,.91),stoneMask)
+out height=clamp(h,0,1)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0045,$surface.scale)

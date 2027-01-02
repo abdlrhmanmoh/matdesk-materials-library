@@ -1,0 +1,56 @@
+# Original antique hand-fired square unglazed terracotta floor with lime joints.
+# 200mm pitch, slightly irregular edges/foot-polished face, no decorative glaze.
+matdesk 1
+graph OldTerracottaTiles(
+ seed:int=76 "Tile firing and wear",
+ age:number 0..1=.62 "Foot wear and pale mineral film",
+ clay:color=srgb(169,97,64) "Fired terracotta",
+ grout:color=srgb(178,165,140) "Lime grout"
+)
+surface(width=.8,height=.8,depth=.007)
+wx=fractal($seed+1,29,octaves=4,roughness=.64)-.5
+wy=fractal($seed+2,33,octaves=4,roughness=.62)-.5
+xx=fract(u()+wx*.0045)*4
+yy=fract(v()+wy*.0045)*4
+col=floor(xx)
+row=floor(yy)
+id=row*4+col
+px=fract(xx)-.5
+py=fract(yy)-.5
+# Physical small variable 3–5mm joints, slightly softened worn and chipped edges.
+d=min(.5-abs(px),.5-abs(py))*.20
+small=fractal($seed+3,122,octaves=4,roughness=.69)
+fine=fractal($seed+4,480,octaves=4,roughness=.71)
+patch=fractal($seed+5,21,octaves=5,roughness=.63)
+broad=fractal($seed+6,8,octaves=4,roughness=.59)
+chipped=smoothstep(small*.51+fine*.31+patch*.18,.60,.83)*.0022*$age
+joint=.0017+(random(id,2,$seed)-.5)*.0011+chipped
+edge=d-joint
+mask=smoothstep(edge,-.0003,.0010)
+roundEdge=smoothstep(edge/(.0043+chipped),0,1)
+tilt=(random(id,6,$seed)-.5)*px*.09+(random(id,7,$seed)-.5)*py*.09
+tileShade=random(id,5,$seed)
+# Pressed unglazed clay body: occasional pinholes and small dark fired inclusions.
+pores=voronoi($seed+8,226,238,output=near)
+poreID=voronoi($seed+8,226,238,output=shade)
+pinholes=(1-smoothstep(pores,.055,.20))*smoothstep(poreID,.67,.91)
+speckP=voronoi($seed+9,380,354,output=near)
+speckID=voronoi($seed+9,380,354,output=shade)
+specks=(1-smoothstep(speckP,.09,.30))*smoothstep(speckID,.81,.98)
+wear=smoothstep(.68-abs(px)*.42-abs(py)*.42+(broad-.5)*.43+(patch-.5)*.20,.22,.64)*$age
+# Occasional lime/efflorescence residue (not harsh graphic dirt stains).
+paleFilm=smoothstep(patch*.55+small*.31+fine*.14,.49,.75)*(.27+tileShade*.46)*$age
+bodyT=clamp(.5+(tileShade-.5)*.68+(patch-.5)*.28+(small-.5)*.21+(fine-.5)*.1,0,1)
+body=gradient_stops(bodyT,0,srgb(101,48,34),.26,srgb(138,70,47),.5,clay,.78,srgb(192,125,86),1,srgb(217,165,117))
+fired=blend(blend(body,srgb(198,160,129),paleFilm*.82),srgb(105,76,56),specks*.48+pinholes*.20)
+edgeClay=blend(fired,srgb(104,64,45),(1-roundEdge)*.28)
+groutT=clamp(.5+(fine-.5)*.33+(small-.5)*.23+(patch-.5)*.15,0,1)
+mortar=gradient_stops(groutT,0,srgb(132,123,105),.5,grout,1,srgb(207,193,168))
+out base_color=blend(mortar,edgeClay,mask)
+tileH=.30+roundEdge*.38+tilt+(random(id,11,$seed)-.5)*.08+(patch-.5)*.055+(small-.5)*.022+(fine-.5)*.016-pinholes*(.035+(1-wear)*.025)
+jointH=.16+(fine-.5)*.032+(small-.5)*.02
+out height=clamp(blend(jointH,tileH,mask),0,1)
+out roughness=blend(.91+(fine-.5)*.045,clamp(.79-wear*.23+(small-.5)*.08+(fine-.5)*.05+paleFilm*.035,.48,.91),mask)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.009,$surface.scale)

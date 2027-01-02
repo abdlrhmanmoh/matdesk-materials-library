@@ -1,0 +1,33 @@
+{
+  "id": "black-breccia",
+  "name": "Black Breccia",
+  "category": "stone",
+  "description": "Original polished black tectonic limestone breccia with broad angular dark clasts, irregular white crystalline calcite cement and localized crushed fragment zones. 1.45m repeat, 15.694 micrometres encoded relief; generic geological interpretation rather than a copy of a named slab. Adjustable polish and fracture abundance.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    1.45,
+    1.45
+  ],
+  "depth_m": 0.00012,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "breccia",
+    "marble",
+    "limestone",
+    "calcite",
+    "polished",
+    "stone",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

@@ -1,0 +1,85 @@
+# Original generic silver cloth-reinforced duct tape, smooth polyethylene film
+# laminated to fine PET/cotton scrim. 50mm square neutral repeating face, no cut
+# edge, adhesive side, peeled geometry or overlap seam. 0.18-0.22mm tape thickness
+# is a product dimension; surface.depth below represents relief alone.
+matdesk 1
+graph SilverDuctTape(
+ seed:int=612 "Film and scrim variation",
+ scrim:number 0..1=.78 "Cloth imprint through film",
+ creases:number 0..1=.27 "Minor handling and rolling creases",
+ sheen:number 0..1=.48 "Polyethylene surface sheen",
+ silver:color=srgb(141,145,148) "Silver-gray pigmented polyethylene"
+)
+surface(width=.05,height=.05,depth=.00013)
+# 52 x 48 underlying yarn pitches (0.962 x 1.042mm), comparable with fine
+# commercial reinforcement mesh. Small continuous woven thread deflection; no
+# actual exposed strands or open holes, because film bridges the cloth.
+warpX=fractal($seed+1,53,9,octaves=3,roughness=.57)-.5
+warpY=fractal($seed+2,9,48,octaves=3,roughness=.57)-.5
+X=fract(u()+warpX*.00102)*52
+Y=fract(v()+warpY*.00112)*48
+col=modulo(floor(X+.5),52)
+row=modulo(floor(Y+.5),48)
+px=fract(X+.5)-.5
+py=fract(Y+.5)-.5
+rv=random(col,5,$seed)
+rh=random(row,6,$seed)
+# The scrim is an ordinary over-under woven mesh, but the polyethylene
+# laminate smooths the strand shoulders and completely covers the interstices.
+widthX=.46+(rv-.5)*.055
+widthY=.46+(rh-.5)*.055
+cv=1-smoothstep(abs(px)/(widthX),.06,1.04)
+ch=1-smoothstep(abs(py)/(widthY),.06,1.04)
+phaseX=smoothstep(abs(fract(X*.5)-.5)*2,.05,.95)
+phaseY=smoothstep(abs(fract(Y*.5)-.5)*2,.05,.95)
+oddX=modulo(col,2)
+oddY=modulo(row,2)
+hLift=blend(phaseX,1-phaseX,oddY)
+vLift=blend(1-phaseY,phaseY,oddX)
+fiberV=fractal($seed+3,580,62,octaves=3,roughness=.64)
+fiberH=fractal($seed+4,62,580,octaves=3,roughness=.64)
+hImp=ch*(.52+hLift*.48+(rh-.5)*.12+(fiberH-.5)*.15)
+vImp=cv*(.52+vLift*.48+(rv-.5)*.12+(fiberV-.5)*.15)
+scrimTop=clamp(max(hImp,vImp)*.72+(hImp+vImp)*.14,0,1)
+# Film conforms into the tiny gaps but rounds the unexposed yarn structure.
+# Small pill-shaped embossed patches emerge over the woven reinforcement.
+capX=1-smoothstep(abs(px),.17,.53)
+capY=1-smoothstep(abs(py),.18,.53)
+cap=power(capX*capY,.65)
+filmBridge=clamp(scrimTop*.70+cap*.30-(1-cv)*(1-ch)*.090,0,1)
+softImprint=blur(filmBridge,.000043)
+# Subtle calendered film, short longitudinal manufactured roll marks and
+# low amplitude micro orange peel, not metal machining or exposed fibre.
+filmFine=fractal($seed+5,580,600,octaves=3,roughness=.68)
+filmMeso=fractal($seed+6,182,203,octaves=4,roughness=.62)
+draw=fractal($seed+7,8,197,octaves=4,roughness=.58)
+roll=fractal($seed+8,4,24,octaves=4,roughness=.58)
+cloud=fractal($seed+9,8,9,octaves=4,roughness=.56)
+# A few shallow irregular crease shoulders. Long short marks fade at both
+# tips rather than repeating an artificial wrinkle seam along every row.
+x=u()-.5
+y=v()-.5
+bend=(fractal($seed+10,4,3,octaves=3,roughness=.51)-.5)*.16
+cY=y-bend-x*.11
+endFade=smoothstep(.5-abs(x),.01,.135)
+ridgeCore=1-smoothstep(abs(cY),.038,.127)
+creaseValley=1-smoothstep(abs(cY+.082),.030,.146)
+ridgeB=1-smoothstep(abs(cY-.14),.045,.210)
+creaseLoc=(ridgeCore*.40+ridgeB*.16-creaseValley*.25)*endFade
+creaseMask=smoothstep(.32-abs(cY),.0,.13)*endFade
+lay0=grid_layout(3,4,seed=$seed+11,jitter=1,stagger=.45)
+lay1=stamp_size(lay0,x=1.26,y=.53,random_x=.47,random_y=.53,seed=$seed+12)
+lay2=stamp_turn(lay1,random=105,flip_x=.5,flip_y=.5,seed=$seed+13)
+lay=stamp_keep(lay2,random=.56,seed=$seed+14)
+creaseField=splatter(lay,0,creaseLoc,creaseMask,resample=area)
+# Silver-gray pigment in a dielectric PE cover. Color shifts are intentionally
+# weaker than normal or roughness; the scrim reads mainly in reflections.
+tone=clamp(.54+(softImprint-.5)*.045*$scrim+(filmMeso-.5)*.070+(filmFine-.5)*.032+(cloud-.5)*.060+(draw-.5)*.019,0,1)
+out base_color=gradient_stops(tone,0,srgb(116,119,122),.5,silver,1,srgb(160,164,167))
+# Intersections create shallow rounded raised crests under continuous film;
+# creases are local film shape, not shiny painted metal.
+out height=clamp(.49+(softImprint-.49)*.285*$scrim+(filmFine-.5)*.032+(filmMeso-.5)*.047+(draw-.5)*.038+(roll-.5)*.046+creaseField*$creases*.92,0,1)
+out roughness=clamp(.48-$sheen*.20+(softImprint-.5)*.145*$scrim+(filmMeso-.5)*.056+(filmFine-.5)*.033+(draw-.5)*.043+abs(creaseField)*.067*$creases,.20,.65)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.00018,$surface.scale)

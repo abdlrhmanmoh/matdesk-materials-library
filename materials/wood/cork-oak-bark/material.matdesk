@@ -1,0 +1,60 @@
+# Original mature, unharvested Quercus suber dark weathered cork outer bark.
+matdesk 1
+graph CorkOakBark(
+ seed:int=563 "Bark anatomy",
+ age:number 0..1=.75 "Weathered gray outer cork",
+ fissure:number 0..1=.78 "Cork fissure development"
+)
+surface(width=.40,height=.40,depth=.016)
+# Broad, ragged elongated outer periderm ridges, much thicker than papery pine.
+wx=(fractal($seed+1,7,6,octaves=4,roughness=.59)-.5)*.085
+wy=(fractal($seed+2,8,7,octaves=4,roughness=.64)-.5)*.072
+ux=u()+wx
+vy=v()+wy
+edge=sample(voronoi($seed+3,10,4,jitter=.95,output=border),ux,vy)
+id=sample(voronoi($seed+3,10,4,jitter=.95,output=shade),ux,vy)
+near=sample(voronoi($seed+3,10,4,jitter=.95,output=near),ux,vy)
+face=sample(voronoi($seed+3,10,4,jitter=.95,output=facet),ux,vy)
+zone=fractal($seed+4,5,4,octaves=4,roughness=.65)
+coarse=fractal($seed+5,22,18,octaves=4,roughness=.68)
+breaks=fractal($seed+6,34,26,octaves=4,roughness=.67)
+openVar=clamp(.38+zone*.64+(id-.5)*.30+(breaks-.5)*.23,.20,1)
+fissures=(1-smoothstep(edge+(breaks-.5)*.06,.010,.085))*$fissure*openVar
+core=(1-smoothstep(edge+(coarse-.5)*.035,.008,.047))*smoothstep(openVar,.46,.83)
+dome=smoothstep(edge+(coarse-.5)*.050,.018,.105)
+# Cork growth lamellae across the ridges: interrupted, coarse horizontal tissue
+# ledges, not the long vertical grain of exposed wood.
+bend=(fractal($seed+7,10,5,octaves=4,roughness=.57)-.5)*2.9
+p=fract(v()*31+bend*1.0+(id-.5)*2.4)
+pAlt=fract(v()*62+bend*.83+(id-.5)*3.2)
+p2=fract(v()*103+bend*1.52+(id-.5)*4.7)
+pitchZone=fractal($seed+19,13,9,octaves=3,roughness=.58)
+layer=blend(smoothstep(p,.07,.79),smoothstep(pAlt,.06,.82),smoothstep(pitchZone,.36,.64))
+layerFine=smoothstep(p2,.06,.81)
+erosion=fractal($seed+20,12,10,octaves=4,roughness=.67)
+shoulder=1-smoothstep(edge,.04,.22)
+lamGate=clamp(.12+smoothstep(erosion,.45,.69)*.64+shoulder*.30,.12,1)
+shelf=(1-smoothstep(abs(p-.17),.023,.16))*smoothstep(coarse,.41,.68)
+stripe=fractal($seed+8,13,105,octaves=4,roughness=.70)
+stripes=fractal($seed+9,17,240,octaves=4,roughness=.65)
+subedge=sample(voronoi($seed+10,26,32,jitter=.94,output=border),ux+wx*.23,vy+wy*.27)
+subid=sample(voronoi($seed+10,26,32,jitter=.94,output=shade),ux+wx*.23,vy+wy*.27)
+tiny=fractal($seed+11,218,192,octaves=4,roughness=.74)
+grain=fractal($seed+12,630,520,octaves=3,roughness=.73)
+finefiss=(1-smoothstep(subedge+(breaks-.5)*.04,.008,.064))*smoothstep(subid*.45+breaks*.55,.39,.72)*dome
+vertEdge=sample(voronoi($seed+15,66,36,jitter=.95,output=border),ux+wx*.12,vy)
+vertCrack=(1-smoothstep(vertEdge,.009,.038))*smoothstep(tiny*.40+coarse*.60,.48,.78)*dome
+lentic=sample(voronoi($seed+13,116,237,jitter=.95,output=near),ux,vy)
+pores=(1-smoothstep(lentic,.06,.22))*smoothstep(tiny,.44,.78)*dome
+h=clamp(.20+dome*.205+(id-.5)*.12+(face-.5)*.062+(zone-.5)*.10+(coarse-.5)*.055-fissures*.175-core*.075+(layer-.5)*(.35+dome*.65)*lamGate*.119+(layerFine-.5)*(.38+dome*.62)*(.32+lamGate*.68)*.027-shelf*.025+ (stripe-.5)*.049+(stripes-.5)*.034-finefiss*.065-vertCrack*.016+(tiny-.5)*.049+(grain-.5)*.030-pores*.032,0,1)
+out height=h
+tone=clamp(.48+(id-.5)*.10+(zone-.5)*.26+(coarse-.5)*.25+(stripe-.5)*.18+(tiny-.5)*.26+(layer-.5)*.16*lamGate+(layerFine-.5)*.08*(.32+lamGate*.68),0,1)
+brown=gradient_stops(tone,0,srgb(60,39,25),.25,srgb(98,68,47),.53,srgb(138,103,74),.79,srgb(173,138,103),1,srgb(199,165,127))
+grey=gradient_stops(tone,0,srgb(50,45,36),.25,srgb(85,78,65),.53,srgb(117,110,96),.79,srgb(152,147,132),1,srgb(189,180,160))
+weather=clamp($age+(zone-.5)*.40+(id-.5)*.16,0,1)
+col=blend(brown,grey,weather)
+out base_color=blend(blend(col,srgb(43,32,24),fissures*.80+core*.15),srgb(65,53,40),finefiss*.56+pores*.26+vertCrack*.34)
+out roughness=clamp(.89+(tiny-.5)*.075+(grain-.5)*.062+fissures*.045,.73,.99)
+out normal=normal(height,$surface.scale,filter=sobel)
+out metallic=0
+out ao=occlusion(height,.006,$surface.scale)

@@ -1,0 +1,40 @@
+{
+  "id": "coarse-jute-sacking",
+  "name": "Burlap Fabric",
+  "category": "fabric",
+  "description": "Loose coarse natural jute burlap, improved subtly twisted broken fibers and irregular interlacings, variable yarn gauge, heathered beige-brown tone and fine stray fibers. 11\u00d712 threads/inch nominal; actual 1.123mm relief, true opacity. Front material only, no individual fiber geometry.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.1016,
+    0.1016
+  ],
+  "depth_m": 0.00135,
+  "graph": "revisions/v2/material.matdesk",
+  "preview": "revisions/v2/sphere.webp",
+  "sphere_preview": "revisions/v2/sphere.webp",
+  "pathtraced_preview": "revisions/v2/preview.webp",
+  "flat_preview": "revisions/v2/flat.webp",
+  "oblique_preview": "revisions/v2/oblique.webp",
+  "tags": [
+    "fabric",
+    "jute",
+    "hessian",
+    "open-weave",
+    "opacity",
+    "procedural",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "revisions/v2/review.md",
+  "qa": "revisions/v2/qa.json",
+  "additional_maps": [
+    "opacity"
+  ],
+  "regression_id": "coarse-jute-sacking@v2",
+  "revision": 2,
+  "quality_audit": "revised",
+  "detail_preview": "revisions/v2/detail.webp",
+  "opacity_preview": "revisions/v2/opacity-proof.webp"
+}

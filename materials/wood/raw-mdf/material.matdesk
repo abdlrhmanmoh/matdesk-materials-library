@@ -1,0 +1,39 @@
+# Original uncoated medium density fibreboard (MDF), factory-sanded face and optional cut edge.
+# 100mm tile with submillimetre pressed wood fibres and slight compressed fibre bundles.
+matdesk 1
+graph RawMDF(
+ seed:int=1351 "Wood fibre distribution",
+ edge:number 0..1=0 "Cut-edge exposure (0 sanded face, 1 freshly machined edge)",
+ character:number 0..1=.58 "Wood fibre visibility",
+ wood:color=srgb(178,147,108) "Natural tan MDF"
+)
+surface(width=.10,height=.10,depth=.00032)
+# Individual hot-pressed short wood fibres, 0.5–1.5mm with rare longer bundles.
+# A 30–60 micron individual fibre is marginal at 2K, hence area-resolved bundles plus fine fibres.
+fiber=@Felt(seed=$seed,density=1,count=145000,length=.009,width=.00040,curl=.14,kink=.41,along=.07,degrees=0,loose=.006,tall=.001)
+bundles=@Felt(seed=$seed+1,density=1,count=62000,length=.015,width=.00072,curl=.17,kink=.46,along=.08,degrees=10,loose=.01,tall=.001)
+longer=@Felt(seed=$seed+2,density=1,count=7400,length=.018,width=.00084,curl=.23,kink=.42,along=.09,degrees=10,loose=.02,tall=.001)
+# Fine dark sawdust inclusions and uneven press density, not solid wood growth rings.
+cloud=fractal($seed+3,17,19,octaves=4,roughness=.60)
+grain=fractal($seed+4,390,420,octaves=4,roughness=.66)
+micro=fractal($seed+5,970,1024,octaves=3,roughness=.68)
+sanding=fractal($seed+6,17,410,octaves=4,roughness=.60)
+speckD=voronoi($seed+7,162,167,output=near)
+speckID=voronoi($seed+7,162,167,output=shade)
+specks=(1-smoothstep(speckD+(micro-.5)*.14,.035,.24))*smoothstep(speckID,.84,.999)
+woodTone=clamp(.50+(cloud-.5)*.065+(grain-.5)*.16+(micro-.5)*.13+(fiber.tone-.5)*fiber.mask*.39*$character+(bundles.tone-.5)*bundles.mask*.33*$character,0,1)
+base=gradient_stops(woodTone,0,srgb(135,105,71),.5,wood,1,srgb(207,178,135))
+warm=blend(srgb(138,111,76),srgb(215,189,149),longer.tone)
+body=blend(base,warm,longer.mask*$character*.25)
+dark=blend(body,srgb(104,77,48),specks*(.30+.21*$edge)*$character)
+# Machined MDF edge is more porous and slightly darker with visible fibre ends.
+finePore=1-smoothstep(voronoi($seed+8,470,490,output=near),.07,.23)
+edgePore=finePore*smoothstep(fractal($seed+9,115,130,octaves=4),.39,.71)*$edge
+out base_color=blend(dark,blend(dark,srgb(117,90,58),.22+edgePore*.22),$edge*.60)
+faceH=.49+(grain-.5)*.048+(micro-.5)*.037+(fiber.height-.5)*.049+(bundles.height-.5)*.032+(sanding-.5)*.030
+edgeH=.47+(grain-.5)*.18+(micro-.5)*.09+(fiber.height-.5)*.14+(bundles.height-.5)*.12+longer.mask*.065-edgePore*.19
+out height=clamp(blend(faceH,edgeH,$edge),0,1)
+out roughness=clamp(.67+$edge*.19+(grain-.5)*.08+(fiber.tone-.5)*fiber.mask*.05+(sanding-.5)*.03,0,1)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.00045,$surface.scale)

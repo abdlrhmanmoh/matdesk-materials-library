@@ -1,0 +1,80 @@
+# Original black EPDM single-ply roofing membrane, dry weathered rubber face.
+# Continuous tile without seams, printed marks, adhesive lips, substrate shape,
+# exposed fabric, tread, aggregate or standing water.
+matdesk 1
+graph BlackEPDMRoofing(
+ seed:int=841 "Membrane finish variation",
+ weather:number 0..1=.41 "Mild outdoor fading",
+ dust:number 0..1=.38 "Fine chalk and settled dust",
+ scuffs:number 0..1=.51 "Installation and handling rub marks",
+ rubber:color=srgb(37,38,39) "Carbon-black EPDM"
+)
+surface(width=.50,height=.50,depth=.00029)
+# Calendered homogeneous rubber is almost smooth at roof scale, with a
+# very fine irregular matte grain (no hard raised grains or pores).
+mottle=fractal($seed+1,9,8,octaves=4,roughness=.60)
+meso=fractal($seed+2,43,47,octaves=4,roughness=.65)
+rubberGrain=fractal($seed+3,530,560,octaves=4,roughness=.63)
+micro=fractal($seed+4,1160,1280,octaves=3,roughness=.69)
+stippleD=voronoi($seed+5,760,785,jitter=1,output=near)
+stipple=1-smoothstep(stippleD,.065,.49)
+rollDraw=fractal($seed+6,460,24,octaves=4,roughness=.57)
+rollLong=fractal($seed+7,13,4,octaves=4,roughness=.58)
+# Mild weathered gray variation and intermittent fine talc-like dust.
+# A thin dusty surface film, not bitumen with aggregate or thick mud.
+dustLarge=fractal($seed+8,14,12,octaves=5,roughness=.65)
+dustFine=fractal($seed+9,142,159,octaves=4,roughness=.70)
+dustGrain=fractal($seed+10,690,720,octaves=4,roughness=.69)
+dustBed=smoothstep(dustLarge*.58+meso*.21+dustFine*.21,.47,.69)
+dustSpeck=smoothstep(dustFine*.44+dustGrain*.56,.51,.76)*dustBed
+dustMask=clamp((dustBed*.58+dustSpeck*.78)*$dust,0,1)
+# Handling rubs: soft short irregular friction marks, stretched in various
+# directions from rubbing/installation rather than evenly distributed scratches.
+x=u()-.5
+y=v()-.5
+scrag1=(fractal($seed+11,9,7,octaves=3,roughness=.66)-.5)*.13
+scrag2=(fractal($seed+12,8,14,octaves=4,roughness=.66)-.5)*.16
+strand=fractal($seed+13,8,37,octaves=4,roughness=.67)
+local=fractal($seed+14,31,34,octaves=4,roughness=.70)
+bend=(fractal($seed+15,5,7,octaves=3,roughness=.58)-.5)*.18
+q=y+bend+x*.10
+endFade=smoothstep(.48-abs(x),.005,.17)
+# Two uneven broad rubbed patches and one thinner handling scrape.
+m1=(1-smoothstep(abs(q+scrag2),.06,.33))*endFade*smoothstep(strand*.61+local*.39,.31,.75)
+m2=(1-smoothstep(abs(q-scrag1+x*.14),.05,.26))*endFade*smoothstep(local*.65+strand*.35,.27,.72)
+m3=(1-smoothstep(abs(q+scrag1*.2),.017,.075))*endFade*smoothstep(strand,.30,.78)
+lay0=grid_layout(5,5,seed=$seed+16,jitter=1,stagger=.42)
+lay1=stamp_size(lay0,x=1.65,y=.60,random_x=.61,random_y=.65,seed=$seed+17)
+lay=stamp_keep(stamp_turn(lay1,random=148,flip_x=.5,seed=$seed+18),random=.38,seed=$seed+19)
+rub=splatter(lay,0,1,m1,1,m2,1,m3,resample=area,blend=max,vary=.30)*$scuffs
+# Broad shallow handling/rolling variation visible chiefly at grazing angle,
+# not a fold, defect or installed seam.
+# Short faint transfer lines and softer flat pressure rubs in the same
+# rubber material. Local bright particles are fine dust, not a grit layer.
+rubScuff=smoothstep(rub,.045,.43)
+# A few dragged contact marks leave a broken, fine chalk-gray streak.
+# These are not cuts through the membrane and do not form any panel boundaries.
+thinQ=y+bend*.45+x*.055
+thinLine=(1-smoothstep(abs(thinQ),.008,.042))*endFade*smoothstep(strand*.42+local*.58,.24,.67)
+line0=grid_layout(4,4,seed=$seed+24,stagger=.41,jitter=1)
+line1=stamp_size(line0,x=1.45,y=.23,random_x=.65,random_y=.60,seed=$seed+25)
+lineLay=stamp_keep(stamp_turn(line1,random=166,seed=$seed+26),random=.57,seed=$seed+27)
+drag=splatter(lineLay,0,1,thinLine,resample=area,blend=max,vary=.40)*$scuffs
+
+chalkWipe=fractal($seed+23,28,12,octaves=4,roughness=.63)
+wipe=clamp(smoothstep(chalkWipe*.58+dustLarge*.42,.56,.76)*rub*.25,0,1)
+charTone=clamp(.50+(mottle-.5)*.10+(meso-.5)*.16+(rubberGrain-.5)*.10+(micro-.5)*.058+(rollDraw-.5)*.075+(rollLong-.5)*.10,0,1)
+rubberBase=gradient_stops(charTone,0,srgb(23,24,25),.50,rubber,1,srgb(53,54,55))
+fade=smoothstep(mottle*.66+meso*.34,.35,.75)*$weather
+outdoor=blend(rubberBase,srgb(62,63,63),fade*.40)
+dustColor=blend(srgb(96,96,92),srgb(122,120,115),dustGrain*.38)
+dusted=blend(outdoor,dustColor,dustMask*.61)
+rubbed=blend(dusted,srgb(95,94,90),rub*.49+wipe*.19)
+out base_color=blend(rubbed,srgb(112,111,107),drag*.43)
+# Very shallow relief, no loose grit with big displacement. Matte dielectric
+# rubber; rubbed patches become mildly smoother while dust is rougher.
+out height=clamp(.50+(rubberGrain-.5)*.13+(micro-.5)*.056+(stipple-.4)*.062+(rollDraw-.5)*.037+(rollLong-.5)*.064+(meso-.5)*.036+ dustSpeck*.009*$dust-rubScuff*.025-drag*.009,0,1)
+out roughness=clamp(.66+(rubberGrain-.5)*.12+(micro-.5)*.048+(stipple-.4)*.07+fade*.08+dustMask*.16-rubScuff*.11-drag*.04,.45,.88)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0003,$surface.scale)

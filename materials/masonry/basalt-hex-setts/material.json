@@ -1,0 +1,30 @@
+{
+  "id": "basalt-hex-setts",
+  "name": "Hexagon Stone Pavers",
+  "category": "masonry",
+  "description": "Sawn/light-honed natural volcanic grey basalt hexagon pavers with narrow grit joints, sparse variable vesicles, subtle mineral tone differences, and small arris wear. Nominal paver width 250mm and default joint 3.6mm.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    1.75,
+    1.75
+  ],
+  "depth_m": 0.007,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "tags": [
+    "basalt",
+    "pavers",
+    "masonry",
+    "procedural",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

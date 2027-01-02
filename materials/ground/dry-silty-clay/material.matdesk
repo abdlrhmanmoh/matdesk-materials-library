@@ -1,0 +1,36 @@
+# Original compact fine polygonal clay-rich playa crust, Racetrack Playa-like fine cracks.
+# New target: settled flat fine dry polygon plates, not deeply curled/wide broken slabs.
+matdesk 1
+graph DesiccatedSiltyClay(
+ seed:int=810 "Drying pattern",
+ plates:int 5..24=17 "Approximate polygons across",
+ drying:number 0..1=.61 "Fissure opening",
+ clay:color=srgb(170,157,137) "Dry silty clay"
+)
+surface(width=.55,height=.55,depth=.0060)
+# Continuous first-generation shrinkage polygons and some secondary splitting.
+L=@MudPlates(seed=$seed,scale=$plates,width=.014+$drying*.019,curl=0,branches=.14,fine=.06,depth=.3)
+# Dry sediment paste is fine-grained and very gently tapered down to fissure,
+# with no artificial bright raised ring, no baked black outline.
+patch=fractal($seed+1,5,6,octaves=4,roughness=.61)
+micro=fractal($seed+2,300,310,octaves=4,roughness=.69)
+mid=fractal($seed+3,57,60,octaves=4,roughness=.68)
+crest=fractal($seed+4,23,27,octaves=3,roughness=.63)
+grains=fractal($seed+5,700,710,octaves=3,roughness=.64)
+# Broad plate undulation is gentle enough to preserve coherent packed dry clay.
+# Blur only the crack mask to produce a single narrow edge transition.
+gap=blur(L.crack,.00024)
+plate=.60+(L.tone-.5)*.20+(mid-.5)*.12+(crest-.5)*.12+(patch-.5)*.08
+bottom=.20+(mid-.5)*.04+(micro-.5)*.025
+# A small side-specific localized height change; NEVER a uniform raised lip.
+shoulder=power(L.rim,1.6)*(.055+L.tone*.065)
+subtleLift=L.rim*smoothstep(crest*.8+L.tone*.2,.69,.88)*.042*$drying
+out height=clamp(blend(plate-shoulder+subtleLift,bottom,gap)+(micro-.5)*.13+(grains-.5)*.035,0,1)
+tone=clamp(.49+(patch-.5)*.25+(L.tone-.5)*.14+(mid-.5)*.21+(micro-.5)*.30+(grains-.5)*.10,0,1)
+body=gradient_stops(tone,0,srgb(130,115,92),.5,clay,1,srgb(194,178,155))
+filler=gradient_stops(clamp(.5+(mid-.5)*.32+(micro-.5)*.30,0,1),0,srgb(107,95,78),.5,srgb(148,132,107),1,srgb(170,155,133))
+out base_color=blend(body,filler,L.crack)
+out roughness=clamp(.91+(micro-.5)*.09+(grains-.5)*.05,.78,.99)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.005,$surface.scale)

@@ -1,0 +1,50 @@
+# Original green Musa leaf lamina surface between the central midrib and margin.
+# Place lateral veins across corresponding physical surface of modeled leaf.
+# Seamless interior field, no imposed leaf outline, tear or central midrib.
+matdesk 1
+graph BananaLeaf(
+ seed:int=419 "Natural tissue variation",
+ veins:int 20..65=41 "Lateral vein count",
+ maturity:number 0..1=.28 "Mature pale tissue discoloration",
+ green:color=srgb(67,126,30) "Green lamina"
+)
+surface(width=.18,height=.18,depth=.00045)
+# Major lateral veins almost parallel with small continuous bend and pitch differences.
+bend=fractal($seed+1,7,11,octaves=3,roughness=.51)-.5
+slow=fractal($seed+2,3,5,octaves=3,roughness=.51)-.5
+Y=fract(v()+bend*.0055+slow*.014)*$veins
+row=modulo(floor(Y+.5),$veins)
+ran=random(row,1,$seed)
+p=fract(Y+.5)-.5+(ran-.5)*.30
+width=.031+ran*.048
+vein=1-smoothstep(abs(p)/width,.17,1.30)
+# Shallow asymmetrical lamina arch between veins (not cloth yarn or grooves).
+fold=(1-power(abs(p)*2,1.4))
+strength=.70+.30*fractal($seed+3,12,52,octaves=3,roughness=.53)
+veinRelief=vein*strength
+# Smaller lateral veinlets and the very subtle reticulate connective tissue.
+fy=fract(v()+bend*.0055+slow*.014)*($veins*5)
+frow=modulo(floor(fy+.5),$veins*5)
+fp=fract(fy+.5)-.5+(random(frow,2,$seed)-.5)*.20
+minor=(1-smoothstep(abs(fp),.025,.15))*(1-vein)
+branch=fractal($seed+4,210,15,octaves=3,roughness=.62)*(1-vein)*.16
+# Chlorophyll variation and sparse fine aging marks.
+macro=fractal($seed+5,6,8,octaves=4,roughness=.58)
+meso=fractal($seed+6,31,49,octaves=4,roughness=.62)
+micro=fractal($seed+7,430,490,octaves=3,roughness=.65)
+epidermis=fractal($seed+8,170,210,octaves=4,roughness=.59)
+spotD=voronoi($seed+9,72,output=near)
+spotK=voronoi($seed+9,72,output=shade)
+spot=(1-smoothstep(spotD+(micro-.5)*.05,.025,.13))*smoothstep(spotK,.975,.998)*$maturity
+fade=smoothstep(macro*.72+meso*.28,.56,.85)*$maturity
+tone=clamp(.48+(macro-.5)*.33+(meso-.5)*.19+(micro-.5)*.08+(fold-.5)*.09+(ran-.5)*.06,0,1)
+leaf=gradient_stops(tone,0,srgb(32,76,22),.5,green,1,srgb(104,148,47))
+yellow=blend(leaf,srgb(142,154,49),fade*.65)
+vej=blend(srgb(104,144,46),srgb(129,162,62),strength)
+out base_color=blend(blend(blend(yellow,vej,vein*.48),srgb(98,137,46),minor*.27),srgb(111,83,31),spot*.64)
+out height=clamp(.48+veinRelief*.22+(fold-.5)*.10+minor*.035+(epidermis-.5)*.046+(micro-.5)*.025+branch*.035,0,1)
+out roughness=clamp(.44+(epidermis-.5)*.065+(meso-.5)*.055+vein*.06+fade*.065,.28,.60)
+out transmission=clamp(.43+(macro-.5)*.10+(meso-.5)*.055-vein*.15-minor*.036+fade*.08-spot*.10,.12,.55)
+out metallic=0
+out ao=occlusion(height,.00045,$surface.scale)
+out normal=normal(height,$surface.scale,filter=sobel)

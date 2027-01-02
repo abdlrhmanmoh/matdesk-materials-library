@@ -1,0 +1,62 @@
+# Original sawn/honed dark-grey vesicular volcanic stone.
+# 240mm continuous face: irregular exposed gas vesicles ~0.5–9mm,
+# mostly fine-grained dense mineral matrix, occasional iron-stained cavity.
+matdesk 1
+graph HonedLavaStone(
+ seed:int=271 "Vesicle distribution",
+ porosity:number 0..1=.57 "Open vesicle population",
+ stone:color=srgb(88,89,85) "Dark basalt"
+)
+surface(width=.24,height=.24,depth=.0029)
+broad=fractal($seed+1,9,octaves=4,roughness=.60)
+mid=fractal($seed+2,65,octaves=4,roughness=.69)
+fine=fractal($seed+3,280,octaves=4,roughness=.70)
+micro=fractal($seed+4,640,octaves=3,roughness=.71)
+mineral=voronoi($seed+5,460,output=shade)
+# Irregular rounded and angular void cross-sections, separately cut at different sizes.
+wx=fractal(11,5,octaves=4,roughness=.69)-.5
+wy=fractal(12,5,octaves=4,roughness=.69)-.5
+a=warp(shape(disc,.83,parabola,width=.92,height=.76,soft=.06),wx,wy,.14)
+b=warp(shape(polygon,.84,parabola,sides=7,width=.83,height=1,soft=.06),wy,wx,.145)
+c=warp(shape(disc,.83,parabola,width=.63,height=1,soft=.07),wx,wy,.13)
+d=warp(max(shape(disc,.54,parabola,x=.36,y=.46,width=.84,height=1),shape(disc,.49,parabola,x=.63,y=.57,width=.94,height=.77)),wx,wy,.20)
+e=warp(shape(polygon,.84,parabola,sides=5,width=.88,height=.73,soft=.055),wy,wx,.19)
+f=warp(shape(disc,.83,parabola,width=.43,height=1,soft=.055),wy,wx,.19)
+ma=smoothstep(a,.012,.11)
+md=smoothstep(d,.01,.12)
+me=smoothstep(e,.01,.12)
+mf=smoothstep(f,.01,.12)
+mb=smoothstep(b,.012,.11)
+mc=smoothstep(c,.012,.11)
+# Void shape is cut from a flat face. Irregular wall and broad deeper interior,
+# no uniformly raised glossy bubble rim.
+pa=smoothstep(a,.015,.69)*(.88+.12*fractal(21,6,octaves=3))
+pb=smoothstep(b,.015,.68)*(.88+.12*fractal(22,6,octaves=3))
+pc=smoothstep(c,.015,.67)*(.88+.12*fractal(23,7,octaves=3))
+pd=smoothstep(d,.012,.56)*(.91+.09*fractal(24,6,octaves=3))
+pe=smoothstep(e,.012,.67)*(.91+.09*fractal(25,6,octaves=3))
+pf=smoothstep(f,.012,.67)*(.91+.09*fractal(26,6,octaves=3))
+large=scatter_layout($seed+6,235,.008,.046,360,density=.18+$porosity*.38+broad*.46)
+medium=scatter_layout($seed+7,2450,.0035,.0195,360,density=.18+$porosity*.38+broad*.46)
+tiny=scatter_layout($seed+8,10000,.0015,.0072,360,density=.45+$porosity*.43)
+p1=splatter(large,0,pa,ma,pb,mb,pc,mc,pd,md,pe,me,pf,mf,blend=max,vary=.60)
+p2=splatter(medium,0,pa,ma,pb,mb,pc,mc,pd,md,pe,me,pf,mf,blend=max,vary=.66)
+p3=splatter(tiny,0,pa,ma,pb,mb,pc,mc,pd,md,pe,me,pf,mf,blend=max,vary=.72)
+deep=blur(max(p1*.70,max(p2*.40,p3*.13)),.00037)
+hole=clamp(max(p1,max(p2,p3)),0,1)
+open=smoothstep(hole,.055,.48)
+# Sawn/honed cut face remains fairly flat; rough interiors and a handful of oxidized flecks.
+rock=.67+(broad-.5)*.020+(mid-.5)*.029+(fine-.5)*.047+(micro-.5)*.023
+out height=clamp(rock-deep*(.91+.09*fine)+(micro-.5)*.026*hole,0,1)
+tone=clamp(.5+(broad-.5)*.32+(mid-.5)*.25+(fine-.5)*.24+(micro-.5)*.19+(mineral-.5)*.17,0,1)
+matrix=gradient_stops(tone,0,srgb(55,56,54),.5,stone,1,srgb(145,143,134))
+crystal=smoothstep(mineral*.66+fine*.34,.69,.88)
+face=blend(matrix,srgb(155,153,143),crystal*.22)
+interior=gradient_stops(clamp(.3+fine*.28+mid*.18,0,1),0,srgb(17,17,16),.5,srgb(34,35,32),1,srgb(59,56,49))
+stain=smoothstep(broad*.50+mid*.50,.70,.84)*hole
+face2=blend(face,srgb(126,115,99),smoothstep(broad*.40+mid*.35+fine*.25,.60,.76)*.22)
+out base_color=blend(blend(face2,interior,clamp(open*.91+deep*.13,0,1)),srgb(108,79,55),stain*.35)
+out roughness=clamp(.79+(fine-.5)*.10+(micro-.5)*.055+deep*.10,.65,.95)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.004,$surface.scale)

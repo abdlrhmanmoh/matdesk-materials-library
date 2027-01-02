@@ -1,0 +1,52 @@
+# Original green-gray honed soapstone, talc-rich compact matrix and carbonate veinlets.
+matdesk 1
+graph GreenSoapstone(
+ seed:int=1007 "Natural mineral distribution",
+ veining:number 0..1=.61 "Fine mineral veins",
+ oil:number 0..1=.44 "Oiled darkening and sheen",
+ stone:color=srgb(81,94,88) "Green gray stone"
+)
+surface(width=1.8,height=1.2,depth=.00022)
+cloud=fractal($seed+1,5,7,octaves=5,roughness=.64)
+mottle=fractal($seed+2,18,22,octaves=5,roughness=.66)
+grain=fractal($seed+3,213,165,octaves=4,roughness=.69)
+fine=fractal($seed+4,640,440,octaves=4,roughness=.67)
+# Weakly foliated directional green-gray talc/chlorite mineral textures.
+fold=fractal($seed+5,3,6,octaves=4,roughness=.60)-.5
+wx=fractal($seed+6,12,17,octaves=4,roughness=.60)-.5
+wy=fractal($seed+7,34,36,octaves=4,roughness=.67)-.5
+fol=sample(fractal($seed+8,22,114,octaves=5,roughness=.69),u()+v()+fold*.12,v()+u()*2+fold*.08)
+# Irregular thin primary mineral veins, with locally broadened mineral deposits.
+P=fract(u()+v()*2+fold*.28+wx*.045+wy*.007)
+d=min(P,1-P)
+activity=.12+.88*smoothstep(cloud*.44+mottle*.35+fol*.21,.29,.68)
+w=.004+.031*smoothstep(mottle*.53+cloud*.47,.40,.73)
+halo=(1-smoothstep(d/w,.32,1.30))*activity
+core=(1-smoothstep(d/max(w*.17,.0015),.20,1.30))*activity*(.38+.62*smoothstep(mottle*.67+grain*.33,.32,.70))
+# Second, finer cross-cutting fractures with inconsistent, disconnected light fill.
+Q=fract(u()*3-v()*2+fold*.20-wx*.036+wy*.007)
+d2=min(Q,1-Q)
+active2=smoothstep(mottle*.55+cloud*.29+fol*.16,.35,.69)
+thin=(1-smoothstep(d2,.002,.006))*active2
+thinHalo=(1-smoothstep(d2,.006,.023))*active2
+# Angular branch veins, only segments of edges rather than a complete cell network.
+bd=warp(voronoi($seed+9,8,7,output=border),wx,wy,.012)
+shade=warp(voronoi($seed+9,8,7,output=shade),wx,wy,.022)
+branchAct=smoothstep(shade*.34+cloud*.29+mottle*.25+fol*.12,.50,.78)
+branch=(1-smoothstep(bd,.0015,.0078))*branchAct
+branchHalo=(1-smoothstep(bd,.006,.026))*branchAct
+# Broad muted mottling and much subtler foliation; matrix is finely uniform not granitic speckles.
+tone=clamp(.50+(cloud-.5)*.24+(mottle-.5)*.16+(fol-.5)*.13+(grain-.5)*.25+(fine-.5)*.12,0,1)
+matrix=gradient_stops(tone,0,srgb(44,59,56),.5,stone,1,srgb(133,147,142))
+oilDark=blend(matrix,srgb(35,47,46),$oil*.30)
+pale=gradient_stops(clamp(.50+(mottle-.5)*.40+(fine-.5)*.25,0,1),0,srgb(118,132,122),.5,srgb(171,183,172),1,srgb(210,213,193))
+darkEdge=(halo*.22+thinHalo*.18+branchHalo*.18)*smoothstep(fol,.23,.71)
+body=blend(oilDark,srgb(57,77,70),darkEdge)
+mineral=clamp((halo*.30+core*1.55+thin*.65+branch*.75+branchHalo*.12)*$veining,0,1)
+out base_color=blend(body,pale,mineral)
+# Smooth honed surface; no pronounced grooves or stone relief.
+out height=clamp(.54+(grain-.5)*.055+(fine-.5)*.037+(fol-.5)*.021+core*.019+branch*.010,0,1)
+out roughness=clamp(.59-$oil*.23+(grain-.5)*.055+(mottle-.5)*.034+mineral*.035,.26,.67)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=1
+out metallic=0

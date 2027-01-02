@@ -1,0 +1,33 @@
+# Original uncoated glass-bead-blasted aluminium, uniform isotropic satin metal finish.
+# Aluminium measured visible conductor F0 approximately 0.906 / 0.915 / 0.922, no paint or anodising.
+matdesk 1
+graph BeadBlastedAluminum(
+ seed:int=1663 "Micro-peen distribution",
+ blast:number 0..1=.68 "Peening intensity",
+ satin:number 0..1=.57 "Satin finish"
+)
+surface(width=.020,height=.020,depth=.000026)
+# 90–150µm glass media create rounded overlapping shallow peen impressions,
+# not sharp abrasive-grit craters or directional machine grooves.
+cloud=fractal($seed+1,12,13,octaves=4,roughness=.54)
+grain=fractal($seed+2,260,270,octaves=4,roughness=.61)
+micro=fractal($seed+3,860,890,octaves=3,roughness=.63)
+wx=fractal($seed+4,208,217,octaves=3,roughness=.58)-.5
+wy=fractal($seed+5,214,201,octaves=3,roughness=.58)-.5
+d=warp(voronoi($seed+6,186,194,jitter=1,output=near),wx,wy,.0017)
+k=warp(voronoi($seed+6,186,194,jitter=1,output=shade),wx,wy,.0017)
+# Broad rounded depression with smoothly varying rim; multiple impacts overlap and soften older pits.
+r=.28+k*.21
+peen=(1-smoothstep(d/max(r,.01),.06,1.15))*(.52+k*.48)
+rim=(1-smoothstep(abs(d/max(r,.01)-1),.0,.29))*.10
+d2=warp(voronoi($seed+7,285,279,jitter=1,output=near),wy,wx,.00095)
+k2=voronoi($seed+7,285,279,jitter=1,output=shade)
+smaller=(1-smoothstep(d2,.08,.53))*(.47+k2*.53)
+h=clamp(.51-(peen*.26+smaller*.13)*$blast+rim*$blast+(grain-.5)*.12*$blast+(micro-.5)*.045+(cloud-.5)*.035,0,1)
+# Reflectance stays high as this is exposed metallic aluminium; light scatters from isotropic roughness.
+out base_color=blend(srgb(244,245,246),srgb(241,242,243),clamp(.025+(cloud-.5)*.06+(k-.5)*.025,0,.12))
+out height=h
+out roughness=clamp(.24+$blast*.18+$satin*.12+(k-.5)*.035+(grain-.5)*.040+(micro-.5)*.025,.21,.67)
+out metallic=1
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.00014,$surface.scale)

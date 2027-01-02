@@ -1,0 +1,9 @@
+matdesk 1
+graph RibbedPreviewRepro()
+surface(width=.128,height=.128,depth=.003)
+out height=.075+wave(20,0)*.84
+out normal=normal(height,$surface.scale,filter=sobel)
+out base_color=srgb(176,135,86)
+out roughness=.85
+out metallic=0
+out ao=1

@@ -1,0 +1,84 @@
+# Original honed red-purple architectural porphyry, feldspar phenocrysts in volcanic matrix.
+matdesk 1
+graph RedPorphyry(
+ seed:int=116 "Igneous mineral distribution",
+ crystals:number 0..1=.82 "Feldspar phenocryst abundance",
+ polish:number 0..1=.58 "Honed to polished stone",
+ ground_color:color=srgb(81,43,44) "Deep red-purple volcanic groundmass"
+)
+surface(width=.15,height=.15,depth=.00035)
+# Subhedral/tabular cross sections of plagioclase crystals. Angular but variably altered edges.
+x=u()-.5
+y=v()-.5
+nx=fractal($seed+1,5,7,octaves=3,roughness=.58)-.5
+ny=fractal($seed+2,7,5,octaves=3,roughness=.58)-.5
+xx=x+nx*.112
+yy=y+ny*.109
+p1=smoothstep(min(.36-abs(xx),.29-abs(yy),.38-abs(xx*.67+yy*.72),.42-abs(xx*.66-yy*.85)),-.012,.024)*(1-smoothstep(.105-abs(xx-.24)-abs(yy-.20),-.008,.014))
+p2=smoothstep(min(.44-abs(xx),.15-abs(yy+xx*.09),.38-xx*.72-yy*.78,.34+xx*.78+yy*.60),-.008,.014)
+p3=smoothstep(min(.36-abs(xx),.23-abs(yy+.11*xx),.31+xx*.64-yy*.78,.36-xx*.62-yy*.78),-.011,.023)*(1-smoothstep(.075-abs(xx+.24)-abs(yy-.13),-.005,.010))
+p4=smoothstep(min(.40-abs(xx),.20-abs(yy-xx*.11),.33-xx*.83+yy*.49,.36+xx*.67-yy*.59),-.008,.014)
+p5=smoothstep(min(.42-abs(xx),.34-abs(yy),.31-xx*.75-yy*.79,.35+xx*.58+yy*.88,.36-xx*.56+yy*.64),-.008,.014)
+p6=smoothstep(min(.43-abs(xx),.11-abs(yy+xx*.07),.37-xx*.80-yy*.56,.34+xx*.77-yy*.50),-.008,.014)
+p7=smoothstep(min(.33-abs(xx),.35-abs(yy),.39-abs(xx*.81+yy*.49),.38-xx*.63+yy*.68),-.008,.014)*(1-smoothstep(.11-abs(xx+.22)-abs(yy-.19),-.006,.014))
+# Some section outlines have intergrown smaller tabular companions.
+a8=smoothstep(min(.22-abs(xx+.11),.30-abs(yy-.05),.32-abs(xx*.57+yy)),-.008,.014)
+b8=smoothstep(min(.24-abs(xx-.14),.14-abs(yy+.10+xx*.13),.30-abs(xx*.63-yy*.77)),-.008,.014)
+p8=max(a8,b8)
+# Light variations in phenocryst populations, not fabricated stone chips or a grout matrix.
+cloud=fractal($seed+4,15,octaves=4,roughness=.56)
+zone=fractal($seed+5,7,octaves=4,roughness=.58)
+density=clamp(.20+cloud*.70+zone*.40,0,1)*$crystals
+large=scatter_layout($seed+6,1550,.0060,.0190,360,density=density)
+medium=scatter_layout($seed+7,6300,.0042,.0133,360,density=density*.92)
+fine=scatter_layout($seed+8,15000,.0023,.0083,360,density=density*.84)
+lm=splatter(large,0,1,p1,1,p2,1,p3,1,p4,1,p5,1,p6,1,p7,1,p8,resample=area,blend=max)
+mm=splatter(medium,0,1,p1,1,p2,1,p3,1,p4,1,p5,1,p6,1,p7,1,p8,resample=area,blend=max)
+fm=splatter(fine,0,1,p1,1,p2,1,p3,1,p4,1,p5,1,p6,1,p7,1,p8,resample=area,blend=max)
+lid=stamp_regions(large,p1,p2,p3,p4,p5,p6,p7,p8,resample=area)
+mid=stamp_regions(medium,p1,p2,p3,p4,p5,p6,p7,p8,resample=area)
+fid=stamp_regions(fine,p1,p2,p3,p4,p5,p6,p7,p8,resample=area)
+lt=region_random(lid,$seed+12)
+mt=region_random(mid,$seed+13)
+ft=region_random(fid,$seed+14)
+# Aphanitic reddish hematitic matrix. Fine minerals below obvious phenocryst scale.
+matgrain=fractal($seed+16,145,octaves=4,roughness=.62)
+micro=fractal($seed+17,520,octaves=3,roughness=.62)
+haem=fractal($seed+18,49,octaves=4,roughness=.58)
+mT=clamp(.5+(zone-.5)*.10+(cloud-.5)*.10+(haem-.5)*.23+(matgrain-.5)*.31+(micro-.5)*.23,0,1)
+matrix=gradient_stops(mT,0,srgb(43,32,34),.22,srgb(59,38,39),.5,ground_color,.78,srgb(106,57,53),1,srgb(124,71,62))
+# The feldspar inclusions range from grey-pink to warm pale pink, often cloudy or partly altered.
+lCol=gradient_stops(lt,0,srgb(113,92,91),.18,srgb(142,115,113),.42,srgb(164,138,136),.66,srgb(177,150,147),.85,srgb(190,167,161),1,srgb(199,178,169))
+mCol=gradient_stops(mt,0,srgb(112,88,86),.22,srgb(141,113,109),.48,srgb(164,140,136),.74,srgb(184,160,151),1,srgb(196,173,164))
+fCol=gradient_stops(ft,0,srgb(105,88,86),.29,srgb(135,110,107),.58,srgb(158,132,125),1,srgb(197,170,160))
+# Sparse inclusions of darker amphibole/alteration phases.
+darkL=scatter_layout($seed+20,360,.0035,.015,360,density=.53)
+darkM=splatter(darkL,0,1,p2,1,p5,1,p6,1,p7,resample=area,blend=max,vary=.40)
+dCol=blend(srgb(42,43,37),srgb(64,58,47),smoothstep(haem,.31,.72))
+host=blend(matrix,dCol,darkM*.62)
+matrixWithSmall=blend(host,fCol,fm*.97)
+feld=blend(blend(matrixWithSmall,mCol,mm),lCol,lm)
+crystalMask=max(lm,max(mm,fm))
+# Mineral-internal cloudy alteration and faint crystallographic lath-parallel variation.
+localGrain=fractal($seed+32,5,8,octaves=3,roughness=.56)
+localGrain2=fractal($seed+33,9,6,octaves=3,roughness=.62)
+thinT=wave(0,8,phase=.15)
+i1=localGrain*.78+thinT*.13+localGrain2*.09
+i2=localGrain2*.78+wave(0,5,phase=.31)*.13+localGrain*.09
+i3=localGrain*.42+localGrain2*.58
+i4=localGrain2*.65+wave(7,0,phase=.28)*.12+localGrain*.23
+insideL=splatter(large,0,i1,p1,i2,p2,i3,p3,i4,p4,i3,p5,i2,p6,i1,p7,i4,p8,resample=area,blend=max,vary=.15)
+insideM=splatter(medium,0,i1,p1,i2,p2,i3,p3,i4,p4,i3,p5,i2,p6,i1,p7,i4,p8,resample=area,blend=max,vary=.17)
+inside=max(insideL,insideM)
+innerStain=smoothstep(inside,.33,.66)*max(lm,mm)
+
+alter=smoothstep(matgrain*.53+haem*.30+micro*.17,.54,.80)
+feldA=blend(blend(feld,srgb(114,85,81),alter*crystalMask*.26),srgb(103,78,74),innerStain*.28)
+feldB=blend(feldA,srgb(208,185,169),smoothstep(micro*.56+matgrain*.44,.58,.88)*crystalMask*.22)
+out base_color=blend(feldB,srgb(100,74,68),smoothstep(micro,.65,.90)*(1-crystalMask)*.07)
+# Fresh honed/polished plane: essentially flush minerals and matrix with very slight differential polishing.
+out height=clamp(.54+(matgrain-.5)*.050+(micro-.5)*.024+(haem-.5)*.018+crystalMask*.018-darkM*.014,0,1)
+out roughness=clamp(blend(.55-$polish*.39+(matgrain-.5)*.040,.51-$polish*.36+(micro-.5)*.030,crystalMask)+darkM*.025,.13,.62)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0018,$surface.scale)

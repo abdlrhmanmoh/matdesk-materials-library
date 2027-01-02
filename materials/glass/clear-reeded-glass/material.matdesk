@@ -1,0 +1,27 @@
+# Original clear 1/2-inch reeded architectural glass surface.
+# Twelve 12.7mm rounded ribs on 152.4mm repeat. Shallow cylindrical profile
+# changes refraction predominantly perpendicular to ribs; no opaque baked stripes.
+matdesk 1
+graph ReededGlass(
+ seed:int=61 "Minute rolled glass variation",
+ amplitude:number 0..1=.77 "Reed relief strength",
+ gloss:number 0..1=.81 "Fire-polished surface clarity",
+ tint:color=srgb(244,250,247) "Near-neutral glass tint"
+)
+surface(width=.1524,height=.1524,depth=.00175)
+# Smooth shallow rounded reed profiles; each period joins adjacent flutes continuously.
+warpX=(fractal($seed+1,7,3,octaves=3,roughness=.45)-.5)*.00014
+coord=fract((u()+warpX)*12)-.5
+arc=sqrt(max(0,1-(coord*1.70)*(coord*1.70)))
+profile=clamp((arc-.52678)/.47322,0,1)
+# Slightly rounded groove transition; softened profile produces no knife edges.
+profile2=blur(profile,.00050)
+micro=fractal($seed+2,380,octaves=3,roughness=.60)
+roll=fractal($seed+3,32,9,octaves=4,roughness=.48)
+out height=clamp(.08+profile2*$amplitude*.90+(micro-.5)*.0024+(roll-.5)*.0040,0,1)
+out base_color=tint
+out metallic=0
+out roughness=clamp(.16-$gloss*.10+(micro-.5)*.009+(roll-.5)*.007,.045,.17)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=1
+out transmission=1

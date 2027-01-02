@@ -1,0 +1,51 @@
+# Original medium-wale cotton corduroy, 8 wales per inch, cut pile above woven ground.
+matdesk 1
+graph CottonCorduroy(
+ seed:int=903 "Fibre variation",
+ nap:number 0..1=.68 "Cut pile loft",
+ dye:color=srgb(61,76,95) "Cotton dye"
+)
+surface(width=.0508,height=.0508,depth=.0012)
+# Fine woven backing exposed in narrow valleys between 3.175mm pitch cut pile ridges.
+ground=@Cloth(seed=$seed,repeats=144,over=1,under=1,slub=.25,fuzz=.32)
+bend=fractal($seed+1,12,18,octaves=4,roughness=.65)-.5
+edgeNoise=fractal($seed+2,135,185,octaves=4,roughness=.68)-.5
+phase=fract(u()*16+bend*.042+edgeNoise*.027)
+d=abs(phase-.5)
+width=.452+(fractal($seed+3,15,47,octaves=3)-.5)*.026
+body=blend(sqrt(max(1-(d/width)*(d/width),0)),max(1-(d/width)*(d/width),0),.18)
+mask=smoothstep(body,.012,.49)
+# Fibre group density follows woven process but individual raised cut bundles vary.
+bundle=fractal($seed+4,185,230,octaves=4,roughness=.70)
+fiber=fractal($seed+5,540,760,octaves=4,roughness=.70)
+fine=fractal($seed+6,900,850,octaves=3,roughness=.72)
+napFlow=fractal($seed+7,55,32,octaves=4,roughness=.60)
+# Vertical strand clusters with tiny interrupted horizontal crossover tufts.
+sx=u()-.5
+sy=v()-.5
+w=fractal(59,6,octaves=3)-.5
+sa=1-smoothstep(abs(sy),.18,.46)
+thin=smoothstep(.038*sa-abs(sx+sy*sy*.62+w*.05),-.010,.014)*sa
+sb=1-smoothstep(abs(sx),.16,.45)
+thin2=smoothstep(.036*sb-abs(sy+sx*sx*.52+w*.048),-.009,.013)*sb
+tip=smoothstep(.28-sqrt((sx*1.3+w*.15)*(sx*1.3+w*.15)+(sy*.83)*(sy*.83)),-.025,.032)
+layout=scatter_layout($seed+8,63000,.004,.010,degrees=360)
+tufts=splatter(layout,0,thin,thin,thin2,thin2,thin,thin,resample=area,vary=.48)
+pileMottle=fractal($seed+14,190,275,octaves=4,roughness=.64)
+tuftTone=clamp(.50+(bundle-.5)*.24+(fiber-.5)*.27+(fine-.5)*.24+tufts*.17+(napFlow-.5)*.15+(pileMottle-.5)*.14,0,1)
+# Slightly brighter raised cotton yarn ends; avoid hard dark grooves.
+pileColor=gradient_stops(tuftTone,0,srgb(36,49,65),.50,dye,1,srgb(104,119,135))
+clothTone=clamp(.5+(ground.height-.5)*.43+(ground.fiber-.5)*.21+(ground.tone-.5)*.25,0,1)
+clothColor=gradient_stops(clothTone,0,srgb(31,43,57),.5,srgb(48,61,77),1,srgb(82,94,108))
+fiberEdge=clamp(tufts*.23*(1-mask)*smoothstep(body,0,.14),0,.15)
+out base_color=blend(clothColor,pileColor,clamp(mask+fiberEdge,0,1))
+fuzzBed=fractal($seed+13,310,460,octaves=5,roughness=.71)
+napBed=fractal($seed+14,190,275,octaves=4,roughness=.64)
+pileHeight=.24+body*.50+(fuzzBed-.5)*.048*$nap+(napBed-.5)*.038*$nap+(bundle-.5)*.055*$nap+(fiber-.5)*.043*$nap+(fine-.5)*.029*$nap+tufts*.043*$nap
+groundHeight=.225+(ground.height-.5)*.065
+edgeSoft=clamp(mask+tufts*.18*(1-mask)*smoothstep(body,0,.16),0,1)
+out height=clamp(blend(groundHeight,pileHeight,edgeSoft),0,1)
+out roughness=clamp(blend(.91+(ground.fiber-.5)*.045,.85+(bundle-.5)*.085+(fiber-.5)*.075,.8*mask),.72,.98)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.00052,$surface.scale)
+out metallic=0

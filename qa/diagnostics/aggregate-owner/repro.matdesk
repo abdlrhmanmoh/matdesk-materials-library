@@ -1,0 +1,13 @@
+# Minimal standalone diagnostic, not a library material.
+matdesk 1
+graph AggregateOwnerProbe()
+surface(width=.18,height=.18,depth=.00245)
+a=@Aggregate(seed=624,count=3000,size=.061,sand=0,angular=.56)
+out mask=a.mask
+out tone=a.tone
+out height=a.height
+out base_color=blend(srgb(178,178,172),gradient_stops(a.tone,0,srgb(66,71,68),.5,srgb(165,148,123),1,srgb(224,218,196)),a.mask)
+out roughness=.72
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0035,$surface.scale)

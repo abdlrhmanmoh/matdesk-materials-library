@@ -1,0 +1,83 @@
+name: Matdesk material regression
+
+"on":
+  workflow_dispatch:
+    inputs:
+      engine_tag:
+        description: "Matdesk release tag (blank = latest published release)"
+        required: false
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - 'approved-catalog.json'
+      - 'materials/**/material.matdesk'
+      - 'qa/regression-baseline.json'
+      - 'tools/regression.py'
+      - 'tests/test_regression.py'
+      - '.github/workflows/material-regression.yml'
+  pull_request:
+    paths:
+      - 'approved-catalog.json'
+      - 'materials/**/material.matdesk'
+      - 'qa/regression-baseline.json'
+      - 'tools/regression.py'
+      - 'tests/test_regression.py'
+      - '.github/workflows/material-regression.yml'
+  schedule:
+    - cron: '17 3 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        size: [512, 2048]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install regression decoder
+        run: python -m pip install 'Pillow==13.0.0' 'numpy==2.3.5'
+      - name: Verify pixel comparison implementation
+        run: python -m unittest discover -s tests -v
+      - name: Download and verify official Matdesk Linux release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED_TAG: ${{ inputs.engine_tag }}
+        run: |
+          set -euo pipefail
+          tag="$REQUESTED_TAG"
+          if [[ -z "$tag" ]]; then
+            tag="$(gh release view --repo abdlrhmanmoh/matdesk --json tagName --jq .tagName)"
+          fi
+          [[ "$tag" =~ ^v?[0-9][0-9A-Za-z._-]*$ ]]
+          work="$RUNNER_TEMP/matdesk-release"
+          mkdir -p "$work"
+          gh release download "$tag" --repo abdlrhmanmoh/matdesk \
+            --pattern 'matdesk-linux-x86_64.zip' --pattern 'matdesk-linux-x86_64.zip.sha256' --dir "$work"
+          (cd "$work" && sha256sum -c matdesk-linux-x86_64.zip.sha256)
+          unzip -q "$work/matdesk-linux-x86_64.zip" -d "$work/extracted"
+          mapfile -t bins < <(find "$work/extracted" -type f -name matdesk)
+          [[ "${#bins[@]}" == 1 ]]
+          chmod +x "${bins[0]}"
+          printf 'MATDESK_BIN=%s\nMATDESK_TAG=%s\n' "${bins[0]}" "$tag" >> "$GITHUB_ENV"
+      - name: Compare all approved maps at this resolution
+        run: |
+          "$MATDESK_BIN" --version
+          python tools/regression.py --engine "$MATDESK_BIN" --size ${{ matrix.size }} \
+            --report "regression-${{ matrix.size }}.json"
+      - name: Upload diagnostic report (even on failure)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: material-regression-${{ matrix.size }}
+          path: regression-${{ matrix.size }}.json
+          if-no-files-found: warn

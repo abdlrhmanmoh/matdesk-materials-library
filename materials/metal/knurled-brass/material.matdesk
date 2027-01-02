@@ -1,0 +1,50 @@
+# Original raised diamond-knurled brass grip material, generic machined metal.
+# Nominal normal pitch 1mm, crossed +/-30-degree helix from vertical axis on an unwrapped surface.
+matdesk 1
+graph KnurledBrass(
+ seed:int=2054 "Tool finish variation",
+ wear:number 0..1=.25 "Rounded worn tips",
+ satin:number 0..1=.45 "Machined satin finish",
+ brass:color=srgb(227,197,133) "Raw brass conductor"
+)
+surface(width=.02309401077,height=.024,depth=.00050)
+a=u()*20+v()*12
+b=u()*20-v()*12
+# Two continuous crossing sets of 90-degree grooves, periodic raised lozenge facets.
+pa=fract(a)-.5
+pb=fract(b)-.5
+da=1-abs(pa)*2
+db=1-abs(pb)*2
+ridge=min(da,db)
+i=floor(a)
+j=floor(b)
+# Each small diamond has stable ownership across the tiled rectangular lattice.
+ru=modulo(i+j,40)
+rv=modulo(i-j,24)
+tone=random(ru,rv,$seed)
+tiprand=random(ru,rv,$seed+1)
+micro=fractal($seed+2,870,930,octaves=3,roughness=.65)
+grain=fractal($seed+3,310,340,octaves=4,roughness=.62)
+cloud=fractal($seed+4,13,16,octaves=3,roughness=.56)
+# Slight tool edge rounding but genuinely planar primary diamond facets.
+point=clamp((ridge-.045)/.955,0,1)
+# Rounded formed grooves, a subtle eased transition on each diamond facet.
+roundPoint=point*.70+smoothstep(point,0,1)*.30
+tip=.91-$wear*.12+(tiprand-.5)*.034
+capped=blend(roundPoint,min(roundPoint,tip),smoothstep(roundPoint,.72,.96))
+peak=smoothstep(point,.72,.98)
+groove=1-smoothstep(ridge,.018,.15)
+# Fine diagonal tool scoring on different facets, restrained machining texture.
+facet=smoothstep(da-db,-.001,.001)
+stra=fractal($seed+5,160,360,octaves=3,roughness=.57)
+strb=sample(stra,fract(u()+v()),fract(v()-u()))
+tool=blend(stra,strb,facet)
+dent=peak*smoothstep(tiprand,.87,.98)*smoothstep(grain,.57,.83)*$wear
+raw=.055+capped*.91+(grain-.5)*.018+(micro-.5)*.007+(tool-.5)*.019-dent*.055
+out height=clamp(raw,0,1)
+# Raw metallic brass, light tarnish/handling effective reflectance but not dielectric paint.
+out base_color=blend(brass,srgb(183,152,94),clamp(groove*.10+$wear*.09*(1-peak)+(cloud-.5)*.045+(tone-.5)*.023,0,.28))
+out roughness=clamp(.31+$satin*.19+groove*.065+(grain-.5)*.035+(tool-.5)*.025-peak*$wear*.10,.20,.69)
+out metallic=1
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0007,$surface.scale)

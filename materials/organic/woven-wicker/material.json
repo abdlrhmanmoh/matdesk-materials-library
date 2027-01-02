@@ -1,0 +1,37 @@
+{
+  "id": "woven-wicker",
+  "name": "Woven Wicker",
+  "category": "organic",
+  "description": "Clean buff stripped natural willow randed basket side surface, thicker upright stakes at 24mm pitch and thinner alternating round horizontal weavers at 4mm row pitch, gently tapered/curved rods, varied tan woody grain, 192\u00d7128mm repeat. Actual weighted open area 8.517% via opacity and encoded height span 3.393mm. Surface approximation only, no complete basket or full rod geometry.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.192,
+    0.128
+  ],
+  "depth_m": 0.0055,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "opacity_preview": "opacity-proof.webp",
+  "additional_maps": [
+    "opacity"
+  ],
+  "tags": [
+    "organic",
+    "willow",
+    "wicker",
+    "woven",
+    "basket",
+    "opacity",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

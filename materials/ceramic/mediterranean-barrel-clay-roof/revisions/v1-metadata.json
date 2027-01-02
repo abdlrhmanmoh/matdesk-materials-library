@@ -1,0 +1,32 @@
+{
+  "id": "mediterranean-barrel-clay-roof",
+  "name": "Old Clay Roof",
+  "category": "ceramic",
+  "description": "Moderately weathered overlapping convex terracotta caps over concave pans. Physical 230mm cap pitch, 300mm courses, 82.66mm measured relief. Mid-distance heightfield only; hollow profiles and eaves require actual geometry.",
+  "physical_size_m": [
+    0.92,
+    1.2
+  ],
+  "depth_m": 0.1,
+  "tags": [
+    "roof",
+    "clay",
+    "terracotta",
+    "barrel tile",
+    "architectural",
+    "tileable",
+    "pbr"
+  ],
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

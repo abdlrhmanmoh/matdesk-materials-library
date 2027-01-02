@@ -1,0 +1,33 @@
+{
+  "id": "polished-banded-agate",
+  "name": "Polished Banded Agate",
+  "category": "stone",
+  "description": "Original polished fortification agate specimen cross-section with scalloped gray-purple and muted iron-red chalcedony bands and pale microquartz center. 160mm repeat, 15\u00b5m relief. Intended one specimen UV, not a quarry floor; scalar transmission appearance only.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.16,
+    0.16
+  ],
+  "depth_m": 0.0002,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "polished",
+    "banded",
+    "agate",
+    "pbr",
+    "tileable"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json",
+  "additional_maps": [
+    "transmission"
+  ]
+}

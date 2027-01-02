@@ -1,0 +1,63 @@
+# Original pale weathered pumice, rough fractured volcanic glass with irregular gas vesicles.
+matdesk 1
+graph NaturalPumice(
+ seed:int=1531 "Vesicle field",
+ porosity:number 0..1=.69 "Vesicle abundance",
+ flow:number 0..1=.58 "Flow-aligned mineral texture",
+ stone:color=srgb(181,179,166) "Pale pumice"
+)
+surface(width=.10,height=.10,depth=.0038)
+# Frozen gas foam is not a uniform array of drilled holes: irregular multi-scale cells merge and break.
+cloud=fractal($seed+1,8,10,octaves=4,roughness=.64)
+patch=fractal($seed+2,25,29,octaves=4,roughness=.66)
+fine=fractal($seed+3,185,232,octaves=4,roughness=.72)
+micro=fractal($seed+4,780,840,octaves=4,roughness=.7)
+wx=fractal($seed+5,37,48,octaves=4,roughness=.64)-.5
+wy=fractal($seed+6,51,39,octaves=4,roughness=.67)-.5
+# Medium vesicles are flow-elongated, variable in radius and influenced by irregular dispersion.
+d=warp(voronoi($seed+7,59,97,jitter=1,output=near),wx,wy,.009)
+id=warp(voronoi($seed+7,59,97,jitter=1,output=shade),wx,wy,.009)
+radius=.105+($porosity*.19)+id*.14+(patch-.5)*.10
+pore=1-smoothstep((d+(fine-.5)*.095)/max(radius,.01),.55,1.17)
+densityPatch=smoothstep(cloud*.65+patch*.35,.36,.68)
+depth=pore*(.40+id*.60)*(.40+.60*densityPatch)
+smallD=warp(voronoi($seed+8,193,240,jitter=1,output=near),wy,wx,.0026)
+smallID=warp(voronoi($seed+8,193,240,jitter=1,output=shade),wy,wx,.0026)
+smallRaw=1-smoothstep((smallD+(micro-.5)*.078)/max(.18+smallID*.23,.01),.39,1)
+small=smallRaw*smoothstep(patch+.10*$porosity,.22,.58)*(.42+.58*densityPatch)
+# Uneven thin broken vesicle walls; a few larger coalesced elongated cavities.
+a=warp(shape(disc,.86,parabola,width=.85,height=.64,soft=.065),fractal(7,6,octaves=4)-.5,fractal(9,6,octaves=4)-.5,.20)
+b=warp(max(shape(disc,.58,parabola,x=.34,y=.50,width=.8,height=.72),shape(disc,.56,parabola,x=.65,y=.56,width=.84,height=.8)),fractal(11,5,octaves=4)-.5,fractal(10,6,octaves=4)-.5,.17)
+c=warp(shape(disc,.85,parabola,width=1,height=.45,soft=.045),fractal(13,6,octaves=4)-.5,fractal(14,6,octaves=4)-.5,.19)
+ma=smoothstep(a,.015,.10)
+mb=smoothstep(b,.015,.10)
+mc=smoothstep(c,.015,.10)
+layout=scatter_layout($seed+9,280,.025,.068,65,density=.17+cloud*.40*$porosity)
+large=splatter(layout,0,a,ma,b,mb,c,mc,blend=max,vary=.57)
+# Fracture bed has gently undulating surface and sharp broken glassy cell walls.
+fol=warp(fractal($seed+10,32,91,octaves=4,roughness=.65),wx,wy,.008)
+fracture=warp(fractal($seed+12,28,53,octaves=4,roughness=.59),wx,wy,.012)
+ledge=smoothstep(fracture,.39,.44)*.036+smoothstep(fracture,.65,.70)*.044
+bed=.58+(cloud-.5)*.20+(patch-.5)*.12+(fol-.5)*.15*$flow+(fine-.5)*.061+ledge
+pit=blur(max(large*.38,max(depth*.20,small*.060)),.00120)
+h=clamp(bed-pit+(micro-.5)*.025,0,1)
+tone=clamp(.5+(cloud-.5)*.24+(patch-.5)*.23+(fol-.5)*.25*$flow+(fine-.5)*.17+(micro-.5)*.13+(fracture-.5)*.16,0,1)
+matrix=gradient_stops(tone,0,srgb(116,116,108),.5,stone,1,srgb(229,225,214))
+# Pale cream dust on fractured rims, warm secondary discoloration in some larger cavities.
+stain=smoothstep(cloud*.42+patch*.34+fine*.24,.60,.80)
+body=blend(matrix,srgb(157,127,88),stain*.66)
+# Sparse darker volcanic mineral inclusions, small and organically shaped, separate from holes.
+fleckD=warp(voronoi($seed+15,104,122,output=near),wx,wy,.004)
+fleckID=warp(voronoi($seed+15,104,122,output=shade),wx,wy,.004)
+flecks=(1-smoothstep(fleckD+(fine-.5)*.18,.045,.29))*smoothstep(fleckID,.88,.985)
+incl=blend(srgb(38,35,29),srgb(94,86,71),micro)
+mineralBody=blend(body,incl,flecks*.83)
+# Discoloured mineral in some deeper open vesicles, not black painted lighting.
+weatherCavity=smoothstep(pit,.08,.29)*smoothstep(patch,.22,.64)
+walls=blend(mineralBody,srgb(112,92,67),weatherCavity*.68)
+out base_color=walls
+out height=h
+out roughness=clamp(.82+(fine-.5)*.13+(micro-.5)*.06+pit*.08,.66,.97)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0035,$surface.scale)

@@ -1,0 +1,30 @@
+# Original clean No.4 satin brushed stainless steel sheet.
+# 120mm repeat, one machining direction, fine discontinuous abrasion grooves
+# and subtle process bands; no corrosion, fingerprints or fabricated light gradients.
+matdesk 1
+graph SatinNo4Stainless(
+ seed: int=35 "Abrasion pattern",
+ brush: number 0..1=.79 "Directional brushing depth",
+ sheen: number 0..1=.52 "Satin polishing level",
+ steel: color=srgb(186,188,189) "Neutral metallic steel"
+)
+surface(width=.12,height=.12,depth=.00009)
+# All abrasion is horizontal in UV; fine grain appears as interrupted tracks of
+# varied lengths and widths. The material maps do not bake a directional highlight.
+hair=fractal($seed+1,17,680,octaves=5,roughness=.54)
+mid=fractal($seed+2,25,340,octaves=5,roughness=.65)
+faint=fractal($seed+3,6,165,octaves=4,roughness=.55)
+grain=fractal($seed+4,210,610,octaves=4,roughness=.60)
+faint_band=fractal($seed+5,6,37,octaves=4,roughness=.58)
+track=clamp(.5+(hair-.5)*.71+(mid-.5)*.24+(faint-.5)*.10,0,1)
+grooves=smoothstep(.54-track,.02,.25)
+scratch1=@Scratches(seed=$seed+6,count=1024,length=.20,spread=2,deep=.27)
+scratch2=@Scratches(seed=$seed+7,count=750,length=.072,spread=4,deep=.30)
+s=clamp(scratch1.mask*.47+scratch2.mask*.27,0,1)
+# Real abrasion changes local reflectance mainly through roughness and microsurface slope.
+out base_color=blend(blend(steel,srgb(164,167,169),grooves*.14*$brush+s*.13),srgb(203,205,205),smoothstep(track,.58,.83)*.12)
+out height=clamp(.53+(track-.5)*(.43*$brush)+(grain-.5)*.026-s*.24*$brush,0,1)
+out roughness=clamp(.54-$sheen*.16+(faint_band-.5)*.065+(track-.5)*.25*$brush+grooves*.07+s*.13,.24,.60)
+out metallic=1
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=1

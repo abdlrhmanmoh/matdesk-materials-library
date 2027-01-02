@@ -1,0 +1,81 @@
+# Original sanded solid oak end-grain paving blocks, warm natural oil finish.
+# 70mm staggered squares, perpendicular cut annual rings/medullary rays.
+matdesk 1
+graph EndGrainOakFloor(
+ seed:int=286 "Block distribution and growth rings",
+ contrast:number 0..1=.77 "Annual-ring contrast",
+ oak:color=srgb(163,118,78) "Natural oiled oak"
+)
+surface(width=.42,height=.42,depth=.0018)
+Y=v()*6
+row=floor(Y)
+X=fract(u()+modulo(row,2)/12)*6
+col=floor(X)
+id=row*6+col
+x=fract(X)-.5
+y=fract(Y)-.5
+block=random(id,1,$seed)
+# Most cross sections lie away from the pith, producing broad curved annual arcs.
+cx0=(random(id,2,$seed)-.5)*5.6
+cx=cx0+blend(-.7,.7,smoothstep(cx0,0,0))*(1-smoothstep(abs(cx0),.30,.75))
+cy=(random(id,3,$seed)-.5)*5.6
+lx=x-cx
+ly=y-cy
+sx=fract((x+.5)*.24+random(id,4,$seed)*4.8)
+sy=fract((y+.5)*.24+random(id,5,$seed)*5.1)
+j1=sample(fractal($seed+6,12,11,octaves=4,roughness=.61),sx,sy)-.5
+j2=sample(fractal($seed+7,11,12,octaves=4,roughness=.61),sx,sy)-.5
+dx=lx+j1*.024
+dy=ly+j2*.024
+r=sqrt(dx*dx+dy*dy)
+freq=15+random(id,8,$seed)*24
+# Vary ring widths slowly with growth; subtle local irregularity from same section.
+ringwarp=sample(fractal($seed+9,7,3,octaves=3,roughness=.49),fract(r*.19+block*2),.38)-.5
+phase=fract(r*freq+ringwarp*2.8+j1*.06+block*3.9)
+line=1-smoothstep(abs(phase-.065),.025,.090)
+bandw=.19+ringwarp*.15
+earlywood=1-smoothstep((phase-bandw)/.11,0,1)
+late=smoothstep(phase,.48,.92)
+# Approximate atan2 in turns without using unsupported trigonometric functions.
+ax=abs(lx)
+ay=abs(ly)
+t=min(ax,ay)/max(max(ax,ay),.0003)
+angle0=t*(.125+.043*(1-t))
+a=blend(angle0,.25-angle0,smoothstep(ay-ax,0,0))
+angle1=blend(.5-a,a,smoothstep(lx,0,0))
+angle=blend(1-angle1,angle1,smoothstep(ly,0,0))
+angle2=angle
+rayid=modulo(floor(angle2*175+.5),175)
+raywidth=.010+.017/max(.35,r)
+raydist=abs(fract(angle2*175+.5)-.5)
+raymask=(1-smoothstep((raydist-raywidth)/.035,0,1))*smoothstep(random(rayid,id,$seed+11),.43,.82)
+raywax=sample(fractal($seed+12,17,21,octaves=4,roughness=.64),sx,sy)
+rays=raymask*smoothstep(raywax,.19,.55)
+# Ring-porous hardwood: dense small vessel cross-sections in the earlywood band.
+pn=voronoi($seed+13,1024,output=near)
+pid=voronoi($seed+13,1024,output=shade)
+fine=fractal($seed+14,520,octaves=4,roughness=.70)
+micro=fractal($seed+15,980,octaves=3,roughness=.66)
+pore=(1-smoothstep(pn,.12,.37))*smoothstep(pid,.10,.50)*(.07+earlywood*.93)
+small=(1-smoothstep(pn,.08,.18))*smoothstep(pid,.60,.88)
+vessel=max(pore,small*.30)
+mottle=sample(fractal($seed+16,6,6,octaves=5,roughness=.62),sx,sy)
+# Slender tight joints, slightly softened sanded block edges.
+d=(.5-max(abs(x)+.0017*j1,abs(y)+.0017*j2))*.07
+chip=smoothstep(fine*.6+micro*.4,.77,.90)*.00020
+corner=smoothstep(min(abs(x),abs(y)),.455,.498)*.00036
+edge=d-.00043-chip-corner
+mask=smoothstep(edge,-.00012,.00018)
+rim=smoothstep(edge,0,.00051)
+tone=clamp(.50+(block-.5)*.58+(mottle-.5)*.23+(fine-.5)*.12+(micro-.5)*.09+(late-.5)*.13*$contrast-earlywood*.065*$contrast,0,1)
+wood=gradient_stops(tone,0,srgb(105,72,44),.5,oak,1,srgb(204,162,112))
+wood2=blend(blend(wood,srgb(95,64,40),vessel*.96*(.4+$contrast*.6)),srgb(195,157,109),rays*.42)
+joint=blend(srgb(59,43,30),srgb(92,70,46),fine*.37)
+out base_color=blend(joint,wood2,mask)
+woodH=.47+rim*.15+(block-.5)*.055+(fine-.5)*.027+(micro-.5)*.016-vessel*.035-earlywood*.004+rays*.004
+jointH=.15+(fine-.5)*.035
+out height=clamp(blend(jointH,woodH,mask),0,1)
+out roughness=blend(.91,clamp(.56+(fine-.5)*.10+vessel*.12+(block-.5)*.065,.46,.76),mask)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0023,$surface.scale)

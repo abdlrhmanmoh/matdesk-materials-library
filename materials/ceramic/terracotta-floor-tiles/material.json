@@ -1,0 +1,33 @@
+{
+  "id": "terracotta-floor-tiles",
+  "name": "Terracotta Floor Tiles",
+  "category": "ceramic",
+  "description": "Lightly weathered old-style unglazed square terracotta floor with subtle foot wear, fired clay color variation and pale lime joints. 200mm nominal pitch, measured relief 4.44mm; reasonably well-preserved rather than heavily aged salvage.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.8,
+    0.8
+  ],
+  "depth_m": 0.007,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "terracotta",
+    "ceramic",
+    "clay",
+    "floor",
+    "unglazed",
+    "old-style",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

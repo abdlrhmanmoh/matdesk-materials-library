@@ -1,0 +1,36 @@
+{
+  "id": "light-aged-brass",
+  "name": "Aged Brass",
+  "category": "metal",
+  "description": "Light burnished patinated brass with improved cool olive-gray, warm brown and copper chemical clouding, granular tide edges and fine directional scuffs. Actual relief 11.38\u00b5m, no separate lacquer coat or heavy historic oxidation claim.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.14,
+    0.14
+  ],
+  "depth_m": 6.5e-05,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "quick_sphere_preview": "quick-sphere.webp",
+  "tags": [
+    "metal",
+    "brass",
+    "patina",
+    "tarnish",
+    "burnished",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json",
+  "regression_id": "light-aged-brass@v2",
+  "revision": 2,
+  "quality_audit": "revised"
+}

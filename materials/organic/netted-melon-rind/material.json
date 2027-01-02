@@ -1,0 +1,34 @@
+{
+  "id": "netted-melon-rind",
+  "name": "Netted Melon Rind",
+  "category": "organic",
+  "description": "Original medium-thick corky reticulation of ripe netted muskmelon/cantaloupe: connected irregular tan healed ridges over muted olive-green rind with granular cork crest, softly varied widths and fine smaller branches. 80mm repeat, .885975mm actual relief. No fruit shape, flesh, stem or major longitudinal ribs.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.08,
+    0.08
+  ],
+  "depth_m": 0.0016,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "fruit_preview": "fruit-proof.webp",
+  "tags": [
+    "melon",
+    "cantaloupe",
+    "muskmelon",
+    "rind",
+    "cork",
+    "organic",
+    "pbr",
+    "tileable"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

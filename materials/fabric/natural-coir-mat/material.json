@@ -1,0 +1,32 @@
+{
+  "id": "natural-coir-mat",
+  "name": "Natural Coir Mat",
+  "category": "fabric",
+  "description": "Natural golden brown coconut fibre cut-pile entrance mat, dense short stiff bristle ends and occasional bent exposed fibres. 120mm repeat, 2.416mm encoded visible surface relief on typical 17mm mat product; not individual 3D bristle geometry or backing.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.12,
+    0.12
+  ],
+  "depth_m": 0.0085,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "coir",
+    "coconut",
+    "doormat",
+    "carpet",
+    "fiber",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

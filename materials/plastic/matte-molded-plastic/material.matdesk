@@ -1,0 +1,33 @@
+# Original fine etched mold texture for a black ABS-like opaque enclosure,
+# informed by published fine sand-finish measurements, not a proprietary texture copy.
+matdesk 1
+graph MatteMoldedPlastic(
+ seed:int=2041 "Random tool texture",
+ texture:number 0..1=.72 "Etched microtexture depth",
+ satin:number 0..1=.55 "Plastic surface finish",
+ base:color=srgb(44,43,42) "Opaque molded polymer"
+)
+surface(width=.018,height=.018,depth=.000038)
+# Irregular isotropic fine depressions and small rounded hills, roughly 100–250um spacing.
+macro=fractal($seed+1,11,13,octaves=3,roughness=.49)
+body=fractal($seed+2,82,89,octaves=3,roughness=.55)
+grain=fractal($seed+3,165,181,octaves=3,roughness=.65)
+micro=fractal($seed+4,530,570,octaves=3,roughness=.64)
+wx=fractal($seed+5,100,106,octaves=3,roughness=.57)-.5
+wy=fractal($seed+6,106,100,octaves=3,roughness=.57)-.5
+pd=warp(voronoi($seed+7,102,108,jitter=1,output=near),wx,wy,.0019)
+pk=warp(voronoi($seed+7,102,108,jitter=1,output=shade),wx,wy,.0019)
+radius=.18+.30*pk
+pits=(1-smoothstep(pd/max(radius,.01),.12,1.16))*(.32+.68*pk)
+sd=warp(voronoi($seed+8,218,226,jitter=1,output=near),wy,wx,.0007)
+sk=voronoi($seed+8,218,226,output=shade)
+small=(1-smoothstep(sd,.06,.47))*(.35+.65*sk)
+# Continuous random microprofile, softened rather than granular loose sand.
+raw=.51+((body-.5)*.60+(grain-.5)*.30+(micro-.5)*.080-pits*.30-small*.10)*$texture+(macro-.5)*.022
+out height=clamp(raw,0,1)
+# Injection-molded homogeneous pigment, almost no base-color pattern.
+out base_color=blend(base,srgb(48,47,46),clamp((macro-.5)*.15+(grain-.5)*.025+.035,0,.09))
+out roughness=clamp(.36+$satin*.26+$texture*.09+(grain-.5)*.035+(pk-.5)*.022,.31,.72)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.00017,$surface.scale)

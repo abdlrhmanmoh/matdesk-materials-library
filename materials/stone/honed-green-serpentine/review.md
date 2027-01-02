@@ -1,0 +1,7 @@
+# Honed Green Serpentine — independently reviewed
+
+2027-01-02 Cairo. Actual pre-authoring photo [faulted green serpentinite, Vermont Marble Exhibit](https://commons.wikimedia.org/wiki/File:Serpentinite_11.jpg) (white mineral veins there probably magnesite), actual [Verde Alpi supplier stone photos and calcite description](https://www.italiandesigncontract.com/utenti/italiandesigncontract_com/uploads/characteristics_verde_alpi_marble_6.pdf), and [honed/polished slab context](https://italian-marbles.com/stone/verde-alpi.html). Original generic pattern, not a scan or exact quarry/slab.
+
+V1 overly fluid, V2 swelling seams, V3 7.8 held (repetitive broad lenses and parallel fine fractures; host too cloud-like), V4–5 rebuilt angular topology, V6 8.0, V7 **8.2/10 PASS** independently preferred after actual native ground/detail/sphere review. Two angular fracture generations with abrupt per-block displacement, strongly sharpened 5–10mm equivalent interlocking green mineral ownership, rare late fine hairlines, filled mineral junctions without artificial height trenches. Remaining limitation: pale veins sometimes too uniformly bright and some fine needle-like crossings. Distinct from black breccia/soapstone; not exact geological specimen.
+
+1.60m square repeat, .00017m graph depth and 17.943µm actual relief. Six native 2048 outputs; 512 deterministic; seed and vein intensity change four varying maps; AO=1, metallic=0. Maximum seam ratio 1.24017; 2048 absolute edge means below interior p99 or constant equal; visual 2×2 continuous. No confirmed engine defect.

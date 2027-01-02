@@ -1,0 +1,56 @@
+# Original Portuguese-inspired small black basalt and cream limestone setts laid in two uneven flowing bands.
+# Pattern is a generic original decorative double-band design, not a reproduction of any named plaza.
+matdesk 1
+graph CalcadaPavement(
+ seed:int=188 "Setts and mineral variation",
+ wear:number 0..1=.55 "Foot-worn stone",
+ light:color=srgb(188,179,158) "Cream limestone",
+ dark:color=srgb(59,64,66) "Charcoal basalt"
+)
+surface(width=1.20,height=1.20,depth=.012)
+# Narrow hand-set stone courses gently follow original double curved bands. 26 courses, nominal 46mm setts.
+p=@Courses(seed=$seed,rows=26,columns=26,joint=.065,uneven=.98,wander=.68,outline=.48,round=.055)
+bend=(wave(1,0,phase=.11)-.5)*.155+(wave(2,0,phase=.31)-.5)*.035
+localX=(fractal($seed+21,9,11,octaves=2,roughness=.40)-.5)*.045+(fractal($seed+22,21,24,octaves=2,roughness=.45)-.5)*.004
+localY=(fractal($seed+23,11,14,octaves=2,roughness=.45)-.5)*.014
+xd=fract(u()+localX)
+yd=fract(v()+bend+localY)
+id=sample(p.id,xd,yd,resample=nearest)
+px=sample(p.px,xd,yd)
+py=sample(p.py,xd,yd)
+edge=sample(p.edge,xd,yd)
+row=floor(id/26)
+pattern=modulo(row,13)
+# Whole stone colors: a wider dark ribbon plus a narrower secondary ribbon, never a painted line through a stone.
+black=max(1-smoothstep(pattern,2.4,2.6),smoothstep(pattern,5.4,5.6)*(1-smoothstep(pattern,6.4,6.6)))
+body=@PieceFace(edge=edge,id=id,px=px,py=py,seed=$seed+1,weathered=$wear,bevel=.057,chips=.16,level=.21,tilt=.17,joint=.40,detail=80)
+r=random(id,2,$seed)
+ox=u()+random(id,3,$seed)
+oy=v()+random(id,4,$seed)
+cloud=sample(fractal($seed+2,32,octaves=4,roughness=.61),ox,oy)
+grain=fractal($seed+3,270,octaves=5,roughness=.67)
+mid=fractal($seed+4,98,octaves=4,roughness=.65)
+fine=fractal($seed+5,590,octaves=4,roughness=.65)
+# Split-face mineral detail, with individual small fractures and shallow worn crown.
+pitD=warp(voronoi($seed+6,190,output=near),fractal($seed+7,203,octaves=3)-.5,fractal($seed+8,187,octaves=3)-.5,.0014)
+pitK=voronoi($seed+6,190,output=shade)
+pits=(1-smoothstep(pitD+(fine-.5)*.12,.05,.27))*smoothstep(pitK,.79,.97)
+t=clamp(.50+(r-.5)*.49+(cloud-.5)*.21+(mid-.5)*.15+(grain-.5)*.13+(fine-.5)*.065,0,1)
+calTone=clamp(t+(cloud-.5)*.13+(mid-.5)*.07,0,1)
+lightStone=gradient_stops(calTone,0,srgb(139,129,109),.5,light,1,srgb(221,211,185))
+basaltTone=clamp(t+(grain-.5)*.24+(fine-.5)*.16+(mid-.5)*.08,0,1)
+darkStone=gradient_stops(basaltTone,0,srgb(24,29,31),.5,dark,1,srgb(108,111,111))
+base=blend(lightStone,darkStone,black)
+b=blend(base,blend(srgb(122,114,98),srgb(43,47,47),black),pits*.25)
+# Compact gray-brown sand between hand-set stones; no thick mortar bevel.
+sand=fractal($seed+9,380,octaves=4,roughness=.72)
+sand2=voronoi($seed+10,540,output=shade)
+soil=gradient_stops(clamp(.50+(sand-.5)*.38+(sand2-.5)*.27,0,1),0,srgb(68,62,54),.5,srgb(107,99,85),1,srgb(153,141,120))
+face=blur(body.mask,.00065)
+relief=blur(blend(.37,body.height,body.mask),.00065)
+out base_color=blend(soil,b,face)
+out height=clamp(relief+blend((sand-.5)*.065+(sand2-.5)*.025,(cloud-.5)*.025+(mid-.5)*.027+(grain-.5)*(.016+.024*black)+(fine-.5)*(.010+.020*black)-pits*(.04+.035*black),face),0,1)
+out roughness=clamp(blend(.91+(sand-.5)*.065,.71+black*.09-$wear*.25+(grain-.5)*(.08+.055*black)+(mid-.5)*.07+pits*.08,face),.52,.98)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.009,$surface.scale)

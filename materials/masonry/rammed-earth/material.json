@@ -1,0 +1,32 @@
+{
+  "id": "rammed-earth",
+  "name": "Rammed Earth",
+  "category": "masonry",
+  "description": "Warm red-brown compacted earth with nine irregular soil lifts, mineral inclusions, local pores and optional subtle shutter seam. Original 1.2m repeat, 3.658mm total relief. Visual surface only.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    1.2,
+    1.2
+  ],
+  "depth_m": 0.008,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "earth",
+    "rammed-earth",
+    "masonry",
+    "soil",
+    "architectural",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

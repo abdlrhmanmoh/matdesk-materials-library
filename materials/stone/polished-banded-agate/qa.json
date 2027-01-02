@@ -1,0 +1,247 @@
+{
+  "parameter": "iron=.15",
+  "maps": {
+    "ao": {
+      "deterministic": true,
+      "seed_changes": false,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.0,
+        0.0
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "base_color": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        1.483668233243061,
+        0.9294437840748582
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "height": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        1.002627061395247,
+        0.969944670972426
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "metallic": {
+      "deterministic": true,
+      "seed_changes": false,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.0,
+        0.0
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "normal": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        1.0594142981389354,
+        1.015312432939589
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "roughness": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        1.0131239466152449,
+        0.9641468447345287
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "transmission": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        1.5896572166902851,
+        1.2789489651558437
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "transmission_range_raw": [
+    22.0,
+    65.0
+  ],
+  "actual_height_range_mm": 0.014996567741036415,
+  "2048_edge_mean_to_interior_ratio": {
+    "preview": [
+      0.8601328730583191,
+      1.357386589050293
+    ],
+    "normal": [
+      0.9925364255905151,
+      0.9995806813240051
+    ],
+    "ao": [
+      0.0,
+      0.0
+    ],
+    "base_color": [
+      0.8818031549453735,
+      1.4403672218322754
+    ],
+    "metallic": [
+      0.0,
+      0.0
+    ],
+    "roughness": [
+      0.9214795827865601,
+      0.9285833239555359
+    ],
+    "transmission": [
+      1.170333981513977,
+      1.4328536987304688
+    ],
+    "height": [
+      0.9840547442436218,
+      0.9674984812736511
+    ]
+  },
+  "controls": {
+    "transzero": {
+      "map": "transmission",
+      "min": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "default_mean": 49.52326202392578,
+      "average_absolute_pixel_difference": 49.52326202392578
+    },
+    "denlow": {
+      "map": "base_color",
+      "min": 74.0,
+      "max": 173.0,
+      "mean": 119.40282440185547,
+      "default_mean": 122.12764104207356,
+      "average_absolute_pixel_difference": 21.647711435953777
+    },
+    "polishlow": {
+      "map": "roughness",
+      "min": 89.0,
+      "max": 99.0,
+      "mean": 92.92903900146484,
+      "default_mean": 35.55779266357422,
+      "average_absolute_pixel_difference": 57.371246337890625
+    }
+  },
+  "native_2048_wrap_absolute_levels_vs_p99": {
+    "normal": [
+      [
+        0.3414713541666667,
+        2.0,
+        0.344039104482169
+      ],
+      [
+        0.3271484375,
+        2.0,
+        0.32728567466617814
+      ]
+    ],
+    "ao": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "base_color": [
+      [
+        0.75341796875,
+        8.0,
+        0.8544060763464827
+      ],
+      [
+        1.251953125,
+        8.0,
+        0.8691902402906693
+      ]
+    ],
+    "metallic": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "roughness": [
+      [
+        0.36328125,
+        1.0,
+        0.3942368977467025
+      ],
+      [
+        0.3447265625,
+        1.0,
+        0.3712392563812897
+      ]
+    ],
+    "transmission": [
+      [
+        0.13330078125,
+        1.0,
+        0.11389977138800685
+      ],
+      [
+        0.166015625,
+        1.0,
+        0.1158636304653151
+      ]
+    ],
+    "height": [
+      [
+        193.36474609375,
+        639.0,
+        196.4979416810424
+      ],
+      [
+        180.36767578125,
+        607.0,
+        186.42683151983084
+      ]
+    ]
+  }
+}

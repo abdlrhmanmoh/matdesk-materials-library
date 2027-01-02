@@ -1,0 +1,33 @@
+{
+  "id": "banded-gneiss",
+  "name": "Banded Gneiss",
+  "category": "stone",
+  "description": "Original rough metamorphic gneiss with irregular folded pale quartz/feldspar and dark granular biotite-rich bands, interlocking angular 1\u20133mm minerals. 250mm repeat, .621mm relief. Visual lithology, not optical mineralogy or bulk geometry.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.25,
+    0.25
+  ],
+  "depth_m": 0.0035,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "gneiss",
+    "stone",
+    "metamorphic",
+    "banded",
+    "quartz",
+    "biotite",
+    "pbr",
+    "tileable"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

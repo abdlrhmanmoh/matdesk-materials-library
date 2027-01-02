@@ -1,0 +1,73 @@
+# Original weathered narrow softwood boarding covered in old white paint.
+matdesk 1
+graph PeelingWhiteWood(
+ seed:int=2066 "Board wear layout",
+ wear:number 0..1=.65 "Coating damage",
+ paint:color=srgb(207,205,196) "Aged white paint",
+ staining:number 0..1=.52 "Fixing rust and dirt"
+)
+surface(width=.72,height=.90,depth=.005)
+# Six 120mm boards, 450mm fixing pitch, very shallow seam/face relief.
+drift=fractal($seed+1,14,7,octaves=4,roughness=.62)-.5
+bc=fract(u()+.041+drift*.0025)*6
+board=floor(bc)
+bx=fract(bc)-.5
+boardTone=random(board,8,$seed)
+distance=(.5-abs(bx))*.12
+boardmask=smoothstep(distance,.00075,.0026)
+# Grain and longitudinal checks follow the board length and vary continuously.
+warpX=fractal($seed+2,18,9,octaves=4,roughness=.62)-.5
+warpY=fractal($seed+3,12,11,octaves=3,roughness=.64)-.5
+wood=@SplitWood(seed=$seed+7,knots=6,knot_size=.14,splits=.52,torn=.35,wander=.44)
+grain=warp(fractal($seed+4,295,18,octaves=5,roughness=.64),warpX,warpY,.012)
+fine=warp(fractal($seed+5,710,43,octaves=4,roughness=.68),warpX,warpY,.007)
+long=warp(fractal($seed+6,82,7,octaves=4,roughness=.66),warpX,warpY,.018)
+micro=fractal($seed+8,650,780,octaves=4,roughness=.71)
+cloud=fractal($seed+9,12,15,octaves=4,roughness=.64)
+streak=warp(fractal($seed+10,33,6,octaves=4,roughness=.66),warpX,warpY,.012)
+edgeWear=(1-smoothstep(distance,.002,.018))*smoothstep(streak*.52+cloud*.48,.36,.75)
+# Localised painted-film adhesion failure elongated along timber movement.
+peel=@Peeling(seed=$seed+11,scale=8,amount=.43,flake=.88,curl=.32)
+narrowPeel=sample(peel.bare,fract(u()*2+warpX*.004),v())
+rim=sample(peel.rim,fract(u()*2+warpX*.004),v())
+field=clamp(streak*.33+long*.30+cloud*.19+grain*.18+(boardTone-.5)*.23+edgeWear*.24,0,1)
+longCheck=warp(fractal($seed+18,110,4,octaves=4,roughness=.59),warpX,warpY,.007)
+longMask=smoothstep(longCheck,.57,.69)*smoothstep(streak*.6+cloud*.4,.33,.61)
+broad=smoothstep(field+($wear-.5)*.15,.60,.74)
+grainSplit=wood.split*.60+smoothstep(grain,.69,.84)*smoothstep(long*.55+cloud*.45,.43,.67)
+flake=max(narrowPeel*smoothstep(field,.43,.68)*$wear*1.52,broad*.76)
+thin=smoothstep(grainSplit*$wear+edgeWear*.40,.24,.48)
+bare=smoothstep(max(flake,max(thin,longMask*$wear*1.46)),.32,.57)
+lip=clamp((blur(bare,.0015)-bare)*2.7+rim*.14*(1-bare),0,.6)
+# Narrow grain damage stays visible under paint where wood has weathered and shrunk.
+pore=clamp(wood.split*.65+smoothstep(grain,.66,.88)*.26,0,.8)
+woodTone=clamp(.49+(grain-.5)*.88+(fine-.5)*.52+(wood.fiber-.5)*.55+(long-.5)*.24+(micro-.5)*.10,0,1)
+rawColor=gradient_stops(woodTone,0,srgb(68,63,56),.42,srgb(124,115,103),.72,srgb(161,151,135),1,srgb(189,178,157))
+woodFissure=smoothstep(grain*.60+fine*.25+wood.fiber*.15,.53,.69)
+rawwood=blend(rawColor,srgb(47,44,40),clamp(pore*.82+woodFissure*.58,0,.85))
+# Small weathered corroded fastener heads sunk slightly into the boards.
+ny=fract(v()*2+.24+(boardTone-.5)*.012)-.5
+nx=bx+(.095+(random(board,19,$seed)-.5)*.045)
+r=sqrt((nx*.12)*(nx*.12)+(ny*.45)*(ny*.45))
+nail=1-smoothstep(r,.0016,.0025)
+halo=(1-smoothstep(r,.0025,.010))*$staining*(.75+cloud*.25)
+dust=clamp(smoothstep(cloud*.45+micro*.24+grain*.31,.47,.70)*$staining*.83+edgeWear*.24+pore*.19,0,.75)
+coattone=clamp(.5+(boardTone-.5)*.18+(cloud-.5)*.13+(grain-.5)*.075+(micro-.5)*.075,0,1)
+coat=gradient_stops(coattone,0,srgb(152,149,139),.5,paint,1,srgb(229,227,215))
+damp=fractal($seed+15,17,23,octaves=4,roughness=.62)
+speck=fractal($seed+16,330,360,octaves=4,roughness=.75)
+spot=smoothstep(speck,.67,.83)*smoothstep(damp,.43,.70)*$staining
+dirt=blend(coat,srgb(127,123,105),dust+spot*.65)
+dirty=blend(dirt,srgb(62,61,54),spot*.35)
+oxid=blend(srgb(134,78,39),srgb(54,40,31),nail*.86)
+faceBase=blend(dirty,rawwood,bare)
+face=blend(faceBase,oxid,clamp(halo+nail*.95,0,.95))
+out base_color=blend(srgb(58,53,48),face,boardmask)
+rawH=.56+(grain-.5)*.19+(fine-.5)*.09+(wood.height-.5)*.07-pore*.085-woodFissure*.042+(boardTone-.5)*.04
+paintH=.56+(rawH-.56)*.60+.048+(micro-.5)*.009+lip*(.05+long*.095)
+faceH=blend(paintH,rawH,bare)-nail*.020
+out height=clamp(blend(.12+(micro-.5)*.012,faceH,boardmask),0,1)
+out roughness=blend(.72+(grain-.5)*.07+dust*.13,.88+(fine-.5)*.07,bare)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.005,$surface.scale)

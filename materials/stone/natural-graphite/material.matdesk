@@ -1,0 +1,131 @@
+# Original massive natural vein graphite; overlapping lamellar cleavage planes.
+matdesk 1
+graph NaturalGraphite(
+ seed:int=508 "Crystal and cleavage domains",
+ cleavage:number 0..1=.82 "Lamellar fracture relief",
+ crystalline:number 0..1=.76 "Exposed crystalline plate coverage",
+ luster:number 0..1=.78 "Effective submetallic sheen"
+)
+surface(width=.12,height=.12,depth=.0058)
+# Broad massive graphite has oriented lamellar domains with local kinks,
+# not uniformly aligned machining lines or quartz-bearing slate.
+wx=fractal($seed+1,4,4,octaves=3,roughness=.54)-.5
+wy=fractal($seed+2,5,5,octaves=3,roughness=.55)-.5
+zone=fractal($seed+3,6,7,octaves=4,roughness=.55)
+crumple=fractal($seed+4,18,23,octaves=4,roughness=.59)
+flowX=u()+wx*.040+wy*.025
+flowY=v()+wy*.040-wx*.030
+hostFacet=sample(voronoi($seed+5,18,39,jitter=1,output=facet),flowX,flowY,resample=bilinear)
+hostID=sample(voronoi($seed+5,18,39,jitter=1,output=shade),flowX,flowY,resample=nearest)
+hostBorder=sample(voronoi($seed+5,18,39,jitter=1,output=border),flowX,flowY,resample=bilinear)
+f1=sample(fractal($seed+6,27,152,octaves=3,roughness=.58),flowX,flowY,resample=bilinear)
+f2=sample(fractal($seed+7,150,215,octaves=3,roughness=.64),flowX,flowY,resample=bilinear)
+mic=fractal($seed+8,430,480,octaves=3,roughness=.64)
+# Angular thin plate cross sections: asymmetric tapered split planes, occasional broad faces.
+x=u()-.5
+y=v()-.5
+pN=fractal($seed+9,7,8,octaves=3,roughness=.55)-.5
+px=x+pN*.035
+py=y+(fractal($seed+10,6,7,octaves=3,roughness=.55)-.5)*.035
+s1=min(.47-abs(px),.10-abs(py+.12*px),.38-px*.67-py*.82,.39+px*.72+py*.74)
+s2=min(.44-abs(px),.16-abs(py-px*.14),.33-px*.70+py*.83,.31+px*.66-py*.73)
+s3=min(.46-abs(px),.09-abs(py+px*.06),.35-px*.72-py*.69,.36+px*.66+py*.80)
+s4=min(.43-abs(px),.29-abs(py-.04*px),.32-px*.63-py*.74,.34+px*.72-py*.61,.38+px*.53+py*.84)
+s5=min(.45-abs(px),.105-abs(py-px*.23),.34-px*.76+py*.58,.33+px*.60-py*.66)
+s6=min(.44-abs(px),.21-abs(py+px*.11),.31-px*.75-py*.68,.32+px*.73+py*.68,.33-px*.58+py*.82)
+m1=smoothstep(s1,-.008,.015)
+m2=smoothstep(s2,-.008,.015)*(1-smoothstep(.10-abs(px-.29)-abs(py+.12),-.005,.011))
+m3=smoothstep(s3,-.006,.012)
+m4=smoothstep(s4,-.009,.018)*(1-smoothstep(.11-abs(px+.25)-abs(py-.22),-.006,.012))
+m5=smoothstep(s5,-.008,.014)
+m6=smoothstep(s6,-.007,.017)
+# Slightly tilted cleavage plane, thin split/offset steps internal to a few faces.
+step1=smoothstep(.065-abs(py+.10*px-.017),-.002,.006)
+step2=smoothstep(.081-abs(py-.13*px+.014),-.002,.007)
+step3=smoothstep(.038-abs(py+.07*px+.022),-.002,.005)
+step4=smoothstep(.115-abs(py-.07*px-.035),-.002,.008)
+step5=smoothstep(.055-abs(py-.21*px+.016),-.002,.006)
+step6=smoothstep(.076-abs(py+.09*px-.025),-.002,.007)
+h1=.43+px*.12+py*.30+step1*.052+smoothstep(py+.10*px,-.073,-.064)*.035-smoothstep(py+.13*px,.038,.047)*.025
+h2=.46-px*.21+py*.24+step2*.056-smoothstep(py-.19*px,-.075,-.062)*.032+smoothstep(py-.12*px,.076,.083)*.030
+h3=.42+px*.16-py*.30+step3*.036+smoothstep(py+.09*px,-.049,-.039)*.035
+h4=.48-px*.19-py*.30+step4*.045+smoothstep(py-.10*px,-.11,-.099)*.042-smoothstep(py-.05*px,.16,.17)*.028
+h5=.44+px*.15+py*.27+step5*.050+smoothstep(py-.22*px,-.043,-.032)*.025
+h6=.46-px*.16+py*.32+step6*.040-smoothstep(py+.12*px,-.095,-.084)*.040
+# Broad crystalline cleavage fields. Local plate orientations vary; multiple sizes intermingle.
+bL=scatter_layout($seed+11,135,.10,.38,65,density=clamp(.78+zone*.31,0,1)*$crystalline)
+bH=splatter(bL,0,h1,m1,h2,m2,h3,m3,h4,m4,h5,m5,h6,m6,resample=area,blend=max,vary=.52)
+bM=splatter(bL,0,1,m1,1,m2,1,m3,1,m4,1,m5,1,m6,resample=area,blend=max)
+bI=stamp_tops(bL,h1,m1,h2,m2,h3,m3,h4,m4,h5,m5,h6,m6,resample=area,vary=.52)
+bT=region_random(bI,$seed+12)
+# Smaller cleavage fragments cluster along boundaries and among large plate groups.
+mL=scatter_layout($seed+13,1050,.040,.17,65,density=clamp(.56+zone*.35+crumple*.12,0,1)*$crystalline)
+mH=splatter(mL,0,h1,m1,h2,m2,h3,m3,h4,m4,h5,m5,h6,m6,resample=area,blend=max,vary=.43)
+mM=splatter(mL,0,1,m1,1,m2,1,m3,1,m4,1,m5,1,m6,resample=area,blend=max)
+mI=stamp_tops(mL,h1,m1,h2,m2,h3,m3,h4,m4,h5,m5,h6,m6,resample=area,vary=.43)
+mT=region_random(mI,$seed+14)
+# Dense small graphite cleavage particles, packed into the surface, not scattered gravel.
+fL=scatter_layout($seed+15,7000,.006,.035,80,density=clamp(.45+crumple*.44+zone*.10,0,1)*$crystalline)
+fH=splatter(fL,0,h1,m1,h2,m2,h3,m3,h4,m4,h5,m5,h6,m6,resample=area,blend=max,vary=.30)
+fM=splatter(fL,0,1,m1,1,m2,1,m3,1,m4,1,m5,1,m6,resample=area,blend=max)
+fI=stamp_tops(fL,h1,m1,h2,m2,h3,m3,h4,m4,h5,m5,h6,m6,resample=area,vary=.30)
+fT=region_random(fI,$seed+16)
+# Short, narrow lamellar cleavage stacks: exposed edges terminate at fractured local domains.
+la1=smoothstep(min(.47-abs(px),.036-abs(py+.12*px),.39-px*.74-py*.63),-.005,.009)
+la2=smoothstep(min(.44-abs(px),.045-abs(py-.16*px),.36+px*.74-py*.60),-.005,.009)
+la3=smoothstep(min(.46-abs(px),.027-abs(py+.06*px),.36-px*.70+py*.71),-.004,.008)
+la4=smoothstep(min(.42-abs(px),.059-abs(py-.20*px),.33+px*.78+py*.51),-.006,.010)
+lh1=.32+px*.10+py*.4
+lh2=.35-px*.09+py*.5
+lh3=.33+px*.13-py*.4
+lh4=.34-px*.10-py*.5
+laL=scatter_layout($seed+30,610,.045,.17,44,density=smoothstep(crumple*.64+zone*.36,.28,.71)*$crystalline)
+laM=splatter(laL,0,1,la1,1,la2,1,la3,1,la4,resample=area,blend=max)
+laH=splatter(laL,0,lh1,la1,lh2,la2,lh3,la3,lh4,la4,resample=area,blend=max,vary=.24)
+# Thin lamellar break fronts in the compact underlying mass.
+fol=sample(fractal($seed+18,9,70,octaves=3,roughness=.56),flowX,flowY,resample=bilinear)
+fol2=sample(fractal($seed+19,14,130,octaves=2,roughness=.61),flowX,flowY,resample=bilinear)
+slip=smoothstep(fol,.36,.61)*smoothstep(zone,.25,.70)
+slipFine=smoothstep(fol2,.43,.62)*smoothstep(zone,.22,.66)
+# The dark lead-gray appearance is mainly reflectance, not painted black crevices.
+hostTone=clamp(.5+(hostID-.5)*.27+(zone-.5)*.22+(f1-.5)*.25+(f2-.5)*.21,0,1)
+host=gradient_stops(hostTone,0,srgb(35,36,39),.25,srgb(53,55,58),.5,srgb(78,79,83),.75,srgb(101,102,105),1,srgb(129,129,131))
+bColor=gradient_stops(bT,0,srgb(57,59,62),.23,srgb(72,74,77),.5,srgb(87,89,92),.77,srgb(105,107,111),1,srgb(126,128,131))
+mColor=gradient_stops(mT,0,srgb(50,52,56),.25,srgb(68,72,75),.5,srgb(92,95,99),.75,srgb(118,121,124),1,srgb(139,141,144))
+fColor=gradient_stops(fT,0,srgb(42,44,47),.25,srgb(61,64,68),.5,srgb(81,85,89),.75,srgb(106,109,113),1,srgb(132,135,138))
+# Large plates partly expose smooth surfaces while some are broken/covered by small flakes.
+ordered=smoothstep(zone*.66+crumple*.34,.31,.67)
+bVisible=bM*(.45+.55*ordered)
+mVisible=mM*(1-bVisible*.58)
+fVisible=fM*(1-bVisible*.80)*(1-mVisible*.49)
+c0=blend(blend(host,bColor,bVisible*.72),mColor,mVisible*.52)
+c1=blend(c0,fColor,fVisible*.62)
+lamVisible=laM*(1-bVisible*.78)
+c2=blend(c1,srgb(113,115,119),lamVisible*.21)
+out base_color=blend(c2,srgb(61,63,66),smoothstep(f2*.68+mic*.32,.63,.86)*.16)
+# Actual height is shallow compared with lateral plate lengths; abrupt basal planes
+# have smooth facets, crushed margins are rough. Whole specimen bulk shape is not authored.
+bRelief=(bH-.17*bM)*.60
+mRelief=(mH-.15*mM)*.31
+fRelief=(fH-.12*fM)*.12
+baseH=.29+hostFacet*.19+(zone-.5)*.14+(crumple-.5)*.08+slip*.085+slipFine*.048
+# Exposed cleavage faces overwrite the underlying crumpled fabric rather than inheriting it.
+planeH=.25+bH*.66
+mediumH=.28+mH*.56
+baseWithMid=blend(baseH,mediumH,mM*.78)
+cleavH=blend(baseWithMid,planeH,bVisible*.90)
+# Fine shallow basal micro-cleavage follows the shape-local plate orientation.
+plateStr=fractal($seed+27,5,42,octaves=2,roughness=.56)
+plateLine=splatter(bL,0,plateStr,m1,plateStr,m2,plateStr,m3,plateStr,m4,plateStr,m5,plateStr,m6,resample=area,blend=max,vary=.12)
+out height=clamp(.28+(cleavH-.28)*$cleavage+fRelief*(1-bVisible*.84)+laH*.17*(1-bVisible*.75)+plateLine*.023*bM+(f1-.5)*.037*(1-bVisible*.83)+(f2-.5)*.025*(1-bVisible*.55)+(mic-.5)*.012,0,1)
+roughHost=.67-$luster*.18+(f2-.5)*.105
+roughB=.43-$luster*.23+(bT-.5)*.14+(f2-.5)*.043
+roughM=.54-$luster*.25+(mT-.5)*.13
+roughF=.61-$luster*.20+(fT-.5)*.13
+roughCleav=blend(blend(blend(roughHost,roughB,bVisible*.94),roughM,mVisible*.85),roughF,fVisible*.78)
+out roughness=clamp(blend(roughCleav,.29+(f2-.5)*.06,lamVisible*.65),.15,.71)
+# Effective approximation for absorbing electrically conductive nonmetallic graphite.
+# Metallic parameter is a PBR optical approximation, not chemical metal content.
+out metallic=clamp(blend(blend(blend(.40+$luster*.23,.62+$luster*.32,bVisible),.53+$luster*.28,max(mVisible,fVisible*.75)),.60+$luster*.31,lamVisible*.70),0,1)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0035,$surface.scale)

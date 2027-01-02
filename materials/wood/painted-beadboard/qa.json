@@ -1,0 +1,186 @@
+{
+  "parameter": "bead_depth=.3",
+  "maps": {
+    "ao": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        4.73168373730526,
+        1.1184810179718188
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "base_color": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        3.3443978028778676,
+        1.3743501488904302
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "height": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.808330090185994,
+        1.0282341013077034
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "metallic": {
+      "deterministic": true,
+      "seed_changes": false,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.0,
+        0.0
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "normal": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        3.8732396763313357,
+        0.9929333098338196
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "roughness": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        1.3576775469192364,
+        0.9664560158921167
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "physical_relief_mm": 2.2030609597924773,
+  "seam_steps": {
+    "512": {
+      "base_color": {
+        "outer_x_abs_step": 0.4713541666666667,
+        "interior_x_joint_abs_steps": [
+          0.4095052083333333,
+          0.9186197916666666,
+          0.4069010416666667,
+          0.14973958333333334,
+          0.111328125,
+          0.3391927083333333,
+          0.5397135416666666
+        ]
+      },
+      "normal": {
+        "outer_x_abs_step": 16.770833333333332,
+        "interior_x_joint_abs_steps": [
+          16.554036458333332,
+          16.694661458333332,
+          16.824869791666668,
+          17.3828125,
+          17.32421875,
+          17.060546875,
+          17.173828125
+        ]
+      },
+      "ao": {
+        "outer_x_abs_step": 14.806640625,
+        "interior_x_joint_abs_steps": [
+          14.576171875,
+          15.171875,
+          15.13671875,
+          15.572265625,
+          15.640625,
+          15.302734375,
+          15.0703125
+        ]
+      },
+      "height": {
+        "outer_x_abs_step": 961.689453125,
+        "interior_x_joint_abs_steps": [
+          969.322265625,
+          439.2734375,
+          966.126953125,
+          1081.466796875,
+          1077.93359375,
+          987.47265625,
+          1361.919921875
+        ]
+      }
+    },
+    "2048": {
+      "base_color": {
+        "outer_x_abs_step": 0.12955729166666666,
+        "interior_x_joint_abs_steps": [
+          0.038411458333333336,
+          0.52001953125,
+          0.47900390625,
+          0.029622395833333332,
+          0.007161458333333333,
+          0.015625,
+          0.054850260416666664
+        ]
+      },
+      "normal": {
+        "outer_x_abs_step": 4.506510416666667,
+        "interior_x_joint_abs_steps": [
+          4.806640625,
+          4.813639322916667,
+          4.6728515625,
+          5.12939453125,
+          5.053873697916667,
+          4.699544270833333,
+          4.986165364583333
+        ]
+      },
+      "ao": {
+        "outer_x_abs_step": 3.17919921875,
+        "interior_x_joint_abs_steps": [
+          3.30419921875,
+          6.6435546875,
+          2.99609375,
+          3.400390625,
+          3.48193359375,
+          3.453125,
+          2.75732421875
+        ]
+      },
+      "height": {
+        "outer_x_abs_step": 201.49658203125,
+        "interior_x_joint_abs_steps": [
+          172.6640625,
+          461.62939453125,
+          310.45361328125,
+          242.3017578125,
+          220.56201171875,
+          151.29931640625,
+          497.109375
+        ]
+      }
+    }
+  }
+}

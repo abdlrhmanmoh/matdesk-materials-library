@@ -1,0 +1,7 @@
+# Diamond Quilted Fabric — independently reviewed
+
+2027-01-02 Cairo. Actual photographed grey and black stitched polyester fabric on realistic padded backing from [Fabric UK manufacturer swatches](https://www.fabricuk.com/fabrics/519-quilted-fabric-diamond-design.html) and published examples of 35mm quilt diamonds from [EU Fabrics](https://www.eufabrics.com/22-quilted-fabrics). Original generic geometric fabric and yarn/loft fields; no photo pixels sampled.
+
+V1 independent 8.1; V2 **8.2/10 PASS**, preferred: quieter gloss, asymmetric small differences in inflation and corner puckering. Actual native ground and detail confirm light padding, coherent seam depression, fine machine stitches and continuous woven face. A few stitches have slightly rectangular ends, credible machine regularity. Reference drape/wadding thickness is mesh geometry, not a texture claim.
+
+35mm nominal seam pitch, 2.5mm stitch spacing, 197.990mm repeat, 3.183mm actual range; 540 yarn repeats per axis, short thread bridges and recessed thread punctures. Six native 2048 maps, deterministic 512 outputs; seed changes five variable maps, loft changes height/normal/AO only; maximum 512 seam ratio 0.921, all 2048 wrap means below interior 99th percentile (metal constant zero); 2×2 visual clean. No confirmed engine defect. Native Cloth repeats limited to 256; explicit periodic high-frequency twill used here for 540 repeats, possible high-frequency cloth authoring convenience if antialiasing maintained.

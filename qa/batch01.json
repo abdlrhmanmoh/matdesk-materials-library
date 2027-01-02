@@ -1,0 +1,1622 @@
+[
+  {
+    "id": "hammered-bronze",
+    "status": "pass",
+    "duration_s": 4.36,
+    "maps": {
+      "base_color": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          [
+            155,
+            197
+          ],
+          [
+            112,
+            156
+          ],
+          [
+            61,
+            98
+          ]
+        ],
+        "mode": "RGB"
+      },
+      "roughness": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          64,
+          144
+        ],
+        "mode": "L"
+      },
+      "metallic": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          190,
+          255
+        ],
+        "mode": "L"
+      },
+      "height": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          26494,
+          47938
+        ],
+        "mode": "I;16"
+      },
+      "normal": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          [
+            109,
+            146
+          ],
+          [
+            106,
+            148
+          ],
+          [
+            253,
+            255
+          ]
+        ],
+        "mode": "RGB"
+      },
+      "ao": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          253,
+          255
+        ],
+        "mode": "L"
+      }
+    },
+    "parameters": [
+      {
+        "name": "seed",
+        "type": "integer",
+        "min": null,
+        "exclusive_min": false,
+        "max": null,
+        "exclusive_max": false,
+        "default": "17",
+        "description": "Variation"
+      },
+      {
+        "name": "hammer",
+        "type": "number",
+        "min": 0,
+        "exclusive_min": false,
+        "max": 1,
+        "exclusive_max": false,
+        "default": ".66",
+        "description": "Hammer depth"
+      },
+      {
+        "name": "tarnish",
+        "type": "number",
+        "min": 0,
+        "exclusive_min": false,
+        "max": 1,
+        "exclusive_max": false,
+        "default": ".34",
+        "description": "Oxide on the surface"
+      },
+      {
+        "name": "metal",
+        "type": "color",
+        "min": null,
+        "exclusive_min": false,
+        "max": null,
+        "exclusive_max": false,
+        "default": "srgb(181,132,72)",
+        "description": "Bronze"
+      }
+    ]
+  },
+  {
+    "id": "verdigris-copper",
+    "status": "pass",
+    "duration_s": 3.46,
+    "maps": {
+      "base_color": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          [
+            33,
+            197
+          ],
+          [
+            59,
+            206
+          ],
+          [
+            43,
+            177
+          ]
+        ],
+        "mode": "RGB"
+      },
+      "roughness": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          79,
+          239
+        ],
+        "mode": "L"
+      },
+      "metallic": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          0,
+          255
+        ],
+        "mode": "L"
+      },
+      "height": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          21311,
+          47365
+        ],
+        "mode": "I;16"
+      },
+      "normal": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          [
+            84,
+            165
+          ],
+          [
+            85,
+            165
+          ],
+          [
+            247,
+            255
+          ]
+        ],
+        "mode": "RGB"
+      },
+      "ao": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          237,
+          255
+        ],
+        "mode": "L"
+      }
+    },
+    "parameters": [
+      {
+        "name": "seed",
+        "type": "integer",
+        "min": null,
+        "exclusive_min": false,
+        "max": null,
+        "exclusive_max": false,
+        "default": "17",
+        "description": "Variation"
+      },
+      {
+        "name": "oxidation",
+        "type": "number",
+        "min": 0,
+        "exclusive_min": false,
+        "max": 1,
+        "exclusive_max": false,
+        "default": ".68",
+        "description": "Coverage of verdigris"
+      },
+      {
+        "name": "crystal",
+        "type": "number",
+        "min": 0,
+        "exclusive_min": false,
+        "max": 1,
+        "exclusive_max": false,
+        "default": ".6",
+        "description": "Mineral granularity"
+      },
+      {
+        "name": "copper",
+        "type": "color",
+        "min": null,
+        "exclusive_min": false,
+        "max": null,
+        "exclusive_max": false,
+        "default": "srgb(198,117,72)",
+        "description": "Exposed copper"
+      }
+    ]
+  },
+  {
+    "id": "honed-travertine",
+    "status": "pass",
+    "duration_s": 2.9,
+    "maps": {
+      "base_color": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          [
+            124,
+            219
+          ],
+          [
+            103,
+            199
+          ],
+          [
+            77,
+            168
+          ]
+        ],
+        "mode": "RGB"
+      },
+      "roughness": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          98,
+          237
+        ],
+        "mode": "L"
+      },
+      "metallic": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          0,
+          0
+        ],
+        "mode": "L"
+      },
+      "height": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          6697,
+          49592
+        ],
+        "mode": "I;16"
+      },
+      "normal": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          [
+            65,
+            189
+          ],
+          [
+            34,
+            221
+          ],
+          [
+            214,
+            255
+          ]
+        ],
+        "mode": "RGB"
+      },
+      "ao": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          140,
+          255
+        ],
+        "mode": "L"
+      }
+    },
+    "parameters": [
+      {
+        "name": "seed",
+        "type": "integer",
+        "min": null,
+        "exclusive_min": false,
+        "max": null,
+        "exclusive_max": false,
+        "default": "17",
+        "description": "Variation"
+      },
+      {
+        "name": "pores",
+        "type": "number",
+        "min": 0,
+        "exclusive_min": false,
+        "max": 1,
+        "exclusive_max": false,
+        "default": ".68",
+        "description": "Open vugs"
+      },
+      {
+        "name": "strata",
+        "type": "number",
+        "min": 0,
+        "exclusive_min": false,
+        "max": 1,
+        "exclusive_max": false,
+        "default": ".58",
+        "description": "Sedimentary bands"
+      },
+      {
+        "name": "stone",
+        "type": "color",
+        "min": null,
+        "exclusive_min": false,
+        "max": null,
+        "exclusive_max": false,
+        "default": "srgb(207,184,150)",
+        "description": "Warm limestone"
+      }
+    ]
+  },
+  {
+    "id": "salt-eroded-sandstone",
+    "status": "pass",
+    "duration_s": 3.56,
+    "maps": {
+      "base_color": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          [
+            153,
+            213
+          ],
+          [
+            116,
+            191
+          ],
+          [
+            71,
+            157
+          ]
+        ],
+        "mode": "RGB"
+      },
+      "roughness": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          193,
+          242
+        ],
+        "mode": "L"
+      },
+      "metallic": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          0,
+          0
+        ],
+        "mode": "L"
+      },
+      "height": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          2167,
+          51451
+        ],
+        "mode": "I;16"
+      },
+      "normal": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          [
+            1,
+            253
+          ],
+          [
+            1,
+            252
+          ],
+          [
+            141,
+            255
+          ]
+        ],
+        "mode": "RGB"
+      },
+      "ao": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          47,
+          255
+        ],
+        "mode": "L"
+      }
+    },
+    "parameters": [
+      {
+        "name": "seed",
+        "type": "integer",
+        "min": null,
+        "exclusive_min": false,
+        "max": null,
+        "exclusive_max": false,
+        "default": "17",
+        "description": "Variation"
+      },
+      {
+        "name": "erosion",
+        "type": "number",
+        "min": 0,
+        "exclusive_min": false,
+        "max": 1,
+        "exclusive_max": false,
+        "default": ".77",
+        "description": "Cavity depth"
+      },
+      {
+        "name": "scale_buildup",
+        "type": "number",
+        "min": 0,
+        "exclusive_min": false,
+        "max": 1,
+        "exclusive_max": false,
+        "default": ".45",
+        "description": "Salt crust"
+      },
+      {
+        "name": "sand",
+        "type": "color",
+        "min": null,
+        "exclusive_min": false,
+        "max": null,
+        "exclusive_max": false,
+        "default": "srgb(189,142,83)",
+        "description": "Sandstone"
+      }
+    ]
+  },
+  {
+    "id": "fish-scale-ceramic",
+    "status": "pass",
+    "duration_s": 2.4,
+    "maps": {
+      "base_color": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          [
+            40,
+            127
+          ],
+          [
+            102,
+            120
+          ],
+          [
+            90,
+            108
+          ]
+        ],
+        "mode": "RGB"
+      },
+      "roughness": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          36,
+          172
+        ],
+        "mode": "L"
+      },
+      "metallic": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          0,
+          0
+        ],
+        "mode": "L"
+      },
+      "height": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          4442,
+          54103
+        ],
+        "mode": "I;16"
+      },
+      "normal": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          [
+            7,
+            248
+          ],
+          [
+            6,
+            247
+          ],
+          [
+            165,
+            255
+          ]
+        ],
+        "mode": "RGB"
+      },
+      "ao": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          80,
+          255
+        ],
+        "mode": "L"
+      }
+    },
+    "parameters": [
+      {
+        "name": "seed",
+        "type": "integer",
+        "min": null,
+        "exclusive_min": false,
+        "max": null,
+        "exclusive_max": false,
+        "default": "17",
+        "description": "Variation"
+      },
+      {
+        "name": "glaze",
+        "type": "color",
+        "min": null,
+        "exclusive_min": false,
+        "max": null,
+        "exclusive_max": false,
+        "default": "srgb(44,120,108)",
+        "description": "Glaze"
+      },
+      {
+        "name": "pooling",
+        "type": "number",
+        "min": 0,
+        "exclusive_min": false,
+        "max": 1,
+        "exclusive_max": false,
+        "default": ".7",
+        "description": "Glaze pooling"
+      },
+      {
+        "name": "irregular",
+        "type": "number",
+        "min": 0,
+        "exclusive_min": false,
+        "max": 1,
+        "exclusive_max": false,
+        "default": ".35",
+        "description": "Kiln irregularity"
+      }
+    ]
+  },
+  {
+    "id": "basalt-hex-setts",
+    "status": "pass",
+    "duration_s": 2.95,
+    "maps": {
+      "base_color": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          [
+            48,
+            144
+          ],
+          [
+            54,
+            133
+          ],
+          [
+            55,
+            107
+          ]
+        ],
+        "mode": "RGB"
+      },
+      "roughness": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          189,
+          249
+        ],
+        "mode": "L"
+      },
+      "metallic": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          0,
+          0
+        ],
+        "mode": "L"
+      },
+      "height": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          9231,
+          55473
+        ],
+        "mode": "I;16"
+      },
+      "normal": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          [
+            12,
+            242
+          ],
+          [
+            13,
+            243
+          ],
+          [
+            182,
+            255
+          ]
+        ],
+        "mode": "RGB"
+      },
+      "ao": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          68,
+          255
+        ],
+        "mode": "L"
+      }
+    },
+    "parameters": [
+      {
+        "name": "seed",
+        "type": "integer",
+        "min": null,
+        "exclusive_min": false,
+        "max": null,
+        "exclusive_max": false,
+        "default": "17",
+        "description": "Variation"
+      },
+      {
+        "name": "joints",
+        "type": "number",
+        "min": 0.01,
+        "exclusive_min": false,
+        "max": 0.2,
+        "exclusive_max": false,
+        "default": ".065",
+        "description": "Joint width"
+      },
+      {
+        "name": "chips",
+        "type": "number",
+        "min": 0,
+        "exclusive_min": false,
+        "max": 1,
+        "exclusive_max": false,
+        "default": ".48",
+        "description": "Edge fragmentation"
+      },
+      {
+        "name": "basalt",
+        "type": "color",
+        "min": null,
+        "exclusive_min": false,
+        "max": null,
+        "exclusive_max": false,
+        "default": "srgb(69,77,78)",
+        "description": "Basalt"
+      }
+    ]
+  },
+  {
+    "id": "cork-composite",
+    "status": "pass",
+    "duration_s": 3.2,
+    "maps": {
+      "base_color": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          [
+            79,
+            206
+          ],
+          [
+            52,
+            160
+          ],
+          [
+            29,
+            91
+          ]
+        ],
+        "mode": "RGB"
+      },
+      "roughness": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          207,
+          255
+        ],
+        "mode": "L"
+      },
+      "metallic": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          0,
+          0
+        ],
+        "mode": "L"
+      },
+      "height": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          14699,
+          49644
+        ],
+        "mode": "I;16"
+      },
+      "normal": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          [
+            28,
+            228
+          ],
+          [
+            26,
+            230
+          ],
+          [
+            204,
+            255
+          ]
+        ],
+        "mode": "RGB"
+      },
+      "ao": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          96,
+          255
+        ],
+        "mode": "L"
+      }
+    },
+    "parameters": [
+      {
+        "name": "seed",
+        "type": "integer",
+        "min": null,
+        "exclusive_min": false,
+        "max": null,
+        "exclusive_max": false,
+        "default": "17",
+        "description": "Variation"
+      },
+      {
+        "name": "compression",
+        "type": "number",
+        "min": 0,
+        "exclusive_min": false,
+        "max": 1,
+        "exclusive_max": false,
+        "default": ".6",
+        "description": "Packing pressure"
+      },
+      {
+        "name": "bark",
+        "type": "color",
+        "min": null,
+        "exclusive_min": false,
+        "max": null,
+        "exclusive_max": false,
+        "default": "srgb(178,125,65)",
+        "description": "Cork"
+      },
+      {
+        "name": "dark",
+        "type": "color",
+        "min": null,
+        "exclusive_min": false,
+        "max": null,
+        "exclusive_max": false,
+        "default": "srgb(79,52,29)",
+        "description": "Cork boundary"
+      }
+    ]
+  },
+  {
+    "id": "coarse-jute-sacking",
+    "status": "pass",
+    "duration_s": 3.93,
+    "maps": {
+      "base_color": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          [
+            75,
+            195
+          ],
+          [
+            59,
+            165
+          ],
+          [
+            34,
+            105
+          ]
+        ],
+        "mode": "RGB"
+      },
+      "roughness": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          203,
+          255
+        ],
+        "mode": "L"
+      },
+      "metallic": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          0,
+          0
+        ],
+        "mode": "L"
+      },
+      "height": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          0,
+          60700
+        ],
+        "mode": "I;16"
+      },
+      "normal": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          [
+            4,
+            250
+          ],
+          [
+            4,
+            251
+          ],
+          [
+            159,
+            255
+          ]
+        ],
+        "mode": "RGB"
+      },
+      "ao": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          18,
+          255
+        ],
+        "mode": "L"
+      }
+    },
+    "parameters": [
+      {
+        "name": "seed",
+        "type": "integer",
+        "min": null,
+        "exclusive_min": false,
+        "max": null,
+        "exclusive_max": false,
+        "default": "17",
+        "description": "Variation"
+      },
+      {
+        "name": "density",
+        "type": "integer",
+        "min": 15,
+        "exclusive_min": false,
+        "max": 90,
+        "exclusive_max": false,
+        "default": "38",
+        "description": "Threads across"
+      },
+      {
+        "name": "fuzz",
+        "type": "number",
+        "min": 0,
+        "exclusive_min": false,
+        "max": 1,
+        "exclusive_max": false,
+        "default": ".7",
+        "description": "Hairiness"
+      },
+      {
+        "name": "yarn",
+        "type": "color",
+        "min": null,
+        "exclusive_min": false,
+        "max": null,
+        "exclusive_max": false,
+        "default": "srgb(161,129,78)",
+        "description": "Jute"
+      }
+    ]
+  },
+  {
+    "id": "recycled-paper-pulp",
+    "status": "pass",
+    "duration_s": 2.13,
+    "maps": {
+      "base_color": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          [
+            162,
+            216
+          ],
+          [
+            153,
+            208
+          ],
+          [
+            137,
+            190
+          ]
+        ],
+        "mode": "RGB"
+      },
+      "roughness": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          203,
+          249
+        ],
+        "mode": "L"
+      },
+      "metallic": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          0,
+          0
+        ],
+        "mode": "L"
+      },
+      "height": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          31664,
+          40585
+        ],
+        "mode": "I;16"
+      },
+      "normal": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          [
+            122,
+            133
+          ],
+          [
+            122,
+            133
+          ],
+          [
+            255,
+            255
+          ]
+        ],
+        "mode": "RGB"
+      },
+      "ao": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          255,
+          255
+        ],
+        "mode": "L"
+      }
+    },
+    "parameters": [
+      {
+        "name": "seed",
+        "type": "integer",
+        "min": null,
+        "exclusive_min": false,
+        "max": null,
+        "exclusive_max": false,
+        "default": "17",
+        "description": "Variation"
+      },
+      {
+        "name": "inclusions",
+        "type": "number",
+        "min": 0,
+        "exclusive_min": false,
+        "max": 1,
+        "exclusive_max": false,
+        "default": ".5",
+        "description": "Recycled fragments"
+      },
+      {
+        "name": "fiber_strength",
+        "type": "number",
+        "min": 0,
+        "exclusive_min": false,
+        "max": 1,
+        "exclusive_max": false,
+        "default": ".7",
+        "description": "Surface fiber"
+      },
+      {
+        "name": "paper",
+        "type": "color",
+        "min": null,
+        "exclusive_min": false,
+        "max": null,
+        "exclusive_max": false,
+        "default": "srgb(202,193,174)",
+        "description": "Pulp"
+      }
+    ]
+  },
+  {
+    "id": "coin-grip-rubber",
+    "status": "pass",
+    "duration_s": 4.46,
+    "maps": {
+      "base_color": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          [
+            44,
+            59
+          ],
+          [
+            46,
+            61
+          ],
+          [
+            44,
+            57
+          ]
+        ],
+        "mode": "RGB"
+      },
+      "roughness": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          147,
+          226
+        ],
+        "mode": "L"
+      },
+      "metallic": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          0,
+          0
+        ],
+        "mode": "L"
+      },
+      "height": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          10912,
+          55897
+        ],
+        "mode": "I;16"
+      },
+      "normal": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          [
+            50,
+            205
+          ],
+          [
+            51,
+            205
+          ],
+          [
+            229,
+            255
+          ]
+        ],
+        "mode": "RGB"
+      },
+      "ao": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          228,
+          255
+        ],
+        "mode": "L"
+      }
+    },
+    "parameters": [
+      {
+        "name": "seed",
+        "type": "integer",
+        "min": null,
+        "exclusive_min": false,
+        "max": null,
+        "exclusive_max": false,
+        "default": "17",
+        "description": "Variation"
+      },
+      {
+        "name": "coins",
+        "type": "integer",
+        "min": 3,
+        "exclusive_min": false,
+        "max": 20,
+        "exclusive_max": false,
+        "default": "8",
+        "description": "Discs per side"
+      },
+      {
+        "name": "wear",
+        "type": "number",
+        "min": 0,
+        "exclusive_min": false,
+        "max": 1,
+        "exclusive_max": false,
+        "default": ".45",
+        "description": "Footfall wear"
+      },
+      {
+        "name": "rubber",
+        "type": "color",
+        "min": null,
+        "exclusive_min": false,
+        "max": null,
+        "exclusive_max": false,
+        "default": "srgb(47,49,47)",
+        "description": "Rubber"
+      }
+    ]
+  },
+  {
+    "id": "galvanized-spangle",
+    "status": "pass",
+    "duration_s": 2.93,
+    "maps": {
+      "base_color": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          [
+            148,
+            197
+          ],
+          [
+            159,
+            206
+          ],
+          [
+            161,
+            207
+          ]
+        ],
+        "mode": "RGB"
+      },
+      "roughness": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          87,
+          191
+        ],
+        "mode": "L"
+      },
+      "metallic": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          255,
+          255
+        ],
+        "mode": "L"
+      },
+      "height": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          32277,
+          37862
+        ],
+        "mode": "I;16"
+      },
+      "normal": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          [
+            124,
+            130
+          ],
+          [
+            125,
+            130
+          ],
+          [
+            255,
+            255
+          ]
+        ],
+        "mode": "RGB"
+      },
+      "ao": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          255,
+          255
+        ],
+        "mode": "L"
+      }
+    },
+    "parameters": [
+      {
+        "name": "seed",
+        "type": "integer",
+        "min": null,
+        "exclusive_min": false,
+        "max": null,
+        "exclusive_max": false,
+        "default": "17",
+        "description": "Variation"
+      },
+      {
+        "name": "spangle",
+        "type": "integer",
+        "min": 4,
+        "exclusive_min": false,
+        "max": 48,
+        "exclusive_max": false,
+        "default": "17",
+        "description": "Crystallite density"
+      },
+      {
+        "name": "sheen",
+        "type": "number",
+        "min": 0,
+        "exclusive_min": false,
+        "max": 1,
+        "exclusive_max": false,
+        "default": ".7",
+        "description": "Surface sheen"
+      },
+      {
+        "name": "zinc",
+        "type": "color",
+        "min": null,
+        "exclusive_min": false,
+        "max": null,
+        "exclusive_max": false,
+        "default": "srgb(163,174,176)",
+        "description": "Zinc"
+      }
+    ]
+  },
+  {
+    "id": "coquina-limestone",
+    "status": "pass",
+    "duration_s": 3.53,
+    "maps": {
+      "base_color": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          [
+            136,
+            226
+          ],
+          [
+            113,
+            210
+          ],
+          [
+            82,
+            182
+          ]
+        ],
+        "mode": "RGB"
+      },
+      "roughness": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          151,
+          242
+        ],
+        "mode": "L"
+      },
+      "metallic": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          0,
+          0
+        ],
+        "mode": "L"
+      },
+      "height": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          12194,
+          54123
+        ],
+        "mode": "I;16"
+      },
+      "normal": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          [
+            12,
+            243
+          ],
+          [
+            10,
+            243
+          ],
+          [
+            177,
+            255
+          ]
+        ],
+        "mode": "RGB"
+      },
+      "ao": {
+        "size": [
+          1024,
+          1024
+        ],
+        "extrema": [
+          64,
+          255
+        ],
+        "mode": "L"
+      }
+    },
+    "parameters": [
+      {
+        "name": "seed",
+        "type": "integer",
+        "min": null,
+        "exclusive_min": false,
+        "max": null,
+        "exclusive_max": false,
+        "default": "17",
+        "description": "Variation"
+      },
+      {
+        "name": "shell_amount",
+        "type": "number",
+        "min": 0,
+        "exclusive_min": false,
+        "max": 1,
+        "exclusive_max": false,
+        "default": ".6",
+        "description": "Abundance of shell fragments"
+      },
+      {
+        "name": "matrix",
+        "type": "color",
+        "min": null,
+        "exclusive_min": false,
+        "max": null,
+        "exclusive_max": false,
+        "default": "srgb(174,145,109)",
+        "description": "Cemented sand"
+      },
+      {
+        "name": "shell",
+        "type": "color",
+        "min": null,
+        "exclusive_min": false,
+        "max": null,
+        "exclusive_max": false,
+        "default": "srgb(229,214,187)",
+        "description": "Calcareous fragments"
+      }
+    ]
+  }
+]

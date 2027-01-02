@@ -1,0 +1,35 @@
+{
+  "id": "silver-duct-tape",
+  "name": "Silver Duct Tape",
+  "category": "plastic",
+  "description": "Original silver-gray opaque polyethylene backing film over fine woven reinforcement. Rounded shallow embossed scrim, slight film handling creases, subtle sheen variation. 50mm repeat, 60.008\u00b5m encoded relief. Dielectric; outer backing only, not adhesive or aluminum foil.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.05,
+    0.05
+  ],
+  "depth_m": 0.00013,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "specular_detail_preview": "specular-detail.webp",
+  "scaled_swatch_proof": "wrapped-swatch-proof.webp",
+  "tags": [
+    "duct-tape",
+    "polyethylene",
+    "plastic",
+    "reinforced",
+    "silver",
+    "film",
+    "pbr",
+    "tileable"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

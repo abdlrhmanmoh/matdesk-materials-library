@@ -1,0 +1,32 @@
+{
+  "id": "cork-oak-bark",
+  "name": "Cork Oak Bark",
+  "category": "wood",
+  "description": "Original dry intact mature unharvested cork oak periderm, elongated deep fissures and irregular selectively layered gray-brown growth shelves. 400mm repeat, 9.782mm relief. No undercuts, detached flakes, lichen or whole trunk mesh.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.4,
+    0.4
+  ],
+  "depth_m": 0.016,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "cork",
+    "oak",
+    "bark",
+    "wood",
+    "tree",
+    "pbr",
+    "tileable"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

@@ -1,0 +1,58 @@
+# Original wire-cut autoclaved aerated concrete, pale unpainted cellular block face.
+# 180mm repeat. 0.5–3mm air pores dominate, smaller interstitial capillary pores.
+matdesk 1
+graph PaleAeratedConcrete(
+ seed: int=412 "Cell distribution",
+ porosity: number 0..1=.67 "Visible air pore proportion",
+ cement: color=srgb(203,202,194) "Pale cement matrix"
+)
+surface(width=.18,height=.18,depth=.0032)
+wx=fractal($seed+1,92,139,octaves=4,roughness=.73)-.5
+wy=fractal($seed+2,145,89,octaves=4,roughness=.73)-.5
+# Hemispherical gas pores at variable cut depths. The face is nearly flat,
+# with actual holes below it, not raised rounded bubble surrounds. Scale
+# 125 regions across 180mm gives mean spacing ~1.44mm.
+region=fractal($seed+11,18,18,octaves=4,roughness=.62)
+d=voronoi($seed+3,125,jitter=.91,output=near) | warp(wx,wy,.0027)
+id=voronoi($seed+3,125,jitter=.91,output=shade) | warp(wx,wy,.0027)
+r=.11+id*.38+$porosity*(.045+region*.14)
+rimnoise=fractal($seed+10,280,247,octaves=4,roughness=.75)-.5
+facet=voronoi($seed+3,125,jitter=.91,output=facet) | warp(wx,wy,.0027)
+crumb=fractal($seed+16,457,octaves=5,roughness=.77)
+shape=clamp(d/r+rimnoise*.26,0,1)
+# Rounded interior floor, steeper sidewall over a narrow annular shoulder.
+presence=smoothstep(id*.53+region*.47,.22,.36)
+mouth=(1-smoothstep(d/r+rimnoise*.30,.72,1.06))*presence
+bowl=mouth*(.65+facet*.29+crumb*.06)
+large=bowl*(.17+id*.47)
+# Occasional larger intersecting pore; avoid a uniformly cellular lattice.
+d2=voronoi($seed+4,65,jitter=.98,output=near) | warp(wx,wy,.0031)
+i2=voronoi($seed+4,65,jitter=.98,output=shade) | warp(wx,wy,.0031)
+r2=.13+i2*.31
+s2=clamp(d2/r2,0,1)
+mouth2=(1-smoothstep(d2/r2+rimnoise*.34,.71,1.04))*smoothstep(i2*.74+region*.26,.46,.74)
+big=mouth2*(.65+crumb*.35)*$porosity*.66
+# Small capillary and finer intersecting cavities interrupt the chalk matrix.
+d3=voronoi($seed+5,312,jitter=.97,output=near)
+i3=voronoi($seed+5,312,jitter=.97,output=shade)
+mouth3=1-smoothstep(d3/(.10+i3*.19),.55,1)
+small=mouth3*(.055+i3*.13)
+micro=fractal($seed+6,585,octaves=4,roughness=.71)
+fine=fractal($seed+7,240,octaves=4,roughness=.71)
+cloud=fractal($seed+8,18,octaves=4,roughness=.61)
+# Slightly porous cut plane; true void interior extends beneath plane.
+pore=clamp(smooth_max(smooth_max(large,big,.055),small,.025),0,1)
+openmask=max(max(mouth,mouth2),mouth3*.7)
+innerrough=(crumb-.5)*.08*openmask+(rimnoise-.1)*.043*openmask
+h=.73-pore*.46+(micro-.5)*.047+(fine-.5)*.034+(cloud-.5)*.023+innerrough
+out height=clamp(h,0,1)
+# Chalky mineral matrix; no harsh solid black paint in cavities. A moderate
+# residual optical attenuation under the pore lip approximates unresolved
+# microcavity shade; cavity's own actual AO and geometry drive the rest.
+tone=clamp(.49+(micro-.5)*.29+(fine-.5)*.18+(cloud-.5)*.13,0,1)
+matrix=gradient_stops(tone,.02,srgb(169,168,159),.50,cement,.98,srgb(228,226,216))
+out base_color=blend(matrix,srgb(106,108,100),pore*.36+openmask*(.16+crumb*.10))
+out roughness=clamp(.93+(micro-.5)*.05+pore*.035,.87,1)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0024,$surface.scale)
+out metallic=0

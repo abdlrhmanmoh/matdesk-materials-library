@@ -1,0 +1,32 @@
+{
+  "id": "ostrich-leather",
+  "name": "Ostrich Leather",
+  "category": "leather",
+  "description": "Original cognac full-quill-style ostrich leather surface with irregular asymmetrically raised feather follicles, offset recessed openings, local crease collars and fine natural grain. 200mm square repeat, 1.600mm encoded surface relief. Procedural visual material, not a claim of actual hide provenance.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.2,
+    0.2
+  ],
+  "depth_m": 0.0022,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "leather",
+    "ostrich",
+    "quill",
+    "cognac",
+    "follicles",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

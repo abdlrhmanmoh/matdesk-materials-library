@@ -1,0 +1,65 @@
+# Original unlaminated white woven polypropylene sack, flat extruded tapes.
+# 40x36 plain weave repeats on a 101.6mm square at 2.54×2.822mm pitch.
+# Optional narrow green warp marker, no branding, no printed threads.
+matdesk 1
+graph WovenPlasticSack(
+ seed:int=245 "Tape variation",
+ stripe:number 0..1=.95 "Woven marker stripe strength",
+ tightness:number 0..1=.74 "Tape width and packing",
+ plastic:color=srgb(204,206,204) "Milky white polypropylene"
+)
+surface(width=.1016,height=.1016,depth=.00070)
+# Small loom jitter and tension along the warp and weft.
+wx=fractal($seed+1,43,12,octaves=4,roughness=.59)-.5
+wy=fractal($seed+2,12,43,octaves=4,roughness=.59)-.5
+X=fract(u()+wx*.00155)*40
+Y=fract(v()+wy*.00155)*36
+col=modulo(floor(X+.5),40)
+row=modulo(floor(Y+.5),36)
+px=fract(X+.5)-.5
+py=fract(Y+.5)-.5
+rv=random(col,5,$seed)
+rh=random(row,6,$seed)
+width=.420+$tightness*.059
+tv=abs(px)/(width+(rv-.5)*.025)
+th=abs(py)/(width+(rh-.5)*.025)
+vm=1-smoothstep(tv,.985,1.025)
+hm=1-smoothstep(th,.985,1.025)
+# Flat rectangular tapes with softened corners and broad crown, unlike twisted yarn.
+cv=power(max(0,1-tv*tv),.13)
+ch=power(max(0,1-th*th),.13)
+phaseX=smoothstep(abs(fract(X*.5)-.5)*2,.04,.96)
+phaseY=smoothstep(abs(fract(Y*.5)-.5)*2,.04,.96)
+oddX=modulo(col,2)
+oddY=modulo(row,2)
+hLift=blend(phaseX,1-phaseX,oddY)
+vLift=blend(1-phaseY,phaseY,oddX)
+# The tapes undulate over/under adjacent tapes; the upper ribbon stays flat
+# along most of its visible crossing and dips around the compressed edge.
+vg=fractal($seed+3,960,33,octaves=3,roughness=.64)
+vwave=fractal($seed+8,260,29,octaves=3,roughness=.59)
+hg=fractal($seed+4,33,960,octaves=3,roughness=.64)
+hwave=fractal($seed+9,29,260,octaves=3,roughness=.59)
+f=fractal($seed+5,605,octaves=3,roughness=.65)
+cloud=fractal($seed+6,16,18,octaves=3,roughness=.54)
+vH=(.225+vLift*.35+cv*.080+(vg-.5)*.021+(vwave-.5)*.033+(f-.5)*.004+(rv-.5)*.018)*vm
+hH=(.225+hLift*.35+ch*.080+(hg-.5)*.021+(hwave-.5)*.033+(f-.5)*.004+(rh-.5)*.018)*hm
+visibleV=smoothstep(vH-hH,-.006,.006)
+mask=max(vm,hm)
+# Longitudinal micro extrusion streaks run on each tape, small slightly warmer variation.
+vTone=clamp(.5+(rv-.5)*.17+(vg-.5)*.17+(vwave-.5)*.12+(cloud-.5)*.069,0,1)
+hTone=clamp(.5+(rh-.5)*.17+(hg-.5)*.17+(hwave-.5)*.12+(cloud-.5)*.069,0,1)
+vCol=gradient_stops(vTone,0,srgb(177,180,181),.5,plastic,1,srgb(224,227,224))
+hCol=gradient_stops(hTone,0,srgb(177,180,181),.5,plastic,1,srgb(224,227,224))
+# One warp stripe, its contrasting tape material remains interwoven rather than drawn.
+marker=(1-smoothstep(abs(col-12),.05,.25))*$stripe
+green=blend(srgb(4,117,92),srgb(16,145,111),vg*.45+rv*.13)
+vMarked=blend(vCol,green,marker)
+out base_color=blend(hCol,vMarked,visibleV)
+out height=clamp(max(vH,hH),0,1)
+out opacity=mask
+out metallic=0
+g=blend(hg,vg,visibleV)
+out roughness=clamp(.42+(g-.5)*.125+(f-.5)*.048+(cloud-.5)*.05+(visibleV-.5)*.055,.24,.58)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0008,$surface.scale)

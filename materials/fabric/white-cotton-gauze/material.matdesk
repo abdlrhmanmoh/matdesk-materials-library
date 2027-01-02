@@ -1,0 +1,80 @@
+# Original loosely woven bleached white absorbent cotton gauze, single ply.
+# Open plain weave, no dressings, stitching, selvedges, wrinkles or printed marks.
+matdesk 1
+graph WhiteCottonGauze(
+ seed:int=612 "Cotton yarn and loom variation",
+ white:color=srgb(234,233,228) "Bleached white cotton",
+ packing:number 0..1=.47 "Loosely woven thread width",
+ fuzziness:number 0..1=.72 "Sparse cotton staple fiber loft",
+ irregularity:number 0..1=.74 "Soft thread wandering"
+)
+surface(width=.040,height=.040,depth=.00029)
+# 40 warp ends, 28 weft ends on a 40mm repeat (10 and 7 ends per cm).
+# Typical loose absorbent 17-thread gauze; individual yarns ~0.3–0.4mm
+# wide when flattened at the crossings. Real spaces between yarns remain open.
+wx=(fractal($seed+1,35,8,octaves=4,roughness=.65)-.5)*.0042*$irregularity
+wy=(fractal($seed+2,8,29,octaves=4,roughness=.63)-.5)*.0050*$irregularity
+X=fract(u()+wx+.0125)*40
+Y=fract(v()+wy+.0178571428571429)*28
+col=modulo(floor(X+.5),40)
+row=modulo(floor(Y+.5),28)
+px=fract(X+.5)-.5
+py=fract(Y+.5)-.5
+rv=random(col,11,$seed)
+rh=random(row,12,$seed)
+warpSlub=fractal($seed+3,101,51,octaves=4,roughness=.66)
+weftSlub=fractal($seed+4,50,100,octaves=4,roughness=.65)
+wWidth=.153+$packing*.073+(rv-.5)*.035+(warpSlub-.5)*.092
+hWidth=.110+$packing*.062+(rh-.5)*.029+(weftSlub-.5)*.074
+tx=abs(px)/wWidth
+ty=abs(py)/hWidth
+# Soft yarn boundary variation, slightly flattened round staple yarn.
+warpMask=1-smoothstep(tx,.92,1.055)
+weftMask=1-smoothstep(ty,.92,1.055)
+warpCrown=power(max(0,1-tx*tx),.55)
+weftCrown=power(max(0,1-ty*ty),.55)
+# Plain over-one/under-one weaving: yarn gently bends up and down at the
+# crossing, perpendicular crossing yarn remains visible to either side.
+oddX=modulo(col,2)
+oddY=modulo(row,2)
+phaseX=smoothstep(abs(fract(X*.5)-.5)*2,.04,.96)
+phaseY=smoothstep(abs(fract(Y*.5)-.5)*2,.04,.96)
+warpLift=blend(1-phaseY,phaseY,oddX)
+weftLift=blend(phaseX,1-phaseX,oddY)
+# Two visible compressed bundles in each spun yarn with faint diagonal twist;
+# this is sub-yarn visual detail, not a second complete count of yarn ends.
+twistV=fract((px/wWidth*.78+Y*.91)+(rv-.5)*.18)
+twistH=fract((py/hWidth*.78-X*.91)+(rh-.5)*.18)
+pairV=1-smoothstep(abs(fract(px/wWidth*.9+.50)-.5),.026,.20)
+pairH=1-smoothstep(abs(fract(py/hWidth*.9+.50)-.5),.026,.20)
+fiberV=fractal($seed+5,525,160,octaves=3,roughness=.69)
+fiberH=fractal($seed+6,160,525,octaves=3,roughness=.69)
+fine=fractal($seed+7,742,775,octaves=3,roughness=.64)
+vTwist=(1-smoothstep(abs(twistV-.5),.04,.30))*.055
+hTwist=(1-smoothstep(abs(twistH-.5),.04,.30))*.055
+warpH=(.20+.25*warpLift+warpCrown*.22+vTwist+(fiberV-.5)*.040-pairV*.065)*warpMask
+weftH=(.20+.25*weftLift+weftCrown*.22+hTwist+(fiberH-.5)*.040-pairH*.065)*weftMask
+visibleV=smoothstep(warpH-weftH,-.025,.025)
+mask=max(warpMask,weftMask)
+# Sparse staple fibers at and just beyond yarn edge, never dense lint mesh.
+fv=@Felt(seed=$seed+9,count=4600,length=.024,width=.00060,curl=.59,kink=.30,along=.67,loose=.0,tall=.001)
+fh=@Felt(seed=$seed+10,count=4200,length=.023,width=.00057,curl=.58,kink=.33,along=.67,loose=.0,tall=.001)
+nearV=(1-smoothstep(tx,.96,1.52))*smoothstep(tx,.60,1.02)
+nearH=(1-smoothstep(ty,.96,1.52))*smoothstep(ty,.60,1.02)
+fuzz=clamp(max(fv.mask*nearV,fh.mask*nearH)*$fuzziness,0,.75)
+frayV=nearV*smoothstep(fiberV*.74+fine*.26,.42,.76)
+frayH=nearH*smoothstep(fiberH*.74+fine*.26,.42,.76)
+fringe=max(frayV,frayH)*$fuzziness*.36
+# Cotton spun yarn is diffuse and white, slight creamy fibre tone and
+# no black artificial tint to empty gaps or crossing shadow painting.
+vTone=clamp(.50+(rv-.5)*.13+(fiberV-.5)*.21+(warpSlub-.5)*.13+(fine-.5)*.08-pairV*.035,0,1)
+hTone=clamp(.50+(rh-.5)*.13+(fiberH-.5)*.21+(weftSlub-.5)*.13+(fine-.5)*.08-pairH*.035,0,1)
+vCol=gradient_stops(vTone,0,srgb(209,206,195),.50,white,1,srgb(248,247,240))
+hCol=gradient_stops(hTone,0,srgb(211,208,198),.50,white,1,srgb(248,247,240))
+out base_color=blend(white,blend(blend(hCol,vCol,visibleV),srgb(242,241,235),fuzz*.40),clamp(max(mask,max(fuzz,fringe)),0,1))
+out height=clamp(max(warpH,weftH)+fuzz*.045,0,1)
+out opacity=clamp(max(mask,max(fuzz,fringe)),0,1)
+out roughness=clamp(.80+(fine-.5)*.084+fuzz*.08,.69,.94)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=blend(1,occlusion(height,.00028,$surface.scale),mask)

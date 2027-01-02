@@ -1,0 +1,60 @@
+# Original reclaimed red clay brick running-bond wall with lime pointing.
+# Measured nominal 230x70mm brick faces, 10mm joints, 4x12 courses over a 960mm tile.
+matdesk 1
+graph ReclaimedRedClayBrick(
+ seed: int=43 "Brick and laying variation",
+ weathering: number 0..1=.46 "Edge wear and old clay",
+ lime: number 0..1=.38 "Residual lime on brick faces",
+ joint_mm: number 6..14=10 "Nominal mortar joint width",
+ clay: color=srgb(143,69,46) "Fired red clay",
+ mortar: color=srgb(172,164,142) "Natural lime mortar"
+)
+surface(width=.96,height=.96,depth=.012)
+p=@Bricks(columns=4,alternate=4,rows=12,seed=$seed,stagger=.5,slip=.019,joint=$joint_mm/80,bow=.013)
+body=@PieceFace(edge=p.edge,id=p.id,px=p.px,py=p.py,seed=$seed+1,weathered=$weathering,bevel=.082,chips=.27,level=.23,tilt=.18,joint=.27,detail=38)
+id=random(p.id,11,$seed)
+stain_id=random(p.id,12,$seed)
+kiln_id=random(p.id,13,$seed)
+ox=u()+random(p.id,2,$seed)
+oy=v()+random(p.id,3,$seed)
+# Brick body is heterogeneous fired clay: broad kiln hues, pressed lumps, fine grit, short subtle firing seams.
+broad=sample(fractal($seed+4,22,16,octaves=5,roughness=.63),ox,oy)
+medium=sample(fractal($seed+5,67,octaves=5,roughness=.66),ox,oy)
+grain=fractal($seed+6,255,octaves=5,roughness=.69)
+pore_d=voronoi($seed+7,105,output=near)
+pore_id=voronoi($seed+7,105,output=shade)
+pores=(1-smoothstep(pore_d/(.075+pore_id*.16),.24,1))*smoothstep(pore_id*.64+medium*.36,.68,.88)
+fired=sample(fractal($seed+8,8,22,octaves=4,roughness=.59),ox,oy)
+seam=(1-smoothstep(abs(sample(fractal($seed+9,39,13,octaves=3),ox,oy)-.5),.002,.014))*smoothstep(id,.78,.94)*smoothstep(broad,.55,.76)
+# Old residual lime follows localized uneven drips and spots; not a baked shadow or even salt overlay.
+stain=sample(fractal($seed+10,27,20,octaves=5,roughness=.72),ox,oy)
+stain_break=sample(fractal($seed+11,85,octaves=4,roughness=.60),ox,oy)
+white_mask=smoothstep(stain*.62+stain_break*.25+grain*.13,.55,.72)*smoothstep(stain_id+($lime-.4)*.30,.40,.78)*body.mask
+lime_mask=white_mask*$lime*1.75
+# Mortar is compact sand/lime grains, slightly recessed and irregularly packed.
+mortar1=fractal($seed+12,138,octaves=5,roughness=.74)
+mortar2=fractal($seed+13,34,octaves=5,roughness=.65)
+mortar3=voronoi($seed+14,290,output=shade)
+mortar_h=.40+(mortar1-.5)*.057+(mortar2-.5)*.032+(mortar3-.5)*.031
+scour = sample(fractal($seed+15,28,52,octaves=5,roughness=.67),ox,oy)
+scuffs = smoothstep(scour*.62+medium*.38,.53,.75)
+chip_patches = smoothstep(broad*.40+medium*.44+grain*.16,.64,.81)*smoothstep(kiln_id,.39,.75)
+brick_h=body.height+(broad-.5)*.070+(medium-.5)*.055+(grain-.5)*.036-pores*.075-seam*.035-chip_patches*.075+lime_mask*.02
+relief = blur(blend(.40,body.height,body.mask),.00145)
+face = blur(body.mask,.00072)
+brick_detail = brick_h-body.height
+mortar_detail = mortar_h-.40
+out height=clamp(relief+blend(mortar_detail,brick_detail,face),0,1)
+tone=clamp(.5+(id-.5)*.38+(fired-.5)*.32+(broad-.5)*.23+(medium-.5)*.20+(grain-.5)*.09,0,1)
+burnt=gradient_stops(tone,.05,srgb(85,48,37),.32,srgb(126,65,47),.5,clay,.72,srgb(174,87,55),.94,srgb(194,119,81))
+dark_kiln=smoothstep(fired*.65+broad*.35,.48,.74)*smoothstep(kiln_id,.56,.95)
+base0=blend(burnt,srgb(88,49,35),dark_kiln*.69)
+base=blend(blend(blend(base0,srgb(110,69,52),pores*.20),srgb(91,59,45),seam*.34),srgb(192,112,77),scuffs*.24+chip_patches*.24)
+lime_color=blend(srgb(184,171,142),srgb(211,200,178),stain_break*.67+grain*.16)
+brick_color=blend(base,lime_color,clamp(lime_mask*.86,0,1))
+mort_color=blend(blend(mortar,srgb(123,116,98),smoothstep(mortar3*.65+mortar1*.35,.60,.91)*.34),srgb(210,199,172),mortar1*.20+mortar2*.18)
+out base_color=blend(mort_color,brick_color,face)
+out roughness=clamp(blend(.89+(mortar1-.5)*.10,.80+(grain-.5)*.12+(medium-.5)*.08+pores*.08+lime_mask*.07,body.mask),.63,.99)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.008,$surface.scale)

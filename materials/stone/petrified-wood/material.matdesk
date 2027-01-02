@@ -1,0 +1,87 @@
+# Original cross-cut silicified conifer sector; no photographs sampled.
+matdesk 1
+graph PetrifiedWood(
+ seed:int=246 "Growth and mineral pattern",
+ ring_visibility:number 0..1=.83 "Preserved growth anatomy",
+ iron:number 0..1=.72 "Iron-rich mineral replacement",
+ polish:number 0..1=.81 "Polished fossil surface"
+)
+surface(width=.32,height=.32,depth=.00050)
+# Seamless arc sector of a wide fossil log. Ring fronts bend and vary in spacing.
+wx=fractal($seed+1,4,3,octaves=3,roughness=.57)-.5
+wy=fractal($seed+2,5,4,octaves=4,roughness=.56)-.5
+ax=fract(u()+.08)-.5
+# Wide sector curvature (non-sinusoidal parabola), seam-side anatomy partly replaced by mineral.
+arc=v()+ax*ax*.54+wx*.063+wy*.024
+# Annual growth rate is slowly modulated; ring count stays integer on wrap.
+age=arc+(sample(fractal($seed+3,2,9,octaves=3,roughness=.62),0.3,arc,resample=bilinear)-.5)*.115
+cycle=fract(age*19+(sample(fractal($seed+28,23,38,octaves=3,roughness=.61),u(),arc,resample=bilinear)-.5)*.23)
+late=1-smoothstep(abs(cycle-.78),.055,.20)
+early=1-smoothstep(abs(cycle-.19),.035,.17)
+# Cellular/radial ray groups follow ring-normal coordinates, broken by mineralization.
+rayNoise=sample(fractal($seed+5,133,34,octaves=3,roughness=.58),u()+wx*.021,arc,resample=bilinear)
+rayGroup=smoothstep(rayNoise,.42,.64)*smoothstep(sample(fractal($seed+35,57,15,octaves=3,roughness=.62),u()+wx*.018,arc,resample=bilinear),.30,.66)
+rayMark=1-smoothstep(rayNoise,.35,.49)
+rayLumen=smoothstep(rayNoise,.61,.77)*smoothstep(rayGroup,.15,.55)
+rayFine=sample(fractal($seed+6,380,67,octaves=3,roughness=.58),u()+wx*.021,arc,resample=bilinear)
+grain=sample(fractal($seed+7,245,330,octaves=3,roughness=.60),u()+wx*.018,arc,resample=bilinear)
+cellShade=sample(voronoi($seed+29,205,260,jitter=.7,output=shade),u()+wx*.014,arc,resample=nearest)
+cellNear=sample(voronoi($seed+29,205,260,jitter=.7,output=near),u()+wx*.014,arc,resample=bilinear)
+striped=sample(fractal($seed+8,7,39,octaves=4,roughness=.59),u()+wx*.018,arc,resample=bilinear)
+breaks=fractal($seed+9,13,16,octaves=4,roughness=.59)
+coarse=fractal($seed+10,3,4,octaves=4,roughness=.56)
+patch=fractal($seed+11,6,6,octaves=4,roughness=.56)
+fine=fractal($seed+12,81,87,octaves=4,roughness=.65)
+# Carbon-rich dark preserved wood and pale chalcedony coexist along growth fronts.
+side=smoothstep(abs(ax),.34,.50)
+preserve=clamp(.26+breaks*.82+striped*.28-patch*.41,0,1)*$ring_visibility*(1-side*.72)
+anatomy=clamp(.47+(striped-.5)*.55+(late-.35)*.34*preserve-(early-.27)*.22*preserve+(rayGroup-.2)*.13*preserve+(rayFine-.5)*.12*preserve+(grain-.5)*.24+(fine-.5)*.26+(cellShade-.5)*.16*preserve,0,1)
+hostA=gradient_stops(anatomy,0,srgb(48,38,35),.16,srgb(76,61,53),.36,srgb(108,89,75),.52,srgb(157,135,113),.69,srgb(198,176,148),.85,srgb(230,208,176),1,srgb(237,221,190))
+rayColor=gradient_stops(anatomy,0,srgb(47,38,32),.42,srgb(81,63,52),.65,srgb(125,99,78),1,srgb(165,133,101))
+hostB=blend(hostA,rayColor,rayMark*preserve*(.15+late*.39))
+hostC=blend(hostB,srgb(223,203,172),rayLumen*preserve*.30)
+lateEdge=(1-smoothstep(abs(cycle-.89),.018,.065))*smoothstep(breaks*.58+striped*.42,.40,.68)*preserve
+host=blend(hostC,srgb(56,45,37),lateEdge*.72)
+# Heterogeneous mineral replacement cuts across the original anatomical rings.
+mineralField=clamp(.48+(coarse-.5)*.91+(patch-.5)*.44+(fine-.5)*.23+(striped-.5)*.20+side*.09,0,1)
+jaspMask=smoothstep(mineralField,.44,.58)*$iron
+jasperT=clamp(.47+(patch-.5)*.75+(fine-.5)*.42+(grain-.5)*.20+(late-.5)*.09,0,1)
+jasper=gradient_stops(jasperT,0,srgb(48,33,35),.22,srgb(99,41,35),.42,srgb(151,57,32),.63,srgb(190,76,36),.82,srgb(216,118,54),1,srgb(221,151,82))
+silicaField=fractal($seed+14,4,7,octaves=4,roughness=.56)
+silica=smoothstep(silicaField*.73+patch*.19+striped*.08,.51,.65)*(1-jaspMask*.58)
+silicaT=clamp(.48+(fine-.5)*.39+(striped-.5)*.25+(grain-.5)*.30+(rayNoise-.5)*.15*preserve,0,1)
+agate=gradient_stops(silicaT,0,srgb(46,46,50),.23,srgb(79,74,77),.42,srgb(122,115,110),.58,srgb(160,151,141),.81,srgb(205,194,174),1,srgb(235,221,196))
+c0=blend(blend(host,jasper,jaspMask*.98),agate,silica*.97)
+# Oxidized mineral zones can obliterate anatomy, but ray remnants survive in many regions.
+darkField=fractal($seed+16,5,7,octaves=4,roughness=.56)
+dark=smoothstep(darkField*.66+patch*.15+striped*.19,.54,.66)
+darkCol=gradient_stops(anatomy,0,srgb(25,23,24),.32,srgb(36,33,33),.55,srgb(55,48,48),.78,srgb(101,84,75),1,srgb(151,121,99))
+c1=blend(c0,darkCol,dark*.93)
+# Local cryptocrystalline quartz-rich fronts along old discontinuous annual layers.
+frontPatch=smoothstep(striped*.34+coarse*.20+breaks*.46,.49,.65)
+front=(1-smoothstep(abs(cycle-.29),.018,.105))*frontPatch*preserve
+frontColor=gradient_stops(clamp(.5+(fine-.5)*.4+(rayFine-.5)*.55,0,1),0,srgb(139,115,95),.5,srgb(217,194,156),1,srgb(242,226,194))
+c1b=blend(c1,frontColor,front*.68)
+# Healed old checks tend to follow radial and tangential weaknesses; sparse later oblique cross fractures.
+jx=fractal($seed+38,90,78,octaves=2,roughness=.55)-.5
+jy=fractal($seed+39,79,86,octaves=2,roughness=.55)-.5
+fx=u()+wx*.017+wy*.009+jx*.0038
+fy=arc+wy*.018+jy*.0038
+cell=sample(voronoi($seed+20,9,4,jitter=1,output=border),fx,fy)
+checkZone=fractal($seed+21,7,5,octaves=3,roughness=.60)
+mainWidth=.004+checkZone*.014
+mainCrack=(1-smoothstep(cell/mainWidth,.15,1))*smoothstep(checkZone,.41,.73)
+hair=sample(voronoi($seed+22,17,16,jitter=1,output=border),u()+wx*.017,v()+wy*.019)
+hairZone=fractal($seed+23,11,13,octaves=3,roughness=.60)
+fineCrack=(1-smoothstep(hair,.001,.007))*smoothstep(hairZone,.52,.72)
+ironRim=(1-smoothstep(cell/(mainWidth*2.35),.24,1))*smoothstep(checkZone,.37,.64)
+fill=gradient_stops(fine*.46+checkZone*.34+patch*.20,0,srgb(107,53,43),.34,srgb(160,98,66),.55,srgb(185,141,106),.77,srgb(231,219,192),1,srgb(244,236,212))
+c2=blend(c1b,srgb(126,66,41),ironRim*.34)
+c3=blend(blend(c2,fill,mainCrack*.80),srgb(210,186,153),fineCrack*.37)
+out base_color=blend(c3,srgb(78,60,49),smoothstep(grain*.6+cellNear*.4,.65,.89)*.12)
+# Silica is hard, flush and nearly smooth; micro-relief is not live-wood pores.
+out height=clamp(.56+(grain-.5)*.028+(fine-.5)*.021+(rayFine-.5)*.018*preserve-(mainCrack+fineCrack*.4)*.016,0,1)
+out roughness=clamp(.55-$polish*.43+(grain-.5)*.033+(patch-.5)*.025-jaspMask*.012+mainCrack*.018,.13,.60)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0015,$surface.scale)

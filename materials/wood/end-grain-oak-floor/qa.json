@@ -1,0 +1,191 @@
+{
+  "parameter": "contrast=.25",
+  "maps": {
+    "ao": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        1.8079144362442003,
+        4.523080953704833
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "base_color": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        1.069818208794839,
+        1.5912369114560228
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "height": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        1.2227855647652635,
+        2.329358705414326
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "metallic": {
+      "deterministic": true,
+      "seed_changes": false,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.0,
+        0.0
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "normal": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        11.245421712655297,
+        23.08493579777271
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "roughness": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        1.0609828562578707,
+        1.5224462359857234
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "physical_relief_mm": 0.9568413824673838,
+  "joint_matched_seams": {
+    "512": {
+      "base_color": {
+        "outer_mean_absolute_sample_step_xy": [
+          9.203125,
+          13.708984375
+        ],
+        "equivalent_center_joint_mean_absolute_sample_step_xy": [
+          10.0859375,
+          15.53125
+        ]
+      },
+      "height": {
+        "outer_mean_absolute_sample_step_xy": [
+          1357.201171875,
+          2577.09765625
+        ],
+        "equivalent_center_joint_mean_absolute_sample_step_xy": [
+          1280.353515625,
+          2735.435546875
+        ]
+      },
+      "normal": {
+        "outer_mean_absolute_sample_step_xy": [
+          16.949869791666668,
+          34.081380208333336
+        ],
+        "equivalent_center_joint_mean_absolute_sample_step_xy": [
+          16.94140625,
+          33.877604166666664
+        ]
+      },
+      "roughness": {
+        "outer_mean_absolute_sample_step_xy": [
+          7.2734375,
+          10.4140625
+        ],
+        "equivalent_center_joint_mean_absolute_sample_step_xy": [
+          5.955078125,
+          10.802734375
+        ]
+      },
+      "ao": {
+        "outer_mean_absolute_sample_step_xy": [
+          0.728515625,
+          1.796875
+        ],
+        "equivalent_center_joint_mean_absolute_sample_step_xy": [
+          0.677734375,
+          1.685546875
+        ]
+      }
+    },
+    "2048": {
+      "base_color": {
+        "outer_mean_absolute_sample_step_xy": [
+          2.59912109375,
+          0.7571614583333334
+        ],
+        "equivalent_center_joint_mean_absolute_sample_step_xy": [
+          2.39794921875,
+          0.7213541666666666
+        ]
+      },
+      "height": {
+        "outer_mean_absolute_sample_step_xy": [
+          238.48291015625,
+          155.326171875
+        ],
+        "equivalent_center_joint_mean_absolute_sample_step_xy": [
+          228.81884765625,
+          153.51171875
+        ]
+      },
+      "normal": {
+        "outer_mean_absolute_sample_step_xy": [
+          1.529296875,
+          1.5758463541666667
+        ],
+        "equivalent_center_joint_mean_absolute_sample_step_xy": [
+          1.6943359375,
+          1.5625
+        ]
+      },
+      "roughness": {
+        "outer_mean_absolute_sample_step_xy": [
+          1.716796875,
+          0.0
+        ],
+        "equivalent_center_joint_mean_absolute_sample_step_xy": [
+          1.6279296875,
+          0.0
+        ]
+      },
+      "ao": {
+        "outer_mean_absolute_sample_step_xy": [
+          1.46337890625,
+          3.63037109375
+        ],
+        "equivalent_center_joint_mean_absolute_sample_step_xy": [
+          1.50146484375,
+          3.94482421875
+        ]
+      }
+    }
+  },
+  "joint_note": "Grid joints align with y repeat edge and x repeat edge on alternating rows, producing high global ratios; equivalent center joints at exactly half repeat are sampled at same raster phase. Visual tiled proof."
+}

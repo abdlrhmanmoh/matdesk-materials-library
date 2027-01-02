@@ -1,0 +1,31 @@
+{
+  "id": "natural-slate-roof",
+  "name": "Natural Slate Roof",
+  "category": "roofing",
+  "description": "Blue-gray rectangular riven slate roofing, staggered double-lap courses with dressed chipped noses, narrow side joints and subdued weathering. Nominal 500x250mm slate; 205mm exposed course, 5mm side gap, 90mm headlap. 1.53x1.64m repeat, 11.257mm total encoded surface relief; not a construction specification.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    1.53,
+    1.64
+  ],
+  "depth_m": 0.012,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "roof",
+    "slate",
+    "stone",
+    "shingles",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

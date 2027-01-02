@@ -1,0 +1,13 @@
+{
+  "scope": "Optional material feature request, not a confirmed bug or regression",
+  "reference_engine": "official Matdesk v0.7.0",
+  "candidate_source_commit": "9eda84fc003be878a30a290c5eba6c4354d92714",
+  "settings": "matdesk --set sheen=0|1 repro.matdesk --final 256 256 output.png samples=24 sky=studio backdrop=off",
+  "decoded_pixel_sha256_reference_sheen0": "e1bac9b423540a0a5c7d79d95f6dcb797f9e447a97c207bf0780fd317c6678b4",
+  "decoded_pixel_sha256_reference_sheen1": "e1bac9b423540a0a5c7d79d95f6dcb797f9e447a97c207bf0780fd317c6678b4",
+  "decoded_pixel_sha256_candidate_sheen0": "e1bac9b423540a0a5c7d79d95f6dcb797f9e447a97c207bf0780fd317c6678b4",
+  "decoded_pixel_sha256_candidate_sheen1": "e1bac9b423540a0a5c7d79d95f6dcb797f9e447a97c207bf0780fd317c6678b4",
+  "exported_maps_on_both": ["ao.png","base_color.png","height.png","metallic.png","normal.png","roughness.png"],
+  "observed": "Generic graph outputs sheen_weight and sheen_roughness are accepted but neither export as mapped PBR outputs nor modify the final image; 0 versus 1 are exactly identical decoded pixels on both engines. These are not documented supported semantics.",
+  "art_disposition": "Suede Leather V2 independent 7.8, V3 7.9, deferred. Morphology now plausible, actual optical response lacks characteristic grazing sheen. No new approved recipe/fingerprint."
+}

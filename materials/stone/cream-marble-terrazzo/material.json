@@ -1,0 +1,33 @@
+{
+  "id": "cream-marble-terrazzo",
+  "name": "Cream Terrazzo",
+  "category": "stone",
+  "description": "Clean warm cream cement terrazzo with honed coplanar marble fragments, fine-to-medium mixed angular and sliver chips up to nominal 16mm, fine exposed mineral matrix and sparse pinholes.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.3,
+    0.3
+  ],
+  "depth_m": 0.0002,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "terrazzo",
+    "marble",
+    "cement",
+    "honed",
+    "aggregate",
+    "procedural",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

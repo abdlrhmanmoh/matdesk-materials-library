@@ -1,0 +1,50 @@
+# Original white molded expanded-polystyrene packaging foam face.
+# Fused steam-expanded compressed beads, not loose pellets, not XPS.
+matdesk 1
+graph MoldedEPSFoam(
+ seed: int=30 "Bead arrangement",
+ size: number .7..1.4=1 "Bead diameter",
+ fusion: number 0..1=.78 "Degree of fusion",
+ white: color=srgb(230,229,223) "White polymer"
+)
+surface(width=.10,height=.10,depth=.00065)
+cx=(u()-.5)*2
+cy=(v()-.5)*2
+r=sqrt(cx*cx*.92+cy*cy*1.08)
+w=fractal(77,5,octaves=3,roughness=.52)-.5
+d=r+w*.105
+bead=1-smoothstep(d,.86,1.045)
+r2=sqrt(cx*cx*1.19+cy*cy*.85)
+d2=r2+w*.12
+bead2=1-smoothstep(d2,.85,1.035)
+r3=sqrt(cx*cx*.78+cy*cy*1.22)
+d3=r3+w*.075
+bead3=1-smoothstep(d3,.89,1.05)
+# Lightly flattened bead crowns; softened rim with a few tiny cellular pits.
+dome=1-smoothstep(d,.71,1.02)
+dome2=1-smoothstep(d2,.70,1.02)
+dome3=1-smoothstep(d3,.72,1.02)
+crown=.655+dome*(.084+(1-$fusion)*.13)
+crown2=.65+dome2*(.093+(1-$fusion)*.13)
+crown3=.65+dome3*(.093+(1-$fusion)*.13)
+packed=packed_layout($seed,2200,.015*$size,.037*$size,degrees=360,gap=-.105,small=.24,tight=.91)
+filler=packed_layout($seed+1,3700,.009*$size,.019*$size,degrees=360,gap=-.10,small=.5,tight=.85)
+big=splatter(packed,0,crown,bead,crown2,bead2,crown3,bead3,resample=area,blend=max,vary=.045)
+little=splatter(filler,0,crown*.96,bead,crown2*.96,bead2,crown3*.96,bead3,resample=area,blend=max,vary=.045)
+# Neighbors and secondary beads join the same solid foam instead of separate loose pieces.
+bulk=max(big,little)
+skin=blur(max(.638-$fusion*.012,bulk),.00083)
+fine=fractal($seed+2,420,octaves=5,roughness=.64)
+micro=voronoi($seed+4,620,output=near)
+mk=voronoi($seed+4,620,output=shade)
+pits=(1-smoothstep(micro,.07,.27))*smoothstep(mk,.68,.90)
+body=clamp(.53+(skin-.66)*1.01+(fine-.5)*.046-pits*.040,0,1)
+out height=body
+tone=splatter(packed,.5,1,bead,1,bead2,1,bead3,resample=area,vary=1)
+smalltone=splatter(filler,.5,1,bead,1,bead2,1,bead3,resample=area,vary=1)
+shade=clamp(.5+(tone-.5)*.16+(smalltone-.5)*.095+(fine-.5)*.10+(skin-.66)*.17,0,1)
+out base_color=gradient_stops(shade,0,srgb(210,208,200),.5,white,1,srgb(245,244,240))
+out roughness=clamp(.66+(tone-.5)*.16+(fine-.5)*.10+(1-smoothstep(skin,.60,.75))*.11,.53,.89)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.00075,$surface.scale)
+out metallic=0

@@ -1,0 +1,32 @@
+{
+  "id": "portuguese-stone-paving",
+  "name": "Portuguese Stone Paving",
+  "category": "masonry",
+  "description": "Hand-set cream limestone and charcoal basalt small setts in original unequal double flowing ribbons. Nominal 46mm setts in 1.2m repeat, irregular trapezoidal footprints, shallow worn faces and 5.884mm total relief. No named pavement motif reproduced.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    1.2,
+    1.2
+  ],
+  "depth_m": 0.012,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "paving",
+    "cal\u00e7ada",
+    "limestone",
+    "basalt",
+    "setts",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "gray-wool-felt",
+  "name": "Gray Wool Felt",
+  "category": "fabric",
+  "description": "Dense pale gray natural m\u00e9lange pressed wool felt top surface. Fine randomly entangled short fibers, subdued matte nonwoven surface and 75.36\u00b5m actual relief. Not woven wool or modeled cut edge.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.06,
+    0.06
+  ],
+  "depth_m": 0.00055,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "wool",
+    "felt",
+    "nonwoven",
+    "fabric",
+    "gray",
+    "matte",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

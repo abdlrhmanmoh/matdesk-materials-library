@@ -1,0 +1,44 @@
+# Original aged dark reddish-brown molded phenolic (Bakelite-type) finish with wood-flour pigment mottling.
+# Inspired by real radio cabinets and mottled bowl; no artifact pattern or brand copied.
+matdesk 1
+graph MottledBakelite(
+ seed:int=2047 "Molding flow and filler pattern",
+ age:number 0..1=.38 "Light surface wear",
+ contrast:number 0..1=.48 "Brown mottling",
+ resin:color=srgb(68,30,22) "Oxblood brown phenolic"
+)
+surface(width=.115,height=.115,depth=.000060)
+# Compression and pigment flow: broad irregular maroon patches with sub-millimetre filler streaks.
+wx=fractal($seed+1,4,6,octaves=4,roughness=.57)-.5
+wy=fractal($seed+2,7,4,octaves=4,roughness=.57)-.5
+x=fract(u()+wx*.021+wy*.006)
+y=fract(v()+wy*.024)
+swirl=sample(fractal($seed+3,16,19,octaves=4,roughness=.57),x,y)
+coarse=sample(fractal($seed+4,8,10,octaves=4,roughness=.60),x,y)
+mid=sample(fractal($seed+5,31,44,octaves=4,roughness=.65),x,y)
+grain=fractal($seed+6,265,280,octaves=4,roughness=.66)
+micro=fractal($seed+7,920,960,octaves=3,roughness=.67)
+filler=sample(fractal($seed+8,120,215,octaves=4,roughness=.62),x,y)
+blotched=smoothstep(coarse*.60+swirl*.40+(mid-.5)*.25,.42,.70)
+p=clamp(.52+(blotched-.5)*(.08+$contrast*.16)+(mid-.5)*.16+(filler-.5)*.19+(grain-.5)*.095+(swirl-.5)*.065,0,1)
+body=gradient_stops(p,0,srgb(28,13,11),.30,srgb(46,18,14),.50,resin,.75,srgb(92,39,27),1,srgb(115,62,43))
+# Sparse, small darker filler inclusions caught within the molded resin.
+inclusion=clamp(smoothstep(filler,.61,.85)*smoothstep(grain,.49,.80)*(.65+.35*mid),0,1)
+# Compact irregular near-black islands in pigment-rich clumps interrupt rather than form flowing veins.
+blotchMask=smoothstep(coarse*.43+mid*.41+filler*.16,.56,.76)*smoothstep(swirl,.32,.61)
+bodyMottle=blend(body,srgb(36,18,13),blotchMask*(.40+$contrast*.25))
+specks=clamp(smoothstep(filler*.55+grain*.45,.64,.83),0,1)
+colored=blend(bodyMottle,srgb(35,19,13),inclusion*.60+specks*.18)
+wear=clamp(.23+smoothstep(coarse*.64+swirl*.36,.38,.72)*.50,0,1)*$age
+s=@Scratches(seed=$seed+9,count=85,length=.085,spread=360,deep=.06)
+scuff=s.mask*wear
+d=voronoi($seed+10,355,398,output=near)
+k=voronoi($seed+10,355,398,output=shade)
+pit=(1-smoothstep(d,.04,.31))*smoothstep(k,.70,.98)*wear
+# Fine finish variation rather than wood grain relief; pigment pattern lies within the phenolic body.
+out base_color=blend(blend(colored,srgb(105,59,38),wear*.13),srgb(132,85,58),scuff*.15)
+out height=clamp(.5+(mid-.5)*.145+(grain-.5)*.088+(micro-.5)*.027-pit*.12-scuff*.023,0,1)
+out roughness=clamp(.18+wear*.40+(grain-.5)*.035+(filler-.5)*.035+scuff*.18+pit*.035,.16,.65)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0004,$surface.scale)

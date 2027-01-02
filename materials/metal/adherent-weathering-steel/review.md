@@ -1,0 +1,11 @@
+# Orange-brown weathering steel patina — reviewed and approved
+2027-01-01. Original intermediate orange-brown fully oxidized adherent weathering steel (Corten-like), thin protective granular oxide without crumbling thick exfoliation or polished bare-metal areas. 300mm tile, 450µm height encoding, actual measured relief range 170.785µm at 2048². Relief is visible surface variation and not absolute oxide thickness or a measured sample.
+References (real commercial photographed sheets/panels and material study):
+- https://www.gescosteel.com/news/cortena-weathering-steel-plate-introduction-what-is-weathering-steel-plate-161723.html (fine mottled orange/brown coated panels).
+- https://www.hm-stahlshop.de/shop/corten-stahl-platte-20310p.html (cut sheet photo, ochre and dark mottles).
+- https://steelmart.com.au/products/corten-sheet (illustrative texture labelled placeholder, corroborated by photographed actual panels; not taken alone as real reference).
+- Actual photographed independent-review refs https://www.john-steel.com/486898-large_default/lastra-acciaio-corten-1-5mm-su-misura.jpg and https://www.magasindumetal.fr/images/corten_staal-p.webp .
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC8306178/ (patina darkens with maturity, hundreds of micrometers possible). Physical references inform intended thin relief; no structural performance or grade certification.
+V1 author found too soft, bright and homogeneous. V2 darker orange-brown, more fine dark oxide spots and varied warm speckles. Independent **PASS 8.2/10**: native sphere/cube/wall and genuine 94mm crop match adherent intermediate oxide finish, fine granular microtexture and muted dry response. Minor limitations: some similar circular soft spots and brighter orange than fully mature older brown patina. Do not market as 50-year-dark weathering steel, thick rust or bare metal. Metallic output zero because oxide covers metal; AO nearly uniform at 512, appropriate shallow microrelief. Six 2K maps, 512 deterministic, seed changes texture and maturity changes color/roughness, seam ratios near one; 2×2 actual height visually continuous. No newly confirmed engine bug. Reference images not sampled or redistributed.
+
+Exact decoded-pixel regression: 12/12 independently re-exported at both sizes, prior 242 unchanged.

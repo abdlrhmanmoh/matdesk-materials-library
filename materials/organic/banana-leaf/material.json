@@ -1,0 +1,38 @@
+{
+  "id": "banana-leaf",
+  "name": "Banana Leaf",
+  "category": "organic",
+  "description": "Original green Musa leaf lamina interior with gently varying parallel major lateral veins, finer intervein lines, subtle green tissue variation and waxy surface. 180mm repeat, 185\u00b5m actual relief and effective transmission map. No leaf outline, central midrib or imposed tears; map on blade geometry, orient lateral veins across the blade.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.18,
+    0.18
+  ],
+  "depth_m": 0.00045,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "leaf_preview": "leaf-proof.webp",
+  "additional_maps": [
+    "transmission"
+  ],
+  "tags": [
+    "banana",
+    "musa",
+    "leaf",
+    "foliage",
+    "organic",
+    "green",
+    "transmission",
+    "pbr",
+    "tileable"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

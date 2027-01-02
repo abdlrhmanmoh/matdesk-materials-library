@@ -1,0 +1,51 @@
+# Original glazed white porcelain penny-round mosaic. Near-close-packed 19.05mm
+# circles, 22mm nominal center pitch, 3mm gray cement grout.
+matdesk 1
+graph PennyTiles(
+ seed:int=44 "Tiny firing and placement variation",
+ glaze:number 0..1=.76 "Glaze polish",
+ tile:color=srgb(223,224,221) "Porcelain white",
+ grout:color=srgb(162,163,160) "Gray grout"
+)
+surface(width=.264,height=.228631,depth=.0020)
+# Two hexagonal lattice subrows. Twelve positions across, six staggered row-pairs.
+j1=(fractal($seed+1,36,32,octaves=3,roughness=.55)-.5)*.0018
+j2=(fractal($seed+2,33,38,octaves=3,roughness=.55)-.5)*.0018
+xx=fract(u()+j1)*12
+yy=fract(v()+j2)*6
+ax=(fract(xx+.5)-.5)*.022
+ay=(fract(yy+.5)-.5)*.0381051
+bx=(fract(xx)-.5)*.022
+by=(fract(yy)-.5)*.0381051
+ra=sqrt(ax*ax+ay*ay)
+rb=sqrt(bx*bx+by*by)
+aID=modulo(floor(xx+.5),12)+12*modulo(floor(yy+.5),6)
+bID=modulo(floor(xx),12)+12*modulo(floor(yy),6)+72
+choose=smoothstep(rb-ra,-.00001,.00001)
+d=min(ra,rb)
+id=blend(bID,aID,choose)
+rad=.009525+(random(id,3,$seed)-.5)*.00024
+edge=rad-d
+mask=smoothstep(edge,-.00011,.00010)
+bevel=smoothstep(edge,0,.00086)
+# Flat pressed faces with delicate rounded glazed arris, slight per-disc tilt/shade.
+x=blend(bx,ax,choose)/.009525
+y=blend(by,ay,choose)/.009525
+body=random(id,4,$seed)
+glazewave=fractal($seed+5,70,octaves=4,roughness=.51)
+micro=fractal($seed+6,400,octaves=3,roughness=.63)
+fine=fractal($seed+7,230,octaves=4,roughness=.63)
+coarse=fractal($seed+8,72,octaves=4,roughness=.58)
+tone=clamp(.50+(body-.5)*.19+(glazewave-.5)*.035+(micro-.5)*.025,0,1)
+porcelain=gradient_stops(tone,0,srgb(199,198,193),.5,tile,1,srgb(240,239,234))
+# Gray grout fine sand and slight trowel level, not dark outline.
+gton=clamp(.50+(fine-.5)*.23+(coarse-.5)*.13+(micro-.5)*.14,0,1)
+cement=gradient_stops(gton,0,srgb(124,123,118),.5,grout,1,srgb(194,193,186))
+out base_color=blend(cement,blend(porcelain,srgb(196,196,189),(1-bevel)*.10),mask)
+tileH=.36+bevel*.17+(body-.5)*.055+(random(id,9,$seed)-.5)*x*.042+(random(id,10,$seed)-.5)*y*.037+(glazewave-.5)*.009
+groutH=.27+(fine-.5)*.033+(micro-.5)*.023+(coarse-.5)*.021
+out height=clamp(blend(groutH,tileH,mask),0,1)
+out roughness=blend(.88+(fine-.5)*.077,clamp(.36-$glaze*.23+(body-.5)*.05+(micro-.5)*.025+(1-bevel)*.055,.10,.39),mask)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.003,$surface.scale)

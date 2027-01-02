@@ -1,0 +1,32 @@
+{
+  "id": "fossil-limestone",
+  "name": "Fossil Limestone",
+  "category": "stone",
+  "description": "Dark blue-gray honed fossiliferous limestone with partly dissolved calcitic bioclasts, fragmented crinoid sections and clustered micritic matrix. Original procedural 200 mm tile; measured relief 0.035 mm. Generic fossil-rich stone, not a specimen scan.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.2,
+    0.2
+  ],
+  "depth_m": 0.00016,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "stone",
+    "limestone",
+    "fossils",
+    "crinoid",
+    "honed",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}
