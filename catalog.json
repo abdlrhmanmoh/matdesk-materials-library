@@ -4771,5 +4771,40 @@
       "transmission"
     ],
     "path": "materials/paper/greaseproof-wax-paper"
+  },
+  {
+    "id": "lemon-peel",
+    "name": "Lemon Peel",
+    "category": "organic",
+    "description": "Original ripe yellow lemon outer rind (flavedo), softly rounded contiguous epidermal tissue with variably shallow oil-gland depressions, minor pore marks, subtle waxy sheen and natural yellow-green variation. 50mm repeat, .204724mm actual encoded relief. No fruit outline, pith or cut flesh.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.05,
+      0.05
+    ],
+    "depth_m": 0.00058,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "fruit_preview": "fruit-proof.webp",
+    "tags": [
+      "lemon",
+      "fruit",
+      "rind",
+      "peel",
+      "citrus",
+      "organic",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/organic/lemon-peel"
   }
 ]

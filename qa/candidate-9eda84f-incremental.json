@@ -12344,9 +12344,123 @@
       },
       "size": 2048,
       "status": "pass"
+    },
+    {
+      "elapsed_seconds": 0.214,
+      "failures": [],
+      "id": "lemon-peel",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "6ec0f04a262026872e236c31df16b33d88f0be0b81d4a27e598fece6481bfbfe",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "950de4931aa36499fd75fb685fe108ae4a2d17287bef7fe963a54dfafabfa5d7",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "cd09e23968224288d657b8e33be010c17d98d76f4b8efd6cc6f6b1c2c5b8c2fd",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "269a09946de361a1f0efa1357ba4a3a6e5f88b58d090fadbb2a2e2e545411cd6",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "3460048abc058d90f1a3fa5cf12bd425c4ac31fcc90ff85ebfc7914b81b0ef39",
+          "png_color_type": 0,
+          "width": 512
+        }
+      },
+      "size": 512,
+      "status": "pass"
+    },
+    {
+      "elapsed_seconds": 2.629,
+      "failures": [],
+      "id": "lemon-peel",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "d6941fc44f0cee7051c8ba76a4aad656601aa3ae995ee3537290d94eca04edf9",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "46466341702f5ea4fe0c626008167142a303879513cc3c139ee7c8dfe3b28a6b",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "1b71be383343ae5e4c27beccba3f65b7099a55fc4d6e88c00052797369f23ed3",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "abe926ea7733bf690de2f5b1684be3ff57219e6078fafe6f2a929f467a21171c",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "5f19a97fcc1c9329ebff7cbc9eeb90363734016fbe97cc7b2f5e58039557e873",
+          "png_color_type": 0,
+          "width": 2048
+        }
+      },
+      "size": 2048,
+      "status": "pass"
     }
   ],
-  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 1756 exact fingerprints, 286/286 recipe/resolution cases across 135 material families and eight frozen originals.",
+  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 1768 exact fingerprints, 288/288 recipe/resolution cases across 136 material families and eight frozen originals.",
   "engine": {
     "binary_sha256": "5a11f61235e0f546c9343c3fc759f47b41b5b3aedd667ac3450350a8ec2c1062",
     "version": "matdesk 0.7.0"
@@ -12458,7 +12572,8 @@
     "banana-leaf",
     "expanded-polyethylene-foam",
     "polished-malachite",
-    "greaseproof-wax-paper"
+    "greaseproof-wax-paper",
+    "lemon-peel"
   ],
   "record_new": false,
   "sizes": [
@@ -12467,10 +12582,10 @@
   ],
   "status": "pass",
   "summary": {
-    "cases": 212,
+    "cases": 214,
     "failed": 0,
-    "maps_compared": 1304,
+    "maps_compared": 1316,
     "new_baselines": 0,
-    "passed": 212
+    "passed": 214
   }
 }
