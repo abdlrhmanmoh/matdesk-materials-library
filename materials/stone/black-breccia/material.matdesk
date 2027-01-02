@@ -1,0 +1,72 @@
+# Original polished black limestone breccia with white calcite matrix,
+# inspired by natural tectonic breccia, never a sampled slab.
+matdesk 1
+graph BlackBreccia(
+ seed:int=2027 "Tectonic fracture field",
+ fracture:number 0..1=.56 "Calcite matrix abundance",
+ polish:number 0..1=.82 "Polish",
+ dark:color=srgb(33,32,32) "Black micritic limestone",
+ white:color=srgb(222,222,218) "White calcite"
+)
+surface(width=1.45,height=1.45,depth=.00012)
+# Coherent angular major clasts on a heterogeneous tectonic compression field.
+wx=fractal($seed+1,3,7,octaves=2,roughness=.54)-.5
+wy=fractal($seed+2,6,3,octaves=2,roughness=.54)-.5
+xd=fract(u()+wx*.085+wy*.016)
+yd=fract(v()+wy*.075)
+coarse=sample(voronoi($seed+3,3,4,jitter=1,output=border),xd,yd)
+cid=sample(voronoi($seed+3,3,4,jitter=1,output=shade),xd,yd,resample=nearest)
+mid=fractal($seed+4,15,18,octaves=5,roughness=.66)
+macro=fractal($seed+5,4,6,octaves=4,roughness=.58)
+cloud=fractal($seed+6,81,84,octaves=5,roughness=.64)
+fine=fractal($seed+7,450,490,octaves=4,roughness=.70)
+micro=fractal($seed+8,980,1030,octaves=3,roughness=.71)
+# Wider irregular wedge-shaped mineral fill in some, but not all, primary fractures.
+width=(.006+.085*smoothstep(macro*.63+mid*.37,.32,.78))*($fracture*.9+.62)
+jag=(fractal($seed+9,47,54,octaves=4,roughness=.64)-.5)*.012
+main=1-smoothstep((coarse+jag)/max(width,.001),.84,1.07)
+# Dense splintering at some clast margins, secondary angular clasts extend away in zones.
+crushzone=smoothstep(fractal($seed+23,5,7,octaves=3,roughness=.58),.36,.72)
+shatter=clamp((1-smoothstep(coarse,.055,.29))*smoothstep(macro*.53+mid*.27+crushzone*.20,.25,.58)+crushzone*.33,0,1)
+wx2=fractal($seed+10,22,25,octaves=4,roughness=.58)-.5
+wy2=fractal($seed+11,25,22,octaves=4,roughness=.58)-.5
+sm=warp(voronoi($seed+12,22,29,jitter=1,output=border),wx2,wy2,.012)
+smid=warp(voronoi($seed+12,22,29,jitter=1,output=shade),wx2,wy2,.012)
+w2=(.006+.070*smoothstep(mid*.60+cloud*.40,.27,.74))*($fracture*.8+.7)
+minor=(1-smoothstep((sm+(cloud-.5)*.009)/max(w2,.001),.85,1.12))*smoothstep(shatter+smid*.18,.27,.49)
+# Fine tense hairlines concentrated inside fractured clast edges and scattered thin interior veins.
+hair=@Cracks(seed=$seed+13,scale=39,width=.010,branches=.54,wobble=.18)
+hairGate=smoothstep(shatter*.67+mid*.22+cloud*.11,.28,.65)
+thin=hair.mask*hairGate
+split=@Cracks(seed=$seed+14,scale=11,width=.006,branches=.46,wobble=.28)
+interior=split.mask*smoothstep(mid*.5+macro*.5,.42,.73)*(.65+.35*cid)
+# Extra small mineral-filled angular wedges in only the intensely crushed zones.
+crumbD=warp(voronoi($seed+15,71,86,jitter=1,output=near),wx2,wy2,.006)
+crumbId=voronoi($seed+15,71,86,jitter=1,output=shade)
+crumb=(1-smoothstep(crumbD+cloud*.065,.12,.43))*smoothstep(shatter,.40,.69)*smoothstep(crumbId,.58,.91)
+# Smaller angular black fragments preserved inside the white cement wedges.
+chips=smoothstep(sm,.035,.052)*smoothstep(smid,.31,.34)*main*smoothstep(shatter,.37,.41)
+innerD=warp(voronoi($seed+19,49,63,jitter=1,output=border),wx2,wy2,.008)
+innerId=voronoi($seed+19,49,63,jitter=1,output=shade)
+tinyZone=smoothstep(shatter*.62+fractal($seed+25,15,20,octaves=4,roughness=.61)*.38,.52,.78)
+network=(1-smoothstep(innerD,.004,.029))*smoothstep(shatter,.35,.72)*smoothstep(innerId,.25,.50)
+fineW=warp(voronoi($seed+26,91,118,jitter=1,output=border),wx2,wy2,.0025)
+fineId=voronoi($seed+26,91,118,jitter=1,output=shade)
+fineStructure=(1-smoothstep(fineW,.007,.046))*tinyZone*smoothstep(fineId,.21,.62)
+splitInside=(1-smoothstep(innerD,.007,.043))*tinyZone*smoothstep(smid,.25,.68)
+# Keep parts of medium boundaries broken while very high strain divides clasts further.
+brokenMinor=minor*(1-tinyZone*.29)+splitInside*.75
+
+cement=clamp(max(max(main*(1-chips),brokenMinor),max(max(thin,max(network,fineStructure)),interior))+crumb*.15,0,1)
+darkT=clamp(.50+(cid-.5)*.15+(smid-.5)*.06+(macro-.5)*.15+(cloud-.5)*.17+(fine-.5)*.12+(micro-.5)*.05,0,1)
+black=gradient_stops(darkT,0,srgb(26,25,25),.50,dark,1,srgb(62,61,60))
+# Calcite is crystalline, slightly translucent appearance approximated with microtonal variation,
+# not actual transmission through the opaque slab.
+crystalT=clamp(.5+(cloud-.5)*.30+(fine-.5)*.27+(micro-.5)*.14+(smid-.5)*.15,0,1)
+calcite=gradient_stops(crystalT,0,srgb(171,172,170),.50,white,1,srgb(242,241,236))
+out base_color=blend(black,calcite,cement)
+out height=clamp(.5+(fine-.5)*.085+(micro-.5)*.035+(cloud-.5)*.018+cement*.020,0,1)
+out roughness=clamp(.53-$polish*.41+cement*.027+(fine-.5)*.026+(micro-.5)*.012,.10,.70)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0004,$surface.scale)
