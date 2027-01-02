@@ -2762,5 +2762,38 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/ground/wind-packed-snow"
+  },
+  {
+    "id": "polished-concrete",
+    "name": "Polished Concrete",
+    "category": "masonry",
+    "description": "Lightly ground salt-and-pepper polished concrete: small flush dark/light aggregate cross-sections, subtle regional exposure variation, cement paste and adjustable finish. Original 1.2m repeat, 0.189mm relief.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      1.2,
+      1.2
+    ],
+    "depth_m": 0.0007,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "concrete",
+      "polished",
+      "aggregate",
+      "floor",
+      "industrial",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/masonry/polished-concrete"
   }
 ]

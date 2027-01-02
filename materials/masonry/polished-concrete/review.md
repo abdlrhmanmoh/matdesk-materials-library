@@ -1,0 +1,7 @@
+# Polished Concrete — independently reviewed
+
+2027-01-02 Cairo. Actual reference photos examined before authoring: [salt-and-pepper close-up and completed glossy concrete floor](https://www.diamondshineconcrete.co.nz/resources/salt-and-pepper-finish-guide) and [sample exposure comparison](https://isuperscreed.com/images/Polished%20Concrete%202.pdf) p. 5. Original salt-and-pepper lightly ground polished concrete; 1.2m square repeat, small flush crushed mineral cross-sections, rare larger tips in subtly uneven exposure zones, cement paste matrix and fine residual pores; adjustable polish and aggregate exposure. No photograph sampled or aggregate protrusion/terrazzo claim.
+
+Independent V1 7.6 (almost cream-polish with too much bare paste), V2 8.1, V3 **8.2/10 PASS** preferred. Actual completed native sphere, ground, flat and detail reviewed; broadened mineral size distribution and local density variation resembles real lightly ground floors while retaining fine aggregate character and convincingly polished response.
+
+Six native 2048² maps, deterministic 512 repeat, seed changes variable maps and exposure changes color, height, roughness and normal. Actual encoded relief (38018−20342)/65535 × 0.7mm = 0.18880mm. Max seam ratio 1.047; 2×2 base and normal tile inspected. No new confirmed engine defect. Appearance not slip resistance, surface durability or structural performance certification.

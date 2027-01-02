@@ -7731,6 +7731,124 @@
         }
       }
     },
+    "polished-concrete": {
+      "graph_sha256": "664de4990d6341900e7828a0650a758d778bb0b15e2d212078c251924d2d1564",
+      "maps": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "path": "materials/masonry/polished-concrete/material.matdesk",
+      "recorded_engine": {
+        "binary_sha256": "ac20468585090965201b0c980a0d0bd82df003e214241b100d8ceac107da8c13",
+        "version": "matdesk 0.7.0"
+      },
+      "resolutions": {
+        "2048": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "f98759cc2b2fe30dd80547e436f84184a296f92547f0d59c2101450399e00aad",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "36c79bf15d85292320e0e7bb3731652e964ca9854954b7ac03ce45bd3c63df0c",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "3bfd4c230c9a1a1073b4e69dc48bfd104c3072465c0dc10d0dd4990170634d09",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "723cd6a526d6291ebc47df3a4c09c7d6e9c30726fed9271aa58e49c22fb24768",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "ca3fb6fb9d68ba47dab13b4b9a0b39f0f8e5ba08d17dab079ffec438b71196dd",
+            "png_color_type": 0,
+            "width": 2048
+          }
+        },
+        "512": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "3b874d3ba46c638fc3094f8e92fb744ca974893873f8885f54e23760f9b6311b",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "2de01d024db77fa0031b9de17541aeeb70c2b80b359eaa596393b034d8ef1fb4",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "1e26a2f116c96645b412c5d7f7c2deb81d0331e7d601a938b4a032836253acb6",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "de8c427b306f39ec3db5b57cd22dfda303c978f839a9070dbfbb550c8be23a51",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "770f790db99d9beb23498a8061b8f92b3337df2e4ff1fb961524af861583b918",
+            "png_color_type": 0,
+            "width": 512
+          }
+        }
+      }
+    },
     "polished-gray-granite": {
       "graph_sha256": "ed11ec7995e4a2255bfc1b32523ca4cfd29f0f92e1635f34e8eeed72ce3e2f35",
       "maps": [
