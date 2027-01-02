@@ -4952,5 +4952,45 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/stone/translucent-alabaster"
+  },
+  {
+    "id": "white-cotton-gauze",
+    "name": "White Cotton Gauze",
+    "category": "fabric",
+    "description": "Original single-ply loosely woven bleached cotton gauze with rectangular open weave, soft spun yarn bundles, slight slubs and sparse fine staple fuzz. Real opacity map leaves openings between threads, useful for layered swatches and wraps.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.04,
+      0.04
+    ],
+    "depth_m": 0.00029,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "scale_proof": "layer-proof.webp",
+    "tags": [
+      "cotton",
+      "gauze",
+      "open-weave",
+      "opacity",
+      "white",
+      "fabric",
+      "woven",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "backlit_proof": "backlit-proof.webp",
+    "additional_maps": [
+      "opacity"
+    ],
+    "path": "materials/fabric/white-cotton-gauze"
   }
 ]

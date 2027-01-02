@@ -1,0 +1,7 @@
+# White Cotton Gauze — independently reviewed
+
+2027-01-02 Cairo. Actual [cotton gauze sponge photo](https://horizonmedicalequipment.net/products/sterile-gauze-sponges-100-cotton-latex-free-wound-dressing-multiple-sizes-available), [cut gauze and open swatch](https://ajhdmedical.en.made-in-china.com/product/sEPYkBQxJRVN/China-Hospital-Use-Cotton-Gauze-Bandage-Gauze-Cutting-Bandage-Non-Sterile.html), [rolled dressing gauze](https://www.disposablemedical-products.com/sale-31526031-100-cotton-surgical-dressing-gauze-jumbo-roll-12-8-mesh.html), and [IFRC 17-thread gauze count](https://itemscatalogue.redcross.int/detail.aspx?from=kit&itemcode=MDREGAUZ09) checked before authoring. Original procedural no sampled pixels.
+
+V1 rigid, V2 softer yarn lobes and staple fuzz, V3 shifted periodic phase to open gaps for clean edge QA and neutralized clear-hole color. **8.1/10 PASS** from independent macro, native sphere/ground and actual one-layer versus four-layer swatch opacity proof. Soft white over-under cotton, true openings rather than painted gaps; extreme macro yarns remain somewhat smooth. No delivered yarn geometry, medical sterility or certification.
+
+40mm tile, 40 warp/28 weft ends (1.0/1.429mm pitch), .21773mm actual relief, mean opacity .551 and 31.0% exactly clear; 41.5% alpha<.1. Seven native maps including opacity, exact deterministic512, max seam .989, all 2K absolute wraps below p99 or constant zero. Native PBR alpha openness only, not yarn volume transmission. No confirmed defect.
