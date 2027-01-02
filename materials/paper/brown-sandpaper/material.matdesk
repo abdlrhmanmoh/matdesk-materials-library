@@ -1,0 +1,51 @@
+# Original golden-brown aluminum oxide coated abrasive paper, approximately P120.
+# Compact resin-coated sharp mineral grains, nominal 125µm sizing; abrasive face only.
+matdesk 1
+graph Sandpaper(
+ seed: int=121 "Abrasive distribution",
+ grit: number .65..1.6=1 "Grain diameter factor",
+ load: number 0..1=.75 "Mineral coverage",
+ amber: color=srgb(167,124,83) "Brown binding resin"
+)
+surface(width=.0125,height=.0125,depth=.00017)
+x=u()-.5
+y=v()-.5
+w=fractal(77,7,octaves=3,roughness=.55)-.5
+a0=min(.43-abs(x),.38-abs(y))
+a=min(a0,min(.34-x*.61-y*.92,.43+x*.90+y*.55))
+b0=min(.46-abs(x),.32-abs(y))
+b=min(b0,min(.34-x*.77+y*.66,.31+x*.43-y*.80))
+c0=min(.39-abs(x),.45-abs(y))
+c=min(c0,min(.39-x*.83-y*.59,.30+x*.69-y*.75))
+ma=smoothstep(a+w*.024,-.012,.020)
+mb=smoothstep(b+w*.027,-.012,.020)
+mc=smoothstep(c+w*.021,-.012,.020)
+# Intersecting nonparallel crystal faces and small irregular chipped tip.
+ha=clamp(min(.88-x*.72+y*.22,.83+x*.52-y*.84),.30,.98)*smoothstep(a,-.015,.18)
+hb=clamp(min(.93-x*.39-y*.74,.82+x*.62+y*.45),.30,.98)*smoothstep(b,-.015,.15)
+hc=clamp(min(.91+x*.79-y*.27,.79-x*.42+y*.79),.30,.98)*smoothstep(c,-.015,.16)
+layout=packed_layout($seed,12000,.0065*$grit,.0165*$grit,degrees=360,gap=-.20+$load*.06,small=.37,tight=.88)
+mask=splatter(layout,0,1,ma,1,mb,1,mc,resample=area)
+grain=splatter(layout,0,ha,ma,hb,mb,hc,mc,resample=area,blend=max,vary=.37)
+tone=splatter(layout,.5,1,ma,1,mb,1,mc,resample=area,vary=1)
+# Fine binder folds and tiny under-size grit, compact around primary grit.
+micro=fractal($seed+1,394,octaves=4,roughness=.66)
+small=fractal($seed+2,208,octaves=4,roughness=.60)
+under=voronoi($seed+3,270,jitter=.95,output=near)
+sm=1-smoothstep(under,.10,.47)
+h=.38+(small-.5)*.059+(micro-.5)*.043+sm*.065
+# Most grains lie within resin; a minority rise at jagged points, as in SEM.
+tall=smoothstep(tone,.54,.97)
+height_gain=.33+grain*.25
+out height=clamp(blur(h+grain*(.15+.36*tall)+mask*.025,.00022),0,1)
+shade=clamp(.5+(small-.5)*.12+(micro-.5)*.17+(tone-.5)*mask*.43,0,1)
+resin=gradient_stops(shade,0,srgb(117,76,43),.5,amber,1,srgb(194,151,104))
+# Gold/amber grains with a sparse darker population; no painted white highlights.
+dark=smoothstep(tone,.80,.98)*mask
+crystal=gradient_stops(tone,0,srgb(203,172,130),.45,srgb(186,143,99),.78,srgb(170,121,79),1,srgb(105,69,44))
+coat=blend(resin,crystal,mask*.75)
+out base_color=blend(coat,srgb(62,43,32),dark*.80)
+out roughness=clamp(.51+(micro-.5)*.13+(tone-.5)*mask*.12-mask*.18,.20,.70)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.00012,$surface.scale)

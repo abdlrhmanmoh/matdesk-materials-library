@@ -1,0 +1,32 @@
+{
+  "id": "brown-sandpaper",
+  "name": "Sandpaper",
+  "category": "paper",
+  "description": "Warm amber-brown aluminum oxide resin-coated abrasive paper, approximately P120-style medium grit (nominal 125\u00b5m), 12.5mm tile with irregular 0.081\u20130.206mm generated mineral grains, densely embedded finer crowns and occasional sharp dark protrusions. Actual encoded height span 0.103mm. Opaque abrasive-face approximation; not an abrasion rating or volumetric optical simulation.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.0125,
+    0.0125
+  ],
+  "depth_m": 0.00017,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "paper",
+    "abrasive",
+    "sandpaper",
+    "aluminum-oxide",
+    "resin",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}
