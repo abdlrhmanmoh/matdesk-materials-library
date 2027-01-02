@@ -4714,5 +4714,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/organic/lemon-peel"
+  },
+  {
+    "id": "petrified-wood",
+    "name": "Petrified Wood",
+    "category": "stone",
+    "description": "Original polished silicified fossil wood local cross-cut sector with preserved irregular growth fronts and radial ray remnants, iron-rich red jasper, gray chalcedony and quartz-filled fine checks. 320mm repeat, .02940mm actual polished relief; not a complete trunk section or a precise mineral/species model.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.32,
+      0.32
+    ],
+    "depth_m": 0.0005,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "petrified-wood",
+      "fossil",
+      "jasper",
+      "silica",
+      "stone",
+      "polished",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/stone/petrified-wood"
   }
 ]
