@@ -3860,5 +3860,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/leather/ostrich-leather"
+  },
+  {
+    "id": "blue-anodized-aluminum",
+    "name": "Blue Anodized Aluminum",
+    "category": "metal",
+    "description": "Original saturated blue chemically satin-etched anodized aluminum. Subtle faceted grain boundaries, sparse inclusion micro-pits and adjustable optical dye density, not metallic paint or round bead peening. 32mm tile, 5.582\u00b5m actual topographic relief. Effective colored-metal PBR approximation, not exact multilayer spectral optics.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.032,
+      0.032
+    ],
+    "depth_m": 2.3e-05,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "anodized",
+      "aluminum",
+      "blue",
+      "satin",
+      "oxide",
+      "metal",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/metal/blue-anodized-aluminum"
   }
 ]

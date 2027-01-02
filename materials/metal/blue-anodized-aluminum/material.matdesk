@@ -1,0 +1,44 @@
+# Original satin blue dyed type-II anodized aluminum, chemically etched finish.
+# Effective metallic PBR approximation of a saturated absorbing anodic layer
+# over an aluminum conductor, not opaque blue paint or metallic pigment flakes.
+matdesk 1
+graph BlueAnodizedAluminum(
+ seed:int=2070 "Etch and dye uniformity",
+ dye:number 0..1=.72 "Blue dye optical density",
+ satin:number 0..1=.67 "Chemical satin finish",
+ wear:number 0..1=.12 "Very fine handling wear"
+)
+surface(width=.032,height=.032,depth=.000023)
+# Substrate shallow chemical etch: gently faceted grains, selective attack at
+# boundaries and sparse intermetallic micro-pits. The nanoscale sealed pores
+# of the anodic oxide are much smaller than the map pixels; do not model them.
+cloud=fractal($seed+1,11,13,octaves=3,roughness=.53)
+wx=fractal($seed+2,168,155,octaves=3,roughness=.62)-.5
+wy=fractal($seed+3,160,172,octaves=3,roughness=.62)-.5
+border=warp(voronoi($seed+4,263,279,jitter=1,output=border),wx,wy,.0008)
+facet=warp(voronoi($seed+4,263,279,jitter=1,output=facet),wx,wy,.0008)
+grainid=warp(voronoi($seed+4,263,279,jitter=1,output=shade),wx,wy,.0008)
+grain=fractal($seed+5,451,465,octaves=4,roughness=.59)
+micro=fractal($seed+6,908,929,octaves=3,roughness=.64)
+# Small rounded etched recesses at occasional active inclusions, not bead craters.
+near=voronoi($seed+7,440,456,jitter=1,output=near)
+id=voronoi($seed+7,440,456,jitter=1,output=shade)
+pits=(1-smoothstep(near,.055,.28))*smoothstep(id,.89,.985)
+bound=(1-smoothstep(border,.012,.17))*(.35+.65*grainid)
+etch=clamp((facet-.5)*.15+(grainid-.5)*.055-bound*.085-pits*.095+(grain-.5)*.075+(micro-.5)*.035,-.25,.25)
+# True loss of color occurs only when a scratch sufficiently penetrates oxide.
+hair=@Scratches(seed=$seed+8,count=91,length=.16,spread=360,deep=.20)
+fine=@Scratches(seed=$seed+9,count=220,length=.10,spread=360,deep=0)
+scuff=clamp(max(hair.mask,fine.mask*.35)*$wear,0,1)
+bare=smoothstep(scuff,.55,.87)
+density=clamp(.10+$dye*.80+(cloud-.5)*.055+(grainid-.5)*.014+pits*.035,0,1)
+# Monotonic effective normal-angle reflectance for an absorbing blue dye in
+# a thin transparent anodic film: undyed neutral conductor, increasingly blue.
+# Hand-selected optical palette, not sampled product photographs.
+blue=gradient_stops(density,0,srgb(244,245,246),.28,srgb(120,182,224),.60,srgb(41,112,192),1,srgb(15,46,118))
+out base_color=blend(blue,srgb(244,245,246),bare)
+out height=clamp(.50+etch*(.38+$satin*.43)-scuff*.16-bare*.34,0,1)
+out roughness=clamp(.23+$satin*.20+(grain-.5)*.04+(micro-.5)*.024+bound*.021+pits*.03+scuff*.13,.18,.62)
+out metallic=1
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.00014,$surface.scale)
