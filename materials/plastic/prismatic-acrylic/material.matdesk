@@ -1,0 +1,29 @@
+# Original clear prismatic acrylic light-diffuser front surface. 4.76 mm pitch diagonal female conical cells.
+matdesk 1
+graph PrismaticAcrylic(
+ seed:int=72 "Minute molding variation",
+ relief:number 0..1=.60 "Female prism depth",
+ clarity:number 0..1=.85 "Surface clarity",
+ tint:color=srgb(249,250,250) "Clear acrylic tint"
+)
+surface(width=.067351921,height=.067351921,depth=.0022)
+# 45-degree square lattice; nominal 3/16 inch side pitch.
+warpX=(fractal($seed+1,33,27,octaves=3,roughness=.49)-.5)*.00015
+warpY=(fractal($seed+2,29,35,octaves=3,roughness=.49)-.5)*.00015
+x=fract((u()+v()+warpX)*10)-.5
+y=fract((u()-v()+warpY)*10)-.5
+r=sqrt(x*x+y*y)
+sq=max(abs(x),abs(y))
+# Rounded female conical prism depression, square transition at cell edge.
+radial=(sqrt(r*r+.005)-sqrt(.005))
+cone=clamp(blend(radial*1.82,sq*2,.085),0,1)
+profile=blur(cone,.00072)
+micro=fractal($seed+3,610,octaves=3,roughness=.60)
+roll=fractal($seed+4,39,37,octaves=3,roughness=.50)
+out height=clamp(.08+profile*$relief*.92+(roll-.5)*.0025+(micro-.5)*.0016,0,1)
+out roughness=clamp(.135-$clarity*.075+(micro-.5)*.012+(roll-.5)*.015,.043,.16)
+out base_color=tint
+out metallic=0
+out transmission=1
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=1

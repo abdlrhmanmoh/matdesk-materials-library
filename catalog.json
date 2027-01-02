@@ -2887,5 +2887,43 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/masonry/polished-concrete"
+  },
+  {
+    "id": "prismatic-acrylic",
+    "name": "Prismatic Acrylic",
+    "category": "plastic",
+    "description": "Clear acrylic light diffuser face, 45-degree lattice of rounded female conical prism depressions, nominal 4.7625mm square pitch and 1.216mm relief. Fully transmissive maps with actual optical diagnostic; finite sheet thickness belongs to destination model. Visual optics only.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.067351921,
+      0.067351921
+    ],
+    "depth_m": 0.0022,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "optical_preview": "optical.webp",
+    "candidate_chart_preview": "candidate-chart.webp",
+    "additional_maps": [
+      "transmission"
+    ],
+    "tags": [
+      "plastic",
+      "acrylic",
+      "prismatic",
+      "diffuser",
+      "transmission",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/plastic/prismatic-acrylic"
   }
 ]
