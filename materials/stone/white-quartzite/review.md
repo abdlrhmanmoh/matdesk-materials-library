@@ -1,0 +1,7 @@
+# White Quartzite — independently reviewed
+
+2027-01-02 Cairo. Actual [University of Auckland quartzite specimens](https://rocksminerals.flexiblelearning.auckland.ac.nz/rocks/quartzite.html), [University of Pittsburgh close-up quartzite](https://sites.pitt.edu/~cejones/GeoImages/6MetamorphicRocks/Quartzite.html), [Evelyn Mervine field and specimen photos](https://evelyngeorneys.com/2023/11/14/geology-word-of-the-week-q-is-for-quartzite/), and [published petrographic table p.99](https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41598-022-06959-1/MediaObjects/41598_2022_6959_MOESM7_ESM.pdf#page=99) inspected for natural crystal shape and scale. Original graph without source pixel samples.
+
+V1 overly prominent grain facets, V2 shallow steps and faint bedding, V3 finer fused grain zones, V4 subtle gray/iron bedding and opaque accessory grains. **8.1/10 PASS** independent native sphere/ground/detail for pale intergrown crystalline fabric, no gravel binder, marble network or schist platelet direction. Minor too-uniform facet sizes and weak iron traces, acceptable for fresh pale variety. Raking proof reveals small mineral glints; no explicit optical crystal transmission.
+
+145mm repeat, typical 1.15mm grains (126 nominal per tile), 1.3465mm actual relief. Six native 2048 maps, exact 512 repeats; max seam ratio 1.265 at 512, all 2K wrap means below p99 or constant zero. No confirmed engine defect.

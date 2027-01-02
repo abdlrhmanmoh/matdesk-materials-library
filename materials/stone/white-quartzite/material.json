@@ -1,0 +1,34 @@
+{
+  "id": "white-quartzite",
+  "name": "White Quartzite",
+  "category": "stone",
+  "description": "Original natural pale gray-white quartzite with fused interlocking irregular quartz crystals, shallow angular facet orientations, subtle residual bedding and rare ferric/accessory specks. 145mm repeat, 1.3465mm actual encoded relief. No binder, marble veins, polished tiles or geometry.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.145,
+    0.145
+  ],
+  "depth_m": 0.003,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "raking_preview": "detail-raking.webp",
+  "tags": [
+    "quartzite",
+    "stone",
+    "quartz",
+    "metamorphic",
+    "crystalline",
+    "natural",
+    "pbr",
+    "tileable"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}
