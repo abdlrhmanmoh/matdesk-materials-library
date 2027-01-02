@@ -1,0 +1,85 @@
+# Unglazed hand-thrown red earthenware, mapped circumferentially on a vessel.
+matdesk 1
+graph WheelThrownTerracotta(
+ seed:int=61 "Clay and firing variation",
+ throwing:number 0..1=.74 "Visible throwing and rib-tool marks",
+ clay:color=srgb(185,94,56) "Fired red earthenware body",
+ finish:number 0..1=.32 "Surface smoothing"
+)
+# U = circumference around a ~134mm diameter vessel. V = 180 mm vertical height.
+surface(width=.42,height=.18,depth=.0016)
+# Shallow traces of material pulled gradually upward on a wheel. Spacing, pressure and slight
+# wandering vary, but each mark is oriented predominantly along U. No regular decorative carving.
+wobble=fractal($seed+2,4,5,octaves=3,roughness=.51)-.5
+slow=fractal($seed+3,2,6,octaves=3,roughness=.54)
+band0=noise($seed+4,1,23)
+band=warp(band0,0,wobble,.014)
+band2=warp(fractal($seed+5,1,42,octaves=2,roughness=.48),0,wobble,.008)
+pulses=warp(wave(0,25,phase=.23),0,wobble,.011)
+press=fractal($seed+6,3,10,octaves=3,roughness=.56)
+rillCrest=smoothstep(pulses,.55,.97)*smoothstep(press,.31,.69)
+rillGroove=(1-smoothstep(abs(band2-.5),.018,.102))*smoothstep(press,.38,.72)
+# Thin tool tracks partially burnished out. Mostly continuous along circumference, vary in depth.
+rib=warp(fractal($seed+7,2,88,octaves=2,roughness=.53),0,wobble,.005)
+passes=(1-smoothstep(abs(rib-.51),.012,.065))*smoothstep(slow,.43,.73)
+faintRib=fractal($seed+8,11,170,octaves=3,roughness=.58)
+scrape=fractal($seed+9,26,430,octaves=2,roughness=.55)
+smoothed=fractal($seed+10,8,17,octaves=3,roughness=.55)
+throwAmp=$throwing*(1-$finish*.65)
+# Sparse broader finger-pull marks, spacing and visible pressure nonuniform.
+# Advance along vertical slowly, use a tiny periodic lateral wobble, then soft bounded profile.
+z=v()+wobble*.019
+w1=smoothstep(.013-abs(z-.17),0,.013)
+w2=smoothstep(.019-abs(z-.43),0,.019)
+w3=smoothstep(.013-abs(z-.71),0,.013)
+w4=smoothstep(.010-abs(z-.835),0,.010)
+lip1=smoothstep(.0058-abs(z-.155),0,.0058)
+lip2=smoothstep(.0075-abs(z-.411),0,.0075)
+lip3=smoothstep(.0065-abs(z-.696),0,.0065)
+slowPress=fractal($seed+31,3,4,octaves=3,roughness=.54)
+widePull=-(w1*.11+w2*.12+w3*.18+w4*.08)*smoothstep(slowPress,.23,.66)+(lip1*.055+lip2*.07+lip3*.07)*smoothstep(slowPress,.29,.73)
+
+# A fine porous fired-clay fabric, some mineral inclusions and tiny pull-out pits.
+texture=fractal($seed+11,166,72,octaves=4,roughness=.62)
+micro=fractal($seed+12,630,270,octaves=3,roughness=.59)
+pitD=voronoi($seed+14,560,240,output=near)
+pitID=voronoi($seed+14,560,240,output=shade)
+pit=(1-smoothstep(pitD,.035,.20))*smoothstep(pitID,.73,.97)
+gritD=voronoi($seed+15,350,150,output=near)
+gritID=voronoi($seed+15,350,150,output=shade)
+grit=(1-smoothstep(gritD,.07,.24))*smoothstep(gritID,.78,.98)
+whiteD=voronoi($seed+16,240,103,output=near)
+whiteID=voronoi($seed+16,240,103,output=shade)
+white=(1-smoothstep(whiteD,.025,.15))*smoothstep(whiteID,.91,.995)
+# Small tool-drag scars from a bit of temper on a relatively smooth rib; no large cracks.
+scarLayout=scatter_layout($seed+20,130,.008,.019,degrees=10)
+sx=u()-.5
+sy=v()-.5
+chipshape=(1-smoothstep(abs(sx),.13,.46))*(1-smoothstep(abs(sy+sx*.025),.027,.075))
+scar=splatter(scarLayout,0,1,chipshape,resample=area,blend=max)
+# A few broken clay pull-outs and short tapering drag marks from trapped temper.
+sc2=scatter_layout($seed+41,64,.006,.018,degrees=12,density=.75)
+notchNoise=fractal($seed+43,6,5,octaves=3,roughness=.60)
+trough=(1-smoothstep(abs(sx),.20,.46))*(1-smoothstep(abs(sy+sx*.08),.055,.17))
+trough2=trough*smoothstep(notchNoise,.28,.65)
+toolPit=splatter(sc2,0,1,trough2,resample=area,blend=max,vary=.36)
+toolRim=splatter(sc2,0,1,(1-smoothstep(abs(sx),.11,.37))*(1-smoothstep(abs(sy-.135+sx*.08),.018,.058))*smoothstep(notchNoise,.28,.65),resample=area,blend=max,vary=.42)
+
+# Warm coherent clay body, very subtle shade change from pressure/firing rather than painted stripes.
+firing=fractal($seed+21,8,5,octaves=4,roughness=.57)
+cloud=fractal($seed+22,38,17,octaves=4,roughness=.60)
+# Smoothly directional slip accumulation from rib/tool compression, very modest color contrast.
+dragTone=directional_blur(fractal($seed+45,22,104,octaves=2,roughness=.52),.10,0,samples=14)
+bodyT=clamp(.5+(firing-.5)*.21+(cloud-.5)*.15+(band-.5)*.28*throwAmp+(band2-.5)*.13*throwAmp+(dragTone-.5)*.22*throwAmp+widePull*.27*throwAmp+(texture-.5)*.10+(micro-.5)*.055,0,1)
+body=gradient_stops(bodyT,0,srgb(132,60,35),.22,srgb(160,78,46),.5,clay,.78,srgb(210,125,79),1,srgb(225,151,105))
+tBody=blend(body,srgb(136,67,42),rillGroove*throwAmp*.15+passes*throwAmp*.12+scar*.21+toolPit*.26)
+sBody=blend(tBody,srgb(123,66,45),pit*.48+grit*.36)
+speck=blend(sBody,srgb(205,177,129),white*.60)
+out base_color=blend(speck,srgb(204,123,75),smoothstep(texture*.55+micro*.45,.58,.85)*.07)
+# Circumferential striations, exceptionally shallow and gently polished. Scars are microscopic.
+relief=(band-.5)*.23+(band2-.5)*.062+rillCrest*.12-rillGroove*.102-passes*.052+(faintRib-.5)*.033+(scrape-.5)*.016+widePull*1.14
+out height=clamp(.50+relief*throwAmp+(texture-.5)*.070+(micro-.5)*.026+(smoothed-.5)*.022-pit*.105-grit*.032-scar*.058-toolPit*.10+toolRim*.040+white*.025,0,1)
+out roughness=clamp(.84-$finish*.20+(texture-.5)*.065+(micro-.5)*.04+pit*.035+grit*.035-rillCrest*throwAmp*.08+passes*throwAmp*.022+toolPit*.025,.60,.90)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0025,$surface.scale)

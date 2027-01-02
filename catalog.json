@@ -4087,5 +4087,40 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/flooring/epoxy-flake-garage-floor"
+  },
+  {
+    "id": "wheel-thrown-terracotta",
+    "name": "Wheel-Thrown Terracotta",
+    "category": "ceramic",
+    "description": "Original unglazed fired red earthenware pottery surface with subtle circumferential wheel marks, irregular hand-pull pressure traces and sparse mineral temper pinholes. 420\u00d7180mm repeat (U around nominal 134mm diameter vessel), .6735mm encoded relief. Material only, no delivered vessel geometry or glaze.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.42,
+      0.18
+    ],
+    "depth_m": 0.0016,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "vessel_preview": "vessel-proof.webp",
+    "tags": [
+      "terracotta",
+      "pottery",
+      "wheel-thrown",
+      "earthenware",
+      "ceramic",
+      "unglazed",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/ceramic/wheel-thrown-terracotta"
   }
 ]
