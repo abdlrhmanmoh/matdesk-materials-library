@@ -2011,5 +2011,38 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/stone/honed-lava-stone"
+  },
+  {
+    "id": "end-grain-oak-floor",
+    "name": "End Grain Oak Floor",
+    "category": "wood",
+    "description": "Clean sanded oiled oak end-grain parquet, 36 staggered individual 70mm blocks per 420mm repeat. Variable cut orientation, coherent growth bands with dotted earlywood vessel openings and fine radial medullary rays. Tight joints, satin finish and 0.957mm encoded relief. Original procedural surface, not a rustic oak macro scan.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.42,
+      0.42
+    ],
+    "depth_m": 0.0018,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "wood",
+      "oak",
+      "parquet",
+      "end-grain",
+      "flooring",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/wood/end-grain-oak-floor"
   }
 ]

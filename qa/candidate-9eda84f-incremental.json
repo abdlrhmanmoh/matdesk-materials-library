@@ -3406,9 +3406,123 @@
       },
       "size": 2048,
       "status": "pass"
+    },
+    {
+      "elapsed_seconds": 0.317,
+      "failures": [],
+      "id": "end-grain-oak-floor",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "3efddc40bceef6973da602b8c24db7e2b60bfd515eee8cad26b7a0cf53149a89",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "e5b4e40bbdddb7ba3a159948d9834eae19b2dc9be995219a79f8d587f9ab7baf",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "4d72af947334d7ac5ebed80932df10d199dbc7b6768ad2e9752b3d6f4416383f",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "4579920eb48a11b129cf06bcacd8aeb00b9bf1b7b0a08b800521d28185225e47",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "4609a5d8904ba312c5a5f1a7d3be2afc8416dd1dfb1fe96df888b4660238cb40",
+          "png_color_type": 0,
+          "width": 512
+        }
+      },
+      "size": 512,
+      "status": "pass"
+    },
+    {
+      "elapsed_seconds": 4.578,
+      "failures": [],
+      "id": "end-grain-oak-floor",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "1f1cc965e32fa6532c4e3a88eda1d442b4bc31deda77ade8fcdd28f16e527c2c",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "3f41662aa384952ea08e9198ff0805f3363830272a3fad6be3a9df8f9a598742",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "bfa61346200679915414b433b5fb3bbd872c88f53dc5bc58b1abedb23d4145d9",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "fcbc6e39cac1d5a7c2fbf9c37566130f8ae1c16976c059e135b348bc37446395",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "c861c73830a8dae9b6a6768cf34b668e3b0cdccd4fdb52456901a1983a40c2ae",
+          "png_color_type": 0,
+          "width": 2048
+        }
+      },
+      "size": 2048,
+      "status": "pass"
     }
   ],
-  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 812 exact fingerprints, 132/132 recipe/resolution cases across 58 material families and eight frozen originals.",
+  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 824 exact fingerprints, 134/134 recipe/resolution cases across 59 material families and eight frozen originals.",
   "engine": {
     "binary_sha256": "5a11f61235e0f546c9343c3fc759f47b41b5b3aedd667ac3450350a8ec2c1062",
     "version": "matdesk 0.7.0"
@@ -3443,7 +3557,8 @@
     "sandstone-pavers",
     "weathered-whitewashed-earthen-plaster@v2",
     "white-penny-round-tiles",
-    "woven-polypropylene-sack"
+    "woven-polypropylene-sack",
+    "end-grain-oak-floor"
   ],
   "record_new": false,
   "sizes": [
@@ -3452,10 +3567,10 @@
   ],
   "status": "pass",
   "summary": {
-    "cases": 58,
+    "cases": 60,
     "failed": 0,
-    "maps_compared": 360,
+    "maps_compared": 372,
     "new_baselines": 0,
-    "passed": 58
+    "passed": 60
   }
 }
