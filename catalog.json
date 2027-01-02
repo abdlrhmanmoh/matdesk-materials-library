@@ -2722,5 +2722,38 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/masonry/herringbone-brick-pavers"
+  },
+  {
+    "id": "green-soapstone",
+    "name": "Green Soapstone",
+    "category": "stone",
+    "description": "Fine honed green-gray soapstone with sparse angular pale carbonate veinlets, localized brighter intersections and subtle oil-adjustable finish. Original 1.8 \u00d7 1.2m slab, 0.022mm actual relief. Vary seed for separate slabs.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      1.8,
+      1.2
+    ],
+    "depth_m": 0.00022,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "stone",
+      "soapstone",
+      "honed",
+      "talc",
+      "green",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/stone/green-soapstone"
   }
 ]
