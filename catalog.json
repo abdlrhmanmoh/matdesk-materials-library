@@ -5127,5 +5127,37 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/stone/snowflake-obsidian"
+  },
+  {
+    "id": "stone-wool-insulation",
+    "name": "Stone Wool Insulation",
+    "category": "fabric",
+    "description": "Original pressed factory face of resin-bonded ochre-gray stone wool slab; densely aligned shallow mineral fiber bundles and weak press lanes, 80mm repeat, 1.213mm apparent relief. Not cut edge or physical insulation performance.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.08,
+      0.08
+    ],
+    "depth_m": 0.0023,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "stone",
+      "wool",
+      "insulation",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "scale_proof": "batt-proof.webp",
+    "path": "materials/fabric/stone-wool-insulation"
   }
 ]
