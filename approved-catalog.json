@@ -2044,5 +2044,38 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/wood/end-grain-oak-floor"
+  },
+  {
+    "id": "crocodile-embossed-leather",
+    "name": "Crocodile Embossed Leather",
+    "category": "leather",
+    "description": "Satin brown cowhide with shallow machine-pressed crocodile-like belly texture, two broad elongated scale bands grading into compressed flank cells, fine leather grain and localized crease texture. Nominal 380\u00d7340mm repeat with actual 0.309mm encoded relief. Embossed cowhide, not genuine reptile skin.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.38,
+      0.34
+    ],
+    "depth_m": 0.0011,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "leather",
+      "cowhide",
+      "embossed",
+      "crocodile-pattern",
+      "upholstery",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/leather/crocodile-embossed-leather"
   }
 ]

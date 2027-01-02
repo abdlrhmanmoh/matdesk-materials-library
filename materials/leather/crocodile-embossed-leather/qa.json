@@ -1,0 +1,190 @@
+{
+  "parameter": "emboss=.30",
+  "maps": {
+    "ao": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        3.052769998834516,
+        1.120122110785208
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "base_color": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        1.235115270069141,
+        0.9180757894828045
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "height": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        2.1947318931356796,
+        1.1814796597222674
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "metallic": {
+      "deterministic": true,
+      "seed_changes": false,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.0,
+        0.0
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "normal": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        1.9485297747522083,
+        1.3052216448962255
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "roughness": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        2.210534958055544,
+        1.1602034307769906
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "physical_relief_mm": 0.3087418936446174,
+  "seam_steps": {
+    "512": {
+      "base_color": {
+        "outer_mean_absolute_sample_step_xy": [
+          2.5071614583333335,
+          1.9381510416666667
+        ],
+        "center_mean_absolute_sample_step_xy": [
+          2.8802083333333335,
+          2.3645833333333335
+        ]
+      },
+      "height": {
+        "outer_mean_absolute_sample_step_xy": [
+          3783.41015625,
+          1773.31640625
+        ],
+        "center_mean_absolute_sample_step_xy": [
+          3811.759765625,
+          2530.625
+        ]
+      },
+      "normal": {
+        "outer_mean_absolute_sample_step_xy": [
+          3.767578125,
+          2.1529947916666665
+        ],
+        "center_mean_absolute_sample_step_xy": [
+          4.009114583333333,
+          2.7389322916666665
+        ]
+      },
+      "roughness": {
+        "outer_mean_absolute_sample_step_xy": [
+          12.9609375,
+          6.25
+        ],
+        "center_mean_absolute_sample_step_xy": [
+          10.73828125,
+          9.095703125
+        ]
+      },
+      "ao": {
+        "outer_mean_absolute_sample_step_xy": [
+          0.0703125,
+          0.01953125
+        ],
+        "center_mean_absolute_sample_step_xy": [
+          0.0703125,
+          0.0078125
+        ]
+      }
+    },
+    "2048": {
+      "base_color": {
+        "outer_mean_absolute_sample_step_xy": [
+          1.80810546875,
+          1.4767252604166667
+        ],
+        "center_mean_absolute_sample_step_xy": [
+          1.9309895833333333,
+          1.5428059895833333
+        ]
+      },
+      "height": {
+        "outer_mean_absolute_sample_step_xy": [
+          1212.6103515625,
+          753.8857421875
+        ],
+        "center_mean_absolute_sample_step_xy": [
+          1306.57763671875,
+          976.3857421875
+        ]
+      },
+      "normal": {
+        "outer_mean_absolute_sample_step_xy": [
+          4.35498046875,
+          2.6015625
+        ],
+        "center_mean_absolute_sample_step_xy": [
+          4.312174479166667,
+          3.1805013020833335
+        ]
+      },
+      "roughness": {
+        "outer_mean_absolute_sample_step_xy": [
+          4.18701171875,
+          2.427734375
+        ],
+        "center_mean_absolute_sample_step_xy": [
+          3.837890625,
+          3.455078125
+        ]
+      },
+      "ao": {
+        "outer_mean_absolute_sample_step_xy": [
+          1.8779296875,
+          1.17626953125
+        ],
+        "center_mean_absolute_sample_step_xy": [
+          2.11181640625,
+          1.283203125
+        ]
+      }
+    }
+  }
+}
