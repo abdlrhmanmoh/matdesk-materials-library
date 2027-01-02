@@ -1,0 +1,159 @@
+{
+  "parameter": "age=.20",
+  "maps": {
+    "ao": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        1.3753080620316789,
+        0.9927239793426437
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "base_color": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        1.2628860962892752,
+        0.8691122901353874
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "height": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        1.6721596156372842,
+        0.9822625643434917
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "metallic": {
+      "deterministic": true,
+      "seed_changes": false,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.0,
+        0.0
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "normal": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        1.327341695380567,
+        0.9944444251536767
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "roughness": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        1.0427234838098838,
+        0.9605664364202385
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "native_2048_absolute_wrap_p99_and_ratio": {
+    "normal": [
+      [
+        15.924641927083334,
+        102.0,
+        0.9230975569638487
+      ],
+      [
+        15.7255859375,
+        86.0,
+        1.008375854632715
+      ]
+    ],
+    "ao": [
+      [
+        14.77490234375,
+        123.0,
+        0.8512604494711336
+      ],
+      [
+        14.3583984375,
+        116.0,
+        0.9674990580422459
+      ]
+    ],
+    "base_color": [
+      [
+        2.03955078125,
+        13.0,
+        0.8370657075981096
+      ],
+      [
+        2.51953125,
+        12.0,
+        1.1069201635671213
+      ]
+    ],
+    "metallic": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "roughness": [
+      [
+        1.41943359375,
+        5.0,
+        1.0104069404053664
+      ],
+      [
+        1.7109375,
+        5.0,
+        1.0461614574612512
+      ]
+    ],
+    "height": [
+      [
+        507.49755859375,
+        3093.0,
+        0.9271637182380907
+      ],
+      [
+        844.35546875,
+        3185.0,
+        1.4735592196664242
+      ]
+    ]
+  },
+  "physical_relief_m": 0.009782131685358969,
+  "2048_max_ratio": 1.4735592196664242
+}
