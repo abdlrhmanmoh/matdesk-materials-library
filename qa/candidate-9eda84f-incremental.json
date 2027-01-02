@@ -5278,9 +5278,123 @@
       },
       "size": 2048,
       "status": "pass"
+    },
+    {
+      "elapsed_seconds": 0.337,
+      "failures": [],
+      "id": "rammed-earth",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "b16a51fe542c334631509d1e8a833d34fc29f7f3acb5b44bba261bbc0a1603ae",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "174c7976daf60fbe5e40188876a8b652dd0d3076504cebe96bf9646f7f9c3b86",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "25000bb77a4901006960caf097a50464e28663187bc15ad7cf416b3a450d3a74",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "cfed473f9f2bea8d76de3d59ea1f32d0b72fa695de66ea439ca1086c62bd6fc5",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "b82675e30a6d576912918a3558515b4105baf57bcbdb9b578dcae2a752dc8c17",
+          "png_color_type": 0,
+          "width": 512
+        }
+      },
+      "size": 512,
+      "status": "pass"
+    },
+    {
+      "elapsed_seconds": 4.595,
+      "failures": [],
+      "id": "rammed-earth",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "c69666c0dad4c1328db1dd35103ce3f6fbce6511ebc643fc6fe05808efed06e6",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "df2248820144cf3163d23528f3c978350b03da9c9d201136b414358f0f80446e",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "9a4e7589b4da483f13e3f18b51b3e140475753eb74ddf4faaf4ab413dbd125c5",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "03146a8a68aee0c4cc562127b401377a8309cda63a168650bc5fc3ea0514caa2",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "f6d5915205752b2d20ba12c5866be557aa7e8fc58fb8774386a34222d7401e2f",
+          "png_color_type": 0,
+          "width": 2048
+        }
+      },
+      "size": 2048,
+      "status": "pass"
     }
   ],
-  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 1010 exact fingerprints, 164/164 recipe/resolution cases across 74 material families and eight frozen originals.",
+  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 1022 exact fingerprints, 166/166 recipe/resolution cases across 75 material families and eight frozen originals.",
   "engine": {
     "binary_sha256": "5a11f61235e0f546c9343c3fc759f47b41b5b3aedd667ac3450350a8ec2c1062",
     "version": "matdesk 0.7.0"
@@ -5331,7 +5445,8 @@
     "basketball-cover",
     "woven-wicker",
     "tire-tread",
-    "fossil-limestone"
+    "fossil-limestone",
+    "rammed-earth"
   ],
   "record_new": false,
   "sizes": [
@@ -5340,10 +5455,10 @@
   ],
   "status": "pass",
   "summary": {
-    "cases": 90,
+    "cases": 92,
     "failed": 0,
-    "maps_compared": 558,
+    "maps_compared": 570,
     "new_baselines": 0,
-    "passed": 90
+    "passed": 92
   }
 }

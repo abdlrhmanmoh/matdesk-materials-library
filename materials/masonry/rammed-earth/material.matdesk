@@ -1,0 +1,55 @@
+# Original exposed reddish rammed earth, individual compacted soil lifts.
+matdesk 1
+graph RammedEarth(
+ seed:int=608 "Earth and lift variation",
+ banding:number 0..1=.78 "Compaction layer contrast",
+ formwork:number 0..1=.52 "Shallow shutter seam",
+ earth:color=srgb(163,110,85) "Natural earth tone"
+)
+surface(width=1.2,height=1.2,depth=.008)
+# Differently compacted 100–160 mm lifts. Gentle uneven deposition, not rock strata.
+wide=fractal($seed+1,3,5,octaves=3,roughness=.53)-.5
+local=fractal($seed+2,11,18,octaves=3,roughness=.62)-.5
+finewave=fractal($seed+3,35,23,octaves=3,roughness=.67)-.5
+yp=fract(v()+wide*.059+local*.013+finewave*.003)
+# Unequal lift boundaries, deliberately nonperiodic within the repeat, replicated only at tile edges.
+lifts=clamp((yp-0)/0.09100,0,1)+clamp((yp-0.091)/0.11700,0,1)+clamp((yp-0.208)/0.11500,0,1)+clamp((yp-0.323)/0.09600,0,1)+clamp((yp-0.419)/0.13900,0,1)+clamp((yp-0.558)/0.09600,0,1)+clamp((yp-0.654)/0.11600,0,1)+clamp((yp-0.77)/0.10900,0,1)+clamp((yp-0.879)/0.12100,0,1)
+phase=fract(lifts)
+row=modulo(floor(lifts),9)
+this=random(row,0,$seed)
+last=random(modulo(row-1,9),0,$seed)
+rowtone=blend(last,this,smoothstep(phase+(local-.02)*.28+(finewave-.01)*.09,-.025,.16))
+long=fractal($seed+5,4,25,octaves=4,roughness=.64)
+compact=1-smoothstep(phase-long*.26+(local-.15)*.30,.04,.41)
+layergradient=clamp(.55+(rowtone-.5)*.29+(compact-.5)*(.12+long*.12)+(long-.5)*.30,0,1)
+# Fine sand/silt aggregate, finer than boundary strata. Small scattered gravel and localized pores.
+cloud=fractal($seed+6,10,13,octaves=4,roughness=.64)
+mid=fractal($seed+7,80,85,octaves=4,roughness=.67)
+sand=fractal($seed+8,320,365,octaves=4,roughness=.70)
+micro=fractal($seed+9,760,700,octaves=3,roughness=.66)
+chipX=fractal($seed+21,160,170,octaves=4)-.5
+chipY=fractal($seed+22,175,180,octaves=4)-.5
+d=warp(voronoi($seed+10,190,output=near),chipX,chipY,.0035)
+kind=voronoi($seed+10,190,output=shade)
+stonelet=(1-smoothstep(d+(sand-.5)*.24,.045,.29))*smoothstep(kind,.68,.99)*smoothstep(mid,.30,.83)*(.35+.65*smoothstep(sand,.19,.74))
+holeD=warp(voronoi($seed+11,136,output=near),chipX,chipY,.0046)
+holeType=voronoi($seed+11,136,output=shade)
+roughpatch=smoothstep(cloud,.29,.70)*(.19+.81*(1-compact))
+hole=(1-smoothstep(holeD+(sand-.5)*.24,.04,.40))*smoothstep(holeType,.81,.98)*roughpatch
+# Small discontinuous earthen separation features; not mortar joints.
+boundary=1-smoothstep(abs(phase-.025),.005,.045)
+fault=boundary*smoothstep(long,.39,.66)*smoothstep(mid,.23,.62)
+streak=fractal($seed+12,8,95,octaves=4,roughness=.63)
+localClay=smoothstep(cloud,.44,.68)*smoothstep(streak,.4,.67)
+tone=clamp(.50+(layergradient-.5)*$banding+(cloud-.5)*.22+(mid-.5)*.18+(sand-.5)*.20+(micro-.5)*.12+(streak-.5)*.10-localClay*.065,0,1)
+base=gradient_stops(tone,.0,srgb(98,65,48),.49,earth,1,srgb(204,157,125))
+mineral=gradient_stops(kind,.4,srgb(125,100,81),.9,srgb(204,184,155),1,srgb(228,209,181))
+jointD=abs(fract(u()+.50+(local-.02)*.0018+(finewave-.01)*.0012)-.5)
+shutter=(1-smoothstep(jointD,.0006,.0027))*$formwork*(.42+.58*smoothstep(mid,.27,.62))
+spall=(1-smoothstep(jointD,.0016,.0068))*$formwork*smoothstep(long,.55,.82)*smoothstep(mid,.33,.67)
+out base_color=blend(blend(base,mineral,stonelet*.64),srgb(101,69,54),clamp(hole*.30+fault*.14+shutter*.16+spall*.13,0,1))
+out height=clamp(.52+(layergradient-.5)*.10+(cloud-.5)*.09+(mid-.5)*.13+(sand-.5)*.12*(.31+roughpatch*.69)+(micro-.5)*.07+stonelet*.10-hole*.20-fault*.085-shutter*.19-spall*.105,0,1)
+out roughness=clamp(.88+(sand-.5)*.08+(mid-.5)*.09+hole*.055-compact*.05,.70,.98)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0035,$surface.scale)
