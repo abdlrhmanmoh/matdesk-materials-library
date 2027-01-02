@@ -5097,5 +5097,37 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/stone/lapis-lazuli"
+  },
+  {
+    "id": "green-scouring-pad",
+    "name": "Green Scouring Pad",
+    "category": "plastic",
+    "description": "Original green nonwoven synthetic abrasive pad face with random crimped bonded filaments, fine resin/grit and dark underlying fiber web. 40mm repeat, 221.3\u00b5m relief. Surface-only, no fiber volume or performance claims.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.04,
+      0.04
+    ],
+    "depth_m": 0.00038,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "green",
+      "scouring",
+      "pad",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "scale_proof": "pad-proof.webp",
+    "path": "materials/plastic/green-scouring-pad"
   }
 ]

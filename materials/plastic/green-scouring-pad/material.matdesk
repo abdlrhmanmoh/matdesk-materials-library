@@ -1,0 +1,50 @@
+# Original generic dark-green kitchen scouring pad, nonwoven nylon/polyester
+# crimped fiber web with resin bonds and fine abrasive mineral on strands.
+# No logo, sponge foam substrate, product border, or volumetric mesh.
+matdesk 1
+graph GreenScouringPad(
+ seed:int=514 "Random crimped fibre web",
+ packing:number 0..1=.55 "Fibre web density",
+ grit:number 0..1=.64 "Fine mineral abrasive visibility",
+ loft:number 0..1=.60 "Resin bonded web relief",
+ green:color=srgb(27,77,55) "Dark green synthetic fibre dye"
+)
+surface(width=.040,height=.040,depth=.00038)
+# Projected visible portions of crimped staple filaments; true filaments
+# run farther into the 6–12mm thickness. Effective widths 40–120um.
+cloud=fractal($seed+1,13,15,octaves=4,roughness=.61)
+fine=fractal($seed+2,167,185,octaves=4,roughness=.66)
+micro=fractal($seed+3,512,529,octaves=3,roughness=.68)
+density=clamp(.58+$packing*.37+(cloud-.5)*.22,0,1)
+ground=clamp(.0009+(cloud-.5)*.00045,0,1)
+# Multiple open relaxed fibre layers with progressively less density; winding
+# paths interlace without any knitted, woven or cellular repeating shape.
+lower=fibers(ground,4700,.17,.00165,$seed+4,density,spread=1,stand=.02,stiff=.28,clump=.08,curl=.94,kink=.59,vary=.55,taper=.08,depth=.008)
+middle=fibers(lower,3100,.21,.00145,$seed+5,density,spread=1,stand=.04,stiff=.31,clump=.05,curl=.95,kink=.56,vary=.58,taper=.08,depth=.010)
+upper=fibers(middle,1600,.25,.00185,$seed+6,density,spread=1,stand=.05,stiff=.34,clump=.05,curl=.96,kink=.55,vary=.61,taper=.07,depth=.012)
+mask=pile_map(upper,mask)
+tone=pile_map(upper,tone)
+along=pile_map(upper,x)
+across=pile_map(upper,y)
+layer=pile_map(upper,layer)
+raw=pile_map(upper,above,full=.038)
+softRaw=blur(raw,.000034)
+# Resin binds crossing strands and adheres angular/powdery abrasive grains;
+# grains remain sparse little points on the visible fiber web, not holes
+# in the pad or unrelated black specks scattered inside air pockets.
+gn=voronoi($seed+7,460,481,output=near,jitter=1)
+gi=voronoi($seed+7,460,481,output=shade,jitter=1)
+abrasive=(1-smoothstep(gn,.035,.26))*smoothstep(gi,.48,.91)*mask*$grit
+binding=smoothstep(fine*.55+micro*.45,.53,.76)*smoothstep(layer,.14,.85)*mask
+fiberTone=clamp(.41+(tone-.5)*.42+(layer-.5)*.24+(fine-.5)*.085,0,1)
+strandCol=gradient_stops(fiberTone,0,srgb(13,39,27),.30,srgb(23,61,41),.52,green,.80,srgb(52,109,77),1,srgb(85,140,104))
+strandCol2=blend(strandCol,srgb(20,49,30),binding*.19)
+dark=gradient_stops(clamp(.45+(cloud-.5)*.28+(micro-.5)*.14,0,1),0,srgb(8,24,17),.5,srgb(12,35,24),1,srgb(22,54,37))
+out base_color=blend(blend(dark,strandCol2,mask),srgb(21,28,20),abrasive*.78)
+# Projected relief of the top few fiber layers, not 3D interior geometry.
+# Behind the top strands there is dense deeper web, so default alpha opaque.
+out height=clamp(.12+blend(raw,softRaw,.36)*(.45+$loft*.12)+abrasive*.018+binding*.016,0,1)
+out roughness=clamp(.66+(fine-.5)*.095+(tone-.5)*.07+abrasive*.15+binding*.05,.51,.91)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.00055,$surface.scale)
