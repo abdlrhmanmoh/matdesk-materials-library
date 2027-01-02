@@ -3653,5 +3653,43 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/metal/knurled-brass"
+  },
+  {
+    "id": "chain-link-fence",
+    "name": "Chain Link Fence",
+    "category": "metal",
+    "description": "Original galvanized chain-link fence front-facing alpha material, nominal 50mm clear mesh opening and 3mm round wire with narrow vertically elongated interlocking hooks. 299.813mm square repeat, 89.724% actual opacity-weighted open area, 3.800mm opaque height span. Heightfield/alpha approximation only, not true wire mesh, sidewall or structural specification.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.299813275,
+      0.299813275
+    ],
+    "depth_m": 0.008,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "opacity_preview": "opacity-proof.webp",
+    "additional_maps": [
+      "opacity"
+    ],
+    "tags": [
+      "galvanized",
+      "wire",
+      "chain-link",
+      "fence",
+      "opacity",
+      "metal",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/metal/chain-link-fence"
   }
 ]

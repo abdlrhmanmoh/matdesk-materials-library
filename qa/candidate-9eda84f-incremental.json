@@ -8958,9 +8958,139 @@
       },
       "size": 2048,
       "status": "pass"
+    },
+    {
+      "elapsed_seconds": 0.348,
+      "failures": [],
+      "id": "chain-link-fence",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "677538a2fd479a77d1c880efa67e70ed1a7ba5455f9b4d430a35cd329927df08",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "e5b706ced7cad189c042d23264c7f87d8267da0ee494e3b42adc81761e8fd057",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "10efc9dc8ade4763cc47a5cd059190e38389999206f2825cdcf12a993f1a1035",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "3b874d3ba46c638fc3094f8e92fb744ca974893873f8885f54e23760f9b6311b",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "42df4097685082565caaf07aec768f227a313dd61fa245d09929c6659bf4bb3e",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "opacity": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "f7932c9ac0c7c035524b3c89a3c0c2b374b9c400b8e53802e8ee27409dee453c",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "a0ee6586af567e19566862818f62aeebaea687078301ce499a59c7fbb7c8d747",
+          "png_color_type": 0,
+          "width": 512
+        }
+      },
+      "size": 512,
+      "status": "pass"
+    },
+    {
+      "elapsed_seconds": 6.533,
+      "failures": [],
+      "id": "chain-link-fence",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "9573013a521754e938a1604b493cdbf5ccccb77679b77ff032633a358ca79b45",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "25fc45de953e1e50f44f881122d87ce359974551b8b8c8dfc6fcccac09ebcddc",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "0c753bed7a8e2665e83078750f80cc8f0cdeb60604ba15bd68807cb25bc958b8",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "cd3517473707d59c3d915b52a3e16213cadce80d9ffb2b4371958fb7acb51a08",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "1d7964f01cced4fb6637dee392e93892bb93a10da58ff2f38c40e66bbc6bfa2d",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "opacity": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "aa98a2ce8583cbb8321335ebb3156ee5d1ca2e7616b0fa2f8a6dadab79545c22",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "cd8b8dd4a67c49ae8ca451220aa287fe0201f4ca1e26aa07376299cd0d2cb468",
+          "png_color_type": 0,
+          "width": 2048
+        }
+      },
+      "size": 2048,
+      "status": "pass"
     }
   ],
-  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 1398 exact fingerprints, 228/228 recipe/resolution cases across 106 material families and eight frozen originals.",
+  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 1412 exact fingerprints, 230/230 recipe/resolution cases across 107 material families and eight frozen originals.",
   "engine": {
     "binary_sha256": "5a11f61235e0f546c9343c3fc759f47b41b5b3aedd667ac3450350a8ec2c1062",
     "version": "matdesk 0.7.0"
@@ -9043,7 +9173,8 @@
     "ribbed-clay-block",
     "matte-molded-plastic",
     "mottled-bakelite",
-    "knurled-brass"
+    "knurled-brass",
+    "chain-link-fence"
   ],
   "record_new": false,
   "sizes": [
@@ -9052,10 +9183,10 @@
   ],
   "status": "pass",
   "summary": {
-    "cases": 154,
+    "cases": 156,
     "failed": 0,
-    "maps_compared": 946,
+    "maps_compared": 960,
     "new_baselines": 0,
-    "passed": 154
+    "passed": 156
   }
 }
