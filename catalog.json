@@ -4330,5 +4330,41 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/stone/natural-mica-schist"
+  },
+  {
+    "id": "sintered-bronze",
+    "name": "Sintered Bronze",
+    "category": "metal",
+    "description": "Original porous tin-bronze filter surface with fine spherical powder grains fused into irregular compact contact necks, recessed interparticle pore mouths, subtly oxidized golden-brown metal. 12mm square repeat; surface appearance only, no physical flow simulation or open-through geometry.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.012,
+      0.012
+    ],
+    "depth_m": 0.00017,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "scale_proof": "disc-proof.webp",
+    "tags": [
+      "bronze",
+      "sintered",
+      "powder-metal",
+      "porous",
+      "filter",
+      "tin-bronze",
+      "industrial",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/metal/sintered-bronze"
   }
 ]
