@@ -1,0 +1,34 @@
+{
+  "id": "roman-stone-mosaic",
+  "name": "Roman Stone Mosaic",
+  "category": "flooring",
+  "description": "Original Roman-inspired opus tessellatum with warm cream limestone, charcoal stone and red fired-clay tesserae in repeating diamond and cross motif. Hand-set nominal 11mm tesserae, 528mm repeat, 1.854mm actual encoded relief; near-flush mineral mortar. Original design, not a reconstruction of an archaeological mosaic.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.528,
+    0.528
+  ],
+  "depth_m": 0.005,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "roman",
+    "mosaic",
+    "tesserae",
+    "stone",
+    "limestone",
+    "floor",
+    "historical",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}
