@@ -3205,5 +3205,43 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/stone/natural-pumice"
+  },
+  {
+    "id": "polished-chrome",
+    "name": "Polished Chrome",
+    "category": "metal",
+    "description": "Neutral mirror-polished decorative chromium plating with calibrated visible conductor F0 around 0.555 and subtle adjustable cleaning hairlines, no baked reflections. 120mm repeat, 0.17874 micrometre actual surface relief; separate higher-wear native render and true reflection proof.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.12,
+      0.12
+    ],
+    "depth_m": 2e-06,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "worn_preview": "worn-sphere.webp",
+    "reflection_proof": "reflection-proof.webp",
+    "normal16_proof": "normal16-regression.json",
+    "wear_regression": "wear-regression.json",
+    "tags": [
+      "chrome",
+      "chromium",
+      "plating",
+      "polished",
+      "mirror",
+      "metal",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/metal/polished-chrome"
   }
 ]
