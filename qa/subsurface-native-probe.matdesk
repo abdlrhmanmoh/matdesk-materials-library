@@ -1,0 +1,10 @@
+matdesk 1
+graph SssProbe(sss:number 0..1=0 "Native renderer subsurface map")
+surface(width=.1,height=.1,depth=.0001)
+out base_color=srgb(221,206,180)
+out height=.5
+out roughness=.42
+out normal=normal(height,$surface.scale,filter=sobel)
+out metallic=0
+out ao=1
+out subsurface=$sss

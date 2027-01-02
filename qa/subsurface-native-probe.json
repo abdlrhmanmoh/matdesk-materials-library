@@ -1,0 +1,43 @@
+{
+  "description": "Native renderer subsurface map control probe; exported map changes correctly, native quick and final previews unchanged. No regression baseline, no changes to engine source.",
+  "graph": "subsurface-native-probe.matdesk",
+  "flags": {
+    "size": 256,
+    "threads": 2,
+    "view": "plane",
+    "light": "behind",
+    "final": "shape=wall samples=16 lamp=yaw:165,pitch:20,strength:3,kelvin:5000 fstop=off"
+  },
+  "engines": {
+    "official": {
+      "binary_sha256": "ac20468585090965201b0c980a0d0bd82df003e214241b100d8ceac107da8c13",
+      "cases": {
+        "0": {
+          "map_sha256": "5510d60c649e4d83e38b4c21bf6d8d612ba15a7e7e6f322e005ca4d27203305c",
+          "view_sha256": "41cbfefbedfcb3fa71efc0451446912c90d1a084c66a4320dcd0b39b67474631",
+          "final_sha256": "537722ccd5dd3e57a9fd8d6ef771013fb92dcf5974c961ee74e4b6e18ed5ff91"
+        },
+        "1": {
+          "map_sha256": "4d82804a3248d139d49957567563169dcdd25a334c91547141b31041be07e216",
+          "view_sha256": "41cbfefbedfcb3fa71efc0451446912c90d1a084c66a4320dcd0b39b67474631",
+          "final_sha256": "537722ccd5dd3e57a9fd8d6ef771013fb92dcf5974c961ee74e4b6e18ed5ff91"
+        }
+      }
+    },
+    "candidate-9eda84f": {
+      "binary_sha256": "5a11f61235e0f546c9343c3fc759f47b41b5b3aedd667ac3450350a8ec2c1062",
+      "cases": {
+        "0": {
+          "map_sha256": "5510d60c649e4d83e38b4c21bf6d8d612ba15a7e7e6f322e005ca4d27203305c",
+          "view_sha256": "41cbfefbedfcb3fa71efc0451446912c90d1a084c66a4320dcd0b39b67474631",
+          "final_sha256": "537722ccd5dd3e57a9fd8d6ef771013fb92dcf5974c961ee74e4b6e18ed5ff91"
+        },
+        "1": {
+          "map_sha256": "4d82804a3248d139d49957567563169dcdd25a334c91547141b31041be07e216",
+          "view_sha256": "41cbfefbedfcb3fa71efc0451446912c90d1a084c66a4320dcd0b39b67474631",
+          "final_sha256": "537722ccd5dd3e57a9fd8d6ef771013fb92dcf5974c961ee74e4b6e18ed5ff91"
+        }
+      }
+    }
+  }
+}

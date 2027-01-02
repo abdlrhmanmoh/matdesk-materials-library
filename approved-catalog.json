@@ -4821,5 +4821,44 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/organic/netted-melon-rind"
+  },
+  {
+    "id": "translucent-alabaster",
+    "name": "Translucent Alabaster",
+    "category": "stone",
+    "description": "Original warm ivory compact gypsum alabaster with fine feathery crystalline aggregate, quiet translucent cloudy mineral domains and sparse tan impurity wisps. 420mm repeat, .01488mm actual relief, effective transmission map for thin-section appearance. Not calcite marble or glass, not measured bulk optical behavior.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.42,
+      0.42
+    ],
+    "depth_m": 0.00025,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "optical_proof": "slab-proof.webp",
+    "native_backlight_preview": "backlight-native.webp",
+    "additional_maps": [
+      "transmission"
+    ],
+    "tags": [
+      "alabaster",
+      "gypsum",
+      "stone",
+      "ivory",
+      "translucent",
+      "polished",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/stone/translucent-alabaster"
   }
 ]

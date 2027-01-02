@@ -1,0 +1,59 @@
+# Original warm ivory gypsum alabaster; no photo sampling.
+matdesk 1
+graph TranslucentAlabaster(
+ seed:int=385 "Natural depositional and crystalline structure",
+ cloudiness:number 0..1=.75 "Gypsum cloud contrast",
+ impurities:number 0..1=.42 "Sparse clay and iron-oxide staining",
+ polish:number 0..1=.72 "Polished alabaster surface",
+ translucency:number 0..1=.56 "Effective thin-section transmission",
+ ivory:color=srgb(225,219,208) "Warm ivory host"
+)
+surface(width=.42,height=.42,depth=.00025)
+# Fine-grained compact gypsum, clustered alabastrine crystal domains with diffuse contacts.
+wx=fractal($seed+1,4,5,octaves=4,roughness=.57)-.5
+wy=fractal($seed+2,5,4,octaves=4,roughness=.57)-.5
+tx=fractal($seed+3,11,13,octaves=4,roughness=.56)-.5
+ty=fractal($seed+4,13,11,octaves=4,roughness=.57)-.5
+x=u()+wx*.082+wy*.035+tx*.020
+y=v()+wy*.083-wx*.040+ty*.020
+zone=sample(fractal($seed+5,4,6,octaves=4,roughness=.56),x,y,resample=bilinear)
+macro=sample(fractal($seed+6,8,5,octaves=4,roughness=.56),x,y,resample=bilinear)
+b=sample(voronoi($seed+7,5,7,jitter=1,output=border),x,y,resample=bilinear)
+# Irregular diffuse, off-white nodules and soft cloud margins rather than open black cracks.
+cloudEdges=(1-smoothstep(b,.025,.13))*smoothstep(macro,.27,.69)
+cloudBody=smoothstep(zone*.65+macro*.35,.26,.76)
+quiet=sample(fractal($seed+19,4,5,octaves=4,roughness=.53),x,y,resample=bilinear)
+# Feathery fine crystal-aggregate mottling follows gently changing directions in domains.
+fx=u()+wx*.041+wy*.019+tx*.009
+fy=v()+wy*.041-wx*.019+ty*.011
+f1=sample(fractal($seed+8,104,37,octaves=4,roughness=.62),fx,fy,resample=bilinear)
+f2=sample(fractal($seed+9,47,121,octaves=4,roughness=.61),u()-wy*.037+tx*.009,v()+wx*.036+ty*.011,resample=bilinear)
+dir=sample(fractal($seed+10,5,7,octaves=3,roughness=.53),x,y,resample=bilinear)
+f3=sample(fractal($seed+17,120,34,octaves=3,roughness=.59),u()+wx*.031,v()+wy*.025,resample=bilinear)
+featherA=blend(blend(f1,f2,smoothstep(dir,.34,.67)),f3,.16)
+# Mineral clusters retain fine irregular granular ends, not smooth folded painted stripes.
+crystalNear=sample(voronoi($seed+20,100,180,jitter=1,output=near),fx,fy,resample=bilinear)
+crystalShade=sample(voronoi($seed+20,100,180,jitter=1,output=shade),fx,fy,resample=nearest)
+feather=clamp(.50+(featherA-.50)*(.40+smoothstep(quiet,.24,.68)*.75)+(crystalShade-.5)*.08+(crystalNear-.35)*.08,0,1)
+fine=fractal($seed+11,220,256,octaves=3,roughness=.59)
+micro=fractal($seed+12,610,720,octaves=2,roughness=.62)
+# Inclusions and differential crystalline transparency: much clearer visual contrast in backlight.
+crystalField=clamp(.50+(feather-.5)*.78+(fine-.5)*.23+(zone-.5)*.10,0,1)
+whiteCloud=clamp(.44+cloudBody*.20+cloudEdges*.19+(crystalField-.5)*.38,0,1)
+milky=gradient_stops(clamp(.50+(whiteCloud-.5)*$cloudiness*2.2,0,1),0,srgb(182,183,180),.20,srgb(198,198,193),.50,ivory,.80,srgb(241,238,230),1,srgb(249,246,238))
+# Sparse discontinuous beige/brown clay-rich wisps, near the diffuse domain interfaces.
+stainZone=sample(fractal($seed+14,4,5,octaves=4,roughness=.58),x,y,resample=bilinear)
+stainFine=sample(fractal($seed+15,19,24,octaves=4,roughness=.60),fx,fy,resample=bilinear)
+b2=sample(voronoi($seed+16,4,5,jitter=1,output=border),u()+wx*.090+tx*.022,v()+wy*.070+ty*.028,resample=bilinear)
+stainCore=(1-smoothstep(b2,.004,.020))*smoothstep(stainZone*.78+stainFine*.22,.56,.76)
+stainHalo=(1-smoothstep(b2,.012,.070))*smoothstep(stainZone*.78+stainFine*.22,.48,.76)
+stainCol=gradient_stops(stainFine,0,srgb(148,117,94),.4,srgb(176,147,120),.7,srgb(199,179,154),1,srgb(221,208,185))
+host=blend(blend(milky,srgb(204,187,161),stainHalo*$impurities*.56),stainCol,stainCore*$impurities*.78)
+out base_color=blend(host,srgb(239,236,228),smoothstep(micro*.48+fine*.52,.59,.86)*.05)
+# The microcrystalline structure is mainly optical rather than topographic.
+out height=clamp(.54+(fine-.5)*.028+(micro-.5)*.014+(feather-.5)*.018-stainCore*.016,0,1)
+out roughness=clamp(.49-$polish*.32+(fine-.5)*.026+(micro-.5)*.014+stainCore*.018,.16,.56)
+out metallic=0
+out transmission=clamp($translucency*(.88-(whiteCloud-.5)*.72*$cloudiness-(crystalField-.5)*.52*$cloudiness-stainCore*$impurities*.57-stainHalo*$impurities*.13),0,1)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=1
