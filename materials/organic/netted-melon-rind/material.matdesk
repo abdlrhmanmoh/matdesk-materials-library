@@ -1,0 +1,41 @@
+# Original netted muskmelon/cantaloupe rind with irregular corky healing web.
+# Growth fissures heal with elevated dry cork over living green rind.
+matdesk 1
+graph NettedMelonRind(
+ seed:int=608 "Growth network",
+ netting:number 0..1=.74 "Cork thickness",
+ ripe:number 0..1=.62 "Yellow-green rind maturity"
+)
+surface(width=.08,height=.08,depth=.0016)
+# Growth-related nonuniform polygonal crack lines, now filled with cork tissue.
+main=@Cracks(seed=$seed,scale=24,width=.10,branches=.12,wobble=.37)
+local=fractal($seed+1,26,28,octaves=4,roughness=.66)
+patch=fractal($seed+2,8,9,octaves=4,roughness=.62)
+fib=fractal($seed+3,115,123,octaves=4,roughness=.72)
+micro=fractal($seed+4,430,460,octaves=3,roughness=.73)
+# Vary the width of cork strips along the same continuous network.
+width=.104+$netting*.095+(patch-.5)*.09+(local-.5)*.07
+dist=main.distance
+r0=1-smoothstep(dist/width,.08,1.26)
+rim=blur(r0,.00028)
+cork=smoothstep(rim,.04,.57)
+# Minor healing lines are thinner and patchier, not all cells split uniformly.
+sub=@Cracks(seed=$seed+5,scale=42,width=.025,branches=.10,wobble=.52)
+fine=sub.mask*smoothstep(patch*.62+local*.38,.63,.84)*(1-cork)
+# Cork can split into a tiny central crease; never cut through the whole rind.
+core=1-smoothstep(dist/width,.02,.20)
+healedSplit=core*smoothstep(local*.60+fib*.40,.60,.83)
+baseTone=clamp(.48+(patch-.5)*.35+(local-.5)*.19+(micro-.5)*.09,0,1)
+green=gradient_stops(baseTone,0,srgb(76,99,50),.5,srgb(111,126,64),1,srgb(151,155,88))
+gold=gradient_stops(baseTone,0,srgb(115,106,58),.5,srgb(149,135,75),1,srgb(185,165,96))
+living=blend(green,gold,$ripe)
+cTone=clamp(.49+(local-.5)*.23+(fib-.5)*.36+(micro-.5)*.20+(patch-.5)*.10,0,1)
+tan=gradient_stops(cTone,0,srgb(143,116,78),.5,srgb(192,165,120),1,srgb(222,199,154))
+out base_color=blend(blend(living,tan,cork),srgb(184,152,108),fine*.70)
+# Raised cork is physically irregular, softly rounded, with granular dry crests.
+corkH=rim*(.27+.20*local+.10*patch)*$netting
+out height=clamp(.22+(patch-.5)*.09+(local-.5)*.045+(micro-.5)*.035+corkH+rim*(fib-.5)*.065+rim*(micro-.5)*.035+fine*.11*$netting-healedSplit*.018,0,1)
+out roughness=clamp(.52+(micro-.5)*.045+cork*.31+fine*.12+(fib-.5)*.06*cork,.36,.91)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0015,$surface.scale)
