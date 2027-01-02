@@ -11970,9 +11970,139 @@
       },
       "size": 2048,
       "status": "pass"
+    },
+    {
+      "elapsed_seconds": 0.524,
+      "failures": [],
+      "id": "expanded-polyethylene-foam",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "e934839ab2c92a85386beff28b7301be348c3b6d24a8d5246c16ac558abe72ee",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "b019e36eb2728472b1d49e9ca7529d488ff963df0487d0025fa5a78fa8e1697e",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "9fd2fd3f96c964e7af5a9fbfa764354b2a63029c7998d006a3053019fb23bf7b",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "c86fef6d4ea196bff98e99b3535527a660d537febbbc7b3dd110b1d67232f534",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "a2055537f437e8437fa1aa063287616ca92cb73ca13bc67e7ebe51ccf770773d",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "transmission": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "61ff76b618f8e8290d119ec35262f0e759c98590154be62a9b709729a546b4a3",
+          "png_color_type": 0,
+          "width": 512
+        }
+      },
+      "size": 512,
+      "status": "pass"
+    },
+    {
+      "elapsed_seconds": 5.602,
+      "failures": [],
+      "id": "expanded-polyethylene-foam",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "e85d5e31670825aaabf737ac47930b4455ad55e71adfef2eebf6fa2ed91c2270",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "0d49cae0b9b064d5f203743fdb306dd90cad529b3b07013ab0828d1a45f4196f",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "3ee47464c4cf8a44c89dd519c36fd024b4a2405fd2d4b0b7d8736712e3beb2fd",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "7032c9f29153f9bf49c1d00ef44b41342f6142a0897f1e967eda30a835386276",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "fee5e4270b40629476cae9b99e70a97ee9dd2e5a263e2b890a4486cf1b38460c",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "transmission": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "37850e39966b0d219397b73e7b4d6ee896183dcb178ecc643bfb624e48371efd",
+          "png_color_type": 0,
+          "width": 2048
+        }
+      },
+      "size": 2048,
+      "status": "pass"
     }
   ],
-  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 1716 exact fingerprints, 280/280 recipe/resolution cases across 132 material families and eight frozen originals.",
+  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 1730 exact fingerprints, 282/282 recipe/resolution cases across 133 material families and eight frozen originals.",
   "engine": {
     "binary_sha256": "5a11f61235e0f546c9343c3fc759f47b41b5b3aedd667ac3450350a8ec2c1062",
     "version": "matdesk 0.7.0"
@@ -12081,7 +12211,8 @@
     "red-porphyry",
     "dry-silty-clay",
     "aged-fiberglass-frp",
-    "banana-leaf"
+    "banana-leaf",
+    "expanded-polyethylene-foam"
   ],
   "record_new": false,
   "sizes": [
@@ -12090,10 +12221,10 @@
   ],
   "status": "pass",
   "summary": {
-    "cases": 206,
+    "cases": 208,
     "failed": 0,
-    "maps_compared": 1264,
+    "maps_compared": 1278,
     "new_baselines": 0,
-    "passed": 206
+    "passed": 208
   }
 }

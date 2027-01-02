@@ -1,0 +1,140 @@
+{
+  "parameter": "cut=1",
+  "flags": [
+    "--threads",
+    "2",
+    "--target",
+    "blender",
+    "--normals",
+    "opengl"
+  ],
+  "graph_sha256": "2d693a7dfa1d829fcb3ad9f76a8e3ff10bb88c73a067a051568b3bbeddf4be41",
+  "reference_engine": {
+    "version": "matdesk 0.7.0",
+    "binary_sha256": "ac20468585090965201b0c980a0d0bd82df003e214241b100d8ceac107da8c13"
+  },
+  "candidate_engine": {
+    "version": "matdesk 0.7.0",
+    "binary_sha256": "5a11f61235e0f546c9343c3fc759f47b41b5b3aedd667ac3450350a8ec2c1062"
+  },
+  "cases": {
+    "512": {
+      "ao": {
+        "width": 512,
+        "height": 512,
+        "channels": 1,
+        "bit_depth": 8,
+        "png_color_type": 0,
+        "pixel_sha256": "baa344110a62cbb194362adfe72799eaa57b1152f63c24513fcf721ae02806ee"
+      },
+      "base_color": {
+        "width": 512,
+        "height": 512,
+        "channels": 3,
+        "bit_depth": 8,
+        "png_color_type": 2,
+        "pixel_sha256": "d3a984911dd6fa58ce77b2c17750d1f7851da2d639bfa3611da44e1fdbc7940c"
+      },
+      "height": {
+        "width": 512,
+        "height": 512,
+        "channels": 1,
+        "bit_depth": 16,
+        "png_color_type": 0,
+        "pixel_sha256": "3e21144b8fdd71e98670d45458a3b210129d6cbd64f3fcc2683e6d03a9ce2d97"
+      },
+      "metallic": {
+        "width": 512,
+        "height": 512,
+        "channels": 1,
+        "bit_depth": 8,
+        "png_color_type": 0,
+        "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+      },
+      "normal": {
+        "width": 512,
+        "height": 512,
+        "channels": 3,
+        "bit_depth": 8,
+        "png_color_type": 2,
+        "pixel_sha256": "9875a1396ed342d0d51399e1320ca898161481f89fedff7cb3af95a9c9f1a24f"
+      },
+      "roughness": {
+        "width": 512,
+        "height": 512,
+        "channels": 1,
+        "bit_depth": 8,
+        "png_color_type": 0,
+        "pixel_sha256": "2d7f4e76fee3d15f50dffd53b37dbec3303e9d4dd316eb194caf2b19cb1bf94a"
+      },
+      "transmission": {
+        "width": 512,
+        "height": 512,
+        "channels": 1,
+        "bit_depth": 8,
+        "png_color_type": 0,
+        "pixel_sha256": "4e8b0ce42576f47679137cb930b7b4297d73f744ed1a56ea16847c1175705e31"
+      }
+    },
+    "2048": {
+      "ao": {
+        "width": 2048,
+        "height": 2048,
+        "channels": 1,
+        "bit_depth": 8,
+        "png_color_type": 0,
+        "pixel_sha256": "b84ce00066ba223085e045c143d1a942cc0c8f2cb2412fcb9424c64beba4cacb"
+      },
+      "base_color": {
+        "width": 2048,
+        "height": 2048,
+        "channels": 3,
+        "bit_depth": 8,
+        "png_color_type": 2,
+        "pixel_sha256": "1c8cfe93e88325ca0bf87f45078e88f514174fbcc14140ff43c1df27e32bd6be"
+      },
+      "height": {
+        "width": 2048,
+        "height": 2048,
+        "channels": 1,
+        "bit_depth": 16,
+        "png_color_type": 0,
+        "pixel_sha256": "f2406a1e876f7dbf4041f6337990e85c0793947c932a5afb96dc833244101a21"
+      },
+      "metallic": {
+        "width": 2048,
+        "height": 2048,
+        "channels": 1,
+        "bit_depth": 8,
+        "png_color_type": 0,
+        "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8"
+      },
+      "normal": {
+        "width": 2048,
+        "height": 2048,
+        "channels": 3,
+        "bit_depth": 8,
+        "png_color_type": 2,
+        "pixel_sha256": "4c2a1dbf1e11770a1f10d6bd7bc23cb0f35f6c74824102000c48dc78d7011ced"
+      },
+      "roughness": {
+        "width": 2048,
+        "height": 2048,
+        "channels": 1,
+        "bit_depth": 8,
+        "png_color_type": 0,
+        "pixel_sha256": "a8492a22e84aaf2e9d74cf6a6384ce156d99002f88ea8b3250d140db1d5cb040"
+      },
+      "transmission": {
+        "width": 2048,
+        "height": 2048,
+        "channels": 1,
+        "bit_depth": 8,
+        "png_color_type": 0,
+        "pixel_sha256": "243730b2307b90e7a893afde3287f3cb7f39b9a6fdca7feecbdec9ec923a3dd3"
+      }
+    }
+  },
+  "status": "pass",
+  "maps_compared": 14
+}

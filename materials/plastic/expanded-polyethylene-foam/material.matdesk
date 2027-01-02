@@ -1,0 +1,78 @@
+# Original non-crosslinked extruded expanded polyethylene (EPE) packaging foam.
+# Fine closed air-cell polymer surface, lightly softened/rippled extruded skin.
+# Optional cut=1 shows a sliced face of the cells, not an open-cell sponge.
+matdesk 1
+graph ExpandedPolyethylene(
+ seed:int=371 "Closed-cell distribution",
+ cut:number 0..1=0 "Outer skin (0) or sliced cellular face (1)",
+ skin:number 0..1=.80 "Soft outer skin smoothing",
+ wave:number 0..1=.30 "Gentle extrusion waviness",
+ translucency:number 0..1=.24 "Effective thin-sheet translucency",
+ white:color=srgb(233,235,232) "Milky natural polyethylene"
+)
+surface(width=.036,height=.036,depth=.00021)
+# Tiny continuous irregular closed cells, physical pitch around .50-.70mm,
+# a dense cellular extrusion instead of millimetre-scale separate EPS beads.
+# Slight elongation and local irregularity from extrusion flow.
+wx=(fractal($seed+1,57,65,octaves=4,roughness=.65)-.5)*.0060
+wy=(fractal($seed+2,60,62,octaves=4,roughness=.65)-.5)*.0064
+u1=u()+wx
+v1=v()+wy
+bd=sample(voronoi($seed+3,72,58,jitter=1,output=border),u1,v1)
+near=sample(voronoi($seed+3,72,58,jitter=1,output=near),u1,v1)
+id=sample(voronoi($seed+3,72,58,jitter=1,output=shade),u1,v1)
+fine=fractal($seed+4,245,231,octaves=4,roughness=.63)
+micro=fractal($seed+5,840,875,octaves=3,roughness=.65)
+cloud=fractal($seed+6,17,19,octaves=4,roughness=.59)
+# Outer skin: smooth curved cell bulges, narrow irregular softened valleys and
+# some softly flattened domes. No black pore holes, open cracks or loose pellets.
+interior=smoothstep(bd+(fine-.5)*.036,.012,.25)
+crown=1-smoothstep(near+(fine-.5)*.06,.06,.65)
+# More rounded collapsed bubble cap rather than faceted Voronoi stones.
+# Some cells have a soft depression in their center instead of full doming.
+roundCap=power(max(0,1-near*near/.66),1.30)
+centerDip=(1-smoothstep(near,.045,.23))*smoothstep(id,.55,.88)*.24
+dome0=clamp(roundCap*.82+interior*.18-centerDip,0,1)
+dome=blur(dome0,.000059)
+flatten=blend(dome,smoothstep(dome,.02,.84),$skin*.52)
+rim=1-smoothstep(bd+(fine-.5)*.028,.015,.071)
+# Occasional fine folded skin where cells meet, but predominately continuous.
+wrinkle=rim*smoothstep(fine*.55+id*.45,.44,.77)
+# Selective delicate skin wrinkles within cell shoulders, naturally varying
+# with thickness of the outer skin and inflated cell shape.
+shoulder=(1-smoothstep(abs(near-(.33+(id-.5)*.15)),.026,.102))*smoothstep(id,.30,.72)*smoothstep(fine,.33,.73)
+fineCell=voronoi($seed+8,126,122,jitter=1,output=near)
+smallBump=(1-smoothstep(fineCell,.12,.52))*smoothstep(fine,.36,.76)
+skinH=.49+(flatten-.44)*(.245-$skin*.095)+(id-.5)*.033+(fine-.5)*.031+(micro-.5)*.018+wrinkle*.021+shoulder*.020+smallBump*.009
+# Sliced face exposes individual former closed cells with very thin interconnected
+# translucent polygonal partition walls. Darkening is mild and milky,
+# recesses are finite and surface-only (no true open-through geometry).
+wall0=1-smoothstep(bd+(fine-.5)*.036,.012,.071)
+wall=blur(wall0,.000026)
+inner=smoothstep(bd,.035,.23)
+cutH=.28+wall*.21+(1-inner)*.080+(id-.5)*.060+(fine-.5)*.042+(micro-.5)*.028
+# Gentle extruded-sheet wave several millimetres apart, softly drifting
+# in the transverse direction. Not a corrugated profile or seam.
+wander=(fractal($seed+7,7,6,octaves=3,roughness=.54)-.5)*.17
+rollPhase=fract(u()*7+wander)
+rollWave=1-smoothstep(abs(rollPhase-.5),.025,.50)
+waves=(rollWave-.5)*$wave*.19
+out height=clamp(blend(skinH,cutH,$cut)+waves+(cloud-.5)*.037,0,1)
+# Very pale milky cell tone, tiny differences in polymer-wall thickness.
+# Absence of sharp dark borders is important: these are transparent plastic
+# cell membranes, not grains or dark voids of a reticulated foam.
+tone=clamp(.50+(id-.5)*.085+(fine-.5)*.10+(micro-.5)*.045+(cloud-.5)*.09+(dome-.5)*.10,0,1)
+poly=gradient_stops(tone,0,srgb(215,220,217),.50,white,1,srgb(246,248,245))
+skinCol=blend(poly,srgb(245,246,243),wrinkle*.065+shoulder*.09)
+cutCol=blend(blend(poly,srgb(215,221,218),inner*.15),srgb(248,249,246),wall*.22)
+out base_color=blend(skinCol,cutCol,$cut)
+out metallic=0
+# Outer extrusion skin is satin-matte plastic; broken faces a little rougher.
+skinR=.39+(fine-.5)*.065+(id-.5)*.055+(micro-.5)*.045+rim*.026-crown*.035
+cutR=.58+(fine-.5)*.065+(id-.5)*.075+(micro-.5)*.05
+out roughness=clamp(blend(skinR,cutR,$cut),.30,.78)
+# Weak effective dielectric transmission for thin sheet; actual foam looks
+# mostly opaque due scattering, and thickness belongs to the destination.
+out transmission=clamp($translucency*(.75+interior*.16+rim*.09)*(1-$cut*.35),0,1)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.00022,$surface.scale)
