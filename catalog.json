@@ -3368,5 +3368,38 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/ceramic/oil-spot-glaze"
+  },
+  {
+    "id": "bead-blasted-aluminum",
+    "name": "Bead Blasted Aluminum",
+    "category": "metal",
+    "description": "Uncoated isotropic satin glass-bead peened aluminum, calibrated visible conductor reflectance, gentle rounded micrometre impacts, no machining direction or anodized coating. 20mm repeat; 10.937\u00b5m encoded total relief, mean absolute height about 1.197\u00b5m, adjustable blast and satin finish.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.02,
+      0.02
+    ],
+    "depth_m": 2.6e-05,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "aluminum",
+      "metal",
+      "bead-blast",
+      "satin",
+      "uncoated",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/metal/bead-blasted-aluminum"
   }
 ]
