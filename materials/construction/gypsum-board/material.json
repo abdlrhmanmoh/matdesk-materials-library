@@ -1,0 +1,35 @@
+{
+  "id": "gypsum-board",
+  "name": "Gypsum Board",
+  "category": "construction",
+  "description": "Plain unpainted grey-ivory paper-faced gypsum plasterboard, fine recycled cellulose texture, optional exposed chalky aerated cut core. 100mm physical repeat; 0.059mm face relief and 0.675mm exposed core relief. Apply face and core separately in a DCC; no board geometry, seams or certification claim.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.1,
+    0.1
+  ],
+  "depth_m": 0.0012,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "core_preview": "core.webp",
+  "board_proof": "board-proof.webp",
+  "core_regression": "core-regression.json",
+  "tags": [
+    "drywall",
+    "plasterboard",
+    "gypsum",
+    "paper",
+    "construction",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

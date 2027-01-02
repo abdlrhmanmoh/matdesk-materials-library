@@ -1,0 +1,40 @@
+# Original unpainted paper-faced gypsum plasterboard, optional exposed aerated gypsum core.
+# Plain face paper without trademark or printed markings. 100mm repeat, no fabricated seams.
+matdesk 1
+graph GypsumBoard(
+ seed:int=1761 "Paper and gypsum variation",
+ core:number 0..1=0 "Exposed gypsum core (0 face paper, 1 cut core)",
+ fiber:number 0..1=.43 "Fine paper fibre visibility",
+ liner:color=srgb(174,173,157) "Plain grey-ivory liner"
+)
+surface(width=.10,height=.10,depth=.0012)
+# Recycled smooth calendered liner: muted cool gray buff, short random cellulose fibres.
+pulp=@Felt(seed=$seed,density=1,count=97000,length=.010,width=.00028,curl=.38,kink=.48,along=.20,degrees=12,loose=.008,tall=.001)
+bundles=@Felt(seed=$seed+2,density=1,count=14000,length=.016,width=.00047,curl=.42,kink=.50,along=.18,degrees=8,loose=.009,tall=.001)
+cloud=fractal($seed+3,12,14,octaves=4,roughness=.58)
+grain=fractal($seed+4,365,389,octaves=4,roughness=.67)
+micro=fractal($seed+5,880,920,octaves=3,roughness=.66)
+roll=fractal($seed+6,31,170,octaves=4,roughness=.59)
+paperTone=clamp(.50+(cloud-.5)*.10+(grain-.5)*.16+(micro-.5)*.07+(roll-.5)*.04+(pulp.tone-.5)*pulp.mask*.28*$fiber+(bundles.tone-.5)*bundles.mask*.18*$fiber,0,1)
+paper=gradient_stops(paperTone,0,srgb(149,146,130),.50,liner,1,srgb(204,202,188))
+paperH=.50+(grain-.5)*.017+(micro-.5)*.012+(pulp.height-.5)*.025+(bundles.height-.5)*.012+(roll-.5)*.008
+# Aerated gypsum core exposed by cutting: fine chalky granules and small gas cavities, not plaster paint.
+wx=fractal($seed+7,88,95,octaves=3,roughness=.64)-.5
+wy=fractal($seed+8,91,84,octaves=3,roughness=.64)-.5
+holeD=warp(voronoi($seed+9,173,184,jitter=1,output=near),wx,wy,.0022)
+holeID=warp(voronoi($seed+9,173,184,jitter=1,output=shade),wx,wy,.0022)
+holes=(1-smoothstep(holeD/max(.13+holeID*.20,.02),.14,1.10))*smoothstep(holeID,.30,.82)
+smallD=voronoi($seed+10,525,480,output=near)
+smallID=voronoi($seed+10,525,480,output=shade)
+tiny=(1-smoothstep(smallD,.07,.30))*smoothstep(smallID,.35,.83)
+powder=fractal($seed+11,530,560,octaves=4,roughness=.71)
+fracture=fractal($seed+12,52,61,octaves=5,roughness=.67)
+coreH=.53+(fracture-.5)*.15+(grain-.5)*.11+(powder-.5)*.10- holes*.25-tiny*.075
+gypsum=gradient_stops(clamp(.5+(fracture-.5)*.18+(grain-.5)*.20+(powder-.5)*.25,0,1),0,srgb(192,189,173),.5,srgb(222,220,208),1,srgb(242,239,227))
+chalk=blend(gypsum,srgb(175,172,156),holes*.22)
+out base_color=blend(paper,chalk,$core)
+out height=clamp(blend(paperH,coreH,$core),0,1)
+out roughness=blend(.76+(grain-.5)*.077+(pulp.tone-.5)*pulp.mask*.040,.88+(powder-.5)*.090+holes*.05,$core)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0008,$surface.scale)
