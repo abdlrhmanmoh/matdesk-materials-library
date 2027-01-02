@@ -1,0 +1,41 @@
+# Original clean shallow wind-packed snow surface, variable small hummocks and fine ice grains.
+matdesk 1
+graph WindPackedSnow(
+ seed:int=1193 "Snow field",
+ drift:number 0..1=.70 "Wind-packed undulation",
+ grain:number 0..1=.64 "Snow grain expression"
+)
+surface(width=.80,height=.80,depth=.035)
+# Continuous soft low snow bed, wind smoothing broad elevation but leaving small local pits.
+macro=fractal($seed+1,5,8,octaves=3,roughness=.37)
+mid=fractal($seed+2,17,23,octaves=3,roughness=.36)
+fine=fractal($seed+3,125,156,octaves=4,roughness=.62)
+micro=fractal($seed+4,580,720,octaves=4,roughness=.68)
+waveX=fractal($seed+5,6,10,octaves=4,roughness=.61)-.5
+waveY=fractal($seed+6,8,9,octaves=3,roughness=.59)-.5
+dune=warp(fractal($seed+7,5,12,octaves=3,roughness=.31),waveX,waveY,.023)
+wind=@WindRipples(seed=$seed+13,rows=6,strength=.60,steep=.40,wander=.77,dunes=.19,grain=0)
+windPatch=smoothstep(fractal($seed+14,5,7,octaves=3,roughness=.48),.17,.70)
+# Closely packed irregular snow granules, submillimetre to about 1.5mm.
+wx=fractal($seed+8,380,440,octaves=4)-.5
+wy=fractal($seed+9,420,390,octaves=4)-.5
+near=warp(voronoi($seed+10,650,output=near),wx,wy,.00085)
+kind=warp(voronoi($seed+10,650,output=shade),wx,wy,.00085)
+crystal=1-smoothstep(near+(micro-.5)*.14,.17,.70)
+near2=warp(voronoi($seed+11,1024,output=near),wy,wx,.00041)
+kind2=voronoi($seed+11,1024,output=shade)
+little=1-smoothstep(near2+(micro-.5)*.12,.15,.69)
+# Fine clumped snow grains vary slightly with local packing density.
+cluster=smoothstep(fractal($seed+12,65,81,octaves=4),.23,.75)*(.59+wind.crest*.41)
+packed=clamp(.53+(macro-.5)*.20+(mid-.5)*.24,0,1)
+h=clamp(.49+(macro-.5)*.29*$drift+(dune-.5)*.23*$drift+(wind.height-.5)*.85*$drift*(.26+windPatch*.74)+(mid-.5)*.044+(fine-.5)*.012+((crystal-.5)*.012+(little-.5)*.004+(micro-.5)*.007)*$grain*(.23+cluster*.77),0,1)
+# Snow is strongly scattering white. Keep albedo light, no baked crevice shadow.
+tone=clamp(.55+(micro-.5)*.085+(kind-.5)*.060+(kind2-.5)*.034+(fine-.5)*.080-(cluster-.5)*.023,0,1)
+out base_color=gradient_stops(tone,0,srgb(199,212,223),.5,srgb(229,235,237),1,srgb(245,248,247))
+# Sparse cold ice facets give minute localized specular response; no bulk refraction.
+sparkle=smoothstep(kind,.965,.999)*smoothstep(crystal,.58,.91)*smoothstep(cluster,.37,.71)
+out roughness=clamp(.86+(micro-.5)*.12+(kind-.5)*.06-sparkle*.44-packed*.08,.35,.97)
+out height=h
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0015,$surface.scale)

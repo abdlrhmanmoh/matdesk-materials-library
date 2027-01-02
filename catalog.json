@@ -2821,5 +2821,38 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/ceramic/octagon-dot-mosaic"
+  },
+  {
+    "id": "wind-packed-snow",
+    "name": "Wind Packed Snow",
+    "category": "ground",
+    "description": "Clean shallow wind-packed snow, interrupted low aerodynamic crests and subtle compact fine-grain bed with sparse ice-facet roughness. Original 0.8m repeat, 14.303mm total relief. Effective surface-only opaque PBR, no snow volume geometry.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.8,
+      0.8
+    ],
+    "depth_m": 0.035,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "sphere.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "snow",
+      "ground",
+      "winter",
+      "wind-packed",
+      "terrain",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/ground/wind-packed-snow"
   }
 ]
