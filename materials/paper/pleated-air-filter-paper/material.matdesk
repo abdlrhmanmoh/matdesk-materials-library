@@ -1,0 +1,49 @@
+# Original shallow mini-pleat cellulose air-filter paper media face.
+# Accordion V folds only, no filter housing, seal, wire, corrugated board,
+# side-cut wall, hollow interior or actual airflow/filtration model.
+matdesk 1
+graph PleatedAirFilterPaper(
+ seed:int=341 "Paper formation and fold variation",
+ compression:number 0..1=.18 "Subtle pleat pressure variation",
+ dust:number 0..1=.12 "Light embedded surface dust",
+ paper:color=srgb(217,202,154) "Warm light resin-treated cellulose media"
+)
+surface(width=.108,height=.120,depth=.0061)
+# 24 shallow mini-pleats, 4.5mm projected pitch and approximately 5.5mm
+# physical face relief. Narrow V accordion folds rather than curved flutes.
+wander=(fractal($seed+1,16,7,octaves=3,roughness=.54)-.5)*.0020
+longBow=(fractal($seed+2,8,9,octaves=4,roughness=.54)-.5)*.00075
+X=fract(u()+wander+longBow+.0104166666666667)*24
+pleat=fract(X)
+line=floor(X)
+toneId=random(line,5,$seed)
+# Narrow folded apex and valley: near-linear paper walls with only a very
+# fine radius at fold tips, distinctly sharper than a corrugated wave.
+tri=1-abs(pleat-.5)*2
+crest=smoothstep(tri,.92,1)
+valley=1-smoothstep(tri,.0,.075)
+soft=clamp(tri-crest*.050+valley*.025,0,1)
+pressure=fractal($seed+3,16,12,octaves=4,roughness=.59)
+# Tiny local bend variation, never crushed or torn as default filter media.
+crush=smoothstep(pressure,.54,.80)*$compression
+profile=.035+soft*(.94-crush*.07)
+# Fine random cellulose paper tooth. Across pleats the projected UV is
+# compressed by the slope, so use higher frequency in transverse direction.
+pulp=fractal($seed+4,194,74,octaves=4,roughness=.67)
+fine=fractal($seed+5,541,184,octaves=4,roughness=.65)
+micro=fractal($seed+6,1450,504,octaves=3,roughness=.68)
+fib=@Felt(seed=$seed+7,count=3600,length=.013,width=.00055,curl=.39,kink=.25,along=.12,loose=.0,tall=.001)
+fibre=fib.mask*(.32+fib.tone*.68)
+# Small manufacturing tone variation along densely formed cellulose folds.
+t=clamp(.50+(pulp-.5)*.24+(fine-.5)*.15+(micro-.5)*.10+(toneId-.5)*.070+(fibre-.12)*.055,0,1)
+base=gradient_stops(t,0,srgb(187,169,117),.50,paper,1,srgb(238,224,184))
+# Creased top paper is subtly more compressed and pale, not painted highlights.
+foldColor=blend(base,srgb(234,219,179),crest*.085)
+# Fine dust lodged on the fibrous surface; accumulation remains gentle.
+dustField=smoothstep(pulp*.40+fine*.40+micro*.20,.63,.85)*$dust
+out base_color=blend(foldColor,srgb(126,112,75),dustField*.42)
+out height=clamp(profile+(fine-.5)*.003+(micro-.5)*.0014+fibre*.0009,0,1)
+out roughness=clamp(.78+(fine-.5)*.06+(micro-.5)*.04-dustField*.03-crest*.045,.67,.91)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0035,$surface.scale)

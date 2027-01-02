@@ -5191,5 +5191,38 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/stone/polished-rhodonite"
+  },
+  {
+    "id": "pleated-air-filter-paper",
+    "name": "Pleated Air Filter Paper",
+    "category": "paper",
+    "description": "Original shallow cellulose mini-pleat face, 4.5mm pitch and 5.3235mm relief. Fine fibrous matte paper and V folds; no housing, true thickness, open underside or filtration performance.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.108,
+      0.12
+    ],
+    "depth_m": 0.0061,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "pleated",
+      "air",
+      "filter",
+      "paper",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "scale_proof": "face-proof.webp",
+    "path": "materials/paper/pleated-air-filter-paper"
   }
 ]
