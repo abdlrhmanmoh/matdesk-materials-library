@@ -1,0 +1,7 @@
+# Weathered Bronze Patina — independently reviewed
+
+2027-01-02 Cairo. Actual [Cleveland Museum ancient bronze macro](https://www.clevelandart.org/articles/shedding-new-light-ancient-bronze-figure), [Canadian Conservation Institute metals photos](https://www.canada.ca/en/conservation-institute/services/care-objects/metals/basic-care-recognizing-metals-corrosion-products.html), [Denver Art Museum conservation](https://www.denverartmuseum.org/en/blog/conserving-denver-art-museums-cow-and-calf-re-patination-and-waxing) and [Historic England bronze statues conservation](https://historicengland.org.uk/advice/technical-advice/buildings/maintain-and-conserve-metals/bronze-statues) consulted before authoring. Original graph, no sampled imagery.
+
+V1 overspeckled; V2 held7.8 due camouflage-like uniform green and orange. V3 ~64% less exposed bright metallic area, nearly removes bright copper-orange, quieter dark bronze and clustered green mineral corrosion. **8.0/10 PASS** independent native sphere, ground/detail. Green distribution still generic isotropic; geometry-specific recess/flow accumulation belongs to downstream masking. Effective material appearance only, no chemical state or conservation diagnosis.
+
+180mm repeat, 126.59µm actual relief, effective mean metallic .357 and roughness .522. Six native 2048 maps and deterministic512; max seam1.155, max normalized 2K1.182. No confirmed engine defect.

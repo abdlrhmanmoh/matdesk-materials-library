@@ -1,0 +1,61 @@
+# Original historic cast bronze: stable dark brown-black patination,
+# uneven local green copper-alloy mineral corrosion and weathered wear.
+# No sculptural shape, hammered impressions, rolled sheet marks or runoff.
+matdesk 1
+graph WeatheredBronzePatina(
+ seed:int=615 "Weathering and cast grain distribution",
+ weather:number 0..1=.59 "Local green mineral development",
+ wear:number 0..1=.29 "Exposure of worn metallic bronze",
+ grain:number 0..1=.65 "Fine cast texture and shallow corrosion relief",
+ bronze:color=srgb(161,121,81) "Bare warm bronze reflectance"
+)
+surface(width=.18,height=.18,depth=.00042)
+# Low-frequency environmental patching, mid-scale complex mineral fronts.
+broad=fractal($seed+1,5,6,octaves=5,roughness=.59)
+mid=fractal($seed+2,19,17,octaves=5,roughness=.62)
+small=fractal($seed+3,77,80,octaves=5,roughness=.69)
+fine=fractal($seed+4,238,255,octaves=4,roughness=.70)
+micro=fractal($seed+5,743,695,octaves=3,roughness=.66)
+# Cast bronze retains slightly rough granular surface and a limited population
+# of very shallow, fine pits. No coarse porosity of sintered bronze.
+wx=(fractal($seed+6,47,49,octaves=4,roughness=.66)-.5)*.006
+wy=(fractal($seed+7,49,46,octaves=4,roughness=.66)-.5)*.006
+near=sample(voronoi($seed+8,167,175,output=near,jitter=1),u()+wx,v()+wy)
+id=sample(voronoi($seed+8,167,175,output=shade,jitter=1),u()+wx,v()+wy)
+pit=power(1-smoothstep(near,.025,.27),1.6)*smoothstep(id,.48,.89)
+cast=fractal($seed+9,204,219,octaves=4,roughness=.65,style=billow)
+# Irregular localized green growth: mineral islands and ragged diffuse
+# accumulation around weathered rough points, rather than decorative rings.
+react=clamp(broad*.58+mid*.26+small*.11+fine*.05+($weather-.5)*.24,0,1)
+greenBed=smoothstep(react,.552,.663)
+greenEdge=smoothstep(react,.525,.566)*(1-smoothstep(react,.61,.675))
+fineGrowth=smoothstep(small*.43+fine*.37+micro*.20,.62,.79)*smoothstep(react,.49,.62)
+green=clamp(max(greenBed,fineGrowth*.55)+greenEdge*.08+pit*smoothstep(react,.45,.58)*.24,0,1)
+# Olive/bottle-green older minerals and occasional desaturated pale green
+# surface patches, not bright copper-blue paint. Chemical composition not inferred.
+minTone=clamp(.40+(mid-.5)*.42+(small-.5)*.36+(cast-.5)*.43+(fine-.5)*.29+fineGrowth*.30+greenEdge*.11,0,1)
+minCol=gradient_stops(minTone,0,srgb(30,45,30),.26,srgb(48,68,43),.52,srgb(79,111,74),.76,srgb(125,150,110),1,srgb(165,182,145))
+bloom=smoothstep(mid*.28+small*.27+fine*.22+cast*.23,.54,.77)*green
+mineral=blend(minCol,srgb(141,163,123),bloom*.78)
+# Brown-black historic matrix with slightly reddish and olive thin films.
+tone=clamp(.47+(broad-.5)*.37+(mid-.5)*.36+(small-.5)*.19+(cast-.5)*.18+(micro-.5)*.10,0,1)
+dark=gradient_stops(tone,0,srgb(24,22,19),.35,srgb(42,34,25),.56,srgb(64,48,32),.75,srgb(87,66,43),1,srgb(112,88,56))
+# Surviving worn/sheltered metallic patches on comparatively intact surface;
+# worn occurrence is sparse; color and reflectivity track the same field.
+intact=smoothstep((1-mid)*.42+(1-broad)*.25+small*.16+fine*.12+cast*.05+$wear*.18,.655,.805)*(1-green*.96)
+metalMask=clamp(intact*.69,0,1)
+metalTone=clamp(.50+(cast-.5)*.18+(fine-.5)*.10+(micro-.5)*.07,0,1)
+alloy=blend(srgb(85,58,38),bronze,metalTone*.70)
+# Very thin brown oxide over polished/worn sites preserves a subdued
+# warm bronze reflection without generic polished brass.
+matrix=blend(dark,alloy,metalMask)
+out base_color=blend(matrix,mineral,green)
+# Small mineral adhesion above cast relief; localized shallow pitting,
+# no deliberate panel-scale raised heightfield blobs.
+out height=clamp(.44+(cast-.5)*.13*$grain+(fine-.5)*.075*$grain+(micro-.5)*.036*$grain-pit*.10*$grain+green*(.075+(fine-.5)*.10*$grain)+bloom*.022,0,1)
+out roughness=clamp(blend(blend(.48+(fine-.5)*.11+(cast-.5)*.10,.31+(micro-.5)*.06,metalMask),.74+(cast-.5)*.13+bloom*.06,green),.25,.92)
+# Thin patinated matrix represented by effective mixed area reflectivity,
+# green mineral dielectric and intact bronze conductive.
+out metallic=clamp(blend(.47+metalMask*.53,0,green),0,1)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.00065,$surface.scale)

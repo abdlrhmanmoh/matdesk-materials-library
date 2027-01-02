@@ -4900,5 +4900,40 @@
       "opacity"
     ],
     "path": "materials/fabric/white-cotton-gauze"
+  },
+  {
+    "id": "weathered-bronze-patina",
+    "name": "Weathered Bronze Patina",
+    "category": "metal",
+    "description": "Original dark brown-black weathered historic cast bronze with localized olive to pale green copper-alloy patina, subdued golden-brown exposed alloy and fine cast grain. Isotropic surface-only mineral development, not a copper roof, polished brass or hammered relief.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.18,
+      0.18
+    ],
+    "depth_m": 0.00042,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "bronze",
+      "cast",
+      "patina",
+      "aged",
+      "corrosion",
+      "historic",
+      "metal",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/metal/weathered-bronze-patina"
   }
 ]
