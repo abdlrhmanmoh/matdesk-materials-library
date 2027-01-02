@@ -1,0 +1,70 @@
+# Original unbleached tightly woven 10oz flat cotton duck canvas: paired warp ends, single filling.
+matdesk 1
+graph CottonCanvas(
+ seed:int=416 "Yarn variability",
+ slub:number 0..1=.65 "Cotton yarn variation",
+ fuzz:number 0..1=.55 "Subtle staple fiber fuzz",
+ cotton:color=srgb(218,205,177) "Natural cotton"
+)
+surface(width=.0508,height=.0508,depth=.00032)
+# Reference 76 x 28 threads/inch: two-inch tile uses 152 warp/56 filling yarns.
+wv=fractal($seed+1,144,30,octaves=3,roughness=.55)-.5
+wh=fractal($seed+2,49,53,octaves=3,roughness=.55)-.5
+X=fract(u()+wv*.0020*$slub)*152
+Y=fract(v()+wh*.0036*$slub)*56
+i=floor(X)
+j=floor(Y)
+x=fract(X)-.5
+y=fract(Y)-.5
+nv=fractal($seed+3,152,37,octaves=4,roughness=.61)
+nh=fractal($seed+4,85,56,octaves=4,roughness=.61)
+rv=clamp(.491+(nv-.5)*.135*$slub,.44,.535)
+rh=clamp(.335+(nh-.5)*.17*$slub,.260,.41)
+dv=abs(x)/rv
+dh=abs(y)/rh
+mv=1-smoothstep(dv,.87,1.06)
+mh=1-smoothstep(dh,.72,1.075)
+# Compressed spun cotton yarn cross-sections and continuous plain-weave crimp.
+cv=sqrt(max(0,1-dv*dv))
+ch=sqrt(max(0,1-dh*dh))
+pair=floor(i/2)
+pairx=fract(X/2)-.5
+par=modulo(pair+j,2)
+# Signed crimp over and under the opposing yarn, on top of a dense fabric bed.
+cv2=sqrt(max(0,1-dv*dv))
+ch2=sqrt(max(0,1-dh*dh))
+zv=(2*par-1)*(1-smoothstep(abs(y),.055,.49))
+zh=(1-2*par)*(1-smoothstep(abs(pairx),.17,.56))
+# Outer yarn crown approaches the shared bed smoothly, never drops to zero.
+hv=.38+mv*(cv2*.15+zv*.10)
+hh=.38+mh*(ch2*.151+zh*.115)
+topv=smoothstep(hv-hh,-.021,.021)
+mask=max(mv,mh)
+# Fine cotton staple fibers with subtly twisted helical texture, not a heavy twine.
+stV=1-smoothstep(abs(fract(X*3+Y*2.25+(nv-.5)*2.7+random(i,8,$seed)*3.7)-.5),.045,.29)
+stH=1-smoothstep(abs(fract(Y*7-X*.80+(nh-.5)*2.6+random(j,8,$seed)*3.5)-.5),.055,.32)
+fiber=blend(stH,stV,topv)
+micro=fractal($seed+5,720,640,octaves=3,roughness=.70)
+axv=fractal($seed+12,680,190,octaves=3,roughness=.69)
+axh=fractal($seed+13,190,690,octaves=3,roughness=.69)
+axial=blend(axh,axv,topv)
+fine=fractal($seed+6,370,240,octaves=4,roughness=.69)
+tone=blend(random(j,0,$seed+7),random(i,1,$seed+7),topv)
+local=blend(nh,nv,topv)
+baseH=clamp(max(.38,max(hv,hh))+(fiber-.5)*.009*mask+(fine-.5)*.030+(micro-.5)*.028+(axial-.5)*.026,0,1)
+# Sparse cotton fiber ends, subtle and sub-mm. Not burlap flyaway strands.
+nap=@Fuzz(ground=baseH,where=mask,scale=.01,seed=$seed+8,count=25000,length=.012,width=.00043,lift=.11,curl=.63,kink=.38,degrees=35,loose=$fuzz)
+out height=clamp(max(baseH,blend(baseH,nap.height,nap.mask*$fuzz)),0,1)
+# Unbleached natural cotton often has sparse tiny residual seed hull flecks.
+speckD=voronoi($seed+9,125,output=near)
+speckR=voronoi($seed+9,125,output=shade)
+fleck=(1-smoothstep(speckD,.04,.19))*smoothstep(speckR,.981,.997)*smoothstep(fine,.42,.70)
+value=clamp(.50+topv*.038+(tone-.5)*.12+(local-.5)*.20+(fine-.5)*.17+(fiber-.5)*.035+(micro-.5)*.08+(axial-.5)*.09,0,1)
+yarn=gradient_stops(value,0,srgb(193,175,144),.50,cotton,1,srgb(234,222,198))
+bed=blend(srgb(179,164,140),srgb(200,187,164),fine)
+base=blend(bed,yarn,mask)
+out base_color=blend(blend(base,srgb(232,221,196),nap.mask*$fuzz*.43),srgb(143,107,72),fleck*.62)
+out roughness=clamp(.87+(fiber-.5)*.045+(micro-.5)*.08+(axial-.5)*.09+nap.mask*.03,.78,.97)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.00065,$surface.scale)

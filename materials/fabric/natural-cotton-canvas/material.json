@@ -1,0 +1,33 @@
+{
+  "id": "natural-cotton-canvas",
+  "name": "Cotton Canvas",
+  "category": "fabric",
+  "description": "Natural unbleached tightly woven cotton flat duck canvas front face, nominal 76 warp ends (38 paired groups) \u00d7 28 single-fill picks per inch. 50.8mm repeat of 152 ends \u00d756 picks, alternating paired interlace, subtle staple microfibers and rare seed-hull flecks. Actual 0.105mm encoded relief. Clean machine-woven dense cloth material; no claim of physical back face, transmission or exact reference textile.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.0508,
+    0.0508
+  ],
+  "depth_m": 0.00032,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "fabric",
+    "cotton",
+    "canvas",
+    "duck",
+    "woven",
+    "upholstery",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}
