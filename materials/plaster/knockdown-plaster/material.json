@@ -1,0 +1,33 @@
+{
+  "id": "knockdown-plaster",
+  "name": "Knockdown Plaster",
+  "category": "plaster",
+  "description": "Off-white matte painted interior splatter drywall compound flattened by a knife, with irregular flat-topped trowel contact islands, rounded smaller spray droplets, fine granular texture in unflattened regions and subtle paint stipple. 500mm repeat, actual 1.141mm encoded relief. Distinct from unflattened orange peel or exterior coarse stucco.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.5,
+    0.5
+  ],
+  "depth_m": 0.00205,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "plaster",
+    "drywall",
+    "knockdown",
+    "splatter",
+    "wall",
+    "paint",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

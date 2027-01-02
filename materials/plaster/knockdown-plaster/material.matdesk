@@ -1,0 +1,58 @@
+# Original manually knocked-down splatter drywall compound beneath white paint.
+matdesk 1
+graph KnockdownPlaster(
+ seed:int=342 "Spray distribution",
+ density:int 18..42=27 "Primary compound drops across 0.5m",
+ texture:number .1..1=.80 "Texture strength",
+ flatten:number .15..1=.73 "Knife flattening",
+ paint:color=srgb(224,220,211) "Matte wall paint"
+)
+surface(width=.50,height=.50,depth=.00205)
+wx=fractal($seed+1,27,32,octaves=5,roughness=.65)-.5
+wy=fractal($seed+2,30,27,octaves=5,roughness=.64)-.5
+drag=fractal($seed+3,21,9,octaves=4,roughness=.61)-.5
+U=fract(u()+wx*.017+drag*.010)
+V=fract(v()+wy*.016)
+# Nonuniform overlapping spray splashes across three size scales, with independent centers.
+d1=sample(voronoi($seed+4,$density,output=near),U,V)
+r1=sample(voronoi($seed+4,$density,output=shade),U,V)
+d2=sample(voronoi($seed+5,45,output=near),U,V)
+r2=sample(voronoi($seed+5,45,output=shade),U,V)
+d3=sample(voronoi($seed+6,83,output=near),U,V)
+r3=sample(voronoi($seed+6,83,output=shade),U,V)
+# Broad splash puddles spread irregularly, join into larger islands.
+p1=(1-smoothstep(d1/(.38+r1*.64),.14,.86))*(.45+r1*.47)
+p2=(1-smoothstep(d2/(.25+r2*.57),.12,.84))*(.24+r2*.46)
+p3=(1-smoothstep(d3/(.19+r3*.56),.10,.81))*(.13+r3*.26)
+raw=clamp(max(p1,p2)+p3*.63,0,1)
+mass=blur(raw,.00125)
+# The knife physically clips highest points to a local nearly planar cap.
+regional=fractal($seed+7,7,11,octaves=3,roughness=.53)
+clip=.65-$flatten*.31+(regional-.5)*.08
+flattened=blend(mass,clip,smoothstep(mass-clip,-.045,.045))
+cap=smoothstep(mass-clip,-.035,.055)
+edge=smoothstep(mass,.06,.21)*(1-cap)
+sp=voronoi($seed+13,108,jitter=1,output=near)
+spr=voronoi($seed+13,108,jitter=1,output=shade)
+sat=(1-smoothstep(sp/(.20+spr*.35),.08,.72))*smoothstep(spr,.18,.72)*(1-cap)*.113
+# Fine raised splatter grains survive clipping in the non-contact areas.
+smallD=voronoi($seed+14,176,jitter=1,output=near)
+smallV=voronoi($seed+14,176,jitter=1,output=shade)
+tinyD=voronoi($seed+15,238,jitter=1,output=near)
+tinyV=voronoi($seed+15,238,jitter=1,output=shade)
+small=(1-smoothstep(smallD/(.24+smallV*.44),.10,.70))*(.035+smallV*.069)
+tiny=(1-smoothstep(tinyD/(.25+tinyV*.35),.10,.65))*(.019+tinyV*.035)
+sprayFine=max(small,tiny)*(1-smoothstep(cap,.14,.72))
+bed=fractal($seed+8,17,octaves=4,roughness=.56)
+fine=fractal($seed+9,320,octaves=4,roughness=.64)
+micro=fractal($seed+10,570,octaves=3,roughness=.59)
+grit=fractal($seed+11,140,octaves=4,roughness=.68)
+# Subtle paint stipple everywhere; compound sides remain irregular, caps smoother.
+striae=fractal($seed+12,170,39,octaves=3,roughness=.64)
+out height=clamp(.23+$texture*(flattened*1.03+sat+sprayFine+(bed-.5)*.035+(grit-.5)*(.024+edge*.095)+(fine-.5)*(.034+edge*.041)+(micro-.5)*.018+cap*(striae-.5)*.012),0,1)
+tone=clamp(.035+(bed-.5)*.045+(fine-.5)*.035+edge*.016,0,.12)
+out base_color=blend(paint,srgb(199,195,184),tone)
+out roughness=clamp(.79+(fine-.5)*.055+(grit-.5)*.028+edge*.035-cap*.025,.65,.91)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0024,$surface.scale)
