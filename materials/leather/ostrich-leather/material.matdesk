@@ -1,0 +1,57 @@
+# Original natural full-quill ostrich crown leather; asymmetric raised follicles.
+matdesk 1
+graph OstrichLeather(
+ seed:int=2069 "Natural follicle distribution",
+ quill:number 0..1=.72 "Raised quill relief",
+ finish:number 0..1=.45 "Leather finish",
+ dye:color=srgb(151,99,61) "Cognac leather dye"
+)
+surface(width=.20,height=.20,depth=.0022)
+# Broad supple skin fine intersecting wrinkles, not a machine embossed cell network.
+hide=@Leather(seed=$seed,columns=200,rows=185,folds=.37,grain=.65)
+wide=@Leather(seed=$seed+1,columns=57,rows=43,folds=.39,grain=.25)
+grain=fractal($seed+2,390,430,octaves=4,roughness=.68)
+micro=fractal($seed+3,730,760,octaves=4,roughness=.71)
+cloud=fractal($seed+4,7,9,octaves=4,roughness=.57)
+px=u()-.5
+py=v()-.5
+w=fractal(91,12,13,octaves=4,roughness=.60)-.5
+rA=sqrt((px*1.02+py*.14+w*.036)*(px*1.02+py*.14+w*.036)+(py*.92-px*.075)*(py*.92-px*.075))
+rB=sqrt((px*.92-w*.043)*(px*.92-w*.043)+(py*1.08+px*.11)*(py*1.08+px*.11))
+# Distinct rounded raised follicular tissue, a folded edge on one side and a small recessed follicle pore.
+domeA=sqrt(max(1-(rA/.245)*(rA/.245),0))
+domeB=sqrt(max(1-(rB/.224)*(rB/.224),0))
+sideA=smoothstep(px+py*.21,-.12,.12)
+sideB=smoothstep(-px+py*.14,-.10,.12)
+pA=sqrt((px-.090)*(px-.090)*2.8+(py+.035+px*.22)*(py+.035+px*.22)*.65)
+pB=sqrt((px+.073)*(px+.073)*2.5+(py-.047-px*.21)*(py-.047-px*.21)*.70)
+holeA=(1-smoothstep(pA,.014,.054))*domeA
+holeB=(1-smoothstep(pB,.013,.050))*domeB
+rimA=smoothstep(rA,.195,.215)*(1-smoothstep(rA,.25,.29))*sideA
+rimB=smoothstep(rB,.178,.20)*(1-smoothstep(rB,.245,.278))*sideB
+# Local puckered skin collar, raised irregular wrinkles fading into the hide.
+collarA=(1-smoothstep(rA,.28,.48))*smoothstep(rA,.23,.29)
+collarB=(1-smoothstep(rB,.25,.45))*smoothstep(rB,.21,.27)
+foldA=(1-smoothstep(abs(fract(rA*13+w*.18)-.5),.07,.19))*collarA
+foldB=(1-smoothstep(abs(fract(rB*12+w*.24)-.5),.08,.18))*collarB
+rayA=(1-smoothstep(abs(fract(px/(abs(py)+.115)*3.7+py*1.7+w*.6)-.5),.015,.055))*collarA*smoothstep(w,-.23,.12)
+rayB=(1-smoothstep(abs(fract(py/(abs(px)+.12)*4.1+px*1.3+w*.55)-.5),.015,.06))*collarB*smoothstep(w,-.24,.10)
+hA=domeA*(.61+sideA*.27)-holeA*.31+rimA*.105+foldA*.055+collarA*.025-rayA*.037
+hB=domeB*(.60+sideB*.29)-holeB*.33+rimB*.105+foldB*.055+collarB*.025-rayB*.037
+maskA=1-smoothstep(rA,.39,.49)
+maskB=1-smoothstep(rB,.38,.47)
+# Uncorrelated natural quill locations and sizes, broad exclusion keeps tissue around each follicle.
+layout0=packed_layout($seed,110,.040,.075,degrees=360,gap=.80,small=.57,tight=.22)
+layout=stamp_size(layout0,x=1.39,y=1.39,random=.10,random_x=.10,random_y=.10,seed=$seed+23)
+qH=splatter(layout,0,hA,maskA,hB,maskB,resample=area,blend=max,vary=.26)
+qD=splatter(layout,0,domeA*domeA*(.47+sideA*.48)+rimA*.12+holeA*.37,maskA,domeB*domeB*(.44+sideB*.48)+rimB*.13+holeB*.39,maskB,resample=area,blend=max,vary=.35)
+qP=splatter(layout,0,holeA,maskA,holeB,maskB,resample=area,blend=max)
+qC=splatter(layout,0,collarA,maskA,collarB,maskB,resample=area,blend=max)
+tone=clamp(.5+(cloud-.5)*.17+(grain-.5)*.14+(micro-.5)*.12+(hide.height-.5)*.11-hide.crease*.082,0,1)
+body=gradient_stops(tone,0,srgb(103,65,40),.5,dye,1,srgb(192,145,96))
+out base_color=blend(blend(body,srgb(55,35,23),clamp(qD*1.18,0,.84)),srgb(69,43,27),qP*.55)
+out height=clamp(.26+qH*$quill+((hide.height-.5)*.13+(wide.height-.5)*.13-hide.crease*.037-wide.crease*.035+(grain-.5)*.011)*(1-smoothstep(qD,.14,.65)*.87)+(micro-.5)*.009,0,1)
+out roughness=clamp(.61-$finish*.20+(grain-.5)*.07+(micro-.5)*.06+hide.crease*.04-qD*.24+qP*.10,.31,.80)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0018,$surface.scale)
