@@ -2962,5 +2962,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/leather/perforated-leather"
+  },
+  {
+    "id": "speckled-enamel",
+    "name": "Speckled Enamel",
+    "category": "metal",
+    "description": "Gloss dark vitreous enamel coating over steel with fine pale irregular fired flecks, gently overlapping droplets and very subtle use scratches. Original 120mm repeat, 0.027mm actual relief, dielectric exposed enamel.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.12,
+      0.12
+    ],
+    "depth_m": 0.00016,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "enamel",
+      "coating",
+      "speckled",
+      "gloss",
+      "steel",
+      "dielectric",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/metal/speckled-enamel"
   }
 ]
