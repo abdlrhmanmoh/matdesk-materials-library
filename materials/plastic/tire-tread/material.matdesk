@@ -1,0 +1,68 @@
+# Original generic black passenger-car tire tread surface, visual art only.
+# No proprietary tread copied, no real tire design/performance certification.
+matdesk 1
+graph TireTread(
+ seed: int=91 "Rubber and wear variation",
+ depth: number .55..1=.86 "Visible tread relief",
+ wear: number 0..1=.45 "Light road wear",
+ rubber: color=srgb(43,43,41) "Matte black rubber"
+)
+surface(width=.20,height=.24,depth=.0092)
+# Symmetric rib layout; four circumferential channels, original angled block field.
+# Physical appearance target approx 200mm face and 240mm circumferential repeat.
+x=abs(u()-.5)*.20
+pitchMod=(sample(fractal($seed+8,3,4,octaves=2,roughness=.46),.37,v())-.5)*.46
+Y=v()*6+pitchMod
+yphase=fract(Y)
+# Subtle alternating longitudinal channel deflections, not copied reference pattern.
+deflect=(1-abs(fract(v()*6+.17)-.5)*2-.5)*.0012
+inner=abs(x-(.020+deflect))-.0030
+outer=abs(x-(.057-deflect*.5))-.0039
+long=min(inner,outer)
+# Broad lateral tread block grooves, independent offsets in middle and shoulder.
+midRegion=smoothstep(x,.023,.024)*(1-smoothstep(x,.0525,.054))
+shoulderRegion=smoothstep(x,.060,.062)
+midD=abs(fract(Y-x*12+.18-smoothstep(x,.036,.047)*.08)-.5)*.040-(.0017+smoothstep(x,.027,.052)*.0008)
+shD=abs(fract(Y+x*8+.08+smoothstep(x,.075,.095)*.09)-.5)*.040-(.0021+smoothstep(x,.062,.097)*.0010)
+mid=blend(.030,midD,midRegion)
+shoulder=blend(.030,shD,shoulderRegion)
+groove=smooth_min(long,min(mid,shoulder),.0013)
+# Narrow sipes terminate inside the central and middle solid rubber blocks.
+centralRegion=(1-smoothstep(x,.012,.017))
+midSmall=smoothstep(x,.029,.031)*(1-smoothstep(x,.049,.051))
+shSmall=smoothstep(x,.069,.071)*(1-smoothstep(x,.090,.092))
+centralD=abs(fract(Y*2+x*15+smoothstep(x,.005,.015)*.09)-.5)*.020-.00022
+midSD=abs(fract(Y*2+x*19+.25+smoothstep(x,.036,.046)*.14)-.5)*.020-.00023
+shSD=abs(fract(Y*2-x*10+.48+smoothstep(x,.078,.089)*.14)-.5)*.020-.00027
+sipeD=min(blend(.02,centralD,centralRegion),min(blend(.02,midSD,midSmall),blend(.02,shSD,shSmall)))
+sipe=(1-smoothstep(sipeD,-.00003,.00014))*smoothstep(groove,.0012,.0025)
+edgeNoise=(fractal($seed+9,86,108,octaves=4,roughness=.65)-.5)*.00056*$wear
+lip=smoothstep(groove+edgeNoise,-.00027,.0010+$wear*.00115)
+contact=smoothstep(groove,.0010,.004)
+edgewear=contact*(1-smoothstep(groove,.002,.007))*smoothstep(x,.061,.094)*$wear
+# A small molded visual bar in the main channels, no approved wear-limit claim.
+bar=(1-smoothstep(abs(fract(v()+.13)-.5)*.24,.0015,.0028))*(1-smoothstep(long,-.0003,.0008))*(1-lip)
+fine=fractal($seed+1,340,390,octaves=4,roughness=.65)
+micro=fractal($seed+2,670,740,octaves=3,roughness=.71)
+road=fractal($seed+3,82,88,octaves=5,roughness=.68)
+scuff=fractal($seed+4,240,25,octaves=4,roughness=.65)
+scuff2=fractal($seed+10,620,35,octaves=3,roughness=.67)
+# Contact wear concentrated in a small set of broad patches, not uniform dirt.
+wearZone=smoothstep(fractal($seed+11,5,9,octaves=3,roughness=.48),.48,.72)
+contactBand=clamp(.18+wearZone*.52+smoothstep(x,.065,.097)*.30,0,1)
+abrasion=smoothstep(scuff*.62+scuff2*.38,.57,.85)*contact*$wear*contactBand
+dust=fractal($seed+5,50,57,octaves=5,roughness=.70)
+# A very slight crown across the tread face, no modeled sidewall.
+crown=(1-smoothstep(x,.062,.10))*.02
+worn=smoothstep(road*.58+scuff*.42,.44,.78)*$wear*contact*contactBand
+polished=clamp(worn+abrasion*.55+edgewear*.45,0,1)
+out height=clamp(.105+lip*(.76*$depth+crown+(road-.5)*.006)-(sipe*.076*$depth)+(fine-.5)*(.002+.0045*contact)*(1-polished*.75)+(micro-.5)*(.0018+.0035*contact)*(1-polished*.64)-worn*.008-abrasion*.0019-edgewear*.012+bar*.14,0,1)
+tone=clamp(.50+(road-.5)*.27+(fine-.5)*.09+(micro-.5)*.055+polished*.32+abrasion*.025-(1-lip)*.095+(1-lip)*(dust-.5)*.07,0,1)
+base=gradient_stops(tone,0,srgb(23,24,23),.5,rubber,1,srgb(63,63,60))
+roadDust=smoothstep(dust*.50+fine*.35+road*.15,.64,.86)*$wear*contactBand
+deposit=smoothstep(dust*.48+road*.32+fine*.20,.61,.85)*(1-lip)*$wear
+out base_color=blend(blend(blend(base,srgb(88,84,76),roadDust*.17),srgb(91,83,66),deposit*.31),srgb(25,25,24),sipe*.08)
+out roughness=clamp(.86+(fine-.5)*.065+(micro-.5)*.05-polished*.21-(1-lip)*.015,.57,.95)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0065,$surface.scale)

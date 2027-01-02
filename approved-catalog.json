@@ -2498,5 +2498,38 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/organic/woven-wicker"
+  },
+  {
+    "id": "tire-tread",
+    "name": "Tire Tread",
+    "category": "plastic",
+    "description": "Generic non-branded charcoal rubber passenger-tire tread surface, four longitudinal channels, staggered curved transverse grooves, narrow sipes and sparse molded cross-channel details. Slight contact-crown wear, restrained dust and scuffs. 200\u00d7240mm repeat and actual encoded relief span 6.276mm. Visual material only; not a whole tire, sidewall, manufacturable tread design or performance certification.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.2,
+      0.24
+    ],
+    "depth_m": 0.0092,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "rubber",
+      "plastic",
+      "tire",
+      "tread",
+      "automotive",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/plastic/tire-tread"
   }
 ]
