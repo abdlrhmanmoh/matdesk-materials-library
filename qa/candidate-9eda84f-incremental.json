@@ -6450,9 +6450,123 @@
       },
       "size": 2048,
       "status": "pass"
+    },
+    {
+      "elapsed_seconds": 0.552,
+      "failures": [],
+      "id": "portuguese-stone-paving",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "d94c6de17d5207f284a66add73e6b3cdbf839bda19a3784fd222cc385b602b92",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "9702c442b0f22eb05bc63106a9d816e20ef50a47dd90997de66f8e6d5ef0d599",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "9c3bf7f19cf066c95ce056f46e11881b206cfa4d3127ddca99dbb51b36b03f81",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "08c8e25a61f3a446514f703579e9c9aaf130dcbfc9c0541edd342bd2efac5a16",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "a8841dc58d3a185bf3bc7b812c9aeec84b356bfbf5b78879f031367857629e10",
+          "png_color_type": 0,
+          "width": 512
+        }
+      },
+      "size": 512,
+      "status": "pass"
+    },
+    {
+      "elapsed_seconds": 7.473,
+      "failures": [],
+      "id": "portuguese-stone-paving",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "799a7b9b773b46597b907bacc0e629e3d080565f9a37d152f79755568842e14e",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "3f7b49aa80f75954f8f0d1c7f9e3fe98a99d09f2d58ea066380290e48003c2a8",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "760572917d05d0db9b0d9ff89f30d14d64310426fb78379e4f357b81664d53ed",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "dbe0a2f8640adede086442b8aab38e79b39b01472c8894dce8882b11958bdf39",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "5978107e852b34b2c19aa33f9bdec60bb1ecba9828deef1b5d55f15a15aeb7d1",
+          "png_color_type": 0,
+          "width": 2048
+        }
+      },
+      "size": 2048,
+      "status": "pass"
     }
   ],
-  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 1134 exact fingerprints, 184/184 recipe/resolution cases across 84 material families and eight frozen originals.",
+  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 1146 exact fingerprints, 186/186 recipe/resolution cases across 85 material families and eight frozen originals.",
   "engine": {
     "binary_sha256": "5a11f61235e0f546c9343c3fc759f47b41b5b3aedd667ac3450350a8ec2c1062",
     "version": "matdesk 0.7.0"
@@ -6513,7 +6627,8 @@
     "polished-concrete",
     "prismatic-acrylic",
     "perforated-leather",
-    "speckled-enamel"
+    "speckled-enamel",
+    "portuguese-stone-paving"
   ],
   "record_new": false,
   "sizes": [
@@ -6522,10 +6637,10 @@
   ],
   "status": "pass",
   "summary": {
-    "cases": 110,
+    "cases": 112,
     "failed": 0,
-    "maps_compared": 682,
+    "maps_compared": 694,
     "new_baselines": 0,
-    "passed": 110
+    "passed": 112
   }
 }
