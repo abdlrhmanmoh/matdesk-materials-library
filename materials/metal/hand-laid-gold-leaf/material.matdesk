@@ -1,0 +1,67 @@
+# Original hand-laid gold leaf on traditional red bole / gesso, lightly rubbed.
+# 80mm leaf sheets; fine surface relief is compressed leaf/substrate texture, not leaf thickness.
+matdesk 1
+graph GoldLeafGilding(
+ seed:int=2070 "Leaf placement",
+ wear:number 0..1=.22 "Small exposed bole faults",
+ burnish:number 0..1=.35 "Degree of burnishing",
+ gold:color=srgb(255,223,151) "High-karat gold leaf"
+)
+surface(width=.32,height=.32,depth=.00055)
+# Fine hand-applied square leaf seams with gently uneven alignment, not thick separated tiles.
+dx=fractal($seed+1,18,16,octaves=3,roughness=.62)-.5
+dy=fractal($seed+2,16,18,octaves=3,roughness=.62)-.5
+ry=fract(v()+.06+dy*.0025)*4
+iy=floor(ry)
+rx=fract(u()+.07+(random(iy,22,$seed)-.5)*.024+dx*.0026)*4
+ix=floor(rx)
+id=iy*4+ix
+rand=random(id,8,$seed)
+rand2=random(id,11,$seed)
+sx=min(fract(rx),1-fract(rx))*.08
+sy=min(fract(ry),1-fract(ry))*.08
+dist=min(sx,sy)
+grain=fractal($seed+3,260,315,octaves=4,roughness=.61)
+micro=fractal($seed+4,840,870,octaves=4,roughness=.68)
+cloud=fractal($seed+5,10,12,octaves=4,roughness=.55)
+edge=fractal($seed+6,120,135,octaves=4,roughness=.68)
+seam=(1-smoothstep(dist,.00018,.00120))*smoothstep(edge*.45+cloud*.55,.29,.62)
+overlap=(1-smoothstep(dist/(.00065+edge*.0021),.12,1))*smoothstep(cloud*.52+edge*.48,.32,.66)
+# A few irregular compressed folds and fine wrinkle ridges partly burnished into the base.
+w1=warp(fractal($seed+7,22,37,octaves=4,roughness=.53),dx,dy,.017)
+w2=warp(fractal($seed+8,57,23,octaves=4,roughness=.54),dy,dx,.014)
+short=fractal($seed+9,13,15,octaves=4,roughness=.60)
+ridgeA=(1-smoothstep(abs(w1-.50),.008,.040))*smoothstep(short,.45,.71)
+ridgeB=(1-smoothstep(abs(w2-.54),.006,.031))*smoothstep(cloud*.6+short*.4,.48,.70)
+wrinkle=max(ridgeA,ridgeB*.67)*(1-$burnish*.65)
+# Sparse elongated irregular compressed foil creases, direction varies with each stamp.
+cx=u()-.5
+cy=v()-.5
+foldNoise=fractal(127,6,10,octaves=3,roughness=.65)-.5
+taper=1-smoothstep(abs(cy),.23,.48)
+bend=cy*cy*.45+cy*.08+foldNoise*.040-.035
+foldDist=abs(cx-bend)
+shoulder=(1-smoothstep(foldDist/(.002+taper*.055),.23,1))*taper
+peak=(1-smoothstep(foldDist/(.001+taper*.023),.17,1))*taper
+forkGate=smoothstep(cy,-.025,.12)*(1-smoothstep(cy,.24,.46))
+forkDist=abs(cx-bend-max(cy-.035,0)*.46)
+fork=(1-smoothstep(forkDist,.002,.016))*forkGate
+creaseStamp=max(shoulder*.34+peak*.66,fork*.54)
+creaseLayout=scatter_layout($seed+13,410,.022,.096,360,density=clamp(.29+overlap*.71,0,1))
+longCreases=splatter(creaseLayout,0,creaseStamp,creaseStamp,resample=area,blend=max,vary=.33)
+# Rare irregular little tears reveal clay bole, especially along leaf overlap.
+peel=@Peeling(seed=$seed+10,scale=27,amount=.37,flake=.80,curl=.15)
+fault=peel.bare*smoothstep(cloud*.48+edge*.52,.50,.72)*$wear*2.6*(.56+overlap*.44)
+tear=seam*smoothstep(short,.43,.66)*smoothstep(edge,.40,.74)*$wear*3.9
+bare=smoothstep(max(fault,tear),.20,.42)
+rimbole=clamp((blur(bare,.0010)-bare)*1.3,0,.45)
+boleTone=clamp(.5+(cloud-.5)*.23+(grain-.5)*.30+(micro-.5)*.18,0,1)
+bole=gradient_stops(boleTone,0,srgb(104,42,29),.5,srgb(142,68,43),1,srgb(173,99,63))
+# Pure metallic optical color; variance principally by polish, not painted lighting.
+leaf=blend(gold,srgb(227,185,115),clamp((rand-.5)*.085+(cloud-.5)*.045+seam*.025,0,.10))
+out base_color=blend(leaf,bole,bare)
+out metallic=1-bare
+out height=clamp(.42+(cloud-.5)*.115+(grain-.5)*.10*(1-$burnish*.70)+(micro-.5)*.046+overlap*.078+wrinkle*.075+longCreases*.18*(1-$burnish*.64)+rimbole*.025-bare*.024,0,1)
+out roughness=blend(clamp(.38-$burnish*.19+(rand2-.5)*.13+(cloud-.5)*.11+(grain-.5)*.07+seam*.18+wrinkle*.045+longCreases*.065,.13,.54),.68+(grain-.5)*.07,bare)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0005,$surface.scale)

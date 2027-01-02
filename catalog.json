@@ -4019,5 +4019,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/stone/honed-green-serpentine"
+  },
+  {
+    "id": "hand-laid-gold-leaf",
+    "name": "Hand-Laid Gold Leaf",
+    "category": "metal",
+    "description": "Original aged hand-laid high-karat gold leaf over red clay bole, subtle overlapping nominal 80mm sheets, intermittent boundary faults, sparse tapered compressed foil creases and worn areas exposing warm substrate. 320mm tile, 188.721\u00b5m total encoded substrate/crease relief (not foil thickness), 1.877% weighted exposed bole.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.32,
+      0.32
+    ],
+    "depth_m": 0.00055,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "gold",
+      "gilding",
+      "leaf",
+      "metal",
+      "bole",
+      "weathered",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/metal/hand-laid-gold-leaf"
   }
 ]

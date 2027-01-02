@@ -1,0 +1,7 @@
+# Hand-Laid Gold Leaf — independently reviewed
+
+2027-01-02 Cairo. Actual pre-authoring photographs: [22k gold leaf applied over red ground](https://commons.wikimedia.org/wiki/File:Goldleaf.jpg), [physical 80mm sheet](https://commons.wikimedia.org/wiki/File:Blattgold,_2010_(01).jpg), [photo of overlapping sheets, folds and tears, page 8](https://coaart.com/wp-content/uploads/2019/07/COAA_NewsletterAug2019.pdf). Traditional red clay gesso/bole and metallic film supported by [Icon conservation guidance](https://www.icon.org.uk/conservation-hub/caring-for-your-collections/frames-and-gilding.html). Original generic layered appearance, no source pixels used.
+
+V1 too uniform, V2 generalized excessive red wear, V3 overly dotted seam faults, V4 7.8 held because straight overlap and granular microdefects dominate. V5 independent **8.0/10 PASS** actual native sphere, ground, and detail: sparse elongated tapered/forked foil crease ridges, discontinuous overlap width, restrained red bole faults, warm specular response; slightly orderly square repeat and some repetitive red chips remain, no detached loose foil geometry.
+
+Nominal 80mm sheets in 320mm repeat, 188.721µm encoded total substrate/crease relief, not metallic foil thickness. 1.877% weighted exposed bole (1 minus mean metallic). Six native 2048 maps; 512 deterministic, wear changes five varying maps; AO constant near white. Maximum 512 seam ratio 1.006, all 2048 absolute wrap means below interior p99 or constant equal; visual 2×2 continuous. No confirmed engine defect.
