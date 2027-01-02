@@ -2253,5 +2253,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/glass/leaded-stained-glass"
+  },
+  {
+    "id": "painted-beadboard",
+    "name": "Painted Beadboard",
+    "category": "wood",
+    "description": "Clean warm-white eggshell painted traditional tongue-and-groove beadboard front face, 63.5mm finished board width, one rounded bead beside narrow V-groove and broad flat faces, faint axial paint/wood traces. Eight continuous vertical courses per 508mm repeat. Actual 2.203mm encoded profile relief. Surface only; no structural tongue/groove, trim cap or board-end geometry.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.508,
+      0.508
+    ],
+    "depth_m": 0.0064,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "wood",
+      "beadboard",
+      "wainscoting",
+      "painted",
+      "wall",
+      "trim",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/wood/painted-beadboard"
   }
 ]
