@@ -2271,5 +2271,40 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/fabric/natural-cotton-canvas"
+  },
+  {
+    "id": "pressed-tin-ceiling-tiles",
+    "name": "Tin Ceiling Tiles",
+    "category": "metal",
+    "description": "New unpainted tin-plated steel architectural ceiling tiles, original Art Deco-inspired stepped octagon medallion, tapered corner fans, double border flange and small nail heads. Four 609.6mm panels per 1.2192m repeat. Actual 10.155mm encoded relief at default. Front-face material only, not antique salvaged paint, real sheet thickness or ceiling construction geometry.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      1.2192,
+      1.2192
+    ],
+    "depth_m": 0.02,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "quick_sphere_preview": "quick-sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "metal",
+      "tin-plated-steel",
+      "ceiling",
+      "pressed",
+      "art-deco",
+      "decorative",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/metal/pressed-tin-ceiling-tiles"
   }
 ]

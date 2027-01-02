@@ -3976,9 +3976,123 @@
       },
       "size": 2048,
       "status": "pass"
+    },
+    {
+      "elapsed_seconds": 0.178,
+      "failures": [],
+      "id": "pressed-tin-ceiling-tiles",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "4e3589176bed83f47a8bf118aee7a58526d577e4d0520c74cb5ab0168bef0487",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "c96989346299a6293b186193ba302bad2fc9548abdb0bda3b38de9d7651ce2ce",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "58f39e0d7639f2bc4500f8a899b83f02b4da47a062da3a16766a41466d7d0c7f",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "3b874d3ba46c638fc3094f8e92fb744ca974893873f8885f54e23760f9b6311b",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "6d61a8373298b04e32af2eb090b8d8c70e5fb76199ccc41b7f92c2fd689d441a",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "82c01734cbea9b1f1fd2e2d72d5510e0c1e257c8fb48821ec785c4683c44911e",
+          "png_color_type": 0,
+          "width": 512
+        }
+      },
+      "size": 512,
+      "status": "pass"
+    },
+    {
+      "elapsed_seconds": 3.477,
+      "failures": [],
+      "id": "pressed-tin-ceiling-tiles",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "be4fc2a7d7f281d770e85ed50cf804efd8250d242728509c15066611ef71a4f8",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "1b133b35e686cac97d324a5d6e96c8f69b92addad8cdd653d67973c74022618b",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "309442676979514871831e8587d0336401a9f7155bba8cce05fe07872d5f32e3",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "cd3517473707d59c3d915b52a3e16213cadce80d9ffb2b4371958fb7acb51a08",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "e2ba23e9dcb5825c93032170ab6b2b4ed2070faa4d6aefdd0a4d6932a6a701e5",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "e3c56955c1fe08f4da64dae13906df6df42a86d33bab5d4399d63f6f5fb45e95",
+          "png_color_type": 0,
+          "width": 2048
+        }
+      },
+      "size": 2048,
+      "status": "pass"
     }
   ],
-  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 872 exact fingerprints, 142/142 recipe/resolution cases across 63 material families and eight frozen originals.",
+  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 884 exact fingerprints, 144/144 recipe/resolution cases across 64 material families and eight frozen originals.",
   "engine": {
     "binary_sha256": "5a11f61235e0f546c9343c3fc759f47b41b5b3aedd667ac3450350a8ec2c1062",
     "version": "matdesk 0.7.0"
@@ -4018,7 +4132,8 @@
     "crocodile-embossed-leather",
     "knockdown-plaster",
     "board-formed-concrete",
-    "natural-cotton-canvas"
+    "natural-cotton-canvas",
+    "pressed-tin-ceiling-tiles"
   ],
   "record_new": false,
   "sizes": [
@@ -4027,10 +4142,10 @@
   ],
   "status": "pass",
   "summary": {
-    "cases": 68,
+    "cases": 70,
     "failed": 0,
-    "maps_compared": 420,
+    "maps_compared": 432,
     "new_baselines": 0,
-    "passed": 68
+    "passed": 70
   }
 }

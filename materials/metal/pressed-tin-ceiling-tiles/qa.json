@@ -1,0 +1,190 @@
+{
+  "parameter": "relief=.35",
+  "maps": {
+    "ao": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.350642602523167,
+        0.4026792701361061
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "base_color": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        3.5914867465656277,
+        7.577253225509651
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "height": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        0.10317579825300317,
+        0.09863502421241356
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "metallic": {
+      "deterministic": true,
+      "seed_changes": false,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.0,
+        0.0
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "normal": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        9.85784668006288,
+        9.86616086134379
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "roughness": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        1.0545890014199608,
+        0.9213543428650249
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "physical_relief_mm": 10.155184252689402,
+  "seam_steps": {
+    "512": {
+      "base_color": {
+        "outer_mean_absolute_sample_step_xy": [
+          1.8958333333333333,
+          4.018880208333333
+        ],
+        "center_panel_joint_mean_absolute_sample_step_xy": [
+          1.880859375,
+          3.9615885416666665
+        ]
+      },
+      "height": {
+        "outer_mean_absolute_sample_step_xy": [
+          49.5234375,
+          47.31640625
+        ],
+        "center_panel_joint_mean_absolute_sample_step_xy": [
+          47.83203125,
+          49.537109375
+        ]
+      },
+      "normal": {
+        "outer_mean_absolute_sample_step_xy": [
+          22.681640625,
+          22.694661458333332
+        ],
+        "center_panel_joint_mean_absolute_sample_step_xy": [
+          22.675130208333332,
+          22.693359375
+        ]
+      },
+      "roughness": {
+        "outer_mean_absolute_sample_step_xy": [
+          3.55078125,
+          2.814453125
+        ],
+        "center_panel_joint_mean_absolute_sample_step_xy": [
+          3.31640625,
+          2.99609375
+        ]
+      },
+      "ao": {
+        "outer_mean_absolute_sample_step_xy": [
+          0.2890625,
+          0.33203125
+        ],
+        "center_panel_joint_mean_absolute_sample_step_xy": [
+          0.302734375,
+          0.333984375
+        ]
+      }
+    },
+    "2048": {
+      "base_color": {
+        "outer_mean_absolute_sample_step_xy": [
+          1.78076171875,
+          3.8763020833333335
+        ],
+        "center_panel_joint_mean_absolute_sample_step_xy": [
+          1.7884114583333333,
+          3.8338216145833335
+        ]
+      },
+      "height": {
+        "outer_mean_absolute_sample_step_xy": [
+          22.05322265625,
+          21.1240234375
+        ],
+        "center_panel_joint_mean_absolute_sample_step_xy": [
+          20.755859375,
+          21.775390625
+        ]
+      },
+      "normal": {
+        "outer_mean_absolute_sample_step_xy": [
+          18.508138020833332,
+          18.503743489583332
+        ],
+        "center_panel_joint_mean_absolute_sample_step_xy": [
+          18.496419270833332,
+          18.529296875
+        ]
+      },
+      "roughness": {
+        "outer_mean_absolute_sample_step_xy": [
+          1.51171875,
+          1.302734375
+        ],
+        "center_panel_joint_mean_absolute_sample_step_xy": [
+          1.408203125,
+          1.2998046875
+        ]
+      },
+      "ao": {
+        "outer_mean_absolute_sample_step_xy": [
+          0.2021484375,
+          0.203125
+        ],
+        "center_panel_joint_mean_absolute_sample_step_xy": [
+          0.2001953125,
+          0.1962890625
+        ]
+      }
+    }
+  }
+}
