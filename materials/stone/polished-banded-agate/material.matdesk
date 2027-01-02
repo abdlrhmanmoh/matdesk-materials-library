@@ -1,0 +1,71 @@
+# Original natural banded chalcedony section, gray-purple and iron-bearing russet.
+matdesk 1
+graph PolishedBandedAgate(
+ seed:int=96 "Nodule growth",
+ band_density:number .7..1.45=1 "Growth layer density",
+ iron:number 0..1=.72 "Iron coloration",
+ polish:number 0..1=.85 "Polish",
+ translucency:number 0..1=.28 "Effective thin-section transmission"
+)
+surface(width=.16,height=.16,depth=.00020)
+# Local nodule closure; broad irregular cavity walls with scallops and fortification corners.
+wx=fractal($seed+1,4,4,octaves=2,roughness=.48)-.5
+wy=fractal($seed+2,4,5,octaves=2,roughness=.48)-.5
+x=u()+wx*.15
+y=v()+wy*.13
+cx=.35+(random(7,17,$seed)-.5)*.13
+cy=.46+(random(7,19,$seed)-.5)*.13
+a0=abs(fract(x-cx+.5)*2-1)
+a=1-2*a0*a0*(3-2*a0)
+b0=abs(fract(y-cy+.5)*2-1)
+b=1-2*b0*b0*(3-2*b0)
+c0=abs(fract(x+y-cx-cy+.5)*2-1)
+c=1-2*c0*c0*(3-2*c0)
+d0=abs(fract(x-y-cx+cy+.5)*2-1)
+d=1-2*d0*d0*(3-2*d0)
+e0=abs(fract(2*x-y+.12+.5)*2-1)
+e=1-2*e0*e0*(3-2*e0)
+f0=abs(fract(x+2*y-.35+.5)*2-1)
+f=1-2*f0*f0*(3-2*f0)
+dx=abs(fract(x-cx+.5)-.5)
+dy=abs(fract(y-cy+.5)-.5)
+diag=abs(fract(x-y-cx+cy+.5)-.5)
+rad=max(dx*.85,dy*.94)+min(dx*.85,dy*.94)*.28
+poly=1-smoothstep(rad,.045,.54)
+wall=.33+.13*a+.12*b+.04*c-.02*d+.035*e+.02*f+poly*.34
+detail=fractal($seed+4,12,14,octaves=3,roughness=.52)-.5
+g0=clamp((wall-.02)*1.04+detail*.009,0,1)
+g=clamp(.50+(g0-.50)*$band_density,0,1)
+# Irregular non-periodic crystallization chronology. Widths and sharpness differ by episode.
+r0=gradient_stops(g,0.00000,srgb(76,65,66),0.04000,srgb(97,79,73),0.04660,srgb(97,79,73),0.05020,srgb(115,102,100),0.07000,srgb(115,102,100),0.08400,srgb(158,151,148),0.09000,srgb(112,107,115),0.09940,srgb(112,107,115),0.10300,srgb(86,83,98),0.13000,srgb(86,83,98),0.16000,srgb(92,87,99),0.17300,srgb(145,138,150),0.17800,srgb(104,100,114),0.20500,srgb(89,88,105),0.25000,srgb(109,106,123),0.25135,srgb(109,106,123),0.25369,srgb(157,150,161),0.25900,srgb(157,150,161),0.26500,srgb(105,99,113),0.28600,srgb(143,134,142),0.29000,srgb(98,88,100),0.32100,srgb(84,77,91),0.35000,srgb(97,86,94),0.35212,srgb(97,86,94),0.35572,srgb(141,122,127),0.36400,srgb(141,122,127),0.37200,srgb(107,94,104),0.39000,srgb(164,151,155),0.39120,srgb(164,151,155),0.39328,srgb(128,116,127),0.39800,srgb(128,116,127),0.43000,srgb(85,83,100),1.00000,srgb(85,83,100))
+r1=gradient_stops(g,0.00000,srgb(85,83,100),0.43000,srgb(85,83,100),0.44500,srgb(93,95,114),0.44740,srgb(93,95,114),0.45100,srgb(115,119,137),0.46000,srgb(115,119,137),0.47200,srgb(142,144,157),0.47900,srgb(94,99,121),0.49148,srgb(94,99,121),0.49508,srgb(94,98,121),0.53000,srgb(94,98,121),0.56000,srgb(124,128,145),0.57200,srgb(151,150,162),0.57335,srgb(151,150,162),0.57569,srgb(96,99,121),0.58100,srgb(96,99,121),0.62400,srgb(105,109,131),0.65000,srgb(148,145,157),0.65520,srgb(148,145,157),0.65880,srgb(117,121,140),0.67500,srgb(117,121,140),0.70000,srgb(97,105,127),0.72400,srgb(120,128,144),0.72724,srgb(120,128,144),0.73084,srgb(157,159,169),0.74200,srgb(157,159,169),0.76200,srgb(143,147,162),0.80000,srgb(119,122,142),0.84000,srgb(142,146,162),0.89000,srgb(165,166,176),0.93000,srgb(170,167,174),1.00000,srgb(156,156,167))
+cols=blend(r0,r1,smoothstep(g,0.42998,0.43002))
+ironBand=gradient_stops(g,0,srgb(118,74,59),.12,srgb(135,91,72),.22,srgb(113,79,71),.29,srgb(134,75,62),.32,srgb(144,70,57),.39,srgb(137,73,65),.44,srgb(134,91,79),.6,srgb(135,101,92),1,srgb(150,117,106))
+ironMask=max(smoothstep(g,.015,.055)*(1-smoothstep(g,.095,.154)),smoothstep(g,.288,.308)*(1-smoothstep(g,.347,.371)))
+patch=fractal($seed+7,5,6,octaves=4,roughness=.60)
+base1=blend(cols,ironBand,ironMask*$iron*(.42+patch*.32))
+# Fine pale discontinuous lamellae inside selected growth packages.
+thin=1-abs(fract(g*52.7+detail*.10)*2-1)
+zone=fractal($seed+9,7,7,octaves=3,roughness=.58)
+packet=max(smoothstep(g,.05,.15)*(1-smoothstep(g,.28,.35)),smoothstep(g,.37,.46)*(1-smoothstep(g,.72,.79)))
+lines=smoothstep(thin,.59,.85)*packet*smoothstep(zone,.40,.72)
+base2=blend(base1,srgb(194,185,186),lines*.16)
+# Cryptocrystalline optical body variation, not coarse particulate relief.
+body=fractal($seed+10,22,23,octaves=4,roughness=.58)
+fine=fractal($seed+11,280,300,octaves=3,roughness=.60)
+micro=fractal($seed+12,620,octaves=2,roughness=.62)
+base3=blend(base2,srgb(193,185,190),max(body-.48,0)*.24)
+base4=blend(base3,srgb(83,77,90),max(.48-body,0)*.21+max(.50-fine,0)*.045)
+# Inner cavity is completely mineral-filled, with subtly granular microcrystalline quartz.
+core=smoothstep(g,.77,.90)
+crystal=sample(voronoi($seed+61,105,125,jitter=1,output=shade),u()+wx*.015,v()+wy*.015,resample=nearest)
+patchCloud=fractal($seed+62,8,9,octaves=4,roughness=.58)
+coreCloud=core*smoothstep(patchCloud,.38,.64)
+coreQuartz=gradient_stops(clamp(.47+(crystal-.5)*.23+(fine-.5)*.24,0,1),0,srgb(128,127,141),.35,srgb(164,162,171),.63,srgb(192,188,191),1,srgb(221,215,214))
+out base_color=blend(base4,coreQuartz,coreCloud*.39)
+out height=clamp(.51+(fine-.5)*.045+(micro-.5)*.012+(body-.5)*.025,0,1)
+out roughness=clamp(.52-$polish*.45+(fine-.5)*.025+ironMask*.014,.105,.53)
+out metallic=0
+out transmission=clamp($translucency*(.62+g*.25-ironMask*$iron*.40+(body-.5)*.13),0,1)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=1
