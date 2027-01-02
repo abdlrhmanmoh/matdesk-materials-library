@@ -1,0 +1,37 @@
+# Original natural ivory cotton-rag cold-pressed watercolor paper.
+# Dense clean cotton pulp, subtle felt-imparted irregular fine tooth.
+# No laid lines, embossed branding, watermark, paint, or deckle geometry.
+matdesk 1
+graph ColdPressedWatercolorPaper(
+ seed:int=903 "Cotton pulp and pressed tooth",
+ tooth:number 0..1=.63 "Depth of irregular cold-press tooth",
+ fiber:number 0..1=.62 "Fine pressed cotton pulp traces",
+ tint:color=srgb(232,227,216) "Natural ivory white"
+)
+surface(width=.05,height=.05,depth=.00016)
+# Sub-millimetre compacted felt impressions in irregular overlap.
+large=fractal($seed+1,8,10,octaves=4,roughness=.60)
+formation=fractal($seed+2,27,35,octaves=5,roughness=.63)
+wrinkle=fractal($seed+3,71,92,octaves=4,roughness=.64)
+wx=(fractal($seed+4,63,47,octaves=4,roughness=.64)-.5)*.018
+wy=(fractal($seed+5,54,66,octaves=4,roughness=.62)-.5)*.018
+d=sample(voronoi($seed+6,78,96,output=near,jitter=1),u()+wx,v()+wy)
+t=sample(voronoi($seed+6,78,96,output=shade,jitter=1),u()+wx,v()+wy)
+# Flattened broad crests and scattered shallow compressed troughs.
+hill=1-smoothstep(d,.09,.73)
+pits=smoothstep(wrinkle*.60+d*.40,.52,.79)
+fine=fractal($seed+7,241,283,octaves=4,roughness=.68)
+micro=fractal($seed+8,711,793,octaves=3,roughness=.70)
+# Cotton strands compressed almost entirely below the sized surface. 
+pulp=@Felt(seed=$seed+9,count=19000,length=.017,width=.00065,curl=.44,kink=.30,along=.1,loose=0,tall=.001)
+matte=blur(pulp.mask,.00006)
+fiberField=matte*(.30+pulp.tone*.70)
+texture=(hill-.5)*.18+(wrinkle-.5)*.20-pits*.075+(t-.5)*hill*.026
+out height=clamp(.50+texture*$tooth+(formation-.5)*.075+(fine-.5)*.072+(micro-.5)*.032+fiberField*.062*$fiber,0,1)
+# Ivory cotton with restrained pale formation differences; do not bake shadows.
+tone=clamp(.50+(large-.5)*.08+(formation-.5)*.11+(fine-.5)*.10+(micro-.5)*.046+(fiberField-.1)*.06*$fiber,0,1)
+out base_color=gradient_stops(tone,0,srgb(213,207,196),.5,tint,1,srgb(249,246,239))
+out roughness=clamp(.84+(fine-.5)*.075+(formation-.5)*.036+(1-hill)*.055*$tooth+fiberField*.025*$fiber,.72,.95)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.00018,$surface.scale)

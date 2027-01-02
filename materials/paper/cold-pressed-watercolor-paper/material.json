@@ -1,0 +1,36 @@
+{
+  "id": "cold-pressed-watercolor-paper",
+  "name": "Cold-Pressed Watercolor Paper",
+  "category": "paper",
+  "description": "Original clean natural ivory 100% cotton-style cold-pressed watercolor paper, with compressed pulp fine tooth, restrained cotton traces and very matte finish. No print or wax.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.05,
+    0.05
+  ],
+  "depth_m": 0.00016,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "scale_proof": "paper-proof.webp",
+  "tags": [
+    "paper",
+    "watercolor",
+    "cotton",
+    "rag",
+    "cold-press",
+    "ivory",
+    "matte",
+    "tooth",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}
