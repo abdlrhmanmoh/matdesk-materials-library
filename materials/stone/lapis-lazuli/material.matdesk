@@ -1,0 +1,100 @@
+# Original polished lapis lazuli: lazurite with subordinate calcite and pyrite.
+matdesk 1
+graph LapisLazuli(
+ seed:int=782 "Natural mineral aggregate layout",
+ calcite:number 0..1=.40 "Calcite mineral and healed veins",
+ pyrite:number 0..1=.65 "Disseminated pyrite abundance",
+ polish:number 0..1=.82 "Polished stone finish",
+ ultramarine:color=srgb(32,42,122) "Royal ultramarine lazurite"
+)
+surface(width=.12,height=.12,depth=.00045)
+# Heterogeneously recrystallized, mostly lazurite-rich granular rock.
+wx=fractal($seed+1,5,4,octaves=4,roughness=.57)-.5
+wy=fractal($seed+2,4,5,octaves=4,roughness=.57)-.5
+jx=fractal($seed+3,31,36,octaves=3,roughness=.62)-.5
+jy=fractal($seed+4,36,29,octaves=3,roughness=.62)-.5
+xx=u()+wx*.038+jx*.009
+yy=v()+wy*.041+jy*.009
+macro=fractal($seed+5,5,7,octaves=4,roughness=.57)
+meso=fractal($seed+6,25,32,octaves=4,roughness=.61)
+fine=fractal($seed+7,145,172,octaves=4,roughness=.64)
+micro=fractal($seed+8,480,560,octaves=3,roughness=.65)
+mineralID=sample(voronoi($seed+9,95,113,jitter=1,output=shade),xx,yy,resample=nearest)
+mineralNear=sample(voronoi($seed+9,95,113,jitter=1,output=near),xx,yy,resample=bilinear)
+microID=voronoi($seed+10,245,277,jitter=1,output=shade)
+# Deep indigo and royal-blue lazurite grains, with irregular less saturated adjoining phases.
+blueTone=clamp(.50+(macro-.5)*.49+(meso-.5)*.31+(fine-.5)*.30+(mineralID-.5)*.23+(microID-.5)*.095,0,1)
+blue=gradient_stops(blueTone,0,srgb(15,22,65),.20,srgb(22,30,91),.50,ultramarine,.78,srgb(44,57,150),1,srgb(63,75,165))
+palePhase=smoothstep(meso*.38+macro*.26+fine*.24+mineralNear*.12,.53,.75)
+paleBlue=gradient_stops(clamp(.50+(fine-.5)*.56+(mineralID-.5)*.4,0,1),0,srgb(51,62,128),.50,srgb(89,99,153),1,srgb(139,149,178))
+blueHost=blend(blue,paleBlue,palePhase*.40)
+# Small calcite-rich areas and thin irregular healed fractures, not ubiquitous white marble veins.
+calcZone=sample(fractal($seed+12,6,8,octaves=4,roughness=.57),xx,yy,resample=bilinear)
+calcTexture=sample(fractal($seed+13,43,55,octaves=4,roughness=.62),xx,yy,resample=bilinear)
+calcDomain=smoothstep(calcZone*.57+meso*.15+calcTexture*.18+mineralID*.10,.66,.735)*$calcite
+broad=sample(voronoi($seed+14,4,5,jitter=1,output=border),xx,yy,resample=bilinear)
+zone=fractal($seed+15,8,9,octaves=4,roughness=.57)
+wide=(.008+zone*.031)*(.65+$calcite*.6)
+vein=(1-smoothstep((broad+(fine-.5)*.014)/wide,.08,.65))*smoothstep(zone*.58+calcZone*.42,.50,.72)*$calcite
+halo=(1-smoothstep((broad+(fine-.5)*.011)/(wide*2.5),.23,1))*smoothstep(zone*.58+calcZone*.42,.40,.70)*$calcite
+hair=sample(voronoi($seed+16,12,15,jitter=1,output=border),u()+wx*.014+jx*.004,v()+wy*.014+jy*.004,resample=bilinear)
+hairZone=fractal($seed+17,9,10,octaves=4,roughness=.63)
+hairC=(1-smoothstep(hair,.002,.009))*smoothstep(hairZone,.66,.83)*$calcite
+calcMask=clamp(max(calcDomain*1.75,max(vein*1.95,hairC*.25)),0,1)
+calcTone=clamp(.50+(calcTexture-.5)*.36+(fine-.5)*.36+(microID-.5)*.27+(mineralID-.5)*.20,0,1)
+calcCol=gradient_stops(calcTone,0,srgb(119,125,144),.25,srgb(158,165,184),.5,srgb(183,186,192),.75,srgb(213,211,207),1,srgb(238,234,220))
+# Pale host replacement near calcite bands, irregular not a smooth ink outline.
+c0a=blend(blend(blueHost,srgb(94,107,163),halo*.45),calcCol,calcMask)
+darkPhase=smoothstep(meso*.40+mineralID*.17+fine*.43,.65,.81)*smoothstep(macro,.43,.67)
+c0=blend(c0a,srgb(19,24,69),darkPhase*.45)
+# Original irregular sections through euhedral and intergrown pyrite; generally submillimeter.
+x=u()-.5
+y=v()-.5
+pn=fractal($seed+20,6,7,octaves=3,roughness=.55)-.5
+px=x+pn*.132
+py=y+(fractal($seed+21,5,7,octaves=3,roughness=.56)-.5)*.13
+s1=min(.39-abs(px),.28-abs(py),.41-abs(px*.72+py*.66))
+s2=min(.43-abs(px),.19-abs(py+.08*px),.33-px*.72-py*.65,.34+px*.69+py*.72)
+s3=min(.34-abs(px),.34-abs(py),.38-px*.76+py*.58,.31+px*.66-py*.74)
+s4=min(.42-abs(px),.16-abs(py-.10*px),.35-px*.59-py*.71,.34+px*.76+py*.62)
+s5=min(.32-abs(px),.31-abs(py),.34-px*.71-py*.71,.35+px*.63+py*.83)
+p1=smoothstep(s1,-.011,.017)
+p2=smoothstep(s2,-.011,.020)
+p3=smoothstep(s3,-.009,.014)*(1-smoothstep(.10-abs(px-.20)-abs(py+.18),-.006,.010))
+p4=smoothstep(s4,-.009,.017)
+p5=smoothstep(s5,-.010,.018)
+# Intergrown cluster of two to three irregular pyrite grain sections.
+p6a=smoothstep(min(.24-abs(px+.14),.24-abs(py-.05),.31-abs(px*.58+py*.83)),-.008,.013)
+p6b=smoothstep(min(.22-abs(px-.14),.18-abs(py+.10),.28-abs(px*.63-py*.81)),-.008,.014)
+p6c=smoothstep(min(.13-abs(px-.045),.17-abs(py-.19)),-.008,.012)
+p6=max(max(p6a,p6b),p6c)
+# Sparse fine mineral clusters concentrated in particular mineralization domains and near old fractures.
+pyZone=fractal($seed+24,5,6,octaves=4,roughness=.62)
+pySmallZone=fractal($seed+25,23,25,octaves=3,roughness=.60)
+cluster=smoothstep(pyZone*.59+pySmallZone*.41,.45,.72)
+pyDen=clamp((.035+cluster*.88+vein*.61+halo*.62)*$pyrite,0,1)
+smallL=scatter_layout($seed+26,4300,.0019,.0085,360,density=pyDen)
+largeL=scatter_layout($seed+27,105,.008,.018,360,density=pyDen*.47)
+pyRich=smoothstep(pyZone*.54+pySmallZone*.46,.56,.75)*$pyrite+halo*.47*($pyrite/.65)
+tinyL=scatter_layout($seed+32,9400,.0010,.0036,360,density=clamp(pyRich,0,1))
+sm=splatter(smallL,0,1,p1,1,p2,1,p3,1,p4,1,p5,1,p6,resample=area,blend=max)
+lm=splatter(largeL,0,1,p1,1,p2,1,p3,1,p4,1,p5,1,p6,resample=area,blend=max)
+si=stamp_regions(smallL,p1,p2,p3,p4,p5,p6,resample=area)
+li=stamp_regions(largeL,p1,p2,p3,p4,p5,p6,resample=area)
+st=region_random(si,$seed+28)
+lt=region_random(li,$seed+29)
+tm=splatter(tinyL,0,1,p1,1,p2,1,p3,1,p4,1,p5,1,p6,resample=area,blend=max)
+pyMask=max(max(sm,lm),tm)
+# Pale brass optical reflectance, variable mineral composition and polish, no painted glints.
+st2=clamp(.50+(st-.5)*.72+(fine-.5)*.18,0,1)
+lt2=clamp(.50+(lt-.5)*.71+(fine-.5)*.20,0,1)
+pColS=gradient_stops(st2,0,srgb(111,103,72),.24,srgb(146,133,91),.50,srgb(161,149,112),.76,srgb(190,177,139),1,srgb(216,202,166))
+pColL=gradient_stops(lt2,0,srgb(116,104,69),.24,srgb(153,137,92),.50,srgb(172,155,115),.78,srgb(201,184,143),1,srgb(223,207,169))
+tinyCol=gradient_stops(fine*.60+micro*.40,0,srgb(132,119,87),.50,srgb(177,162,122),1,srgb(209,195,154))
+out base_color=blend(blend(blend(c0,tinyCol,tm),pColS,sm),pColL,lm)
+# Pyrite is the only locally metallic component. Nearly flat mineral grains polished in one plane.
+out metallic=pyMask*.98
+out height=clamp(.55+(fine-.5)*.025+(micro-.5)*.015+(mineralID-.5)*.018-calcMask*.015+pyMask*.013,0,1)
+out roughness=clamp(blend(.49-$polish*.34+(fine-.5)*.036+(micro-.5)*.016+calcMask*.025,.40-$polish*.25+(st-.5)*.055,pyMask),.13,.58)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=1

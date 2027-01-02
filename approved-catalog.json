@@ -5067,5 +5067,35 @@
     "qa": "qa.json",
     "scale_proof": "batt-proof.webp",
     "path": "materials/fabric/stone-wool-insulation"
+  },
+  {
+    "id": "lapis-lazuli",
+    "name": "Lapis Lazuli",
+    "category": "stone",
+    "description": "Original polished deep royal-blue lazurite-rich rock with sparse gray-white calcite intergrowths and fine locally clustered brass pyrite inclusions. 120mm repeat, 31.16\u00b5m relief. Metallic only pyrite; visual stone, not geological assay.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.12,
+      0.12
+    ],
+    "depth_m": 0.00045,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "lapis",
+      "lazuli",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/stone/lapis-lazuli"
   }
 ]
