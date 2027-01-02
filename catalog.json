@@ -3851,5 +3851,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/metal/hammered-copper"
+  },
+  {
+    "id": "peeling-white-wood",
+    "name": "Peeling White Wood",
+    "category": "wood",
+    "description": "Original weathered softwood boards with worn off-white paint, interrupted grain-aligned bare patches, dark longitudinal checks, shallow lifted film margins and sparse oxidized fastener stains. Six 120mm boards on a 720\u00d7900mm tile, 2.972mm total encoded relief including joints. Surface approximation, not severe detached paint curls.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.72,
+      0.9
+    ],
+    "depth_m": 0.005,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "wood",
+      "paint",
+      "weathered",
+      "white",
+      "planks",
+      "peeling",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/wood/peeling-white-wood"
   }
 ]
