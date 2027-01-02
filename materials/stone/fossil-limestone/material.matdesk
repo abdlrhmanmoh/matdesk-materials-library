@@ -1,0 +1,64 @@
+# Original honed blue-grey crinoidal limestone, fine calcitic matrix and fossil debris.
+# Original procedural fossil cross-sections (no bitmap or fossil specimen reproduction).
+matdesk 1
+graph FossilLimestone(
+ seed: int=75 "Bioclast distribution",
+ fossils: number 0..1=.67 "Fossil contrast and density",
+ polish: number 0..1=.46 "Honing sheen",
+ stone: color=srgb(65,70,72) "Blue-grey carbonate matrix"
+)
+surface(width=.20,height=.20,depth=.00016)
+# Distinct section shapes: crinoid columnal transverse sections, fractured rings,
+# partial shell arcs and longitudinal segmented stem sections.
+x=u()-.5
+y=v()-.5
+wx=fractal(10,5,octaves=3,roughness=.57)-.5
+wy=fractal(11,5,octaves=3,roughness=.59)-.5
+a=sqrt((x+wx*.14)*(x+wx*.14)+(y+wy*.14)*(y+wy*.14))
+rag=fractal(23,8,octaves=4,roughness=.68)
+ring=smoothstep(a+(rag-.5)*.035,.08,.15)*(1-smoothstep(a+(rag-.5)*.05,.30,.40))*smoothstep(rag,.19,.58)
+core=(1-smoothstep(a,.050,.096))
+disc=ring*.80+core*.12
+b=sqrt((x*1.28+wx*.11)*(x*1.28+wx*.11)+(y*.90+wy*.11)*(y*.90+wy*.11))
+ringB=smoothstep(b+(rag-.5)*.027,.07,.15)*(1-smoothstep(b+(rag-.5)*.05,.28,.395))*smoothstep(rag,.24,.63)
+broken=ringB*(1-smoothstep(x+y,.23,.35))
+c=sqrt((x*1.06+.08+wx*.06)*(x*1.06+.08+wx*.06)+(y*.93+wy*.05)*(y*.93+wy*.05))
+arc=smoothstep(c+(rag-.5)*.035,.23,.30)*(1-smoothstep(c,.365,.43))*(1-smoothstep(y,-.06,.21))*smoothstep(rag,.16,.58)
+segmask=smoothstep(min(.42-abs(x),.18-abs(y+wx*.11)),-.01,.035)
+segment=segmask*(.48+.52*smoothstep(abs(fract((x+.5)*4.5+(rag-.5)*.15)-.5),.025,.21))*smoothstep(rag,.16,.66)
+# Shell wall slivers with uneven curved margins.
+shardmask=smoothstep(min(.42-abs(x),.10-abs(y+x*x*.55+wy*.04)),-.02,.035)
+shard=shardmask*(.66+(fractal(12,11,octaves=3)-.5)*.24)
+layout=scatter_layout($seed,205,.009,.036,degrees=360)
+large=splatter(layout,0,disc,1-smoothstep(a,.33,.40),broken,ringB,arc,arc,segment,segmask,shard,shardmask,resample=area,vary=.65)
+# Smaller crushed skeletal fragments, irregular partly sectioned calcite articles.
+smallLay=scatter_layout($seed+1,17000,.003,.014,degrees=360)
+s1=smoothstep(.36-sqrt((x+wx*.26)*(x+wx*.26)+(y*1.14+wy*.27)*(y*1.14+wy*.27))+(rag-.5)*.17,-.052,.065)*(.23+.77*smoothstep(rag,.14,.62))
+s2=smoothstep(.32-sqrt((x*.85+wx*.18)*(x*.85+wx*.18)+(y*1.85+wy*.24)*(y*1.85+wy*.24))+(rag-.5)*.14,-.055,.065)*(.28+.72*smoothstep(rag,.13,.59))
+s3=smoothstep(.32-sqrt((x+wx*.28)*(x+wx*.28)+(y*1.12+wy*.26)*(y*1.12+wy*.26))+(rag-.5)*.18,-.045,.055)*(1-smoothstep(x+y,.20,.35))*(.25+.75*smoothstep(rag,.18,.61))
+small=splatter(smallLay,0,s1,s1,s2,s2,s3,s3,s1,s1,shard,shardmask,resample=area,vary=.81)
+# Micritic sediment, dense indistinct fine calcite grains, uneven bioclast clusters.
+patch=fractal($seed+2,8,octaves=5,roughness=.62)
+mottle=fractal($seed+3,42,octaves=5,roughness=.64)
+micro=fractal($seed+4,400,octaves=4,roughness=.68)
+grain=voronoi($seed+5,241,output=near)
+kind=voronoi($seed+5,241,output=shade)
+fine=(1-smoothstep(grain+(micro-.5)*.25,.12,.47))*smoothstep(kind,.48,.97)*smoothstep(micro,.20,.77)
+cluster=clamp(.54+(patch-.5)*1.7+(mottle-.5)*.50,.13,.95)
+fossilMask=clamp(max(large*.78,small*.70)*cluster*$fossils*1.94,0,1)
+tone=clamp(.50+(patch-.5)*.29+(mottle-.5)*.27+(micro-.5)*.17+fine*.09,0,1)
+matrix=gradient_stops(tone,0,srgb(49,54,57),.5,stone,1,srgb(100,104,104))
+calcite=gradient_stops(clamp(.45+(mottle-.5)*.30+(micro-.5)*.20+large*.15,0,1),0,srgb(93,103,104),.55,srgb(155,155,145),1,srgb(181,177,166))
+base=blend(blend(matrix,srgb(116,120,115),fine*.09),calcite,fossilMask)
+# Sparse narrow pressure-solution stylolite and short mineral line, subtle not marble.
+suture=warp(voronoi($seed+8,6,output=border),fractal($seed+9,25,octaves=4)-.5,fractal($seed+10,24,octaves=4)-.5,.012)
+line=(1-smoothstep(suture,.003,.009))*smoothstep(patch,.68,.87)
+out base_color=blend(base,srgb(42,45,46),line*.28)
+pitD=voronoi($seed+11,320,output=near)
+pitR=voronoi($seed+11,320,output=shade)
+pin=(1-smoothstep(pitD,.035,.14))*smoothstep(pitR,.93,.985)
+out height=clamp(.56+(mottle-.5)*.045+(micro-.5)*.035+fossilMask*.008-pin*.15-line*.016,0,1)
+out roughness=clamp(.63-$polish*.32+(micro-.5)*.06+(mottle-.5)*.065-fossilMask*.045+pin*.10,.23,.75)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.00055,$surface.scale)
