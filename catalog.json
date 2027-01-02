@@ -5488,5 +5488,42 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/stone/fresh-fractured-flint"
+  },
+  {
+    "id": "brown-eggshell",
+    "name": "Brown Eggshell",
+    "category": "organic",
+    "description": "Original naturally pigmented brown hen eggshell with fine calcite/cuticle surface grain, tiny plugged pore mouths and faint sparse freckles. Surface only, no shell wall or interior geometry.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.02,
+      0.02
+    ],
+    "depth_m": 6.5e-05,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "detail_preview": "detail.webp",
+    "scale_proof": "egg-proof.webp",
+    "tags": [
+      "egg",
+      "eggshell",
+      "brown",
+      "organic",
+      "calcite",
+      "cuticle",
+      "pore",
+      "speckle",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "oblique_preview": "oblique.webp",
+    "path": "materials/organic/brown-eggshell"
   }
 ]
