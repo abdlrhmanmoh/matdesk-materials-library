@@ -2214,5 +2214,44 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/metal/pressed-tin-ceiling-tiles"
+  },
+  {
+    "id": "leaded-stained-glass",
+    "name": "Leaded Stained Glass",
+    "category": "glass",
+    "description": "Original 500mm geometric leaded amber, green, teal and clear textured glass with dark rounded nominal 5mm cames and solder joints. Transmission enabled panes, opaque lead, shallow 2.299mm total encoded relief. Independent closed-pane optical demonstration from native maps; no calibrated spectral absorption, sheet thickness or construction mesh claim.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.5,
+      0.5
+    ],
+    "depth_m": 0.0038,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "optical_preview": "optical.webp",
+    "transmission_preview": "transmission-proof.webp",
+    "additional_maps": [
+      "transmission"
+    ],
+    "tags": [
+      "glass",
+      "stained-glass",
+      "leaded",
+      "geometric",
+      "transmission",
+      "architectural",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/glass/leaded-stained-glass"
   }
 ]

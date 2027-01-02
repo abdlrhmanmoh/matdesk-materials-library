@@ -1,6 +1,6 @@
 # Matdesk — Material Library Stress-Test Backlog
 **Engine:** public Matdesk v0.7.0, Linux x86-64.  
-**Updated:** 2027-01-02 02:55 Cairo; 64 independently art-approved materials.  
+**Updated:** 2027-01-02 03:02 Cairo; 65 independently art-approved materials.  
 **Scope:** real authoring and rendering friction, not general art-direction critique. A poor graph result is not automatically an engine bug.
 
 ## Confirmed engine bugs
@@ -355,6 +355,7 @@ A fresh independent second-pass [quality audit](QUALITY_AUDIT_2027-01-02.md) ret
 | Cotton Canvas | 8.0 | V7 true paired warp / single-fill max-union crimp geometry after six morphologic iterations, nominal 76×28 threads/in, .105mm encoded relief, 512 seam max 1.134 and 12/12 exact both engines. Demonstrates custom paired plain weave graph, no new confirmed defect. |
 | Exposed Aggregate Concrete (deferred) | 7.8 best | V1–V8; native aggregate overlap creates shell-like rings; V6 flatter packed masks 7.2, V7 merges clusters. Standalone probe exact on both engines; optional MDL-21 owner-consistent exposure mode, no new approved recipe/baseline. |
 | Tin Ceiling Tiles | 8.2 | Original geometric pressed steel with 24in panels, 10.155mm actual relief and path-traced metallic response. 512 normal x/y edge ratios ~9.86 match real panel joint (22.68/22.69 vs equivalent center 22.68/22.69). 12/12 exact both engines. No new defect. |
+| Leaded Stained Glass | 8.1 | Native colored transmissive fields and opaque lead, 90.469% transmission coverage, 2.299mm total relief. Actual independent closed-pane optical proof from exported maps (tinted/distorted checker and opaque lead). 512 normal seam steps 9.650/9.689 match center lead 9.485/9.499. Seven maps, 14/14 exact both engines. No new confirmed defect. |
 
 | Old Clay Roof revision 2 | 8.2 | Second-pass improvement: original ~7.8; varied fired clay hue, localized mineral weathering, overlap lip, preserved intended shallow surface scope. 86.38mm total height; equivalent course-joint seam MAE within ~1.014× internal. |
 | Black Slate revision 2 | 8.2 | Original 7.8; refined angular directional laminae, 2.52mm actual relief, max seam ratio 1.161. |
@@ -368,7 +369,7 @@ All five revisions have independent secondary PASS, original and new families to
 
 Pixel SHA-256 baselines for every approved graph at 512 and 2048 are recorded in [regression-baseline.json](../qa/regression-baseline.json). Native v0.7.0 re-export: **110/110 maps matched, 18/18 graph/resolution cases passed**. A deliberately modified single 16-bit height pixel (one sample increment) correctly failed, identifying the map and pixel delta with exit 1; baseline unchanged. See [regression contract](REGRESSION.md) and [verification proof](../qa/regression-proof.json). Record new approved materials alongside their graph and review; never silently refresh old hashes. The library workflow checks official public binaries; the engine maintainer can invoke the same suite from the existing pre-release check script on a freshly built candidate.
 
-Current baseline: **884 pixel fingerprints** across 64 approved material families (72 recipe versions incl frozen originals) (512 + 2048), including opacity and transmission. Previous 872/872 matched on [hosted GitHub Actions](https://github.com/abdlrhmanmoh/matdesk-materials-library/actions/runs/53224058755) using v0.7.0; 12 new fingerprints verified locally. Separately built development candidate 9eda84f matched **884/884 exact samples across 144/144 recipe/resolution cases**, with zero new candidate baselines; [452-map proof](../qa/candidate-9eda84f-452-proof.json) plus [incremental proof](../qa/candidate-9eda84f-incremental.json). The reference remains public v0.7.0.
+Current baseline: **898 pixel fingerprints** across 65 approved material families (73 recipe versions incl frozen originals) (512 + 2048), including opacity and transmission. Previous 884/884 matched on [hosted GitHub Actions](https://github.com/abdlrhmanmoh/matdesk-materials-library/actions/runs/53225922460) using v0.7.0; 14 new fingerprints verified locally. Separately built development candidate 9eda84f matched **898/898 exact samples across 146/146 recipe/resolution cases**, with zero new candidate baselines; [452-map proof](../qa/candidate-9eda84f-452-proof.json) plus [incremental proof](../qa/candidate-9eda84f-incremental.json). The reference remains public v0.7.0.
 
 ~~**Deferred study:** Quartersawn white oak~~ V5 (7.8/10) was not published; the ray anatomy remained too graphic. MDL-12 records the verified continuous-surface limitation and a proposed timber anatomy extension, not an art failure labeled as a bug.
 > **Tool gap closed:** see MDL-12, `@QuarterSawn`. In matdesk on branch `agents/library-backlog` (9eda84f), built and tested, not in a public release yet.
