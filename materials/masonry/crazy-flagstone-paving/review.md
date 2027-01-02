@@ -1,0 +1,7 @@
+# Crazy Flagstone Paving — independently reviewed
+
+2027-01-02 Cairo. Actual primary [irregular broken stone patio photograph](https://commons.wikimedia.org/wiki/File:Crazy_Paving_Patio.jpg), supplementary [real flagstone cleft mineral surface](https://commons.wikimedia.org/wiki/File:Naturally_riven_sandstone_flagstones.jpg) and [weathered pathway](https://commons.wikimedia.org/wiki/File:Partially_pressure-washed_flagstone_pathway.JPG); manufacturer [crazy paving size range and installation](https://www.brachot.com/en/brachot-academy/crazy-paving/). Original generic irregular stone layout, no sampled pixels or copied pattern.
+
+V1 7.4 overly wavy seams, V2 7.8 angular but excessive size contrasts and uniform grout; V3 **8.0/10 PASS** after inspection of actual native ground/flat/sphere. Mixed fracture scales, softened angular edges, varied widths of recessed mortar and pale weathering. Some tiny filler clusters resemble subdivisions and lichen is slightly round; suitable generic installed crazy paving, not exact historic paving or individual stone geometry.
+
+1.6m square repeat with original 5×5 parent cells and selectively clipped 8×7 secondary fracture field, 16.369mm encoded relief including mortar recess; six native 2048 maps, all deterministic at 512; seed changes five variable maps. Max 512 seam 1.257, all wrap means below interior p99 at 2048, clean 2×2. No confirmed engine defect.

@@ -1,0 +1,61 @@
+# Original irregular blue-gray flagstone crazy paving, no reference pattern copied.
+matdesk 1
+graph CrazyFlagstone(
+ seed:int=2067 "Broken slab arrangement",
+ joints:number 0..1=.51 "Mortar joint width",
+ cleft:number 0..1=.61 "Stone cleft relief",
+ weather:number 0..1=.62 "Pale lichen and weathering"
+)
+surface(width=1.60,height=1.60,depth=.023)
+# Two coherent irregular fracture systems. A few large pieces split into smaller natural polygons.
+wx=fractal($seed+1,5,6,octaves=3,roughness=.45)-.5
+wy=fractal($seed+2,5,6,octaves=3,roughness=.45)-.5
+qx=fractal($seed+3,11,14,octaves=3,roughness=.52)-.5
+qy=fractal($seed+4,14,11,octaves=3,roughness=.52)-.5
+primary=warp(voronoi($seed+5,5,5,jitter=1,output=border),wx,wy,.012)
+mainID=warp(voronoi($seed+5,5,5,jitter=1,output=shade),wx,wy,.012)
+secondary=warp(voronoi($seed+6,8,7,jitter=1,output=border),qx,qy,.009)
+subID=warp(voronoi($seed+6,8,7,jitter=1,output=shade),qx,qy,.009)
+split=smoothstep(random(floor(mainID*65535),23,$seed+22),.60,.601)
+distMain=primary*.32
+distSub=secondary*.215
+dist=min(distMain,blend(.8,distSub,split))
+# Piece IDs shared across all appearance/height fields.
+id=random(floor(mainID*65535),floor(subID*65535)*split,$seed+8)
+edgeNoise=fractal($seed+9,97,104,octaves=4,roughness=.72)
+coarse=fractal($seed+10,46,53,octaves=4,roughness=.64)
+fine=fractal($seed+11,280,310,octaves=4,roughness=.70)
+micro=fractal($seed+12,850,850,octaves=4,roughness=.71)
+cloud=fractal($seed+13,9,11,octaves=4,roughness=.61)
+chip=smoothstep(edgeNoise,.65,.88)*.0034+(coarse-.5)*.0015
+joint=.0034+$joints*.007+(cloud-.5)*.004+(id-.5)*.0025
+edge=dist-joint-chip
+mask=smoothstep(edge,-.00065,.00075)
+rim=smoothstep(edge/(.0038+(edgeNoise-.5)*.0013),.05,1)
+# Broad subtle cleavage steps, each slab samples a different sediment layer.
+cleavage=fractal($seed+14,17,22,octaves=4,roughness=.52)+(coarse-.5)*.070+(id-.5)*.10
+layer=smoothstep(cleavage,.36,.39)*.095+smoothstep(cleavage,.52,.55)*.095+smoothstep(cleavage,.66,.69)*.075
+rockH=.43+rim*.25+(id-.5)*.16+layer*$cleft*.35+(coarse-.5)*.035+(fine-.5)*.026+(micro-.5)*.015
+mortarH=.18+(coarse-.5)*.065+(fine-.5)*.035+(micro-.5)*.023
+# Blue-gray slabs with individual natural tones; restrained warmer/cooler mineral variation.
+rocktone=clamp(.47+(id-.5)*.62+(layer-.1)*.21+(cloud-.5)*.21+(coarse-.5)*.18+(fine-.5)*.16+(micro-.5)*.14,0,1)
+slate=gradient_stops(rocktone,0,srgb(65,72,78),.28,srgb(95,103,105),.58,srgb(137,145,142),1,srgb(170,176,168))
+paleness=fractal($seed+15,23,27,octaves=4,roughness=.69)
+washed=blend(slate,srgb(178,181,170),smoothstep(paleness*.63+fine*.37,.54,.81)*.34*$weather)
+# Tiny irregular whitish crustose lichen colonies, not evenly spaced circular dots.
+lx=u()-.5
+ly=v()-.5
+lr=sqrt(lx*lx+ly*ly)
+lf=fractal(124,12,14,octaves=4,roughness=.70)
+lichenShape=smoothstep(.42-lr+(lf-.5)*.19,-.035,.03)*smoothstep(lf,.21,.44)
+lichenLayout=scatter_layout($seed+16,190,.004,.027,360,density=cloud)
+lichen=splatter(lichenLayout,0,lichenShape,lichenShape,resample=area,blend=max,vary=.44)*rim*$weather
+lichenColor=blend(srgb(158,165,156),srgb(211,211,195),fine)
+mortarTone=clamp(.46+(coarse-.5)*.42+(fine-.5)*.31+(micro-.5)*.22,0,1)
+mortar=gradient_stops(mortarTone,0,srgb(40,39,34),.5,srgb(78,76,64),1,srgb(128,124,108))
+out base_color=blend(mortar,blend(washed,lichenColor,lichen*.95),mask)
+out height=clamp(blend(mortarH,rockH+lichen*.007,mask),0,1)
+out roughness=blend(.90+(fine-.5)*.075,.76+(fine-.5)*.10+(coarse-.5)*.08+lichen*.08,mask)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.014,$surface.scale)

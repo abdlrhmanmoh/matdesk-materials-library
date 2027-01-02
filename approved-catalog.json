@@ -3793,5 +3793,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/wood/peeling-white-wood"
+  },
+  {
+    "id": "crazy-flagstone-paving",
+    "name": "Crazy Flagstone Paving",
+    "category": "masonry",
+    "description": "Original blue-gray angular broken flagstone patio with mixed large irregular slabs, smaller polygonal filler fragments, variable recessed mortar and sparse pale lichen. 1.6m square tile, 16.369mm total encoded relief, front-surface heightfield approximation only.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      1.6,
+      1.6
+    ],
+    "depth_m": 0.023,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "flagstone",
+      "crazy-paving",
+      "irregular",
+      "stone",
+      "patio",
+      "mortar",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/masonry/crazy-flagstone-paving"
   }
 ]
