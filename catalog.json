@@ -3642,5 +3642,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/masonry/ribbed-clay-block"
+  },
+  {
+    "id": "matte-molded-plastic",
+    "name": "Matte Molded Plastic",
+    "category": "plastic",
+    "description": "Original uniform fine sand-like injection-molded black ABS-style case texture. 18mm repeat; measured areal mean absolute height 2.859\u00b5m, 31.988\u00b5m height range and 7.887-degree RMS-slope-equivalent angle. Opaque dielectric, matte finish; not a proprietary texture or exact manufacturing compliance claim.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.018,
+      0.018
+    ],
+    "depth_m": 3.8e-05,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "plastic",
+      "abs",
+      "molded",
+      "matte",
+      "enclosure",
+      "microtexture",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/plastic/matte-molded-plastic"
   }
 ]
