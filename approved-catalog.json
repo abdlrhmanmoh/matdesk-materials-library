@@ -2937,5 +2937,38 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/masonry/portuguese-stone-paving"
+  },
+  {
+    "id": "natural-salt-crust",
+    "name": "Natural Salt Crust",
+    "category": "ground",
+    "description": "Dry white halite playa with metre-scale irregular polygonal beds, raised crystalline salt ridges, localized 1\u20133cm salt nodules and compacted granular crust. 5.6m repeat, 47.479mm actual relief.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      5.6,
+      5.6
+    ],
+    "depth_m": 0.085,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "salt",
+      "halite",
+      "playa",
+      "ground",
+      "crystalline",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/ground/natural-salt-crust"
   }
 ]
