@@ -2203,5 +2203,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/plaster/knockdown-plaster"
+  },
+  {
+    "id": "board-formed-concrete",
+    "name": "Board Formed Concrete",
+    "category": "masonry",
+    "description": "Clean warm-gray architectural concrete cast against sandblasted softwood boards, six 152.4mm horizontal courses with staggered ends, variable shallow longitudinal grain, localized cathedral and knot impressions, broken positive casting flash, sparse trapped air voids. 1.8\u00d70.9144m repeat, 6.58mm total encoded height range including flash and holes. Not timber or actual board geometry.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      1.8,
+      0.9144
+    ],
+    "depth_m": 0.0075,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "concrete",
+      "masonry",
+      "board-form",
+      "cast",
+      "wood-imprint",
+      "wall",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/masonry/board-formed-concrete"
   }
 ]
