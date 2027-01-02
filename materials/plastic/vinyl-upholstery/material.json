@@ -1,0 +1,35 @@
+{
+  "id": "vinyl-upholstery",
+  "name": "Vinyl Upholstery",
+  "category": "plastic",
+  "description": "Original charcoal-black automotive PVC upholstery with continuous satin embossed fine-medium leather-like grain, rounded irregular shoulders and fine secondary compressed furrows. 50mm repeat, 56.58\u00b5m encoded relief. No natural follicles, backing fabric, stitched seams or geometry.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.05,
+    0.05
+  ],
+  "depth_m": 0.00025,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "swatch_preview": "swatch-proof.webp",
+  "tags": [
+    "vinyl",
+    "pvc",
+    "upholstery",
+    "automotive",
+    "embossed",
+    "plastic",
+    "black",
+    "pbr",
+    "tileable"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}
