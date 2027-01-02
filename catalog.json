@@ -4506,5 +4506,40 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/roofing/black-epdm-roofing"
+  },
+  {
+    "id": "red-porphyry",
+    "name": "Red Porphyry",
+    "category": "stone",
+    "description": "Original honed dark wine-red imperial-style porphyry inspired by Egyptian Eastern Desert geology, dense fine volcanic groundmass and intergrown angular pale pink and gray feldspar phenocrysts at varied size. 150mm repeat, .03538mm actual relief; no raised chips, grout or quarry-specific reproduction.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.15,
+      0.15
+    ],
+    "depth_m": 0.00035,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "porphyry",
+      "stone",
+      "igneous",
+      "feldspar",
+      "honed",
+      "architectural",
+      "egyptian",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/stone/red-porphyry"
   }
 ]
