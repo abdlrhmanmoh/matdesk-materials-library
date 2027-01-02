@@ -1,0 +1,33 @@
+{
+  "id": "natural-pumice",
+  "name": "Natural Pumice",
+  "category": "stone",
+  "description": "Pale weathered vesicular volcanic stone with irregular multi-scale gas cavities, denser fractured matrix, sparse dark inclusions and subtle gray-tan discoloration. 100mm repeat; 2.4405mm actual encoded relief. Surface of natural pale pumice, not internal porous volume or dark scoria.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.1,
+    0.1
+  ],
+  "depth_m": 0.0038,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "neutral_close": "close-neutral.webp",
+  "tags": [
+    "pumice",
+    "volcanic",
+    "stone",
+    "porous",
+    "rock",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}
