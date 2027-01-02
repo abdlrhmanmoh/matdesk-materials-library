@@ -1,0 +1,98 @@
+# Original honed green ophicalcite (serpentine "marble") cross-cut with mineral veins.
+# A 1.60m sample of a foliated, healed fracture zone; no image sampling.
+matdesk 1
+graph GreenSerpentine(
+ seed:int=2070 "Mineral and fracture layout",
+ veining:number 0..1=.58 "Calcite abundance",
+ hone:number 0..1=.64 "Honing refinement",
+ green:color=srgb(27,47,40) "Serpentine host"
+)
+surface(width=1.60,height=1.60,depth=.00017)
+# Two angular fracture generations: late faults offset earlier oblique healed clasts.
+coarse=fractal($seed+1,4,6,octaves=3,roughness=.57)
+bend=fractal($seed+2,5,8,octaves=3,roughness=.56)-.5
+bend2=fractal($seed+3,8,5,octaves=3,roughness=.57)-.5
+jag=(fractal($seed+4,32,31,octaves=4,roughness=.65)-.5)
+# Independent, oblique late fault field. Per-block translation gives real steps.
+rx=fract(u()+bend*.023+jag*.0023)
+ry=fract(v()+bend2*.026)
+faultD=sample(voronoi($seed+24,3,3,jitter=1,output=border),rx,ry)
+faultID=sample(voronoi($seed+24,3,3,jitter=1,output=shade),rx,ry,resample=nearest)
+slip=(faultID-.5)*.057
+x=fract(u()+v()+bend*.025+jag*.0018+slip)
+y=fract(v()+bend2*.019+slip*.37)
+d=sample(voronoi($seed+5,4,4,jitter=1,output=border),x,y)
+id=sample(voronoi($seed+5,4,4,jitter=1,output=shade),x,y,resample=nearest)
+# Recrystallized sheared green mineral hosts: layered serpentine, magnetite and pale patches.
+flowx=fract(u()+v()+bend*.041+slip)
+flowy=fract(v()+bend2*.035+slip*.37)
+mottleDir=sample(fractal($seed+6,11,7,octaves=5,roughness=.62),flowx,flowy)
+mottleRaw=fractal($seed+18,23,25,octaves=6,roughness=.71)
+mottle=mottleDir*.29+mottleRaw*.71
+patchDir=sample(fractal($seed+7,57,36,octaves=4,roughness=.64),flowx,flowy)
+patchRaw=fractal($seed+19,78,83,octaves=5,roughness=.72)
+patch=patchDir*.31+patchRaw*.69
+crystal=fractal($seed+8,191,233,octaves=4,roughness=.66)
+fine=fractal($seed+9,630,690,octaves=3,roughness=.69)
+micro=fractal($seed+10,950,990,octaves=3,roughness=.69)
+minDirID=sample(voronoi($seed+25,144,198,jitter=1,output=shade),flowx,flowy,resample=nearest)
+minRawID=voronoi($seed+27,182,214,jitter=1,output=shade)
+minID=minDirID*.42+minRawID*.58
+minDirNear=sample(voronoi($seed+25,144,198,jitter=1,output=near),flowx,flowy)
+minRawNear=voronoi($seed+27,182,214,jitter=1,output=near)
+minNear=minDirNear*.46+minRawNear*.54
+fineID=voronoi($seed+26,355,396,jitter=1,output=shade)
+fineNear=voronoi($seed+26,355,396,jitter=1,output=near)
+domain=smoothstep(mottle*.60+patch*.40,.46,.70)
+crystalline=clamp(.5+(minID-.5)*(.36+domain*.34)+(fineID-.5)*.13+(crystal-.5)*.33,0,1)
+zone=clamp(coarse*.40+mottle*.38+patch*.22,0,1)
+wideZone=blur(zone,.009)
+clastT=clamp(.50+(id-.5)*.24+(mottle-.5)*.33+(patch-.5)*.46+(crystalline-.5)*.74+(fine-.5)*.06,0,1)
+host=gradient_stops(clastT,0,srgb(8,17,14),.5,green,.77,srgb(66,106,84),1,srgb(126,160,130))
+paleHost=smoothstep(mottle*.32+patch*.40+crystalline*.28,.52,.76)
+angularPale=smoothstep(minID,.59,.655)*smoothstep(domain,.23,.69)*(.38+.62*smoothstep(patch,.38,.69))
+mineralSliver=smoothstep(minDirID,.66,.71)*smoothstep(minRawID,.44,.57)*domain
+finePale=smoothstep(fineID,.78,.89)*domain*smoothstep(minRawID,.43,.69)
+darkMineral=(smoothstep(1-minID,.66,.84)*smoothstep(mottle,.31,.59)+smoothstep(1-fineID,.92,.96)*domain*.55)*.31
+stone=blend(blend(blend(host,srgb(95,130,106),paleHost*.36+angularPale*.55+mineralSliver*.19),srgb(130,164,142),finePale*.48),srgb(10,22,18),darkMineral)
+# Earlier angular veins of varying, chiefly nearly constant thickness per clast.
+# Thick mineral fill only in a subset of dilated boundaries; pinched fissures thin but continuous.
+widthGate=smoothstep(coarse*.49+id*.51,.53,.79)
+w=(.004+.011*id+.026*widthGate)*(.75+$veining*.72)
+principal=1-smoothstep((d+jag*.0024)/max(w,.001),.73,1.12)
+main=principal*(.58+.42*smoothstep(coarse*.53+id*.47,.27,.66))
+# Angular late fault veins follow a distinct orientation and mechanically offset older veins.
+faultGate=smoothstep(faultID*.67+coarse*.33,.45,.77)
+fw=(.0025+.006*faultID+.017*faultGate)*(.75+$veining*.55)
+shear=(1-smoothstep((faultD+jag*.0018)/max(fw,.0008),.65,1.12))*(.28+.72*smoothstep(faultID*.55+coarse*.45,.31,.64))
+# Fine co-oriented branches concentrated around the healed shear zones.
+wx=fractal($seed+13,23,19,octaves=3,roughness=.58)-.5
+wy=fractal($seed+14,19,23,octaves=3,roughness=.58)-.5
+xx=fract(u()+v()+wx*.007+slip)
+yy=fract(v()+wy*.007+slip*.37)
+b=sample(voronoi($seed+15,16,13,jitter=1,output=border),xx,yy)
+bid=sample(voronoi($seed+15,16,13,jitter=1,output=shade),xx,yy,resample=nearest)
+strain=clamp((1-smoothstep(d,.015,.16))*.55+(1-smoothstep(faultD,.012,.12))*.38+coarse*.19,0,1)
+wb=.006+.018*smoothstep(zone,.35,.72)
+thin=(1-smoothstep(b/max(wb,.001),.70,1.10))*smoothstep(strain*.70+bid*.19+zone*.11,.39,.69)
+# Late hairline cross fractures intersect independently; not etched surface grooves.
+hair=@Cracks(seed=$seed+16,scale=25,width=.008,branches=.39,wobble=.13)
+late=blur(hair.mask,.00036)*smoothstep(strain*.55+patch*.45,.48,.69)
+web=clamp(max(main,max(shear,thin)),0,1)
+secondary=warp(voronoi($seed+20,31,31,jitter=1,output=border),wx,wy,.004)
+secondaryID=voronoi($seed+20,31,31,jitter=1,output=shade)
+nearFault=clamp((1-smoothstep(d,.012,.09))*.65+(1-smoothstep(faultD,.014,.06))*.42,0,1)
+splinter=(1-smoothstep(secondary,.012,.048))*smoothstep(nearFault*.75+patch*.25,.44,.75)*smoothstep(secondaryID,.23,.54)
+inclusion=clamp(smoothstep(patch*.70+crystal*.30,.52,.73)*smoothstep(web,.44,.77)*.40,0,.40)
+mineralFill=clamp(max(web*(1-inclusion),splinter*.73),0,1)
+# Fine semitranslucent, pale green chloritic margins, cream/calcite cores, no baked lighting.
+marg=clamp(blur(mineralFill,.0028)*1.65-mineralFill,0,1)
+t=clamp(.48+(mottle-.5)*.23+(patch-.5)*.54+(crystal-.5)*.41+(fine-.5)*.21,0,1)
+calcite=gradient_stops(t,0,srgb(119,149,128),.43,srgb(195,212,191),1,srgb(242,243,231))
+core=clamp(max(mineralFill,late*.82),0,1)
+out base_color=blend(blend(stone,srgb(112,146,131),marg*.43),calcite,core)
+out height=clamp(.50+(micro-.5)*.045+(fine-.5)*.055+(crystal-.5)*.028+core*.010,0,1)
+out roughness=clamp(.48-$hone*.23+(crystal-.5)*.031+(fine-.5)*.036+core*.022,.20,.53)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=1

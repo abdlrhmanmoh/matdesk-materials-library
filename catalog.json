@@ -3986,5 +3986,38 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/metal/blue-anodized-aluminum"
+  },
+  {
+    "id": "honed-green-serpentine",
+    "name": "Honed Green Serpentine",
+    "category": "stone",
+    "description": "Original honed dark-green serpentinite decorative stone with angular interlocking mineral clasts, healed pale carbonate fractures of two generations, cross-cut fault displacement and fine localized mineral veins. 1.6m square slab repeat, 17.943\u00b5m encoded shallow relief. Generic Verde Alpi-like appearance, not a specific quarry or scanned slab.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      1.6,
+      1.6
+    ],
+    "depth_m": 0.00017,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "serpentine",
+      "green-marble",
+      "honed",
+      "carbonate-veins",
+      "stone",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/stone/honed-green-serpentine"
   }
 ]
