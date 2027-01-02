@@ -1,0 +1,50 @@
+# Original generic fine/medium broom-finished exterior concrete.
+# Stiff bristles drag through unset cement paste, leaving shallow irregular grooves.
+# Seamless monolithic field; control joints and borders belong to scene geometry.
+matdesk 1
+graph BroomFinishedConcrete(
+ seed:int=923 "Concrete paste and bristle variation",
+ broom:number 0..1=.78 "Broom pressure and relief",
+ weather:number 0..1=.24 "Fine weathering and erosion",
+ cement:color=srgb(158,155,148) "Cured cement color"
+)
+surface(width=.50,height=.50,depth=.0021)
+# Irregular bristle tracks; 240 main bristles per 500 mm, with weaker fine lines.
+# Their locations meander slightly and pressure fades along the travel direction.
+meander=fractal($seed+1,32,5,octaves=3,roughness=.55)-.5
+broad=fractal($seed+2,8,4,octaves=4,roughness=.59)
+x=fract(u()+meander*.0026+(broad-.5)*.0059)*240
+i=modulo(floor(x+.5),240)
+j=random(i,1,$seed)
+k=random(i,2,$seed)
+z=fract(x+.5)-.5-(j-.5)*.20
+width=.12+k*.145
+stroke=fractal($seed+3,240,20,octaves=3,roughness=.63)
+pressure=fractal($seed+4,17,7,octaves=4,roughness=.60)
+run=smoothstep(stroke,.15,.69)*(.27+pressure*.73)
+groove=(1-smoothstep(abs(z)/width,.20,1))*run*(.40+k*.60)
+ridge=(1-smoothstep(abs(z/width-.93),.18,.83))*run
+# Secondary, shallow fine drag scratches between main tracks.
+d=fract(u()+(fractal($seed+5,54,8,octaves=3,roughness=.57)-.5)*.0012)*557
+di=modulo(floor(d+.5),557)
+dp=fract(d+.5)-.5-(random(di,3,$seed)-.5)*.22
+day=fractal($seed+6,557,25,octaves=3,roughness=.65)
+fineGroove=(1-smoothstep(abs(dp),.04,.25))*smoothstep(day,.29,.72)
+# Small grain and cement laitance, not coarse exposed aggregate.
+macro=fractal($seed+7,5,7,octaves=5,roughness=.62)
+meso=fractal($seed+8,43,48,octaves=4,roughness=.67)
+grit=fractal($seed+9,255,280,octaves=4,roughness=.70)
+micro=fractal($seed+10,760,710,octaves=3,roughness=.68)
+pitD=voronoi($seed+11,222,output=near)
+pitK=voronoi($seed+11,222,output=shade)
+pits=(1-smoothstep(pitD+(grit-.5)*.05,.045,.24))*smoothstep(pitK,.87,.99)
+# Fine loss of paste smooths grooves locally, with a little gray mineral speckle.
+loss=smoothstep(meso*.64+macro*.36,.49,.79)*$weather
+brushHeight=(-groove*.49+ridge*.25-fineGroove*.15)*$broom*(1-loss*.68)
+tone=clamp(.5+(macro-.5)*.19+(meso-.5)*.18+(grit-.5)*.23+(micro-.5)*.14-groove*.047*$broom+pits*(-.10),0,1)
+out base_color=gradient_stops(tone,0,srgb(117,113,106),.5,cement,1,srgb(192,189,181))
+out height=clamp(.51+brushHeight+(meso-.5)*.075+(grit-.5)*.22+(micro-.5)*.075-pits*.24,0,1)
+out roughness=clamp(.77+(grit-.5)*.09+(meso-.5)*.05+groove*.045*$broom+pits*.06,.61,.90)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0014,$surface.scale)
