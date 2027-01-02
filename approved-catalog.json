@@ -4100,5 +4100,40 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/plastic/silver-duct-tape"
+  },
+  {
+    "id": "speckled-stoneware-glaze",
+    "name": "Speckled Stoneware Glaze",
+    "category": "ceramic",
+    "description": "Original cream/off-white satin glaze on vitrified stoneware with sparse irregular brown mineral speckle blooms, subtle warm halos and shallow glaze microtexture. 160mm repeat, .152mm encoded relief. No pottery geometry, edge-dependent pooling, or physical firing recipe.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.16,
+      0.16
+    ],
+    "depth_m": 0.0005,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "vessel_preview": "vessel-proof.webp",
+    "tags": [
+      "stoneware",
+      "ceramic",
+      "glaze",
+      "speckled",
+      "pottery",
+      "satin",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/ceramic/speckled-stoneware-glaze"
   }
 ]

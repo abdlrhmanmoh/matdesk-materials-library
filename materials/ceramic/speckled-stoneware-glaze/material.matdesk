@@ -1,0 +1,70 @@
+# Cream satin-glazed handmade stoneware. Original speck pattern, no bitmap source.
+matdesk 1
+graph SpeckledStonewareGlaze(
+ seed:int=109 "Clay inclusions and glaze firing",
+ speckles:number 0..1=.78 "Iron speckle population",
+ gloss:number 0..1=.53 "Silky matte to satin glaze",
+ cream:color=srgb(222,217,203) "Warm ivory glaze"
+)
+surface(width=.16,height=.16,depth=.0005)
+# Slight unevenness in layer thickness; an off-white opacified glass, not raw body or paint.
+wash=fractal($seed+1,7,octaves=4,roughness=.54)
+smallwash=fractal($seed+2,31,octaves=3,roughness=.58)
+melt=fractal($seed+3,76,octaves=3,roughness=.54)
+micro=fractal($seed+4,320,octaves=3,roughness=.60)
+pool=fractal($seed+5,17,octaves=3,roughness=.50)
+cover=clamp(.52+(wash-.5)*.27+(pool-.5)*.18+(smallwash-.5)*.18,0,1)
+base=gradient_stops(cover,0,srgb(195,184,159),.25,srgb(211,202,181),.52,cream,.80,srgb(233,230,218),1,srgb(239,237,228))
+# Iron-bearing mineral particles at the body/glaze interface. Central stain plus diffuse
+# rust-colored halo from an irregular melt blossom, varied from tiny point to elongated stain.
+x=u()-.5
+y=v()-.5
+n1=fractal($seed+20,5,7,octaves=2,roughness=.58)-.5
+n2=fractal($seed+21,7,5,octaves=2,roughness=.56)-.5
+a=abs(x+n1*.08)
+b=abs(y+n2*.09)
+r1=sqrt((a/.28)*(a/.28)+(b/.34)*(b/.34))
+r2=sqrt(((x+y*.24+n1*.07)/.40)*((x+y*.24+n1*.07)/.40)+((y+x*.15+n2*.06)/.18)*((y+x*.15+n2*.06)/.18))
+r3=sqrt(((x*.85+y*.43+n1*.15)/.34)*((x*.85+y*.43+n1*.15)/.34)+((y*.81-x*.42+n2*.13)/.24)*((y*.81-x*.42+n2*.13)/.24))+n1*.31+n2*.22
+r4=min(sqrt(((x+.10+n1*.09)/.22)*((x+.10+n1*.09)/.22)+((y-.04+n2*.06)/.27)*((y-.04+n2*.06)/.27)),sqrt(((x-.10+n1*.08)/.20)*((x-.10+n1*.08)/.20)+((y+.10+n2*.09)/.17)*((y+.10+n2*.09)/.17)))
+q1=1-smoothstep(r1,.34,.99)
+q2=1-smoothstep(r2,.27,1.03)
+q3=1-smoothstep(r3,.32,1.10)
+q4=1-smoothstep(r4,.25,1.02)
+c1=1-smoothstep(r1,.36,.72)
+c2=1-smoothstep(r2,.33,.76)
+c3=1-smoothstep(r3,.29,.72)
+c4=1-smoothstep(r4,.27,.64)
+# Independent density fields and particle size strata. All stamps wrap across tile boundaries.
+d0=clamp(.28+wash*.49+smallwash*.18,0,1)*$speckles
+medium=scatter_layout($seed+10,1400,.0040,.0135,360,density=d0)
+fine=scatter_layout($seed+11,2200,.0022,.0056,360,density=d0*.90)
+rare=scatter_layout($seed+12,160,.0090,.016,360,density=d0*.54)
+h1=splatter(medium,0,1,q1,1,q2,1,q3,1,q4,resample=area,blend=max,vary=.48)
+hc1=splatter(medium,0,1,c1,1,c2,1,c3,1,c4,resample=area,blend=max,vary=.19)
+h2=splatter(fine,0,1,q1,1,q2,1,q3,1,q4,resample=area,blend=max,vary=.42)
+hc2=splatter(fine,0,1,c1,1,c2,1,c3,1,c4,resample=area,blend=max,vary=.42)
+h3=splatter(rare,0,1,q1,1,q2,1,q3,1,q4,resample=area,blend=max,vary=.45)
+hc3=splatter(rare,0,1,c1,1,c2,1,c3,1,c4,resample=area,blend=max,vary=.12)
+# Thickness and fluidity modulate visibility; larger concentration blooms stay brown, not black.
+thin=clamp(.98-(cover-.5)*.45,.76,1.12)
+halo=clamp(max(h1*.70,max(h2*.57,h3*.89))*thin,0,1)
+iron=clamp(max(hc1*.96,max(hc2*.75,hc3*.98))*thin,0,1)
+warm=blend(srgb(166,103,53),srgb(133,84,53),smoothstep(smallwash,.32,.70))
+deep=blend(srgb(82,48,25),srgb(57,40,31),smoothstep(pool,.34,.68))
+colored=blend(blend(base,warm,halo*.70),deep,iron*.99)
+# A few incompletely healed gas dimples, not large holes or blisters. Glass surface remains intact.
+pits=scatter_layout($seed+24,88,.0023,.0060,360,density=.61)
+pr=sqrt((x/.31)*(x/.31)+(y/.28)*(y/.28))
+dimple=1-smoothstep(pr,.07,.79)
+lip=(1-smoothstep(abs(pr-.68),.025,.21))*.15
+pm=splatter(pits,0,1,dimple,resample=area,blend=max,vary=.34)
+pl=splatter(pits,0,1,lip,resample=area,blend=max,vary=.40)
+# Trace shallow variation from hand glazing and glaze micro-crystal roughness.
+bodyLine=fractal($seed+26,2,28,octaves=2,roughness=.46)
+out base_color=blend(colored,srgb(170,157,136),pm*.09)
+out height=clamp(.50+(wash-.5)*.070+(bodyLine-.5)*.045+(melt-.5)*.055+(micro-.5)*.012+iron*.018-pm*.23+pl*.045,0,1)
+out roughness=clamp(.64-$gloss*.50+(melt-.5)*.085+(smallwash-.5)*.06+(cover-.5)*.04+iron*.034+pm*.08,.14,.70)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.002,$surface.scale)
