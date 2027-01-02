@@ -10228,9 +10228,123 @@
       },
       "size": 2048,
       "status": "pass"
+    },
+    {
+      "elapsed_seconds": 0.329,
+      "failures": [],
+      "id": "painted-woodchip-wallpaper",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "0c8811ba19d3f35a89eb83d762fd701b4426cf6f65e68529e1de01a08261eb86",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "cb0903ada98f858b17da143ec9a375efe0bb1ae69e84d1792d8e7ff5b6f28db0",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "01367c9bbe3f55605a2c0b6fa85c58b1a5d57339e5f4d321b0887c0b6ba38c24",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "57c96a27a7f43949b0fc91f27adfbdacf4d69d0b61fa3b9f2dfae15d2b4e699d",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "de0946fbca5833331e38335ded0ccb48594eb74a4ad7b06f999a67614aaeb8da",
+          "png_color_type": 0,
+          "width": 512
+        }
+      },
+      "size": 512,
+      "status": "pass"
+    },
+    {
+      "elapsed_seconds": 4.363,
+      "failures": [],
+      "id": "painted-woodchip-wallpaper",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "a3e9f45f80209338bd6619516555d7c05dd631e4711169e7b1e1ca7d05c67542",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "d04f90dfbab28bf8e54f9e9e440491ab82c6502d94a1a18a7799d18a0bff0e86",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "325d306fd0ae67b7611380c462f8939a8a3295682e6fb4aae870035d18cbbc36",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "a8e1456bd93dc18ed6595ffbd6898449e03dcf31cc2bf5f5a246c55e0ef799a9",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "c4527b996278a956c8ec2b78261bb9309f9348ffbd6c07fbdeeaf86a16636052",
+          "png_color_type": 0,
+          "width": 2048
+        }
+      },
+      "size": 2048,
+      "status": "pass"
     }
   ],
-  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 1532 exact fingerprints, 250/250 recipe/resolution cases across 117 material families and eight frozen originals.",
+  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 1544 exact fingerprints, 252/252 recipe/resolution cases across 118 material families and eight frozen originals.",
   "engine": {
     "binary_sha256": "5a11f61235e0f546c9343c3fc759f47b41b5b3aedd667ac3450350a8ec2c1062",
     "version": "matdesk 0.7.0"
@@ -10324,7 +10438,8 @@
     "honed-green-serpentine",
     "hand-laid-gold-leaf",
     "epoxy-flake-garage-floor",
-    "wheel-thrown-terracotta"
+    "wheel-thrown-terracotta",
+    "painted-woodchip-wallpaper"
   ],
   "record_new": false,
   "sizes": [
@@ -10333,10 +10448,10 @@
   ],
   "status": "pass",
   "summary": {
-    "cases": 176,
+    "cases": 178,
     "failed": 0,
-    "maps_compared": 1080,
+    "maps_compared": 1092,
     "new_baselines": 0,
-    "passed": 176
+    "passed": 178
   }
 }

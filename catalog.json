@@ -4122,5 +4122,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/ceramic/wheel-thrown-terracotta"
+  },
+  {
+    "id": "painted-woodchip-wallpaper",
+    "name": "Painted Woodchip Wallpaper",
+    "category": "paper",
+    "description": "Original medium/coarse painted ingrain wallpaper with randomly oriented elongated wood slivers embedded under continuous matte paper and paint, softened shoulders and fine surface microtexture. 150mm square repeat, .62875mm actual encoded relief; adjustable paint color, relief and repaint softness.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.15,
+      0.15
+    ],
+    "depth_m": 0.0015,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "wallpaper",
+      "woodchip",
+      "painted",
+      "ingrain",
+      "paper",
+      "matte",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/paper/painted-woodchip-wallpaper"
   }
 ]
