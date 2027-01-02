@@ -1,0 +1,275 @@
+# Original polished botryoidal malachite cross-section, mineral growth fronts.
+matdesk 1
+graph PolishedMalachite(
+ seed:int=93 "Botryoidal growth centers",
+ density:number .7..1.5=1.0 "Growth band density",
+ contrast:number 0..1=.88 "Green layer contrast",
+ polish:number 0..1=.83 "Polished finish"
+)
+surface(width=.12,height=.12,depth=.00030)
+# Original unequal botryoidal colonies cut at varied depths from subsurface nuclei; the planar
+# section of each spheroidal growth envelope changes radial band spacing and core exposure.
+# All distances periodic, slowly distorted, some colonies are broad elongated stalk sections.
+wx=fractal($seed+1,5,6,octaves=3,roughness=.52)-.5
+wy=fractal($seed+2,6,5,octaves=3,roughness=.53)-.5
+xx=u()+wx*.038
+yy=v()+wy*.038
+zone=fractal($seed+9,4,4,octaves=3,roughness=.53)
+cx0=0.13+(random(0,17,$seed)-.5)*0.04
+cy0=0.22+(random(0,31,$seed)-.5)*0.04
+ax0=fract(xx-cx0+.5)-.5
+ay0=fract(yy-cy0+.5)-.5
+rx0=ax0*(0.48+(random(0,42,$seed)-.5)*.12)+ay0*0.09
+ry0=ay0*(0.76+(random(0,56,$seed)-.5)*.12)
+r0=sqrt(rx0*rx0+ry0*ry0+0.0005760)+random(0,63,$seed)*0.005
+g0=r0
+cx1=0.24+(random(1,17,$seed)-.5)*0.024
+cy1=0.26+(random(1,31,$seed)-.5)*0.024
+ax1=fract(xx-cx1+.5)-.5
+ay1=fract(yy-cy1+.5)-.5
+rx1=ax1*(1.1+(random(1,42,$seed)-.5)*.12)+ay1*-0.11
+ry1=ay1*(1.3+(random(1,56,$seed)-.5)*.12)
+r1=sqrt(rx1*rx1+ry1*ry1+0.0000160)+random(1,63,$seed)*0.014
+h1=clamp(1-abs(g0-r1)/0.018,0,1)
+g1=min(g0,r1)-h1*h1*0.0045
+cx2=0.58+(random(2,17,$seed)-.5)*0.04
+cy2=0.1+(random(2,31,$seed)-.5)*0.04
+ax2=fract(xx-cx2+.5)-.5
+ay2=fract(yy-cy2+.5)-.5
+rx2=ax2*(0.74+(random(2,42,$seed)-.5)*.12)+ay2*0.16
+ry2=ay2*(0.65+(random(2,56,$seed)-.5)*.12)
+r2=sqrt(rx2*rx2+ry2*ry2+0.0001210)+random(2,63,$seed)*0.005
+h2=clamp(1-abs(g1-r2)/0.024,0,1)
+g2=min(g1,r2)-h2*h2*0.006
+cx3=0.71+(random(3,17,$seed)-.5)*0.024
+cy3=0.14+(random(3,31,$seed)-.5)*0.024
+ax3=fract(xx-cx3+.5)-.5
+ay3=fract(yy-cy3+.5)-.5
+rx3=ax3*(1.32+(random(3,42,$seed)-.5)*.12)+ay3*-0.09
+ry3=ay3*(1.35+(random(3,56,$seed)-.5)*.12)
+r3=sqrt(rx3*rx3+ry3*ry3+0.0000360)+random(3,63,$seed)*0.014
+h3=clamp(1-abs(g2-r3)/0.018,0,1)
+g3=min(g2,r3)-h3*h3*0.0045
+cx4=0.91+(random(4,17,$seed)-.5)*0.04
+cy4=0.42+(random(4,31,$seed)-.5)*0.04
+ax4=fract(xx-cx4+.5)-.5
+ay4=fract(yy-cy4+.5)-.5
+rx4=ax4*(0.82+(random(4,42,$seed)-.5)*.12)+ay4*-0.17
+ry4=ay4*(0.43+(random(4,56,$seed)-.5)*.12)
+r4=sqrt(rx4*rx4+ry4*ry4+0.0012960)+random(4,63,$seed)*0.005
+h4=clamp(1-abs(g3-r4)/0.024,0,1)
+g4=min(g3,r4)-h4*h4*0.006
+cx5=0.32+(random(5,17,$seed)-.5)*0.04
+cy5=0.57+(random(5,31,$seed)-.5)*0.04
+ax5=fract(xx-cx5+.5)-.5
+ay5=fract(yy-cy5+.5)-.5
+rx5=ax5*(0.73+(random(5,42,$seed)-.5)*.12)+ay5*0.15
+ry5=ay5*(1.0+(random(5,56,$seed)-.5)*.12)
+r5=sqrt(rx5*rx5+ry5*ry5+0.0001000)+random(5,63,$seed)*0.005
+h5=clamp(1-abs(g4-r5)/0.024,0,1)
+g5=min(g4,r5)-h5*h5*0.006
+cx6=0.43+(random(6,17,$seed)-.5)*0.024
+cy6=0.64+(random(6,31,$seed)-.5)*0.024
+ax6=fract(xx-cx6+.5)-.5
+ay6=fract(yy-cy6+.5)-.5
+rx6=ax6*(1.28+(random(6,42,$seed)-.5)*.12)+ay6*-0.13
+ry6=ay6*(1.15+(random(6,56,$seed)-.5)*.12)
+r6=sqrt(rx6*rx6+ry6*ry6+0.0001690)+random(6,63,$seed)*0.014
+h6=clamp(1-abs(g5-r6)/0.018,0,1)
+g6=min(g5,r6)-h6*h6*0.0045
+cx7=0.66+(random(7,17,$seed)-.5)*0.04
+cy7=0.6+(random(7,31,$seed)-.5)*0.04
+ax7=fract(xx-cx7+.5)-.5
+ay7=fract(yy-cy7+.5)-.5
+rx7=ax7*(0.56+(random(7,42,$seed)-.5)*.12)+ay7*0.14
+ry7=ay7*(0.85+(random(7,56,$seed)-.5)*.12)
+r7=sqrt(rx7*rx7+ry7*ry7+0.0017640)+random(7,63,$seed)*0.005
+h7=clamp(1-abs(g6-r7)/0.024,0,1)
+g7=min(g6,r7)-h7*h7*0.006
+cx8=0.12+(random(8,17,$seed)-.5)*0.04
+cy8=0.86+(random(8,31,$seed)-.5)*0.04
+ax8=fract(xx-cx8+.5)-.5
+ay8=fract(yy-cy8+.5)-.5
+rx8=ax8*(0.92+(random(8,42,$seed)-.5)*.12)+ay8*0.18
+ry8=ay8*(1.25+(random(8,56,$seed)-.5)*.12)
+r8=sqrt(rx8*rx8+ry8*ry8+0.0003240)+random(8,63,$seed)*0.005
+h8=clamp(1-abs(g7-r8)/0.024,0,1)
+g8=min(g7,r8)-h8*h8*0.006
+cx9=0.99+(random(9,17,$seed)-.5)*0.04
+cy9=0.8+(random(9,31,$seed)-.5)*0.04
+ax9=fract(xx-cx9+.5)-.5
+ay9=fract(yy-cy9+.5)-.5
+rx9=ax9*(0.43+(random(9,42,$seed)-.5)*.12)+ay9*-0.08
+ry9=ay9*(0.91+(random(9,56,$seed)-.5)*.12)
+r9=sqrt(rx9*rx9+ry9*ry9+0.0010240)+random(9,63,$seed)*0.005
+h9=clamp(1-abs(g8-r9)/0.024,0,1)
+g9=min(g8,r9)-h9*h9*0.006
+cx10=0.62+(random(10,17,$seed)-.5)*0.04
+cy10=0.93+(random(10,31,$seed)-.5)*0.04
+ax10=fract(xx-cx10+.5)-.5
+ay10=fract(yy-cy10+.5)-.5
+rx10=ax10*(0.9+(random(10,42,$seed)-.5)*.12)+ay10*0.09
+ry10=ay10*(1.0+(random(10,56,$seed)-.5)*.12)
+r10=sqrt(rx10*rx10+ry10*ry10+0.0001000)+random(10,63,$seed)*0.005
+h10=clamp(1-abs(g9-r10)/0.024,0,1)
+g10=min(g9,r10)-h10*h10*0.006
+cx11=0.48+(random(11,17,$seed)-.5)*0.024
+cy11=0.34+(random(11,31,$seed)-.5)*0.024
+ax11=fract(xx-cx11+.5)-.5
+ay11=fract(yy-cy11+.5)-.5
+rx11=ax11*(1.55+(random(11,42,$seed)-.5)*.12)+ay11*-0.09
+ry11=ay11*(1.45+(random(11,56,$seed)-.5)*.12)
+r11=sqrt(rx11*rx11+ry11*ry11+0.0000160)+random(11,63,$seed)*0.014
+h11=clamp(1-abs(g10-r11)/0.018,0,1)
+g11=min(g10,r11)-h11*h11*0.0045
+cx12=0.82+(random(12,17,$seed)-.5)*0.024
+cy12=0.78+(random(12,31,$seed)-.5)*0.024
+ax12=fract(xx-cx12+.5)-.5
+ay12=fract(yy-cy12+.5)-.5
+rx12=ax12*(1.4+(random(12,42,$seed)-.5)*.12)+ay12*0.09
+ry12=ay12*(1.3+(random(12,56,$seed)-.5)*.12)
+r12=sqrt(rx12*rx12+ry12*ry12+0.0001690)+random(12,63,$seed)*0.014
+h12=clamp(1-abs(g11-r12)/0.018,0,1)
+g12=min(g11,r12)-h12*h12*0.0045
+# One late, obliquely cut elongated stalk front gives local open bands rather than every
+# contour forming an isolated closed island.
+lineAxis=.925+(random(41,17,$seed)-.5)*.06
+lineR=abs(fract(yy-lineAxis+.5)-.5)*.66+.047
+lineJoin=clamp(1-abs(g12-lineR)/.018,0,1)
+gRaw=min(g12,lineR)-lineJoin*lineJoin*.0045
+angular=fractal($seed+30,102,octaves=3,roughness=.58)
+rr0=sqrt(rx0*rx0+ry0*ry0+0.0005760)+.0004
+w0=1/(1+power(max(r0-gRaw,0)/.021,4))
+f0=sample(angular,.5+rx0/rr0*.46,.5+ry0/rr0*.46,resample=bilinear)*w0
+hval0=clamp(0.92+(random(0,81,$seed)-.5)*.07,0,1)
+hist0=w0*hval0
+rr1=sqrt(rx1*rx1+ry1*ry1+0.0000160)+.0004
+w1=1/(1+power(max(r1-gRaw,0)/.021,4))
+f1=sample(angular,.5+rx1/rr1*.46,.5+ry1/rr1*.46,resample=bilinear)*w1
+hval1=clamp(0.23+(random(1,81,$seed)-.5)*.07,0,1)
+hist1=w1*hval1
+rr2=sqrt(rx2*rx2+ry2*ry2+0.0001210)+.0004
+w2=1/(1+power(max(r2-gRaw,0)/.021,4))
+f2=sample(angular,.5+rx2/rr2*.46,.5+ry2/rr2*.46,resample=bilinear)*w2
+hval2=clamp(0.22+(random(2,81,$seed)-.5)*.07,0,1)
+hist2=w2*hval2
+rr3=sqrt(rx3*rx3+ry3*ry3+0.0000360)+.0004
+w3=1/(1+power(max(r3-gRaw,0)/.021,4))
+f3=sample(angular,.5+rx3/rr3*.46,.5+ry3/rr3*.46,resample=bilinear)*w3
+hval3=clamp(0.49+(random(3,81,$seed)-.5)*.07,0,1)
+hist3=w3*hval3
+rr4=sqrt(rx4*rx4+ry4*ry4+0.0012960)+.0004
+w4=1/(1+power(max(r4-gRaw,0)/.021,4))
+f4=sample(angular,.5+rx4/rr4*.46,.5+ry4/rr4*.46,resample=bilinear)*w4
+hval4=clamp(0.52+(random(4,81,$seed)-.5)*.07,0,1)
+hist4=w4*hval4
+rr5=sqrt(rx5*rx5+ry5*ry5+0.0001000)+.0004
+w5=1/(1+power(max(r5-gRaw,0)/.021,4))
+f5=sample(angular,.5+rx5/rr5*.46,.5+ry5/rr5*.46,resample=bilinear)*w5
+hval5=clamp(0.22+(random(5,81,$seed)-.5)*.07,0,1)
+hist5=w5*hval5
+rr6=sqrt(rx6*rx6+ry6*ry6+0.0001690)+.0004
+w6=1/(1+power(max(r6-gRaw,0)/.021,4))
+f6=sample(angular,.5+rx6/rr6*.46,.5+ry6/rr6*.46,resample=bilinear)*w6
+hval6=clamp(0.49+(random(6,81,$seed)-.5)*.07,0,1)
+hist6=w6*hval6
+rr7=sqrt(rx7*rx7+ry7*ry7+0.0017640)+.0004
+w7=1/(1+power(max(r7-gRaw,0)/.021,4))
+f7=sample(angular,.5+rx7/rr7*.46,.5+ry7/rr7*.46,resample=bilinear)*w7
+hval7=clamp(0.84+(random(7,81,$seed)-.5)*.07,0,1)
+hist7=w7*hval7
+rr8=sqrt(rx8*rx8+ry8*ry8+0.0003240)+.0004
+w8=1/(1+power(max(r8-gRaw,0)/.021,4))
+f8=sample(angular,.5+rx8/rr8*.46,.5+ry8/rr8*.46,resample=bilinear)*w8
+hval8=clamp(0.52+(random(8,81,$seed)-.5)*.07,0,1)
+hist8=w8*hval8
+rr9=sqrt(rx9*rx9+ry9*ry9+0.0010240)+.0004
+w9=1/(1+power(max(r9-gRaw,0)/.021,4))
+f9=sample(angular,.5+rx9/rr9*.46,.5+ry9/rr9*.46,resample=bilinear)*w9
+hval9=clamp(0.95+(random(9,81,$seed)-.5)*.07,0,1)
+hist9=w9*hval9
+rr10=sqrt(rx10*rx10+ry10*ry10+0.0001000)+.0004
+w10=1/(1+power(max(r10-gRaw,0)/.021,4))
+f10=sample(angular,.5+rx10/rr10*.46,.5+ry10/rr10*.46,resample=bilinear)*w10
+hval10=clamp(0.24+(random(10,81,$seed)-.5)*.07,0,1)
+hist10=w10*hval10
+rr11=sqrt(rx11*rx11+ry11*ry11+0.0000160)+.0004
+w11=1/(1+power(max(r11-gRaw,0)/.021,4))
+f11=sample(angular,.5+rx11/rr11*.46,.5+ry11/rr11*.46,resample=bilinear)*w11
+hval11=clamp(0.45+(random(11,81,$seed)-.5)*.07,0,1)
+hist11=w11*hval11
+rr12=sqrt(rx12*rx12+ry12*ry12+0.0001690)+.0004
+w12=1/(1+power(max(r12-gRaw,0)/.021,4))
+f12=sample(angular,.5+rx12/rr12*.46,.5+ry12/rr12*.46,resample=bilinear)*w12
+hval12=clamp(0.22+(random(12,81,$seed)-.5)*.07,0,1)
+hist12=w12*hval12
+lineW=1/(1+power(max(lineR-gRaw,0)/.021,4))
+totalW=w0+w1+w2+w3+w4+w5+w6+w7+w8+w9+w10+w11+w12+lineW
+fiber=(f0+f1+f2+f3+f4+f5+f6+f7+f8+f9+f10+f11+f12+lineW*.5)/(.0001+totalW)
+history=(hist0+hist1+hist2+hist3+hist4+hist5+hist6+hist7+hist8+hist9+hist10+hist11+hist12+lineW*.71)/(.0001+totalW)
+histVariance=(w0*(hval0-history)*(hval0-history)+w1*(hval1-history)*(hval1-history)+w2*(hval2-history)*(hval2-history)+w3*(hval3-history)*(hval3-history)+w4*(hval4-history)*(hval4-history)+w5*(hval5-history)*(hval5-history)+w6*(hval6-history)*(hval6-history)+w7*(hval7-history)*(hval7-history)+w8*(hval8-history)*(hval8-history)+w9*(hval9-history)*(hval9-history)+w10*(hval10-history)*(hval10-history)+w11*(hval11-history)*(hval11-history)+w12*(hval12-history)*(hval12-history)+lineW*(.71-history)*(.71-history))/(.0001+totalW)
+rawNearest=min(r0,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,lineR)
+joinProx=smoothstep(rawNearest-gRaw,.0004,.0045)
+joinMismatch=joinProx*smoothstep(histVariance,.010,.068)
+# Slow localized changes in growth rate and spacing; bands stay coherent and nested.
+growthZone=fractal($seed+10,3,4,octaves=3,roughness=.52)
+fineZone=fractal($seed+11,15,17,octaves=2,roughness=.53)
+microZone=fractal($seed+16,51,57,octaves=2,roughness=.52)
+growth=max(gRaw,0)*(.67+growthZone*.58)*$density+(fineZone-.5)*.0011+(microZone-.5)*.0004+(growthZone-.5)*.0065+(zone-.5)*.008
+# Irregular repeating precipitation intervals, with broad band packages and some narrow
+# dark bands. Different frequencies avoid identical ring profiles.
+p=fract(growth*42.7+growthZone*.105)
+p2=fract(growth*93.9+zone*.18)
+p3=fract(growth*156.4+growthZone*.19)
+broad=1-abs(fract(growth*16.3+zone*.23)*2-1)
+midA=gradient_stops(clamp(growth,0,1),0.000000,srgb(10,51,32),0.013150,srgb(10,51,32),0.014850,srgb(13,65,41),0.017150,srgb(13,65,41),0.018850,srgb(31,108,64),0.024150,srgb(31,108,64),0.025850,srgb(48,140,88),0.028150,srgb(48,140,88),0.029850,srgb(8,34,24),0.038150,srgb(8,34,24),0.039850,srgb(12,56,35),0.045150,srgb(12,56,35),0.046850,srgb(43,133,83),0.050150,srgb(43,133,83),0.051850,srgb(63,159,105),0.054150,srgb(63,159,105),0.055850,srgb(18,80,48),0.063150,srgb(18,80,48),0.064850,srgb(7,33,22),0.078150,srgb(7,33,22),0.079850,srgb(13,66,40),0.083150,srgb(13,66,40),0.084850,srgb(38,126,75),0.088150,srgb(38,126,75),0.089850,srgb(11,49,29),0.092150,srgb(11,49,29),0.093850,srgb(47,140,91),0.094950,srgb(47,140,91),0.096050,srgb(64,153,100),0.097450,srgb(64,153,100),0.098550,srgb(20,78,49),0.105150,srgb(20,78,49),0.106850,srgb(9,38,25),0.123150,srgb(9,38,25),0.124850,srgb(15,64,41),0.131150,srgb(15,64,41),0.132850,srgb(34,112,69),0.136150,srgb(34,112,69),0.137850,srgb(57,150,98),0.141150,srgb(57,150,98),0.142850,srgb(17,70,44),0.151150,srgb(17,70,44),0.152850,srgb(6,28,18),0.165150,srgb(6,28,18),0.166850,srgb(28,102,61),0.172150,srgb(28,102,61),0.173850,srgb(46,136,85),0.178150,srgb(46,136,85),0.179850,srgb(9,42,28),0.190150,srgb(9,42,28),0.191850,srgb(13,61,37),0.201150,srgb(13,61,37),0.202850,srgb(38,120,75),0.209150,srgb(38,120,75),0.210850,srgb(60,154,101),0.214150,srgb(60,154,101),0.215850,srgb(9,40,27),0.230150,srgb(9,40,27),0.231850,srgb(24,91,55),0.239150,srgb(24,91,55),0.240850,srgb(12,53,33),1.000000,srgb(12,53,33))
+midB=gradient_stops(clamp(growth,0,1),0.000000,srgb(13,67,42),0.007100,srgb(13,67,42),0.008900,srgb(7,31,22),0.010280,srgb(7,31,22),0.011720,srgb(39,131,87),0.015100,srgb(39,131,87),0.016900,srgb(52,151,99),0.022100,srgb(52,151,99),0.023900,srgb(15,79,49),0.028100,srgb(15,79,49),0.029900,srgb(7,38,25),0.033100,srgb(7,38,25),0.034900,srgb(29,114,68),0.040100,srgb(29,114,68),0.041900,srgb(12,56,34),0.044100,srgb(12,56,34),0.045900,srgb(50,148,94),0.049100,srgb(50,148,94),0.050900,srgb(22,97,60),0.055100,srgb(22,97,60),0.056900,srgb(7,35,24),0.063100,srgb(7,35,24),0.064900,srgb(11,53,32),0.069100,srgb(11,53,32),0.070900,srgb(47,141,92),0.073100,srgb(47,141,92),0.074900,srgb(63,159,108),0.080100,srgb(63,159,108),0.081900,srgb(14,72,44),0.085100,srgb(14,72,44),0.086900,srgb(8,37,25),0.091100,srgb(8,37,25),0.092900,srgb(32,117,74),0.098100,srgb(32,117,74),0.099900,srgb(10,50,30),0.104100,srgb(10,50,30),0.105900,srgb(47,140,90),0.110100,srgb(47,140,90),0.111900,srgb(21,94,55),0.121100,srgb(21,94,55),0.122900,srgb(6,29,20),0.128100,srgb(6,29,20),0.129900,srgb(13,65,39),0.133100,srgb(13,65,39),0.134900,srgb(38,127,78),0.139100,srgb(38,127,78),0.140900,srgb(52,146,98),0.148100,srgb(52,146,98),0.149900,srgb(11,55,34),0.160100,srgb(11,55,34),0.161900,srgb(17,73,47),0.168100,srgb(17,73,47),0.169900,srgb(45,135,85),0.176100,srgb(45,135,85),0.177900,srgb(8,36,24),0.189100,srgb(8,36,24),0.190900,srgb(19,84,54),0.200100,srgb(19,84,54),0.201900,srgb(42,133,84),1.000000,srgb(42,133,84))
+midC=gradient_stops(clamp(growth,0,1),0.000000,srgb(6,33,21),0.021100,srgb(6,33,21),0.022900,srgb(10,47,31),0.030100,srgb(10,47,31),0.031900,srgb(23,97,60),0.040100,srgb(23,97,60),0.041900,srgb(43,139,91),0.045100,srgb(43,139,91),0.046900,srgb(12,60,38),0.059100,srgb(12,60,38),0.060900,srgb(7,32,22),0.086100,srgb(7,32,22),0.087900,srgb(13,56,36),0.094100,srgb(13,56,36),0.095900,srgb(31,110,72),0.100100,srgb(31,110,72),0.101900,srgb(62,158,105),0.105100,srgb(62,158,105),0.106900,srgb(24,93,57),0.116100,srgb(24,93,57),0.117900,srgb(8,32,23),0.147100,srgb(8,32,23),0.148900,srgb(11,49,32),0.156100,srgb(11,49,32),0.157900,srgb(36,119,77),0.162100,srgb(36,119,77),0.163900,srgb(53,147,95),0.172100,srgb(53,147,95),0.173900,srgb(19,78,48),0.191100,srgb(19,78,48),0.192900,srgb(7,33,23),0.214100,srgb(7,33,23),0.215900,srgb(12,58,38),1.000000,srgb(12,58,38))
+# Local precipitation chronology follows individual colonies and converges at joined layers.
+histB=1-smoothstep(history,.23,.54)
+histC=smoothstep(history,.60,.91)
+localBand=blend(blend(midA,midB,histB),midC,histC)
+joinColor=joinProx*.78
+mid=blend(localBand,midA,joinColor)
+
+thinDark=smoothstep(.16-abs(p2-.54),.022,.16)*smoothstep(broad,.26,.73)
+thinLight=smoothstep(.17-abs(p3-.32),.022,.17)*smoothstep(growthZone,.34,.73)
+# Distinct finer growth laminations within the broad mineral chemistry packages. Vary
+# visibility locally so some dark bands remain broad and others contain multiple green layers.
+secondary=gradient_stops(p2,0,srgb(7,35,24),.10,srgb(8,38,25),.13,srgb(23,90,54),.235,srgb(30,112,68),.27,srgb(15,65,41),.34,srgb(7,36,24),.49,srgb(10,44,29),.53,srgb(37,124,79),.64,srgb(52,146,96),.70,srgb(18,80,51),.75,srgb(15,66,42),.88,srgb(25,95,58),.94,srgb(7,35,24),1,srgb(7,35,24))
+subMix=(.24+smoothstep(broad,.23,.76)*.30)*smoothstep(growthZone,.20,.76)*(1-histC*.86)
+band00=blend(mid,secondary,subMix)
+band0=blend(band00,srgb(4,25,17),thinDark*(.15+$contrast*.18)*(1-histC*.80))
+band1=blend(band0,srgb(65,156,103),thinLight*(.04+$contrast*.06)*(1-histC*.82))
+massDark=(1-smoothstep(broad,.13,.69))*smoothstep(zone,.40,.73)
+band2=blend(band1,srgb(9,43,30),massDark*.48*$contrast)
+band3=blend(band2,srgb(27,100,61),1-$contrast)
+# Stalactitic nuclei can be solid dark green or pale fibrous eyes, unlike a printed target.
+core=1-smoothstep(gRaw/(.76+zone*.45+histC*.72),.010,.023)
+core0=gradient_stops(zone,0,srgb(8,39,27),.42,srgb(12,67,43),.7,srgb(37,125,80),1,srgb(50,145,93))
+coreCol=blend(core0,srgb(6,33,22),histC*.79)
+band4=blend(band3,coreCol,core*.61)
+# The interstitial junctions between mature colonies commonly retain deep compact mineral.
+# Keep broad late bands but suppress artificially tiny triangular contour eyes at far boundaries.
+outer=max(smoothstep(gRaw,.127,.19)*smoothstep(1-growthZone,.22,.71),smoothstep(totalW,1.55,2.40)*smoothstep(gRaw,.082,.148))
+outerCol=gradient_stops(broad,0,srgb(6,28,19),.5,srgb(12,59,37),1,srgb(28,101,63))
+band5a=blend(band4,outerCol,outer*.68)
+# Unequal histories are smoothly blended at shared boundaries and a thin dark carbonate
+# interstitial contact forms where their sequences could otherwise reset abruptly.
+contactGreen=gradient_stops(broad,0,srgb(6,29,20),.55,srgb(9,43,29),1,srgb(20,70,43))
+band5=blend(band5a,contactGreen,joinMismatch*.72)
+
+
+# Slight variations within band interiors, from very fine radial-fibrous carbonate aggregate.
+micro=fractal($seed+14,370,octaves=3,roughness=.59)
+body=fractal($seed+15,77,octaves=4,roughness=.58)
+fibTone0=blend(blend(band5,srgb(5,35,23),max(.5-fiber,0)*.016),srgb(60,151,99),max(fiber-.5,0)*.015)
+massCloud=fractal($seed+42,39,octaves=4,roughness=.58)
+fibTone=blend(blend(fibTone0,srgb(6,37,24),smoothstep(massCloud,.54,.83)*histC*.12),srgb(36,104,66),(1-smoothstep(massCloud,.21,.45))*histC*.10)
+out base_color=blend(blend(fibTone,srgb(12,53,36),smoothstep(body*.62+micro*.38,.57,.87)*.11),srgb(64,148,91),smoothstep(micro,.60,.91)*.055)
+# Polished section is nearly flat; minimal differential mineral texture, opaque carbonate.
+out height=clamp(.52+(body-.5)*.040+(micro-.5)*.020+(broad-.5)*.018+thinDark*.009,0,1)
+out roughness=clamp(.53-$polish*.40+(body-.5)*.034+(micro-.5)*.017+massDark*.022,.12,.57)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0015,$surface.scale)
