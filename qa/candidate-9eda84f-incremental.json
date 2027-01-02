@@ -4806,9 +4806,123 @@
       },
       "size": 2048,
       "status": "pass"
+    },
+    {
+      "elapsed_seconds": 0.196,
+      "failures": [],
+      "id": "basketball-cover",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "f73f6e8583b7f8418bb2b749ff9a496b40b90daa39b601bcd75513de43acb951",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "2bdb4cfa8410f5f6eb4bea2b44cdb483cd3080a28e93f60ea02700d7c29f48ec",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "2ce8e21786f07a90575750678f6e7f6a29546e45f54f8fddeff7ef71ae02432b",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "5060cd2ad52e5ff03b1cfd6c50007e4e0e15545f5639f2823a0cf850a1e78f47",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "823c3e4475b1d4e7206dc60b5a8c324017c997898985867715bf02c14317c91d",
+          "png_color_type": 0,
+          "width": 512
+        }
+      },
+      "size": 512,
+      "status": "pass"
+    },
+    {
+      "elapsed_seconds": 2.595,
+      "failures": [],
+      "id": "basketball-cover",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "f2b7674be39700d0891029309489066f393c28cf1332a1aa9b22bef345d85505",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "2cdafa4b32e2b3dda908e78ca787582ba9ebc5f6dd670ae345764105ed811332",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "660a0c657a3b6859f2292e01025a5ea292a77b19f5c58178d7106f6074409aa0",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "338aafad3595edeb449e19bd0408ca1639679cbe6706eafb4e4a03f93a576d20",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "db6585528202da54c27c5073c424cdf73fcf971840f44ebc9a1ea472c0f4b9e4",
+          "png_color_type": 0,
+          "width": 2048
+        }
+      },
+      "size": 2048,
+      "status": "pass"
     }
   ],
-  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 960 exact fingerprints, 156/156 recipe/resolution cases across 70 material families and eight frozen originals.",
+  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 972 exact fingerprints, 158/158 recipe/resolution cases across 71 material families and eight frozen originals.",
   "engine": {
     "binary_sha256": "5a11f61235e0f546c9343c3fc759f47b41b5b3aedd667ac3450350a8ec2c1062",
     "version": "matdesk 0.7.0"
@@ -4855,7 +4969,8 @@
     "expanded-polystyrene-foam",
     "black-perforated-metal",
     "brown-sandpaper",
-    "fluted-ceramic-tiles"
+    "fluted-ceramic-tiles",
+    "basketball-cover"
   ],
   "record_new": false,
   "sizes": [
@@ -4864,10 +4979,10 @@
   ],
   "status": "pass",
   "summary": {
-    "cases": 82,
+    "cases": 84,
     "failed": 0,
-    "maps_compared": 508,
+    "maps_compared": 520,
     "new_baselines": 0,
-    "passed": 82
+    "passed": 84
   }
 }

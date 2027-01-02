@@ -2518,5 +2518,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/ceramic/fluted-ceramic-tiles"
+  },
+  {
+    "id": "basketball-cover",
+    "name": "Basketball Cover",
+    "category": "plastic",
+    "description": "Burnt-orange molded rubber sports-ball cover, staggered approximately 2.0\u20132.3mm irregular domed pebbles on 2.5mm pitch and subtle crown wear. 120\u00d7121.244mm repeat, actual encoded height span 0.453mm. Unbranded surface material only; no channels, lettering, ball geometry, or grip-performance claim.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.12,
+      0.12124355653
+    ],
+    "depth_m": 0.00078,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "rubber",
+      "plastic",
+      "sports",
+      "basketball",
+      "pebbled",
+      "grip",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/plastic/basketball-cover"
   }
 ]
