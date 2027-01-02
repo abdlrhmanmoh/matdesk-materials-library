@@ -1,0 +1,7 @@
+# Cotton Corduroy — independently reviewed
+
+2027-01-02 Cairo. Actual reference photographs viewed: [7- and 16-wale corduroy with scale ruler](https://commons.wikimedia.org/wiki/File:Corduroy_comparison_macro.jpg), [real folded corduroy shirt](https://commons.wikimedia.org/wiki/File:Corduroy_fabric.jpg). [8-wale cotton fabric specification](https://merchantandmills.pro/brown-8-wale-corduroy) confirms 8 ridges per inch. Original navy medium-wale cotton, 50.8mm square repeat with 16 wales (3.175mm pitch), rounded cut pile, 63,000 candidate tapered fine fiber fragments plus dense subdued pile bed, and woven backing exposed in valleys. No photo copied.
+
+Independent V1 7.2 (coarse round felt-like spots), V2 7.5 (serrated edge), V3 7.8 (fine fiber fragments but zipper edge), V4 8.0 (woven valley and smoother edge), V5 **8.1/10 PASS** preferred after completed wall, sphere, flat and detail inspection. V5 subdued denser nap, slightly lower rounded rib relief reads as clean medium-wale cotton. Material front face only, no actual pile fibers as geometry or cloth dynamics.
+
+Six native 2048² maps, deterministic 512 repeat, seed changes all variable maps; nap changes height, normal and AO. Height range (52494−12615)/65535 × 1.2mm = 0.73022mm. Max seam ratio 1.126, 512 x normal wrap MAE 6.031 vs equivalent internal 4.859–6.406; 2048 22.316 vs 21.042–22.176. Visual 2×2 base/normal tile inspected. No new confirmed engine defect; existing optional textile sheen limitation MDL-22 still applies to close grazing optics.

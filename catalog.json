@@ -2755,5 +2755,38 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/stone/green-soapstone"
+  },
+  {
+    "id": "cotton-corduroy",
+    "name": "Cotton Corduroy",
+    "category": "fabric",
+    "description": "Navy 8-wale cotton corduroy, 3.175mm pitch rounded cut pile with subdued fine tapered fibers and visible woven backing in narrow valleys. Original 50.8mm repeat, 0.730mm actual relief. Material front surface only.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.0508,
+      0.0508
+    ],
+    "depth_m": 0.0012,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "fabric",
+      "cotton",
+      "corduroy",
+      "cut-pile",
+      "wale",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/fabric/cotton-corduroy"
   }
 ]
