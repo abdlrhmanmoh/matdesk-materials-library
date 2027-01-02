@@ -3618,5 +3618,40 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/plastic/mottled-bakelite"
+  },
+  {
+    "id": "knurled-brass",
+    "name": "Knurled Brass",
+    "category": "metal",
+    "description": "Original raised diamond-knurled brass grip surface with 1mm nominal perpendicular pitch, crossed \u00b130\u00b0 directions, lightly capped rounded tips and fine machining marks. 23.094x24mm repeat; 0.422mm actual encoded relief. PBR material only, not a component or engineering specification.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.02309401077,
+      0.024
+    ],
+    "depth_m": 0.0005,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "knob_proof": "knob-proof.webp",
+    "tags": [
+      "brass",
+      "knurled",
+      "diamond",
+      "metal",
+      "grip",
+      "machined",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/metal/knurled-brass"
   }
 ]
