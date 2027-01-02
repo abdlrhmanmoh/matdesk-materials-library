@@ -7818,9 +7818,123 @@
       },
       "size": 2048,
       "status": "pass"
+    },
+    {
+      "elapsed_seconds": 0.698,
+      "failures": [],
+      "id": "buff-firebrick",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "adea515947af5ea781334dfbb3f36627b1413e39e7a29270798d096ca8435743",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "873a8564730f09208c509cd7934ffd07893b9edbefd0f5e3fcdfb173ab7aa180",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "17194fbf73432460bb24ab43692442f2b81d13beb6c57c7bc6856e0d4774ad22",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "8ea3a788ee2cd45f8712bb4b0cdd46f58b1ee593e5748fc1aaebbe917f868aff",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "86d310c00b31a877d05c61fd54456c73e66ea1ae778252fc37bf46dcd9d52448",
+          "png_color_type": 0,
+          "width": 512
+        }
+      },
+      "size": 512,
+      "status": "pass"
+    },
+    {
+      "elapsed_seconds": 7.262,
+      "failures": [],
+      "id": "buff-firebrick",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "89a314cf945c771495d8253de25b3f25a57f47afe48fb5d9c154375017271b24",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "d8635331712e8a1d8073d3e9881205dd37633f20e73e75bb6a3099c4f17c0d51",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "a304016093110d81fd71ccff0de00b0960dec813aa10409f1c248463f3599b50",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "bbc6034621ba9301c5cdf18f89ae31cd5c2455bcab8d3552274097afbd65c5de",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "79ba62f7e57e9f1e413325eecfb8618d489f6d2adbdc60452401a7bef619cb57",
+          "png_color_type": 0,
+          "width": 2048
+        }
+      },
+      "size": 2048,
+      "status": "pass"
     }
   ],
-  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 1278 exact fingerprints, 208/208 recipe/resolution cases across 96 material families and eight frozen originals.",
+  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 1290 exact fingerprints, 210/210 recipe/resolution cases across 97 material families and eight frozen originals.",
   "engine": {
     "binary_sha256": "5a11f61235e0f546c9343c3fc759f47b41b5b3aedd667ac3450350a8ec2c1062",
     "version": "matdesk 0.7.0"
@@ -7893,7 +8007,8 @@
     "natural-pumice",
     "polished-chrome",
     "oil-spot-glaze",
-    "bead-blasted-aluminum"
+    "bead-blasted-aluminum",
+    "buff-firebrick"
   ],
   "record_new": false,
   "sizes": [
@@ -7902,10 +8017,10 @@
   ],
   "status": "pass",
   "summary": {
-    "cases": 134,
+    "cases": 136,
     "failed": 0,
-    "maps_compared": 826,
+    "maps_compared": 838,
     "new_baselines": 0,
-    "passed": 134
+    "passed": 136
   }
 }

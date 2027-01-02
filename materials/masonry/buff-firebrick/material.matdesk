@@ -1,0 +1,61 @@
+# Original buff refractory fireclay brick running bond with narrow recessed refractory mortar.
+# 228.6 x 63.5mm visible faces, 2.5mm nominal joints; appearance material, not firebox construction advice.
+matdesk 1
+graph BuffFirebrick(
+ seed:int=1713 "Fireclay variation",
+ soot:number 0..1=.12 "Light heat staining and soot",
+ wear:number 0..1=.24 "Small edge chips",
+ clay:color=srgb(194,159,109) "Buff fireclay",
+ mortar:color=srgb(137,126,104) "Refractory mortar"
+)
+surface(width=.9244,height=.792,depth=.0065)
+# Narrow, straight but not perfect thin refractory mortar joints, staggered repeat.
+jitterX=fractal($seed+1,62,47,octaves=3,roughness=.61)-.5
+jitterY=fractal($seed+2,46,61,octaves=3,roughness=.63)-.5
+yy=fract(v()+.034+jitterY*.00065)*12
+row=floor(yy)
+xx=fract(u()+.041+fract(row*.5)/4+jitterX*.00065)*4
+col=floor(xx)
+id=row*4+col
+dx=(.5-abs(fract(xx)-.5))*.2311
+dy=(.5-abs(fract(yy)-.5))*.066
+brickTone=random(id,12,$seed)
+offsetX=random(id,21,$seed)
+offsetY=random(id,37,$seed)
+micro=fractal($seed+3,790,680,octaves=4,roughness=.70)
+edgeNoise=fractal($seed+4,144,123,octaves=4,roughness=.65)
+edge=min(dx,dy)-.00125-(edgeNoise-.5)*.00045
+chip=smoothstep(edgeNoise,.57,.85)*smoothstep(fractal($seed+5,41,48,octaves=4),.59,.81)*$wear
+face=smoothstep(edge-chip*.0032,-.0003,.00055)
+chamfer=(1-smoothstep(edge,.0002,.0027))*face
+# Dense fired refractory grog and fine pressed mineral matrix. Much paler and smoother than old red bricks.
+clayLarge=sample(fractal($seed+6,19,21,octaves=4,roughness=.63),u()+offsetX,v()+offsetY)
+clayMid=sample(fractal($seed+7,79,88,octaves=4,roughness=.66),u()+offsetX,v()+offsetY)
+fine=fractal($seed+8,414,357,octaves=4,roughness=.68)
+grit=voronoi($seed+9,570,489,jitter=1,output=shade)
+poreD=voronoi($seed+10,201,174,output=near)
+poreID=voronoi($seed+10,201,174,output=shade)
+pore=(1-smoothstep(poreD,.035,.19))*smoothstep(poreID,.72,.96)
+# Sparse dark or ochre chamotte grains, tiny fired inclusions, not red brick streaks.
+grogD=warp(voronoi($seed+11,248,218,output=near),jitterX,jitterY,.0008)
+grogID=voronoi($seed+11,248,218,output=shade)
+grog=(1-smoothstep(grogD+(micro-.5)*.14,.05,.27))*smoothstep(grogID,.91,.995)
+dust=fractal($seed+12,300,273,octaves=4,roughness=.69)
+bodyH=.52+(brickTone-.5)*.045+(clayLarge-.5)*.027+(clayMid-.5)*.026+(fine-.5)*.032+(micro-.5)*.014-pore*.085-grog*.010-chamfer*.08
+mortarH=.36+(dust-.5)*.028+(fine-.5)*.016
+out height=clamp(blend(mortarH,bodyH,face),0,1)
+tone=clamp(.50+(brickTone-.5)*.22+(clayLarge-.5)*.14+(clayMid-.5)*.12+(fine-.5)*.20+(grit-.5)*.12+(micro-.5)*.11,0,1)
+fired=gradient_stops(tone,0,srgb(162,126,82),.50,clay,1,srgb(218,191,148))
+iron=blend(srgb(92,72,53),srgb(148,110,72),fine)
+brick=blend(blend(fired,iron,grog*.83),srgb(132,108,73),pore*.37)
+# Light incidental smoke color can be varied all the way to used firebox staining without baked lighting.
+smokeCloud=fractal($seed+13,8,12,octaves=5,roughness=.60)
+smokeFine=fractal($seed+14,37,50,octaves=4,roughness=.64)
+smoke=smoothstep(smokeCloud*.63+smokeFine*.37,.41,.78)*$soot
+brickColor=blend(brick,srgb(63,49,37),smoke*.78)
+mort=gradient_stops(clamp(.5+(dust-.5)*.34+(fine-.5)*.21,0,1),0,srgb(104,92,75),.5,mortar,1,srgb(167,151,123))
+out base_color=blend(blend(mort,srgb(58,47,38),smoke*.48),brickColor,face)
+out roughness=clamp(blend(.89+(dust-.5)*.07,.80+(fine-.5)*.09+(micro-.5)*.052+pore*.06+smoke*.08,face),.67,.98)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.004,$surface.scale)

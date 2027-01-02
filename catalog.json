@@ -3401,5 +3401,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/metal/bead-blasted-aluminum"
+  },
+  {
+    "id": "buff-firebrick",
+    "name": "Buff Firebrick",
+    "category": "masonry",
+    "description": "Unglazed pale buff refractory fireclay brick in running bond, fine mineral grog and sparse porosity, narrow near-flush mortar joints. Nominal 228.6x63.5mm faces and 2.5mm joints on 924.4x792mm repeat; 1.628mm encoded relief. Light generic staining parameter, not firebox construction or fire-performance spec.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.9244,
+      0.792
+    ],
+    "depth_m": 0.0065,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "firebrick",
+      "refractory",
+      "buff",
+      "brick",
+      "fireclay",
+      "masonry",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/masonry/buff-firebrick"
   }
 ]
