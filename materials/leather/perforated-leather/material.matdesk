@@ -1,0 +1,43 @@
+# Original charcoal black perforated upholstery leather. True open apertures, separate backing in target renderer.
+matdesk 1
+graph PerforatedLeather(
+ seed:int=812 "Hide and punched rim variation",
+ diameter:number .7..1.3=1 "Hole diameter mm",
+ grain:number 0..1=.48 "Fine leather grain",
+ finish:number 0..1=.48 "Upholstery sheen",
+ leather:color=srgb(40,39,38) "Charcoal leather"
+)
+surface(width=.060,height=.0623538290725,depth=.00032)
+# 20 columns, 24 complete staggered rows on 60-degree lattice. 3mm pitch.
+row=floor(v()*24)
+shift=fract(row*.5)
+x=(fract(u()*20-shift)-.5)*.003
+y=(fract(v()*24)-.5)*.00259807621135
+d=sqrt(x*x+y*y)
+# Real punched leather has slightly softened worn edges, not metallic chamfers.
+fine=fractal($seed+1,255,264,octaves=4,roughness=.68)
+micro=fractal($seed+2,510,530,octaves=3,roughness=.65)
+edge=d-$diameter*.0005-(fine-.5)*.000025
+mask=smoothstep(edge,-.000012,.000012)
+rim=smoothstep(edge,0,.00011)
+shoulder=smoothstep(edge,.000025,.00024)
+# Compact natural pebbled hide, shallow irregular grain and fine follicle pores.
+hide=@Leather(seed=$seed,columns=143,rows=147,folds=.018,grain=.40)
+wide=@Leather(seed=$seed+3,columns=28,rows=29,folds=.11,grain=.16)
+flow=fractal($seed+4,8,10,octaves=4,roughness=.59)
+poreD=voronoi($seed+5,146,151,output=near)
+poreK=voronoi($seed+5,146,151,output=shade)
+pore=(1-smoothstep(poreD,.04,.24))*smoothstep(poreK,.61,.91)
+creases=clamp(hide.crease*.60+wide.crease*.12,0,1)
+face=clamp(.5+(flow-.5)*.10+(hide.height-.5)*.14+(fine-.5)*.12+(micro-.5)*.07-creases*.060-pore*.045,0,1)
+tone=gradient_stops(face,0,srgb(21,20,20),.5,leather,1,srgb(62,60,56))
+# Material coloration inside a punched hole is not painted black; actual opacity makes it open.
+out base_color=blend(tone,srgb(25,23,22),(1-shoulder)*.19)
+h=clamp(.54+(hide.height-.5)*(.07+$grain*.12)+(wide.height-.5)*.018+(fine-.5)*.025+(micro-.5)*.013-pore*.070*$grain,0,1)
+# Front grain and shallow compressed rim only, not leather thickness or cylindrical sidewall mesh.
+out height=mask*clamp(h*.95+rim*.05-(1-shoulder)*.105,0,1)
+out roughness=clamp(.68-$finish*.20+(fine-.5)*.09+(micro-.5)*.065+creases*.035+pore*.055+(1-shoulder)*.08,.34,.82)
+out opacity=mask
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=1
+out metallic=0

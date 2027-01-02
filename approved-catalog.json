@@ -2833,5 +2833,42 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/plastic/prismatic-acrylic"
+  },
+  {
+    "id": "perforated-leather",
+    "name": "Perforated Leather",
+    "category": "leather",
+    "description": "Charcoal black satin upholstery hide, fine pebbled grain, 1mm round apertures on 3mm staggered pitch. 10.079% effective open opacity, 0.0831mm opaque-region relief. Actual through-opacity only; backing and sidewalls belong to destination geometry.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.06,
+      0.0623538290725
+    ],
+    "depth_m": 0.00032,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "opacity_preview": "opacity-proof.webp",
+    "additional_maps": [
+      "opacity"
+    ],
+    "tags": [
+      "leather",
+      "upholstery",
+      "perforated",
+      "charcoal",
+      "opacity",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/leather/perforated-leather"
   }
 ]
