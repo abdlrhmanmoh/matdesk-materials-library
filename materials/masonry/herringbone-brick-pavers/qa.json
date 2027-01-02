@@ -1,0 +1,113 @@
+{
+  "parameter": "variation=.20",
+  "maps": {
+    "ao": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        1.331518217777514,
+        1.5245948269094076
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "base_color": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": true,
+      "seam_ratio": [
+        1.5950235672027906,
+        1.624937061268965
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "height": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.5671180838150509,
+        0.631918649838904
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "metallic": {
+      "deterministic": true,
+      "seed_changes": false,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.0,
+        0.0
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "normal": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        9.106459024888736,
+        9.020381702157135
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    },
+    "roughness": {
+      "deterministic": true,
+      "seed_changes": true,
+      "parameter_changes": false,
+      "seam_ratio": [
+        0.8066091796181479,
+        0.8167929743552498
+      ],
+      "2048_size": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "equivalent_phase_joint_normal_mae": {
+    "512": {
+      "x_outer": 48.09,
+      "x_inner": [
+        48.572,
+        48.849,
+        47.236
+      ],
+      "y_outer": 47.876,
+      "y_inner": [
+        48.413,
+        48.697,
+        48.229
+      ]
+    },
+    "2048": {
+      "x_outer": 16.552,
+      "x_inner": [
+        16.027,
+        16.226,
+        14.865
+      ],
+      "y_outer": 15.94,
+      "y_inner": [
+        16.997,
+        16.243,
+        16.952
+      ]
+    }
+  }
+}

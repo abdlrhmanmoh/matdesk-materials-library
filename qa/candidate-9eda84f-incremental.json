@@ -5392,9 +5392,123 @@
       },
       "size": 2048,
       "status": "pass"
+    },
+    {
+      "elapsed_seconds": 0.455,
+      "failures": [],
+      "id": "herringbone-brick-pavers",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "52e1461f21d4c8a9485cb1a66264a31a0579ba57fb54c03be708f90feaf70ba0",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "06d78b33e540b7563bd865e7c5e07ae84f0cd1ea74917cc3828e960d2b6b55d1",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "03ca7e3a92e8485c9c98286e4b65f2165a65ae06e8af258e397119b29391d912",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+          "png_color_type": 0,
+          "width": 512
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 512,
+          "pixel_sha256": "c2af9bca3b7c84ad9ac3f86a500bbe3fc4fec770e154c19c90f9ce2079e55f49",
+          "png_color_type": 2,
+          "width": 512
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 512,
+          "pixel_sha256": "ac1366c0fc8fb35f2cb5dc4ae079919b5012a6223fe3014e3f7858ebb7f29894",
+          "png_color_type": 0,
+          "width": 512
+        }
+      },
+      "size": 512,
+      "status": "pass"
+    },
+    {
+      "elapsed_seconds": 6.227,
+      "failures": [],
+      "id": "herringbone-brick-pavers",
+      "maps": {
+        "ao": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "17056ca5ba97c94fe9cf96be95cec8f3cad047ff37558aad03fbde7a52a3e6a5",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "base_color": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "c10430e1fc5c369f344166e0a348c7d02f2d68e0f6d88cf961a58319e64236ce",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "height": {
+          "bit_depth": 16,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "fd45264bf1a62180778b133e66d0fdfdfca2889b2fddcab7bee7b638ca976704",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "metallic": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+          "png_color_type": 0,
+          "width": 2048
+        },
+        "normal": {
+          "bit_depth": 8,
+          "channels": 3,
+          "height": 2048,
+          "pixel_sha256": "87a72fb3177d9f3be966bc955329c8aa683c872868f85559bed651413e68b66c",
+          "png_color_type": 2,
+          "width": 2048
+        },
+        "roughness": {
+          "bit_depth": 8,
+          "channels": 1,
+          "height": 2048,
+          "pixel_sha256": "191e1adcf351ff2508ff3bc9c14efe2a9172b06c6ec0b59cd943cd59318d0512",
+          "png_color_type": 0,
+          "width": 2048
+        }
+      },
+      "size": 2048,
+      "status": "pass"
     }
   ],
-  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 1022 exact fingerprints, 166/166 recipe/resolution cases across 75 material families and eight frozen originals.",
+  "coverage_note": "Incremental cases added after the separately preserved 452-map proof. Together 1034 exact fingerprints, 168/168 recipe/resolution cases across 76 material families and eight frozen originals.",
   "engine": {
     "binary_sha256": "5a11f61235e0f546c9343c3fc759f47b41b5b3aedd667ac3450350a8ec2c1062",
     "version": "matdesk 0.7.0"
@@ -5446,7 +5560,8 @@
     "woven-wicker",
     "tire-tread",
     "fossil-limestone",
-    "rammed-earth"
+    "rammed-earth",
+    "herringbone-brick-pavers"
   ],
   "record_new": false,
   "sizes": [
@@ -5455,10 +5570,10 @@
   ],
   "status": "pass",
   "summary": {
-    "cases": 92,
+    "cases": 94,
     "failed": 0,
-    "maps_compared": 570,
+    "maps_compared": 582,
     "new_baselines": 0,
-    "passed": 92
+    "passed": 94
   }
 }

@@ -1,0 +1,7 @@
+# Herringbone Brick Pavers — independently reviewed
+
+2027-01-02 Cairo. Real installed wirecut clay paving photographed at Villanova University, PA in [manufacturer brochure](https://neufert-cdn.archdaily.net/uploads/product_file/file/68762/Clay-Pavers.pdf), page 7, 4 × 8 inch mixed ironspot pavers. [Clay brick paver product dimensions and firing reference](https://www.pavingdirect.com/russet-pavers-bricks-200x100mm-450pieces). Original generic 90-degree herringbone, 1.2m repeat, 200×100mm nominal spacing including 4.2mm recessed sand joints, muted red/salmon and charcoal-mauve kiln variation, per-paver aligned wirecut pits and modest edge wear. No photograph sampled or manufacturer blend copied.
+
+Independent V1 7.7 (generic round pores and ragged joint), V2 7.8, V3 **8.1/10 PASS**. Actual sphere, ground, flat and close views assessed. V3 per-brick directional torn clay pores, darker clean recessed granular joints and restrained chips read as authentic relatively clean fired clay paving. Not the exact photographed installation.
+
+Six native 2048² maps; repeated 512 export deterministic, seed changes all variable maps and variation changes base color. Height (53918−13668)/65535 × 12mm = 7.370mm. 512 wrap normal MAE x/y 48.090/47.876 vs internal equivalent-phase joints x 47.236–48.849, y 48.229–48.697; 2048 x/y 16.552/15.940 vs internal x 14.865–16.226, y 16.243–16.997. Large global seam ratio is intended brick joints not discontinuity. Visually inspected 2×2 base/normal tile. No new confirmed engine defect.

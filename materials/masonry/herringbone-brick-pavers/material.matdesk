@@ -1,0 +1,48 @@
+# Original mixed fired clay pavers in a 90-degree herringbone bond, wirecut faces.
+matdesk 1
+graph HerringboneBrickPavers(
+ seed:int=721 "Brick firing and wear",
+ weathering:number 0..1=.29 "Surface weathering",
+ variation:number 0..1=.76 "Mixed kiln colours",
+ clay:color=srgb(158,92,82) "Red fired clay"
+)
+surface(width=1.20,height=1.20,depth=.012)
+p=@Herringbone(repeats=3,ratio=2,joint=.042)
+body=@PieceFace(edge=p.edge,id=p.id,px=p.px,py=p.py,seed=$seed+1,weathered=$weathering,bevel=.022,chips=.060,level=.10,tilt=.075,joint=.37,detail=44)
+id=random(p.id,1,$seed)
+kiln=random(p.id,2,$seed)
+ox=blend(u(),v(),p.turn)+random(p.id,3,$seed)
+oy=blend(v(),u(),p.turn)+random(p.id,4,$seed)
+grain=fractal($seed+3,420,octaves=4,roughness=.70)
+mid=fractal($seed+4,120,octaves=5,roughness=.68)
+broad=sample(fractal($seed+5,28,34,octaves=4,roughness=.58),ox,oy)
+# Short wirecut longitudinal drag across each individual paver face; aligned with the paver.
+drag=sample(fractal($seed+6,94,480,octaves=4,roughness=.67),ox,oy)
+fine=sample(fractal($seed+7,340,640,octaves=3,roughness=.66),ox,oy)
+poreD=sample(warp(voronoi($seed+8,105,380,output=near),fractal($seed+9,160,340,octaves=3)-.5,fractal($seed+10,160,380,octaves=3)-.5,.0011),ox,oy)
+kind=sample(voronoi($seed+8,105,380,output=shade),ox,oy)
+pore=(1-smoothstep(poreD+(grain-.5)*.24,.045,.44))*smoothstep(kind,.60,.97)
+torn=sample(fractal($seed+17,78,490,octaves=4,roughness=.67),ox,oy)
+scars=smoothstep((.55-torn)*(.55+mid*.45),.03,.20)*smoothstep(broad,.22,.68)
+iron=smoothstep(kind,.77,.98)*(1-smoothstep(poreD+(grain-.5)*.18,.13,.34))*smoothstep(broad,.27,.68)
+# Vitrified clay and iron-rich firing hues; subdued dark/mauve pavers intermixed with warm salmon.
+tone=clamp(.50+(id-.5)*$variation*.78+(broad-.5)*.12+(mid-.5)*.15+(grain-.5)*.13,0,1)
+brick=gradient_stops(tone,0,srgb(79,63,65),.22,srgb(117,88,89),.49,clay,.72,srgb(177,116,103),1,srgb(199,140,112))
+kilnPatch=smoothstep(broad,.45,.75)*smoothstep(kiln,.50,.93)
+brick2=blend(brick,srgb(91,73,77),kilnPatch*.27)
+scuff=smoothstep(mid*.65+grain*.35,.58,.79)*$weathering
+brick3=blend(blend(brick2,srgb(68,51,48),pore*.40+iron*.26+scars*.18),srgb(193,146,123),scuff*.34)
+# Recessed dark compact sand and granular joints.
+sand=fractal($seed+11,385,octaves=4,roughness=.72)
+sand2=voronoi($seed+12,580,output=shade)
+jointColor=gradient_stops(clamp(.50+(sand-.5)*.47+(sand2-.5)*.34,0,1),0,srgb(52,48,46),.5,srgb(82,74,68),1,srgb(117,104,90))
+face=blur(body.mask,.00065)
+relief=blur(blend(.25,body.height,body.mask),.00065)
+brickDetail=(broad-.5)*.032+(mid-.5)*.04+(drag-.5)*.063+(fine-.5)*.033-pore*.105-scars*.047
+jointDetail=(sand-.5)*.078+(sand2-.5)*.021
+out height=clamp(relief+blend(jointDetail,brickDetail,face),0,1)
+out base_color=blend(jointColor,brick3,face)
+out roughness=clamp(blend(.92+(sand-.5)*.08,.82+(fine-.5)*.11+(mid-.5)*.07+pore*.055,face),.65,.98)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.008,$surface.scale)
+out metallic=0

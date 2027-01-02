@@ -2597,5 +2597,38 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/masonry/rammed-earth"
+  },
+  {
+    "id": "herringbone-brick-pavers",
+    "name": "Herringbone Brick Pavers",
+    "category": "masonry",
+    "description": "Mixed ironspot-style red and charcoal-mauve fired clay pavers in original 90-degree herringbone bond, aligned wirecut pits, gently worn edges and dark granular sand joints. 1.2m repeat, nominal 200\u00d7100mm spacing, 4.2mm joints and 7.370mm actual relief.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      1.2,
+      1.2
+    ],
+    "depth_m": 0.012,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "brick",
+      "clay",
+      "paving",
+      "herringbone",
+      "wirecut",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/masonry/herringbone-brick-pavers"
   }
 ]
