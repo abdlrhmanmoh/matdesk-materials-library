@@ -3471,5 +3471,38 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/construction/gypsum-board"
+  },
+  {
+    "id": "wood-wool-board",
+    "name": "Wood Wool Board",
+    "category": "construction",
+    "description": "Unpainted mineral-cement bonded wood wool board with pressed angular beige shavings and small porous recesses. Nominal 1.5mm wood wool ribbon width; 250mm repeat and 2.671mm encoded relief. Original generic surface texture, no true interconnected pores, panel geometry, or acoustic performance claim.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.25,
+      0.25
+    ],
+    "depth_m": 0.0045,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "wood-wool",
+      "cement",
+      "acoustic-board",
+      "construction",
+      "ceiling",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/construction/wood-wool-board"
   }
 ]

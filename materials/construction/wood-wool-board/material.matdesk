@@ -1,0 +1,37 @@
+# Original unpainted wood wool cement acoustic board, 1.5mm nominal resin-free shavings.
+# 250mm repeat, wood-wool strands are mineral coated, not a straw mat or bare oriented wood chip.
+matdesk 1
+graph WoodWoolBoard(
+ seed:int=1817 "Shaving distribution",
+ compact:number 0..1=.62 "Pressed density",
+ shade:color=srgb(186,169,136) "Natural white cement and wood",
+ binder:number 0..1=.75 "Mineral coating"
+)
+surface(width=.25,height=.25,depth=.0045)
+cloud=fractal($seed+1,8,9,octaves=3,roughness=.54)
+grain=fractal($seed+2,340,380,octaves=3,roughness=.65)
+micro=fractal($seed+3,940,870,octaves=3,roughness=.68)
+density=clamp(.66+$compact*.34+(cloud-.5)*.23,0,1)
+ground=clamp(.0012+(cloud-.5)*.0008,0,1)
+lower=fibers(ground,2100,.21,.0072,$seed+4,density,spread=1,stand=0,stiff=.85,clump=0,curl=.055,kink=.12,vary=.58,taper=.03,depth=.011)
+broken=fibers(lower,1000,.075,.0048,$seed+5,density,spread=1,stand=0,stiff=.77,clump=0,curl=.07,kink=.17,vary=.64,taper=.09,depth=.009)
+upper=fibers(broken,1800,.24,.0075,$seed+6,density,spread=1,stand=0,stiff=.91,clump=0,curl=.05,kink=.14,vary=.55,taper=.02,depth=.009)
+mask=pile_map(upper,mask)
+tone=pile_map(upper,tone)
+along=pile_map(upper,x)
+across=pile_map(upper,y)
+layer=pile_map(upper,layer)
+raw=pile_map(upper,above,full=.025)
+# Cement coating softens edges of pressed shavings; visible fine timber scoring is aligned per piece.
+streak=sample(fractal($seed+7,6,24,octaves=3,roughness=.59),along,across+tone*.7)
+ribbon=clamp(.5+(tone-.5)*.46+(cloud-.5)*.085+(streak-.5)*.15*(1-$binder*.55)+(grain-.5)*.19+(micro-.5)*.10,0,1)
+shavings=gradient_stops(ribbon,0,srgb(145,126,94),.5,shade,1,srgb(220,205,177))
+coat=gradient_stops(clamp(.5+(grain-.5)*.22+(streak-.5)*.08,0,1),0,srgb(161,151,127),.5,srgb(190,180,153),1,srgb(216,207,181))
+surfaceColor=blend(shavings,coat,$binder*.26)
+recess=gradient_stops(clamp(.5+(grain-.5)*.55+(cloud-.5)*.20,0,1),0,srgb(92,76,53),.5,srgb(127,109,79),1,srgb(157,136,104))
+out base_color=blend(recess,surfaceColor,mask)
+out height=clamp(.12+raw*.57+smoothstep(abs(across-.5)*2,.16,.91)*.026*mask+((grain-.5)*.017+(micro-.5)*.009)*mask,0,1)
+out roughness=clamp(.85+(grain-.5)*.08+(micro-.5)*.05+(tone-.5)*.045,0,1)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.005,$surface.scale)
