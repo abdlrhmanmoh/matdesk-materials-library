@@ -1,0 +1,56 @@
+# Original glossy hand-finished sage/teal ceramic fluted wall tiles.
+# 300x100mm nominal rectangular tiles, 20 vertical rounded ribs per tile and 2mm grout.
+matdesk 1
+graph FlutedCeramicTiles(
+ seed: int=71 "Glaze and tile variation",
+ relief: number 0..1=.72 "Flute relief",
+ gloss: number 0..1=.66 "Glaze sheen",
+ variation: number 0..1=.72 "Glaze variation",
+ glaze: color=srgb(56,91,79) "Sage green glaze"
+)
+surface(width=.604,height=.612,depth=.0088)
+# Two 302mm columns and six 102mm courses, each with 2mm grout separation.
+X=u()*2
+Y=v()*6
+cx=floor(X)
+cy=floor(Y)
+px=(fract(X)-.5)*.302
+py=(fract(Y)-.5)*.102
+tile=random(cx,cy,$seed)
+tile2=random(cx,cy,$seed+1)
+wx=fractal($seed+2,42,27,octaves=4,roughness=.55)-.5
+dist=min(.150-abs(px),.050-abs(py))+wx*.00018
+face=smoothstep(dist,-.00027,.00030)
+rim=smoothstep(dist,0,.0015)
+# Rounded narrow molded ribs. Ends stop at each individual tile joint.
+localx=(px+.150)/.015
+r=abs(fract(localx)-.5)*2
+round=sqrt(max(0,1-r*r))
+profile=round*.70+(1-r*r)*.30
+# Retain a small soft edge at valley and reduce rib crest at tile end.
+crest=blur(profile,.00078)
+warp=fractal($seed+3,17,22,octaves=4,roughness=.55)
+glazeFlow=fractal($seed+4,12,15,octaves=5,roughness=.61)
+mottle=fractal($seed+5,69,70,octaves=5,roughness=.68)
+fine=fractal($seed+6,240,242,octaves=4,roughness=.64)
+miner=fractal($seed+7,145,128,octaves=4,roughness=.70)
+pool=clamp((1-crest)*.25+glazeFlow*.58+mottle*.17,0,1)
+tone=clamp(.51+(tile-.5)*$variation*.54+(glazeFlow-.5)*.30+(mottle-.5)*.44+(fine-.5)*.16-(pool-.5)*.27,0,1)
+pigment=gradient_stops(tone,0,srgb(24,40,36),.26,srgb(36,66,60),.51,glaze,.77,srgb(92,129,112),1,srgb(133,152,129))
+# Pigment/oxide mottling linked to firing, not cast lighting.
+burn=smoothstep(mottle*.54+miner*.36+glazeFlow*.10,.58,.79)*$variation
+react=fractal($seed+9,92,113,octaves=4,roughness=.65)
+char=smoothstep(react*.57+miner*.28+mottle*.15,.60,.79)*$variation
+oxide=blend(srgb(74,63,47),srgb(131,105,72),fine*.78)
+glass=blend(blend(pigment,oxide,burn*.64),srgb(28,38,33),char*.25)
+cement=blend(srgb(57,58,54),srgb(86,88,81),fine*.64)
+out base_color=blend(cement,glass,face)
+pinD=voronoi($seed+8,263,output=near)
+pinV=voronoi($seed+8,263,output=shade)
+pin=(1-smoothstep(pinD,.06,.18))*smoothstep(pinV,.94,.993)*face
+mold=.40+crest*.39*$relief+(warp-.5)*.020+(tile2-.5)*.022+(mottle-.5)*.012-pin*.035
+out height=clamp(blend(.20+(fine-.5)*.018,mold,rim),0,1)
+out roughness=clamp(blend(.86+(fine-.5)*.10,.42-$gloss*.32+(pool-.5)*.16+(mottle-.5)*.09+burn*.17+char*.07+pin*.18,face),.10,.94)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0034,$surface.scale)

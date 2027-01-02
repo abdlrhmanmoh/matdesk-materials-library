@@ -2392,5 +2392,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/paper/brown-sandpaper"
+  },
+  {
+    "id": "fluted-ceramic-tiles",
+    "name": "Fluted Ceramic Tiles",
+    "category": "ceramic",
+    "description": "Glazed teal/sage rectangular ceramic wall tiles, 300\u00d7100mm tile face, 2mm grout joints, 20 molded rounded vertical flutes per tile at 15mm pitch. Matte charcoal grout, gently varied reactive glaze with warm mineral flecks and subtle kiln variation. 604\u00d7612mm repeat, actual encoded height span 4.514mm including grout. Surface only, no tile body mesh.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.604,
+      0.612
+    ],
+    "depth_m": 0.0088,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "ceramic",
+      "tile",
+      "fluted",
+      "ribbed",
+      "glazed",
+      "wall",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/ceramic/fluted-ceramic-tiles"
   }
 ]
