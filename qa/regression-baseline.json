@@ -6585,6 +6585,141 @@
         }
       }
     },
+    "greaseproof-wax-paper": {
+      "graph_sha256": "e37d16f6a1d5436dbfd697ef28f8b59db5aa3d24f2ce07da79b7e3fa767c2d02",
+      "maps": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness",
+        "transmission"
+      ],
+      "path": "materials/paper/greaseproof-wax-paper/material.matdesk",
+      "recorded_engine": {
+        "binary_sha256": "ac20468585090965201b0c980a0d0bd82df003e214241b100d8ceac107da8c13",
+        "version": "matdesk 0.7.0"
+      },
+      "resolutions": {
+        "2048": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "cd3517473707d59c3d915b52a3e16213cadce80d9ffb2b4371958fb7acb51a08",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "fbce648151c52b757170bc778ae66afd6784e7bb9a916546cd9b763c2a6cffcc",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "420ce47f91e690d5857ff5beca9f1830b1ded7f4ac69f7a4d2f1e1223090c9c1",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "ca163821a86a74347b1a6315c530046d80fdfd17f70d28b0b2775c91bbec4ce8",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "61f1cb7390c0852e9173628deef8f529d620d6f3efbe6da66e3578715a42dbbe",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "transmission": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "94b649777c815653cbad215bc430dd727be0dfbe7fe0dac9e3edaa8e231ce7f3",
+            "png_color_type": 0,
+            "width": 2048
+          }
+        },
+        "512": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "3b874d3ba46c638fc3094f8e92fb744ca974893873f8885f54e23760f9b6311b",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "a548f86661a5b01de3a8a639c62f13e3cd3d1bb2fd95631d7e7322e283a5d4b4",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "f14f0ac504e2124f067d376c471e5abd1f7e4e4bfbb32b21cd7dd8e537aa32b5",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "8a89447f79a93f57d72afdc033d1455de9e89652eef78fce662a27fdf60355de",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "a485de3eb03df1e528bfc70392ca456d2d6ade0026545bd6dd4e6e95b659019e",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "transmission": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "a61ef5af85e4573977226f44230ab469993ccf532482dc1cc6e1f87317091e88",
+            "png_color_type": 0,
+            "width": 512
+          }
+        }
+      }
+    },
     "green-handmade-zellige": {
       "graph_sha256": "f915c85029a54c21a72d9e48209ef900c18cfb1b6c19e85c91c8be335def9a3e",
       "maps": [

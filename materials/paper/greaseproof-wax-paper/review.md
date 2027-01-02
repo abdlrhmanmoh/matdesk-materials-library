@@ -1,0 +1,7 @@
+# Greaseproof Wax Paper — independently reviewed
+
+2027-01-02 Cairo. Actual [hand behind a physical waxed wrapping sheet](https://www.globalsources.com/product/gift-wrapping-paper-food-wrapping-paper-paper_1196146605f.htm), [overlapping fanned white sheets](https://letsparty.com.au/products/10x-wax-paper-a4-size-21x30cm-non-stick-wrapping-food-grade-moisture-proof-paper), [Aubry paraffin-coated wax paper](https://www.aubry.be/en/food-use/wax-paper/) and [wax-coated tissue manufacturer](https://charlottepackaging.com/our-products/paper-reels/) inspected before authoring. Original graph, no source pixels.
+
+V1 overpronounced film cloudiness, V2 nearly uniform smooth wax satin and faint pressed pulp. **8.1/10 PASS** independent native sphere/ground/detail and controlled optical proof: softly diffused near forms, obscured farther checker, milky non-clear sheet, distinct from transparent plastic. Curved front-lit proof looks more opaque owing to lighting; optical proof is the better transmission comparison. No paper shape or measured optical specification.
+
+45mm repeat, 3.691µm actual encoded relief, nominal 50µm illustrative optical sheet only. Seven maps incl effective transmission mean .721 (not measured transmittance), roughness mean .373. 512 deterministic, max seam1.110, all 2K wrap means below p99 or constant zero. No confirmed engine defect; visual material not food-grade/heat certification.

@@ -4732,5 +4732,44 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/stone/polished-malachite"
+  },
+  {
+    "id": "greaseproof-wax-paper",
+    "name": "Greaseproof Wax Paper",
+    "category": "paper",
+    "description": "Original off-white paraffin-coated bleached pulp paper for food or protective wrapping. Smooth satin wax, faint compressed pulp formation, milky partial light transmission without wrinkles, creases or printed marks.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.045,
+      0.045
+    ],
+    "depth_m": 1.8e-05,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "scale_proof": "sheet-proof.webp",
+    "optical_proof": "optical-proof.webp",
+    "tags": [
+      "paper",
+      "wax-paper",
+      "paraffin",
+      "packaging",
+      "translucent",
+      "satin",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "additional_maps": [
+      "transmission"
+    ],
+    "path": "materials/paper/greaseproof-wax-paper"
   }
 ]
