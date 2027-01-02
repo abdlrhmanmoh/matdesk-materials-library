@@ -3817,5 +3817,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/fabric/diamond-quilted-fabric"
+  },
+  {
+    "id": "hammered-copper",
+    "name": "Hammered Copper",
+    "category": "metal",
+    "description": "Original shallow hand-peened polished/satin natural copper with overlapping broad irregular hammer facets and rounded shoulders; nominal 12.7mm pitch and 203.2mm square repeat, 0.803mm encoded relief. Editable strike depth and satin finish; pure conductive surface, not aged patina or metallic paint.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.2032,
+      0.2032
+    ],
+    "depth_m": 0.0015,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "copper",
+      "hammered",
+      "peened",
+      "metal",
+      "satin",
+      "decorative",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/metal/hammered-copper"
   }
 ]
