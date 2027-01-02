@@ -3676,5 +3676,39 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/plastic/matte-molded-plastic"
+  },
+  {
+    "id": "mottled-bakelite",
+    "name": "Mottled Bakelite",
+    "category": "plastic",
+    "description": "Original dark reddish-brown vintage molded phenolic resin (Bakelite-type) with subtle mottled filler pigment zones and lightly handled polished opaque face. 115mm repeat and 14.740\u00b5m encoded surface relief; adjustable aging and mottling, not an artifact replica.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.115,
+      0.115
+    ],
+    "depth_m": 6e-05,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "bakelite",
+      "phenolic",
+      "plastic",
+      "vintage",
+      "mottled",
+      "polished",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/plastic/mottled-bakelite"
   }
 ]
