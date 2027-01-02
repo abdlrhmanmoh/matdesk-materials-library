@@ -1,0 +1,34 @@
+{
+  "id": "tatami-rush",
+  "name": "Tatami Rush",
+  "category": "fabric",
+  "description": "Natural Japanese igusa rush-grass floor mat face, tightly compressed weft-facing horizontal reeds bound by subtle vertical hemp warp groups. 112mm square repeat, nominal 0.35mm reed pitch with 4mm warp-group pitch, 0.379mm encoded relief. Green-to-golden age adjustment; no mat borders or geometry.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.112,
+    0.112
+  ],
+  "depth_m": 0.0012,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "tatami",
+    "igusa",
+    "rush",
+    "woven",
+    "japanese",
+    "mat",
+    "floor",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}

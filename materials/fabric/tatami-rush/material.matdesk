@@ -1,0 +1,51 @@
+# Original aged natural igusa rush-grass tatami-omote, woven weft-faced over hidden hemp warp.
+# No borders, mat seams or geometry. 112mm repeat, 320 rush courses (0.35mm pitch), 28 warp groups (4mm pitch).
+matdesk 1
+graph TatamiRush(
+ seed:int=2028 "Natural reed variation",
+ age:number 0..1=.70 "Green rush to golden straw",
+ worn:number 0..1=.26 "Rush compression",
+ rush:color=srgb(170,164,113) "Greenish golden reed"
+)
+surface(width=.112,height=.112,depth=.0012)
+cloud=fractal($seed+1,7,8,octaves=4,roughness=.58)
+rowWarp=fractal($seed+2,11,61,octaves=3,roughness=.60)-.5
+warpBend=fractal($seed+3,6,7,octaves=3,roughness=.59)-.5
+y=v()*320+rowWarp*.16
+row=modulo(floor(y),320)
+fy0=fract(y)-.5
+rid=random(row,1,$seed)
+kind=random(row,2,$seed)
+# Individual stalk centerline curvature and tiny diameter variation, not broad warp.
+bendPer=sample(fractal($seed+21,9,119,octaves=3,roughness=.61),u(),(row+.5)/320)
+fy=fy0+(bendPer-.5)*.14+(kind-.5)*.028
+# Individual flattened rush stem, slight natural diameter variation along its length.
+stemTone=sample(fractal($seed+4,23,5,octaves=3,roughness=.62),u(),rid)
+diam=.516+(stemTone-.5)*.082+(kind-.5)*.065+(bendPer-.5)*.028
+crown=sqrt(clamp(1-fy*fy/(diam*diam),0,1))
+mask=smoothstep(crown,0,.17)
+x=u()*28+warpBend*.13
+col=modulo(floor(x),28)
+fx=fract(x)-.5
+# Warp pairs bind alternating rushes. Narrow soft crimp line and weft-facing shallow troughs.
+crossing=1-smoothstep(abs(fx),.06,.32)
+alternate=modulo(row+col,2)
+undulation=-.062*crossing+blend(-.022,.023,alternate)*crossing
+crimp=(.42+crown*(.18-$worn*.05)+undulation)*mask
+thread=(1-smoothstep(abs(fx),.035,.10))*(1-alternate)*.12
+filament=fractal($seed+5,17,832,octaves=4,roughness=.65)
+micro=fractal($seed+6,303,993,octaves=3,roughness=.67)
+longitudinal=sample(fractal($seed+7,12,109,octaves=3,roughness=.60),u()+rid*.48,fract(fy+rid))
+h=blend(.395,crimp,mask)+thread*.11+(filament-.5)*.016+(micro-.5)*.009
+tone=clamp(.5+(rid-.5)*.31+(kind-.5)*.075+(stemTone-.5)*.17+(longitudinal-.5)*.16+(filament-.5)*.09+(cloud-.5)*.075,0,1)
+fresh=gradient_stops(tone,0,srgb(109,114,66),.5,rush,1,srgb(196,194,141))
+dry=gradient_stops(tone,0,srgb(139,119,80),.5,srgb(196,178,136),1,srgb(221,205,166))
+reeds=blend(fresh,dry,$age)
+reedColor=blend(reeds,srgb(139,124,87),crossing*(.07+.045*(1-alternate)))
+base=gradient_stops(clamp(.5+(filament-.5)*.25+(rid-.5)*.25,0,1),0,srgb(130,118,84),.5,srgb(150,135,95),1,srgb(182,165,121))
+out base_color=blend(blend(base,reedColor,mask),srgb(155,143,106),thread*.15)
+out height=clamp(h,0,1)
+out roughness=clamp(.68+$worn*.06+(rid-.5)*.09+(filament-.5)*.07+(micro-.5)*.04,.52,.87)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.0008,$surface.scale)
