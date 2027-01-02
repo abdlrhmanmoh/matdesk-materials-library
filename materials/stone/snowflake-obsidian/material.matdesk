@@ -1,0 +1,212 @@
+# Original polished snowflake obsidian: devitrified cristobalite radial aggregates in volcanic glass.
+matdesk 1
+graph SnowflakeObsidian(
+ seed:int=841 "Crystallite populations",
+ density:number .3..1=0.80 "Spherulite population",
+ crystal_contrast:number 0..1=.86 "Light cristobalite versus volcanic glass",
+ polish:number 0..1=.87 "Polished stone finish"
+)
+surface(width=.10,height=.10,depth=.00025)
+# Local spherulite stamp archetypes: sections at different depths and slight asymmetry.
+x=u()-.5
+y=v()-.5
+
+jx1=fractal($seed+28,8,7,octaves=3,roughness=.62)-.5
+jy1=fractal($seed+29,7,8,octaves=3,roughness=.62)-.5
+dx1=(x-0.020)*1.000+jx1*.036
+dy1=(y--0.010)*1.090+jy1*.036
+r1=sqrt(dx1*dx1+dy1*dy1)
+ax1=abs(dx1)
+ay1=abs(dy1)
+t1=min(ax1,ay1)/max(max(ax1,ay1),.0002)
+a0_1=t1*(.125+.043*(1-t1))
+a1_1=blend(a0_1,.25-a0_1,smoothstep(ay1-ax1,0,0))
+a2_1=blend(.5-a1_1,a1_1,smoothstep(dx1,0,0))
+ang1=blend(1-a2_1,a2_1,smoothstep(dy1,0,0))
+# Slow radial lobe growth and many narrower independent needle/fiber terminations.
+lobe1=sample(fractal($seed+30,9,3,octaves=3,roughness=.56),ang1,.37,resample=bilinear)
+radial1=sample(fractal($seed+31,65,5,octaves=3,roughness=.63),ang1,r1*.59+.17,resample=bilinear)
+needle1=sample(fractal($seed+32,150,12,octaves=3,roughness=.62),ang1,r1*.85+.11,resample=bilinear)
+lim1=0.330+(lobe1-.5)*0.100+(radial1-.5)*.078+(needle1-.5)*.026
+body1=1-smoothstep(r1/max(lim1,.15),.92,1.015)
+darkRay1=smoothstep(needle1*.56+radial1*.44,.36,.68)
+gap1=smoothstep(radial1*.65+needle1*.35,.23,.43)
+outer1=smoothstep(r1/max(lim1,.15),.45,.88)
+m1a=clamp(body1*(.91+.09*darkRay1)*(1-(1-gap1)*(.30+.50*outer1)),0,1)
+m1=m1a
+grain1=fractal($seed+33,58,61,octaves=4,roughness=.66)
+# Intergrowth/small black glass trapped in the mineral aggregate, with radiating fibrous color.
+tone1=clamp(.50+(grain1-.5)*.61+(radial1-.5)*.25+(needle1-.5)*.14+(.25-r1)*.10,0,1)
+
+jx2=fractal($seed+36,8,7,octaves=3,roughness=.62)-.5
+jy2=fractal($seed+37,7,8,octaves=3,roughness=.62)-.5
+dx2=(x--0.015)*0.910+jx2*.075
+dy2=(y-0.035)*1.200+jy2*.075
+r2=sqrt(dx2*dx2+dy2*dy2)
+ax2=abs(dx2)
+ay2=abs(dy2)
+t2=min(ax2,ay2)/max(max(ax2,ay2),.0002)
+a0_2=t2*(.125+.043*(1-t2))
+a1_2=blend(a0_2,.25-a0_2,smoothstep(ay2-ax2,0,0))
+a2_2=blend(.5-a1_2,a1_2,smoothstep(dx2,0,0))
+ang2=blend(1-a2_2,a2_2,smoothstep(dy2,0,0))
+# Slow radial lobe growth and many narrower independent needle/fiber terminations.
+lobe2=sample(fractal($seed+38,9,3,octaves=3,roughness=.56),ang2,.37,resample=bilinear)
+radial2=sample(fractal($seed+39,65,5,octaves=3,roughness=.63),ang2,r2*.59+.17,resample=bilinear)
+needle2=sample(fractal($seed+40,150,12,octaves=3,roughness=.62),ang2,r2*.85+.11,resample=bilinear)
+lim2=0.300+(lobe2-.5)*0.095+(radial2-.5)*.078+(needle2-.5)*.026
+body2=1-smoothstep(r2/max(lim2,.15),.92,1.015)
+darkRay2=smoothstep(needle2*.56+radial2*.44,.36,.68)
+gap2=smoothstep(radial2*.58+needle2*.42,.16,.39)
+m2a=clamp(body2*(.91+.09*darkRay2)*(.60+.40*gap2),0,1)
+m2=m2a
+grain2=fractal($seed+41,58,61,octaves=4,roughness=.66)
+# Intergrowth/small black glass trapped in the mineral aggregate, with radiating fibrous color.
+tone2=clamp(.50+(grain2-.5)*.55+(radial2-.5)*.24+(needle2-.5)*.18+(.25-r2)*.10,0,1)
+
+jx3=fractal($seed+44,8,7,octaves=3,roughness=.62)-.5
+jy3=fractal($seed+45,7,8,octaves=3,roughness=.62)-.5
+dx3=(x-0.025)*1.160+jx3*.036
+dy3=(y-0.015)*0.950+jy3*.036
+r3=sqrt(dx3*dx3+dy3*dy3)
+ax3=abs(dx3)
+ay3=abs(dy3)
+t3=min(ax3,ay3)/max(max(ax3,ay3),.0002)
+a0_3=t3*(.125+.043*(1-t3))
+a1_3=blend(a0_3,.25-a0_3,smoothstep(ay3-ax3,0,0))
+a2_3=blend(.5-a1_3,a1_3,smoothstep(dx3,0,0))
+ang3=blend(1-a2_3,a2_3,smoothstep(dy3,0,0))
+# Slow radial lobe growth and many narrower independent needle/fiber terminations.
+lobe3=sample(fractal($seed+46,9,3,octaves=3,roughness=.56),ang3,.37,resample=bilinear)
+radial3=sample(fractal($seed+47,65,5,octaves=3,roughness=.63),ang3,r3*.59+.17,resample=bilinear)
+needle3=sample(fractal($seed+48,150,12,octaves=3,roughness=.62),ang3,r3*.85+.11,resample=bilinear)
+lim3=0.320+(lobe3-.5)*0.090+(radial3-.5)*.078+(needle3-.5)*.026
+body3=1-smoothstep(r3/max(lim3,.15),.92,1.015)
+darkRay3=smoothstep(needle3*.56+radial3*.44,.36,.68)
+gap3=smoothstep(radial3*.65+needle3*.35,.23,.43)
+outer3=smoothstep(r3/max(lim3,.15),.45,.88)
+m3a=clamp(body3*(.91+.09*darkRay3)*(1-(1-gap3)*(.30+.50*outer3)),0,1)
+m3=m3a
+grain3=fractal($seed+49,58,61,octaves=4,roughness=.66)
+# Intergrowth/small black glass trapped in the mineral aggregate, with radiating fibrous color.
+tone3=clamp(.50+(grain3-.5)*.61+(radial3-.5)*.25+(needle3-.5)*.14+(.25-r3)*.10,0,1)
+
+jx4=fractal($seed+52,8,7,octaves=3,roughness=.62)-.5
+jy4=fractal($seed+53,7,8,octaves=3,roughness=.62)-.5
+dx4=(x-0.000)*0.930+jx4*.075
+dy4=(y--0.045)*1.010+jy4*.075
+r4=sqrt(dx4*dx4+dy4*dy4)
+ax4=abs(dx4)
+ay4=abs(dy4)
+t4=min(ax4,ay4)/max(max(ax4,ay4),.0002)
+a0_4=t4*(.125+.043*(1-t4))
+a1_4=blend(a0_4,.25-a0_4,smoothstep(ay4-ax4,0,0))
+a2_4=blend(.5-a1_4,a1_4,smoothstep(dx4,0,0))
+ang4=blend(1-a2_4,a2_4,smoothstep(dy4,0,0))
+# Slow radial lobe growth and many narrower independent needle/fiber terminations.
+lobe4=sample(fractal($seed+54,9,3,octaves=3,roughness=.56),ang4,.37,resample=bilinear)
+radial4=sample(fractal($seed+55,65,5,octaves=3,roughness=.63),ang4,r4*.59+.17,resample=bilinear)
+needle4=sample(fractal($seed+56,150,12,octaves=3,roughness=.62),ang4,r4*.85+.11,resample=bilinear)
+lim4=0.340+(lobe4-.5)*0.110+(radial4-.5)*.078+(needle4-.5)*.026
+body4=1-smoothstep(r4/max(lim4,.15),.92,1.015)
+darkRay4=smoothstep(needle4*.56+radial4*.44,.36,.68)
+gap4=smoothstep(radial4*.58+needle4*.42,.16,.39)
+m4a=clamp(body4*(.91+.09*darkRay4)*(.60+.40*gap4),0,1)
+sub4=sample(m2a,(u()-.5)*1.7+.5-.27,(v()-.5)*1.7+.5+.03,resample=bilinear)*(1-smoothstep(abs(x-.17),.22,.28))*(1-smoothstep(abs(y+.02),.22,.27))
+m4=max(m4a*.93,sub4*.92)
+grain4=fractal($seed+57,58,61,octaves=4,roughness=.66)
+# Intergrowth/small black glass trapped in the mineral aggregate, with radiating fibrous color.
+tone4=clamp(.50+(grain4-.5)*.55+(radial4-.5)*.24+(needle4-.5)*.18+(.25-r4)*.10,0,1)
+
+jx5=fractal($seed+60,8,7,octaves=3,roughness=.62)-.5
+jy5=fractal($seed+61,7,8,octaves=3,roughness=.62)-.5
+dx5=(x-0.028)*1.120+jx5*.036
+dy5=(y-0.018)*1.050+jy5*.036
+r5=sqrt(dx5*dx5+dy5*dy5)
+ax5=abs(dx5)
+ay5=abs(dy5)
+t5=min(ax5,ay5)/max(max(ax5,ay5),.0002)
+a0_5=t5*(.125+.043*(1-t5))
+a1_5=blend(a0_5,.25-a0_5,smoothstep(ay5-ax5,0,0))
+a2_5=blend(.5-a1_5,a1_5,smoothstep(dx5,0,0))
+ang5=blend(1-a2_5,a2_5,smoothstep(dy5,0,0))
+# Slow radial lobe growth and many narrower independent needle/fiber terminations.
+lobe5=sample(fractal($seed+62,9,3,octaves=3,roughness=.56),ang5,.37,resample=bilinear)
+radial5=sample(fractal($seed+63,65,5,octaves=3,roughness=.63),ang5,r5*.59+.17,resample=bilinear)
+needle5=sample(fractal($seed+64,150,12,octaves=3,roughness=.62),ang5,r5*.85+.11,resample=bilinear)
+lim5=0.330+(lobe5-.5)*0.120+(radial5-.5)*.078+(needle5-.5)*.026
+body5=1-smoothstep(r5/max(lim5,.15),.92,1.015)
+darkRay5=smoothstep(needle5*.56+radial5*.44,.36,.68)
+gap5=smoothstep(radial5*.65+needle5*.35,.23,.43)
+outer5=smoothstep(r5/max(lim5,.15),.45,.88)
+m5a=clamp(body5*(.91+.09*darkRay5)*(1-(1-gap5)*(.30+.50*outer5)),0,1)
+m5=m5a
+grain5=fractal($seed+65,58,61,octaves=4,roughness=.66)
+# Intergrowth/small black glass trapped in the mineral aggregate, with radiating fibrous color.
+tone5=clamp(.50+(grain5-.5)*.61+(radial5-.5)*.25+(needle5-.5)*.14+(.25-r5)*.10,0,1)
+
+jx6=fractal($seed+68,8,7,octaves=3,roughness=.62)-.5
+jy6=fractal($seed+69,7,8,octaves=3,roughness=.62)-.5
+dx6=(x--0.018)*0.990+jx6*.075
+dy6=(y-0.012)*0.860+jy6*.075
+r6=sqrt(dx6*dx6+dy6*dy6)
+ax6=abs(dx6)
+ay6=abs(dy6)
+t6=min(ax6,ay6)/max(max(ax6,ay6),.0002)
+a0_6=t6*(.125+.043*(1-t6))
+a1_6=blend(a0_6,.25-a0_6,smoothstep(ay6-ax6,0,0))
+a2_6=blend(.5-a1_6,a1_6,smoothstep(dx6,0,0))
+ang6=blend(1-a2_6,a2_6,smoothstep(dy6,0,0))
+# Slow radial lobe growth and many narrower independent needle/fiber terminations.
+lobe6=sample(fractal($seed+70,9,3,octaves=3,roughness=.56),ang6,.37,resample=bilinear)
+radial6=sample(fractal($seed+71,65,5,octaves=3,roughness=.63),ang6,r6*.59+.17,resample=bilinear)
+needle6=sample(fractal($seed+72,150,12,octaves=3,roughness=.62),ang6,r6*.85+.11,resample=bilinear)
+lim6=0.300+(lobe6-.5)*0.120+(radial6-.5)*.078+(needle6-.5)*.026
+body6=1-smoothstep(r6/max(lim6,.15),.92,1.015)
+darkRay6=smoothstep(needle6*.56+radial6*.44,.36,.68)
+gap6=smoothstep(radial6*.58+needle6*.42,.16,.39)
+m6a=clamp(body6*(.91+.09*darkRay6)*(.60+.40*gap6),0,1)
+sub6=sample(m3a,(u()-.5)*1.95+.5+.31,(v()-.5)*1.95+.5-.09,resample=bilinear)*(1-smoothstep(abs(x+.17),.22,.28))*(1-smoothstep(abs(y-.04),.21,.26))
+m6=max(m6a*.95,sub6*.86)
+grain6=fractal($seed+73,58,61,octaves=4,roughness=.66)
+# Intergrowth/small black glass trapped in the mineral aggregate, with radiating fibrous color.
+tone6=clamp(.50+(grain6-.5)*.55+(radial6-.5)*.24+(needle6-.5)*.18+(.25-r6)*.10,0,1)
+# Population zones and size hierarchy. Clusters are irregular and sometimes impinge.
+cloud=fractal($seed+81,3,4,octaves=4,roughness=.58)
+band=fractal($seed+82,11,5,octaves=3,roughness=.56)
+zone=cloud*.70+band*.30
+cluster=smoothstep(zone,.27,.75)
+pop=clamp(.13+cluster*.92,0,1)*$density
+largeL0=packed_layout($seed+83,360,.034,.142,360,gap=-.32,density=pop,small=.64,tight=.36)
+largeL=stamp_keep(largeL0,zone,above=.37,test=center,random=(1-$density)*.80,seed=$seed+90)
+# Large sections carry pale radial rims. Small distal sections are often gray and less resolved.
+largeM=splatter(largeL,0,1,m1,1,m2,1,m3,1,m4,1,m5,1,m6,resample=area,blend=max)
+largeT=splatter(largeL,0,tone1,m1,tone2,m2,tone3,m3,tone4,m4,tone5,m5,tone6,m6,resample=area,blend=max,vary=.12)
+largeI=stamp_regions(largeL,m1,m2,m3,m4,m5,m6,resample=area)
+largeR=region_random(largeI,$seed+85)
+smallL=scatter_layout($seed+84,235,.013,.043,360,density=pop*.86*(1-largeM))
+smallM0=splatter(smallL,0,1,m1,1,m2,1,m3,1,m4,1,m5,1,m6,resample=area,blend=max)
+smallM=smallM0*(1-largeM)
+smallT=splatter(smallL,0,tone1,m1,tone2,m2,tone3,m3,tone4,m4,tone5,m5,tone6,m6,resample=area,blend=max,vary=.12)
+smallI=stamp_regions(smallL,m1,m2,m3,m4,m5,m6,resample=area)
+smallR=region_random(smallI,$seed+86)
+# The surrounding volcanic glass is naturally dark brown-black, not painted material.
+glassFine=fractal($seed+87,155,188,octaves=3,roughness=.60)
+glassMicro=fractal($seed+88,530,610,octaves=3,roughness=.62)
+glassFlow=fractal($seed+89,5,39,octaves=3,roughness=.54)
+glassTone=clamp(.50+(cloud-.5)*.16+(glassFlow-.5)*.13+(glassFine-.5)*.11,0,1)
+glass=gradient_stops(glassTone,0,srgb(11,12,14),.25,srgb(16,17,19),.5,srgb(22,23,26),.75,srgb(29,29,31),1,srgb(40,38,39))
+# Original natural cristobalite, pale gray/cream rather than pure white painted decals.
+lTone=clamp(.49+(largeT-.36)*.64+(largeR-.5)*.46+(glassFine-.5)*.11,0,1)
+sTone=clamp(.46+(smallT-.36)*.56+(smallR-.5)*.33+(glassFine-.5)*.15,0,1)
+lCol=gradient_stops(lTone,0,srgb(84,87,91),.23,srgb(120,123,126),.50,srgb(146,151,158),.78,srgb(187,191,196),1,srgb(223,222,218))
+sCol=gradient_stops(sTone,0,srgb(70,73,78),.25,srgb(106,110,115),.50,srgb(137,141,145),.75,srgb(182,184,183),1,srgb(209,208,202))
+mat=blend(blend(glass,sCol,smallM*$crystal_contrast),lCol,largeM*$crystal_contrast)
+cryst=max(largeM,smallM)
+out base_color=blend(mat,srgb(119,120,122),smoothstep(glassMicro,.67,.88)*cryst*.10)
+# Polished glass and devitrified inclusions are near flush; there is no snow piled on top.
+out height=clamp(.53+(glassFine-.5)*.019+(glassMicro-.5)*.012-cryst*.017,0,1)
+out roughness=clamp(.49-$polish*.36+(glassFine-.5)*.022+(glassMicro-.5)*.013+cryst*.055,.12,.54)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=1

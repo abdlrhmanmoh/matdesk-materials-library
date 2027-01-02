@@ -5097,5 +5097,35 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/plastic/vinyl-upholstery"
+  },
+  {
+    "id": "snowflake-obsidian",
+    "name": "Snowflake Obsidian",
+    "category": "stone",
+    "description": "Original polished black volcanic glass with clustered pale radial cristobalite spherulites, irregular crystal lobes and slight differential roughness. 100mm repeat, 11.62\u00b5m actual relief, no fractured specimen or real crystal volume.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.1,
+      0.1
+    ],
+    "depth_m": 0.00025,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "snowflake",
+      "obsidian",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/stone/snowflake-obsidian"
   }
 ]
