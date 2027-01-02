@@ -1,0 +1,51 @@
+# Original architectural copper standing-seam roof. Real copper with gradual surface oxidation.
+# Three 530mm continuous pans; nominal 25mm height double-lock seams represented as a heightfield.
+matdesk 1
+graph CopperStandingSeamRoof(
+ seed:int=1401 "Copper weathering field",
+ age:number 0..1=.86 "Copper weathering (0 new copper, 1 mature green patina)",
+ waviness:number 0..1=.35 "Subtle sheet settlement",
+ runoff:number 0..1=.60 "Rain-weathering streaks"
+)
+surface(width=1.59,height=1.50,depth=.030)
+# Standing seams are narrow continuous double-welt ribs, not corrugation or thick battens.
+jitter=fractal($seed+1,8,34,octaves=4,roughness=.59)-.5
+phase=fract(u()+.085+jitter*.00035)*3
+pan=floor(phase)
+local=fract(phase)-.5
+sx=fract(phase+.5)-.5
+distance=abs(sx)*.53
+stem=1-smoothstep(distance,.0018,.0046)
+cap=1-smoothstep(abs(sx*.53-.0010),.0014,.0041)
+fold=max(stem*.73, (stem*.73+cap*.11)*smoothstep(stem,.12,.44))
+panTone=random(pan,12,$seed)
+panelBow=(1-smoothstep(abs(local),.02,.48))
+# Minute oil canning and soft forming marks, especially beside rolled seams.
+oil=fractal($seed+2,9,17,octaves=4,roughness=.46)
+settle=fractal($seed+3,3,11,octaves=4,roughness=.50)
+side=1-smoothstep(distance,.006,.023)
+crease=fractal($seed+4,18,64,octaves=4,roughness=.56)
+panelH=.095+($waviness*(oil-.5)*.10+($waviness*(settle-.5)*.07)*panelBow)+side*(crease-.5)*.017
+# Rough adherent oxide and carbonate/sulphate patina have microscopic texture, no invented corrosion cavities.
+macro=fractal($seed+5,6,8,octaves=4,roughness=.57)
+cloud=fractal($seed+6,26,32,octaves=5,roughness=.64)
+fine=fractal($seed+7,154,166,octaves=4,roughness=.68)
+micro=fractal($seed+8,680,720,octaves=4,roughness=.68)
+# Rain flows along the seams; channels of different weathering intensity without baked light.
+rain=fractal($seed+9,87,6,octaves=5,roughness=.59)
+runoffMask=(rain-.5)*.14*$runoff+(1-smoothstep(distance,.009,.055))*(rain-.5)*.030*$runoff
+activity=clamp($age+(macro-.5)*.11+(cloud-.5)*.13+(panTone-.5)*.085+runoffMask,0,1)
+oxidation=smoothstep(activity,.055,.34)
+patina=smoothstep(activity,.45,.84)
+# Clean copper metallic; oxide and green copper salts dielectric.
+fresh=gradient_stops(clamp(.5+(micro-.5)*.10+(crease-.5)*.08,0,1),0,srgb(214,152,105),.5,srgb(250,199,169),1,srgb(255,222,197))
+oxideTone=clamp(.50+(cloud-.5)*.28+(fine-.5)*.22+(rain-.5)*.20*$runoff,0,1)
+oxide=gradient_stops(oxideTone,0,srgb(55,43,36),.5,srgb(100,73,53),1,srgb(144,107,78))
+patinaTone=clamp(.50+(macro-.5)*.10+(cloud-.5)*.085+(fine-.5)*.11+(micro-.5)*.10+(panTone-.5)*.22+(rain-.5)*.22*$runoff,0,1)
+verdigris=gradient_stops(blend(patinaTone,.50+(panTone-.5)*.12+(rain-.5)*.035,stem*.92),0,srgb(63,101,83),.33,srgb(96,140,112),.68,srgb(139,175,145),1,srgb(173,197,165))
+out base_color=blend(blend(fresh,oxide,oxidation),verdigris,blend(patina,smoothstep($age,.45,.84),stem*.88))
+out height=clamp(panelH+fold+(fine-.5)*.003*patina+(micro-.5)*.001,0,1)
+out roughness=clamp(blend(blend(.30+(crease-.5)*.06-cap*.055,.65+(fine-.5)*.12,oxidation),.81+(fine-.5)*.13+(micro-.5)*.05,patina),.22,.97)
+out metallic=clamp((1-oxidation)*(1-patina),0,1)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.027,$surface.scale)

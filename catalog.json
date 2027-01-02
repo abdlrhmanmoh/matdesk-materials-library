@@ -3162,5 +3162,40 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/wood/raw-mdf"
+  },
+  {
+    "id": "copper-standing-seam-roof",
+    "name": "Copper Standing Seam Roof",
+    "category": "roofing",
+    "description": "Naturally weathered green copper roofing with narrow raised double-welt standing seams, subtle directional rain staining and sheet waviness. Three 530mm pan widths on 1.59x1.50m repeat, 26.444mm encoded relief. Adjustable age from fresh metallic copper to mature dielectric patina; heightfield appearance, not structural detail.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      1.59,
+      1.5
+    ],
+    "depth_m": 0.03,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "fresh_preview": "fresh-sphere.webp",
+    "fresh_regression": "fresh-regression.json",
+    "tags": [
+      "copper",
+      "roof",
+      "standing-seam",
+      "patina",
+      "metal",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/roofing/copper-standing-seam-roof"
   }
 ]
