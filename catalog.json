@@ -4366,5 +4366,41 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/metal/sintered-bronze"
+  },
+  {
+    "id": "weathered-lead-sheet",
+    "name": "Weathered Lead Sheet",
+    "category": "metal",
+    "description": "Original weathered blue-gray roofing lead with dull protective patina, faint pale rain runoff, irregular dark droplet marks and subtle soft-metal dressing. No seams, folds, cracks, lichen or heavy corrosion. 360mm square neutral surface repeat.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.36,
+      0.36
+    ],
+    "depth_m": 0.00034,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "lead",
+      "roofing",
+      "flashing",
+      "weathered",
+      "patina",
+      "blue-gray",
+      "metal",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "grazing_detail_preview": "grazing-detail.webp",
+    "path": "materials/metal/weathered-lead-sheet"
   }
 ]
