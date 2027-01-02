@@ -1,0 +1,33 @@
+{
+  "id": "natural-graphite",
+  "name": "Natural Graphite",
+  "category": "stone",
+  "description": "Original massive high-grade lamellar vein graphite mineral, dark carbon matrix with irregular broad tilted cleavage plates, smaller overlapping flake edges and localized greasy submetallic luster. 120mm repeat, 2.3915mm actual relief. Scalar effective optical PBR, not chemical metallic composition or actual separate graphene sheets.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.12,
+    0.12
+  ],
+  "depth_m": 0.0058,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "graphite",
+    "carbon",
+    "mineral",
+    "stone",
+    "lamellar",
+    "cleavage",
+    "pbr",
+    "tileable"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}
