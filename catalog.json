@@ -5253,5 +5253,35 @@
     "scale_proof": "board-proof.webp",
     "clean_preview": "clean-flat.webp",
     "path": "materials/stone/slate-chalkboard"
+  },
+  {
+    "id": "polished-rhodonite",
+    "name": "Polished Rhodonite",
+    "category": "stone",
+    "description": "Original polished rose-pink massive manganese silicate with irregular branching black manganese oxide mineralization and granular pink domains. 140mm repeat, 37.59\u00b5m relief, visual stone not geological assay.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.14,
+      0.14
+    ],
+    "depth_m": 0.00045,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "polished",
+      "rhodonite",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/stone/polished-rhodonite"
   }
 ]

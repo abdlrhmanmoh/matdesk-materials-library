@@ -13497,6 +13497,124 @@
         }
       }
     },
+    "polished-rhodonite": {
+      "graph_sha256": "0a5102e67e58f88199bad12bd4b89a72b188de40db810bc5e0910f6aa01c98c0",
+      "maps": [
+        "ao",
+        "base_color",
+        "height",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "path": "materials/stone/polished-rhodonite/material.matdesk",
+      "recorded_engine": {
+        "binary_sha256": "ac20468585090965201b0c980a0d0bd82df003e214241b100d8ceac107da8c13",
+        "version": "matdesk 0.7.0"
+      },
+      "resolutions": {
+        "2048": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "cd3517473707d59c3d915b52a3e16213cadce80d9ffb2b4371958fb7acb51a08",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "234a9fba8e23c5610d9034e7c3bef3e0b4057f43297768fecbd235a88d51f4d4",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "d755ff3195bc5ef40cba7ea48d42b00f824233359a82950de3d7341dc2957603",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+            "png_color_type": 0,
+            "width": 2048
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 2048,
+            "pixel_sha256": "615f98b353a98f244ba393f0bdc57c7a87458e06206a2c6a4ac37c51ba7a879f",
+            "png_color_type": 2,
+            "width": 2048
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 2048,
+            "pixel_sha256": "d130b041b716ab6bc2f5638d01121932dc84f52ed3782a0018c8b142ad73350b",
+            "png_color_type": 0,
+            "width": 2048
+          }
+        },
+        "512": {
+          "ao": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "3b874d3ba46c638fc3094f8e92fb744ca974893873f8885f54e23760f9b6311b",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "base_color": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "540ca38d0e8e9a3d99d019f7bf9f19b1815516fd21b4a733a0e121e9ac1777b6",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "height": {
+            "bit_depth": 16,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "5e144b0d34bf784e6096edad7963ca630765e4ad901ae5477cee51aee9454d80",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "metallic": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+            "png_color_type": 0,
+            "width": 512
+          },
+          "normal": {
+            "bit_depth": 8,
+            "channels": 3,
+            "height": 512,
+            "pixel_sha256": "317662edef714b1e244e2ab2897d0356e53edeedfea6549ce2240b2649c239e5",
+            "png_color_type": 2,
+            "width": 512
+          },
+          "roughness": {
+            "bit_depth": 8,
+            "channels": 1,
+            "height": 512,
+            "pixel_sha256": "6f63919a425ffcf6a5f78c6c72be5953a6d2b846dfe85d9f2e7a7e5fbf8a3cda",
+            "png_color_type": 0,
+            "width": 512
+          }
+        }
+      }
+    },
     "polished-white-marble": {
       "graph_sha256": "a28f8326b5608b256820077ab5dfe8e048c026c01f54bb7f714b099342272fc4",
       "maps": [
