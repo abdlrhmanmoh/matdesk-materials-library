@@ -5129,5 +5129,37 @@
     "qa": "qa.json",
     "scale_proof": "pad-proof.webp",
     "path": "materials/plastic/green-scouring-pad"
+  },
+  {
+    "id": "slate-chalkboard",
+    "name": "Slate Chalkboard",
+    "category": "stone",
+    "description": "Original traditional honed slate writing surface, blank with softly overlapping wiped chalk traces and fine mineral tooth. 840\u00d7560mm repeat, 7.32\u00b5m relief. No text, symbols, frame or raw cleavage.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.84,
+      0.56
+    ],
+    "depth_m": 5.5e-05,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "slate",
+      "chalkboard",
+      "pbr",
+      "tileable"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "scale_proof": "board-proof.webp",
+    "clean_preview": "clean-flat.webp",
+    "path": "materials/stone/slate-chalkboard"
   }
 ]

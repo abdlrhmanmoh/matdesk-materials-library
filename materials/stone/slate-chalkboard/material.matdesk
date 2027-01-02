@@ -1,0 +1,60 @@
+# Original black slate writing board: honed fine-grained mineral face,
+# faint erased chalk haze, old cleaning traces; no writing, letters or frame.
+matdesk 1
+graph SlateChalkboard(
+ seed:int=780 "Honed slate and chalk dust variation",
+ chalk:number 0..1=.48 "Residual erased chalk powder",
+ wear:number 0..1=.32 "Fine writing and cleaning wear",
+ slate:color=srgb(43,45,47) "Neutral dark graphite slate"
+)
+surface(width=.84,height=.56,depth=.000055)
+# Fine-grained dark slate naturally varies gently in tone, but honed face
+# has no raw cleaved/riven ridges, laminated scales, or stone cracks.
+broad=fractal($seed+1,5,6,octaves=4,roughness=.54)
+mottle=fractal($seed+2,34,29,octaves=4,roughness=.60)
+fine=fractal($seed+3,278,296,octaves=4,roughness=.67)
+micro=fractal($seed+4,832,791,octaves=3,roughness=.68)
+hone=fractal($seed+5,32,640,octaves=3,roughness=.55)
+bareTone=clamp(.50+(broad-.5)*.13+(mottle-.5)*.13+(fine-.5)*.10+(micro-.5)*.065,0,1)
+bare=gradient_stops(bareTone,0,srgb(30,32,34),.50,slate,1,srgb(65,67,69))
+# Very mild chalk buildup left behind by repeated broad eraser strokes.
+# Isotropic cloudy dust and partly directional, irregular wipe residue.
+wx=(fractal($seed+6,8,7,octaves=3,roughness=.54)-.5)*.033
+wy=(fractal($seed+7,6,8,octaves=3,roughness=.56)-.5)*.012
+wipeField=sample(fractal($seed+8,9,39,octaves=4,roughness=.57),u()+wx,v()+wy)
+crossWipe=sample(fractal($seed+9,31,11,octaves=4,roughness=.58),u()+wx*.72,v()+wy*.81)
+# Soft local eraser patches with feathered nonuniform edges, partially erased
+# and overlapping. No graphic symbols, recognizable marks or chalk strokes.
+px=u()-.5
+py=v()-.5
+bend=(fractal($seed+10,4,3,octaves=3,roughness=.55)-.5)*.08
+q=py+bend+px*.12
+fade=smoothstep(.49-abs(px),.02,.14)
+f0=(1-smoothstep(abs(q),.10,.39))*fade
+f1=(1-smoothstep(abs(q+.10),.08,.33))*smoothstep(.46-abs(px-.022),.015,.12)
+fPatch=(f0*.65+f1*.35)*(.55+fractal($seed+11,9,5,octaves=4,roughness=.57)*.45)
+lay0=scatter_layout($seed+12,48,.18,.40,75)
+lay=stamp_size(lay0,x=1,y=.36,random_x=.32,random_y=.38,seed=$seed+13)
+streak=splatter(lay,0,1,fPatch,resample=area,blend=max,vary=.55)
+dustField=clamp(.30+(broad-.5)*.13+(mottle-.5)*.15+(wipeField-.5)*.21+(crossWipe-.5)*.14+streak*.21,0,1)
+# Fine felt-erasing drag leaves faint parallel fine dust trails inside broad
+# wipe regions, not large diffuse stone-shaped clouds.
+feltDrag=sample(fractal($seed+16,19,206,octaves=3,roughness=.55),u()+wx*.32,v()+wy*.48)
+dustField2=clamp(dustField+(feltDrag-.5)*streak*.13,0,1)
+dust=smoothstep(dustField2,.18,.70)*$chalk
+# Sparse fine powder in the microscopic mineral tooth and diffuse residue,
+# not large bright white dots. Slight variation in old partially cleaned areas.
+powder=smoothstep(fine*.55+micro*.45,.59,.77)*smoothstep(dustField2,.22,.65)*$chalk
+chalkTone=clamp(.50+(fine-.5)*.16+(micro-.5)*.12+(wipeField-.5)*.08,0,1)
+powderCol=gradient_stops(chalkTone,0,srgb(135,136,133),.5,srgb(180,180,173),1,srgb(223,221,211))
+# A few fine shallow age scratches and scuffs in slate; not white lettering.
+hair=@Scratches(seed=$seed+14,count=65,length=.075,spread=360,deep=.12)
+short=@Scratches(seed=$seed+15,count=210,length=.023,spread=360,deep=.10)
+scratch=clamp(hair.mask*.42+short.mask*.23,0,1)*$wear
+out base_color=blend(blend(bare,powderCol,dust*.25+powder*.14),srgb(128,129,125),scratch*.35)
+# Smooth mineral tooth, measured surface relief only microns high.
+out height=clamp(.50+(fine-.5)*.075+(micro-.5)*.050+(hone-.5)*.026+powder*.043-scratch*.10,0,1)
+out roughness=clamp(.55+(fine-.5)*.05+(micro-.5)*.034+dust*.23+powder*.05-scratch*.07,.42,.84)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=1
