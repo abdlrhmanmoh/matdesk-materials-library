@@ -1,0 +1,32 @@
+{
+  "id": "flint-spar-dash",
+  "name": "Flint Spar Dash",
+  "category": "plaster",
+  "description": "Traditional exterior dry-dash coating of tightly packed angular pale, rust-brown and grey flint chips partly embedded in mortar. Nominal 3\u20138mm aggregate in 260mm repeat, 3.6165mm actual encoded relief. Generic newly applied finish, not a branded mix.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.26,
+    0.26
+  ],
+  "depth_m": 0.0062,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "spar-dash",
+    "flint",
+    "render",
+    "plaster",
+    "mortar",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}
