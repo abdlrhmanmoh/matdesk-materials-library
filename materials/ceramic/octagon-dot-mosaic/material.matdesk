@@ -1,0 +1,60 @@
+# Original matte white pressed octagonal ceramic mosaic and black gloss diamond inserts.
+matdesk 1
+graph OctagonDotMosaic(
+ seed:int=610 "Tile tone and laying variation",
+ wear:number 0..1=.24 "Gentle old floor wear",
+ white:color=srgb(221,219,211) "Ivory white glaze",
+ black:color=srgb(19,20,20) "Gloss black glaze",
+ grout:color=srgb(155,150,141) "Cement grout"
+)
+surface(width=.3048,height=.3048,depth=.0032)
+# Six 50.8 mm repeat modules per axis; 26mm dot diagonal before grouting.
+x=u()*6
+y=v()*6
+ix=floor(x)
+iy=floor(y)
+px=fract(x)-.5
+py=fract(y)-.5
+# Octagon and diamond distances in module-width units.
+cut=.25
+joint=.044
+whiteEdge=min(.5-max(abs(px),abs(py)),(.75-abs(px)-abs(py))*.70710678)-joint*.5
+dx=fract(x+.5)-.5
+dy=fract(y+.5)-.5
+dotEdge=(cut-abs(dx)-abs(dy))*.70710678-joint*.5
+wid=modulo(ix,6)+modulo(iy,6)*6
+did=modulo(floor(x+.5),6)+modulo(floor(y+.5),6)*6+41
+wn=random(wid,0,$seed)
+dn=random(did,0,$seed)
+edgegrain=fractal($seed+1,140,octaves=4,roughness=.62)
+micro=fractal($seed+2,410,octaves=4,roughness=.65)
+grit=fractal($seed+3,300,octaves=5,roughness=.69)
+field=fractal($seed+4,40,octaves=4,roughness=.62)
+# Tiny soft fired arris, minimal chips and independent subtle installation offsets.
+we=whiteEdge+(edgegrain-.5)*.0025*$wear
+de=dotEdge+(edgegrain-.5)*.0021*$wear
+wMask=smoothstep(we,-.002,.004)
+dMask=smoothstep(de,-.002,.004)
+wFace=smoothstep(we,0,.018)
+dFace=smoothstep(de,0,.015)
+whiteH=.55+wFace*.11+(wn-.5)*.040+(field-.5)*.014+(micro-.5)*.006
+dotH=.55+dFace*.10+(dn-.5)*.035+(micro-.5)*.004
+# Thin cement recess h=.30, fine aggregate pores.
+grainDist=voronoi($seed+5,420,output=near)
+grainType=voronoi($seed+5,420,output=shade)
+pin=(1-smoothstep(grainDist,.08,.22))*smoothstep(grainType,.85,.98)
+jointH=.40+(grit-.5)*.09+(micro-.5)*.047-pin*.065
+out height=clamp(blend(blend(jointH,whiteH,wMask),dotH,dMask),0,1)
+# Clean matte eggshell white and glossy charcoal-black with restrained mineral wear.
+whiteTone=clamp(.52+(wn-.5)*.21+(field-.5)*.11+(micro-.5)*.035,0,1)
+whiteColor=gradient_stops(whiteTone,0,srgb(197,195,187),.50,white,1,srgb(237,235,227))
+blackColor=gradient_stops(clamp(.50+(dn-.5)*.15+(field-.5)*.07,0,1),0,srgb(10,11,11),.50,black,1,srgb(37,38,38))
+dirt=smoothstep(field,.56,.79)*smoothstep(we,.004,.013)*(1-wFace)*$wear
+whiteColor2=blend(whiteColor,srgb(166,160,146),dirt*.31)
+jointTone=clamp(.50+(grit-.5)*.38+(micro-.5)*.25-pin*.20,0,1)
+jointColor=gradient_stops(jointTone,0,srgb(109,105,98),.50,grout,1,srgb(192,185,172))
+out base_color=blend(blend(jointColor,whiteColor2,wMask),blackColor,dMask)
+out roughness=clamp(blend(blend(.88+(grit-.5)*.085,.49+(micro-.5)*.035+$wear*.04,wMask),.135+(micro-.5)*.026+$wear*.035,dMask),.12,.98)
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.003,$surface.scale)
+out metallic=0

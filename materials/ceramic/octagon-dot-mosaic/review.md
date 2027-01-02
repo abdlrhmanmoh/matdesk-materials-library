@@ -1,0 +1,7 @@
+# Octagon Dot Mosaic — independently reviewed
+
+2027-01-02 Cairo. Actual manufacturer sample and installed project photographs examined before authoring: [Daltile Octagon & Dot](https://digitalassets.daltile.com/content/dam/Daltile/website/resources/products/sales-sheets/octagon-and-dot/DAL_OctagonDot_SS.pdf) p. 3 matte-white/black-gloss sample, and [Original Style mosaic brochure](https://www.originalstyle.com/media/Brochures/Mosaics.pdf) p. 48 actual installed bathrooms and room sample. Original clean pressed ceramic black/white classic geometric pattern, 304.8mm repeat, six 50.8mm pitch modules per axis, 25.4mm nominal diamond diagonal before grout, 2.235mm nominal grout, off-white matte glaze, gloss black accent, lightly rounded arrises and shallow cement joints. No photograph sampled or proprietary artwork copied.
+
+Independent V1 8.2, V2 **8.5/10 PASS** preferred. Actual completed native ground, sphere, flat and detail inspected. More nearly flush cement, less exaggerated bevel, real dark glossy accent reflections and matte white response suit a clean installed manufactured mosaic rather than weathered handmade tiles.
+
+Six native 2048² maps, deterministic 512 repeat, seed and wear change all variable maps. Actual encoded relief (45081−19066)/65535 × 3.2mm = 1.27028mm. Max seam ratio 1.047. 512 x/y normal wrap MAE 2.808/2.677 vs equivalent internal joint 2.709/2.756; 2048 4.924/4.837 vs 4.938/4.835. 2×2 base/normal visually inspected. No confirmed engine defect or slip/installation safety claim.

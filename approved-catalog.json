@@ -2696,5 +2696,38 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/fabric/cotton-corduroy"
+  },
+  {
+    "id": "octagon-dot-mosaic",
+    "name": "Octagon Dot Mosaic",
+    "category": "ceramic",
+    "description": "Clean matte white pressed ceramic octagons with glossy black diamond inserts, shallow fine gray cement joints and subtly rounded arrises. Original 304.8mm repeat, 50.8mm module pitch and 1.270mm actual relief.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.3048,
+      0.3048
+    ],
+    "depth_m": 0.0032,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "tags": [
+      "ceramic",
+      "mosaic",
+      "octagon",
+      "black-white",
+      "glazed",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/ceramic/octagon-dot-mosaic"
   }
 ]
