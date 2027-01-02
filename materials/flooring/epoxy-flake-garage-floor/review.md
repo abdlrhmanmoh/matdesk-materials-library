@@ -1,0 +1,7 @@
+# Epoxy Flake Garage Floor — independently reviewed
+
+2027-01-02 Cairo. Actual pre-authoring [ECS installation and closeup catalog page 16](https://ecs-coatings.com/wp-content/uploads/2023/01/EC_Product_Catalog_2022_DIGITAL.pdf#page=16), [Simiron actual installations and decorative chip photographs](https://simiron.com/products/decorative-chip/), and [Torginol FLAKE technical sheet](https://assets.torginol.com/uploads/FLAKE-FLOORING-TDS-2026.pdf#page=4) nominal 1/4-inch chips and roughly 0.1–0.127mm dry polymer chip thickness. Original generic cool gray blend and torn chip shapes, no source pixels or brand-specific pattern.
+
+V2 **8.5/10 PASS**, actual native sphere, ground, detail and tile reviewed independently. Excellent overlapped angular thin sheet fragments and coherent leveled resin reflection, distinct from stone terrazzo/rubber. Close some broad chips are overly crisp and single PBR lobe only approximates transparent sealer; no separate clearcoat spectral/optical layer.
+
+180mm square repeat, nominal 2–7mm chip widths, 4400 buried candidates + 5000 surface stamps with ownership aligned to highest surface; .2034mm measured relief under resin, roughness .263–.357. All six native 2048 maps, 512 deterministic. Seed varies four maps; sealer .25 changes roughness only, mix 0/1 changes base color only; AO at 512 effectively white, metal zero. Max 512 seam 1.200; 2048 wrap means below interior p99 or zero constant. Visual 2×2 clean. No confirmed engine defect.

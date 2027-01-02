@@ -1,0 +1,76 @@
+# Original full-broadcast multicolor polymer flake floor, under a clear resin topcoat.
+matdesk 1
+graph EpoxyFlakeGarageFloor(
+ seed: int=93 "Broadcast and chip mix",
+ sealer: number 0..1=.64 "Clear coat finish, matte to gloss",
+ mix: number 0..1=.50 "Proportion of blue-gray chips"
+)
+surface(width=.18,height=.18,depth=.00065)
+# Analytic broken sheet fragments, deliberately flat with angular chipped perimeters.
+wx=fractal($seed+101,5,7,octaves=3,roughness=.58)-.5
+wy=fractal($seed+102,7,5,octaves=3,roughness=.58)-.5
+x=u()-.5+wx*.045
+y=v()-.5+wy*.045
+a=min(.38-abs(x),.35-abs(y),.42-abs(x*.68+y*.78),.41-x*.79+y*.62)
+b=min(.42-abs(x),.32-abs(y),.39-x*.21-y*.95,.31+x*.89+y*.47)
+c=min(.44-abs(x),.23-abs(y+x*.13),.39-x*.83-y*.59,.34+x*.67-y*.72)
+d=min(.38-abs(x),.39-abs(y),.30-x*.73+y*.81,.38+x*.47+y*.83)
+e=min(y+.35,.37-y,.32-x*.83-y*.63,.37+x*.90-y*.40)
+f=min(.39-abs(x),.34-abs(y-x*.20),.43-abs(x*.55+y*.76))
+g=min(.41-abs(x),.25-abs(y),.27+x*.72-y*.58,.40-x*.78-y*.51)
+h=min(.38-abs(x),.38-abs(y),.43-abs(x*.86-y*.45),.35-x*.59-y*.82)
+# Concave chipped notches at a few fragment corners.
+p1=smoothstep(a,-.005,.009)*(1-smoothstep(.12-abs(x+.30)-abs(y-.10),-.004,.008))
+p2=smoothstep(b,-.005,.009)
+p3=smoothstep(c,-.005,.009)*(1-smoothstep(.11-abs(x-.20)-abs(y+.20),-.004,.006))
+p4=smoothstep(d,-.005,.009)
+p5=smoothstep(e,-.005,.009)
+p6=smoothstep(f,-.005,.009)*(1-smoothstep(.15-abs(x+.26)-abs(y+.29),-.004,.008))
+p7=smoothstep(g,-.005,.009)
+p8=smoothstep(h,-.005,.009)*(1-smoothstep(.12-abs(x-.26)-abs(y-.34),-.004,.006))
+# Constant thickness with mild tilt/corner curl. These are brittle polymer flakes, not grains.
+q1=.53+x*.08+y*.10+smoothstep(x+y,.33,.60)*.035
+q2=.53-x*.07+y*.04
+q3=.50+x*.13-y*.07+smoothstep(x-y,.30,.66)*.048
+q4=.51+x*.04+y*.04
+q5=.50-x*.06+y*.05
+q6=.53+y*.12-x*.05
+q7=.52+x*.08+y*.08+smoothstep(x+y,.32,.68)*.06
+q8=.50-x*.07-y*.07
+# A largely buried chip layer, then another broadcast. Coverage is probabilistic.
+lower=scatter_layout($seed,4400,.015,.045,360)
+upper=scatter_layout($seed+5,5000,.014,.045,360)
+lm=splatter(lower,0,1,p1,1,p2,1,p3,1,p4,1,p5,1,p6,1,p7,1,p8,resample=area,blend=max)
+um=splatter(upper,0,1,p1,1,p2,1,p3,1,p4,1,p5,1,p6,1,p7,1,p8,resample=area,blend=max)
+lh=splatter(lower,0,q1,p1,q2,p2,q3,p3,q4,p4,q5,p5,q6,p6,q7,p7,q8,p8,resample=area,blend=max,vary=.10)
+uh=splatter(upper,0,q1,p1,q2,p2,q3,p3,q4,p4,q5,p5,q6,p6,q7,p7,q8,p8,resample=area,blend=max,vary=.20)
+lid=stamp_tops(lower,q1,p1,q2,p2,q3,p3,q4,p4,q5,p5,q6,p6,q7,p7,q8,p8,resample=area,vary=.10)
+uid=stamp_tops(upper,q1,p1,q2,p2,q3,p3,q4,p4,q5,p5,q6,p6,q7,p7,q8,p8,resample=area,vary=.20)
+lt=region_random(lid,$seed+17)
+ut=region_random(uid,$seed+22)
+# Flat discrete polymer pigments; no mineral marbling. Subdued original slate blend.
+lc=gradient_stops(lt,0,srgb(61,68,72),.16,srgb(61,68,72),.161,srgb(107,116,119),.47,srgb(107,116,119),.471,srgb(159,162,158),.74,srgb(159,162,158),.741,srgb(218,215,205),1,srgb(218,215,205))
+uc=gradient_stops(ut,0,srgb(46,53,56),.125,srgb(46,53,56),.126,srgb(82,91,96),.29,srgb(82,91,96),.291,srgb(126,132,133),.49,srgb(126,132,133),.491,srgb(169,171,167),.76,srgb(169,171,167),.761,srgb(226,223,216),1,srgb(226,223,216))
+lc2=blend(lc,srgb(90,112,116),smoothstep(lt,.40,.401)*(1-smoothstep(lt,.40+$mix*.16,.401+$mix*.16)))
+uc2=blend(uc,srgb(82,106,112),smoothstep(ut,.43,.431)*(1-smoothstep(ut,.43+$mix*.16,.431+$mix*.16)))
+substrate=srgb(116,120,119)
+# Dye batch differences of a few percent, still essentially uniform on each chip.
+lPig=region_random(lid,$seed+71)
+uPig=region_random(uid,$seed+72)
+lc3=blend(blend(lc2,srgb(29,30,31),max(.50-lPig,0)*.12),srgb(241,242,239),max(lPig-.50,0)*.12)
+uc3=blend(blend(uc2,srgb(29,30,31),max(.50-uPig,0)*.12),srgb(241,242,239),max(uPig-.50,0)*.12)
+chip=blend(blend(substrate,lc3,lm),uc3,um)
+film=fractal($seed+51,83,octaves=3,roughness=.57)
+fine=fractal($seed+53,310,octaves=3,roughness=.60)
+chip0=blend(chip,srgb(114,118,119),smoothstep(film,.54,.90)*.055)
+# Very faint surface-film pigment scatter, not mineral vein or baked shading.
+out base_color=blend(chip0,srgb(193,192,186),smoothstep(fine,.52,.85)*.030)
+# Clear resin blankets and softens chip overlap. This height moves by tens of microns.
+raw=.35+lh*.18+uh*.29
+leveled=blur(raw,.0011)
+orange=fractal($seed+32,89,octaves=3,roughness=.59)
+out height=clamp(blend(raw,leveled,.78)+(orange-.5)*.046+(fine-.5)*.006,0,1)
+out roughness=clamp(.52-$sealer*.34+(film-.5)*.036+(orange-.5)*.046+max(lm,um)*.016,.14,.60)
+out metallic=0
+out normal=normal(height,$surface.scale,filter=sobel)
+out ao=occlusion(height,.002,$surface.scale)

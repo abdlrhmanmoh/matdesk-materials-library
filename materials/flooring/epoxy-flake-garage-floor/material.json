@@ -1,0 +1,33 @@
+{
+  "id": "epoxy-flake-garage-floor",
+  "name": "Epoxy Flake Garage Floor",
+  "category": "flooring",
+  "description": "Original full-broadcast colored thin polymer flake chips, layered flat torn fragments under smooth resin over concrete; white/charcoal/gray/desaturated blue-gray blend. 180mm tile, 2\u20137mm chip widths, .203mm encoded relief; effective PBR sealer approximation, not stone terrazzo or rubber.",
+  "license": "CC0-1.0",
+  "engine": "matdesk 0.7.0",
+  "physical_size_m": [
+    0.18,
+    0.18
+  ],
+  "depth_m": 0.00065,
+  "graph": "material.matdesk",
+  "preview": "sphere.webp",
+  "sphere_preview": "sphere.webp",
+  "pathtraced_preview": "preview.webp",
+  "flat_preview": "flat.webp",
+  "oblique_preview": "oblique.webp",
+  "detail_preview": "detail.webp",
+  "tags": [
+    "epoxy",
+    "flooring",
+    "garage",
+    "polymer-flakes",
+    "resin",
+    "full-broadcast",
+    "tileable",
+    "pbr"
+  ],
+  "status": "approved",
+  "review_file": "review.md",
+  "qa": "qa.json"
+}
