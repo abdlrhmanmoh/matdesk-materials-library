@@ -3127,5 +3127,40 @@
     "review_file": "review.md",
     "qa": "qa.json",
     "path": "materials/roofing/natural-slate-roof"
+  },
+  {
+    "id": "raw-mdf",
+    "name": "Raw MDF",
+    "category": "wood",
+    "description": "Factory-sanded natural tan medium-density fibreboard with dense compressed short wood fibres, optional rougher cut-edge mode. 100mm repeat, 0.046661mm default face relief and 0.207996mm cut-edge relief. Separate native edge preview and board application proof.",
+    "license": "CC0-1.0",
+    "engine": "matdesk 0.7.0",
+    "physical_size_m": [
+      0.1,
+      0.1
+    ],
+    "depth_m": 0.00032,
+    "graph": "material.matdesk",
+    "preview": "sphere.webp",
+    "sphere_preview": "sphere.webp",
+    "pathtraced_preview": "preview.webp",
+    "flat_preview": "flat.webp",
+    "oblique_preview": "oblique.webp",
+    "detail_preview": "detail.webp",
+    "edge_preview": "edge-preview.webp",
+    "board_proof": "board-proof.webp",
+    "edge_regression": "edge-regression.json",
+    "tags": [
+      "mdf",
+      "wood",
+      "fiberboard",
+      "panel",
+      "tileable",
+      "pbr"
+    ],
+    "status": "approved",
+    "review_file": "review.md",
+    "qa": "qa.json",
+    "path": "materials/wood/raw-mdf"
   }
 ]
